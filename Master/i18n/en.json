@@ -143,6 +143,7 @@
       "library": "Library",
       "games": "Get games",
       "downloads": "Downloads",
+      "logs": "Logs",
       "settings": "Settings",
       "inProgress_one": "{label}, {count} in progress",
       "inProgress_other": "{label}, {count} in progress"

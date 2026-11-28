@@ -18,6 +18,9 @@ namespace Nucleus.Bridge.Contracts
         /// <summary>Opens a folder, or selects a file, in File Explorer. The path must exist.</summary>
         void OpenPath(OpenPathRequest request);
 
+        /// <summary>Opens the folder containing <c>debug-log.txt</c> with the file selected in File Explorer. Returns the log file path.</summary>
+        string OpenDebugLog();
+
         /// <summary>Writes a line from the UI to the app log.</summary>
         void Log(LogRequest request);
 

@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using Nucleus.Coop.Forms;
 using Nucleus.Gaming.App.Settings;
 using Nucleus.Gaming.Coop;
@@ -1513,6 +1513,7 @@ namespace Nucleus.Gaming
 
         public string Play()
         {
+            DebugLogFile.Reset();
             IsRunning = true;
             GlobalWindowMethods.RestartThreadIsRunning = true; //block remote calls
 

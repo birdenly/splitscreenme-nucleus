@@ -174,6 +174,27 @@ namespace Nucleus.Coop.Host.Services
             }
         }
 
+        public string OpenDebugLog()
+        {
+            string logPath = Path.Combine(environment.InstallFolder, DebugLogFile.FileName);
+            if (!File.Exists(logPath))
+            {
+                File.WriteAllText(logPath, string.Empty);
+            }
+
+            try
+            {
+                ExternalLauncher.OpenInExplorer(logPath);
+            }
+            catch (Exception ex)
+            {
+                HostLog.Warning($"Could not open {logPath} in File Explorer: {ex.Message}");
+                throw new BridgeException(BridgeErrorKind.Unavailable, I18n.T("host.app.errors.explorerFailed"), new { path = logPath });
+            }
+
+            return logPath;
+        }
+
         public void Log(LogRequest request)
         {
             if (request == null)

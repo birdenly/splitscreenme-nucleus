@@ -1,7 +1,9 @@
 import { NavLink, useLocation } from 'react-router';
+import { bridge } from '@/bridge';
 import { useI18n, useT, type MessageKey } from '@/i18n';
+import { errorMessage } from '@/lib/bridge-ui';
 import { useActiveDownloadCount } from '@/lib/downloads';
-import { cn, Icon, type IconName } from '@/ui';
+import { cn, Icon, useToast, type IconName } from '@/ui';
 
 interface RailItem {
   to: string;
@@ -28,10 +30,35 @@ export function Rail() {
         <RailLink key={item.to} item={item} badge={item.to === '/downloads' ? active : 0} />
       ))}
       <span className="flex-1" />
+      <RailLogsButton />
       {BOTTOM.map((item) => (
         <RailLink key={item.to} item={item} />
       ))}
     </nav>
+  );
+}
+
+function RailLogsButton() {
+  const t = useT();
+  const toast = useToast();
+  const openLogs = async () => {
+    try {
+      await bridge.app.openDebugLog();
+    } catch (err) {
+      toast(errorMessage(err), { icon: 'warning' });
+    }
+  };
+  return (
+    <button
+      type="button"
+      data-nav
+      data-rail-link
+      onClick={() => void openLogs()}
+      className="relative flex cursor-pointer flex-col items-center gap-[5px] rounded-[10px] border-0 bg-transparent px-1 pt-2.5 pb-[9px] text-center text-11 leading-tight font-[650] text-ink-3 hover:bg-pane-2 hover:text-ink"
+    >
+      <Icon name="terminal" className="size-[22px]" />
+      {t('shell.rail.logs')}
+    </button>
   );
 }
 

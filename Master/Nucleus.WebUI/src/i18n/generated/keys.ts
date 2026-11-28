@@ -3516,6 +3516,8 @@ export interface MessageParamsMap {
   'shell.rail.label': undefined;
   /** Library */
   'shell.rail.library': undefined;
+  /** Logs */
+  'shell.rail.logs': undefined;
   /** Settings */
   'shell.rail.settings': undefined;
   /** Skip to content */

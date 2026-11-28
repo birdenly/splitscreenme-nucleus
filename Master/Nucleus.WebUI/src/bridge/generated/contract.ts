@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = 'cde6fd3756542b16';
+export const contractHash = '4f67cee3b9644f57';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -1971,6 +1971,8 @@ export interface BridgeMethods {
   'app.hello': { params: void; result: HelloResponse };
   /** Writes a line from the UI to the app log. */
   'app.log': { params: LogRequest; result: void };
+  /** Opens the folder containing `debug-log.txt` with the file selected in File Explorer. Returns the log file path. */
+  'app.openDebugLog': { params: void; result: string };
   /** Opens an http(s) URL in the default browser. Other schemes are rejected. */
   'app.openExternal': { params: OpenExternalRequest; result: void };
   /** Opens a folder, or selects a file, in File Explorer. The path must exist. */
@@ -2207,6 +2209,10 @@ export interface BridgeHandlers {
     hello: () => Awaitable<HelloResponse>;
     /** Writes a line from the UI to the app log. */
     log: (params: LogRequest) => Awaitable<void>;
+    /**
+     * Opens the folder containing `debug-log.txt` with the file selected in File Explorer. Returns the log file path.
+     */
+    openDebugLog: () => Awaitable<string>;
     /** Opens an http(s) URL in the default browser. Other schemes are rejected. */
     openExternal: (params: OpenExternalRequest) => Awaitable<void>;
     /** Opens a folder, or selects a file, in File Explorer. The path must exist. */
@@ -2489,6 +2495,7 @@ export const bridgeServices = {
     getInfo: { params: false },
     hello: { params: false },
     log: { params: true },
+    openDebugLog: { params: false },
     openExternal: { params: true },
     openPath: { params: true },
     restartAsAdmin: { params: false },
