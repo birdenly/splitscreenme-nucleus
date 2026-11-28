@@ -483,6 +483,18 @@
       "pickFileTitle": "{action}: {game}",
       "done": "{action}: done"
     },
+    "lockedFolder": {
+      "title": "Folder is locked by running processes",
+      "description": "One or more applications are still holding files open inside this folder. Close or terminate them and retry, or schedule deletion on next reboot.",
+      "noneFound": "No locking process was reported by Windows Restart Manager.",
+      "killProcess": "Kill process",
+      "processDetail": "{name} (PID {pid})",
+      "terminated": "Terminated",
+      "killed": "Process {pid} terminated.",
+      "retryDelete": "Retry delete",
+      "deleteOnReboot": "Delete on reboot",
+      "scheduledReboot": "Scheduled {count} item(s) for deletion on next Windows reboot."
+    },
     "gameInfo": {
       "readError": "Nucleus Co-op could not read this game."
     },
@@ -1753,7 +1765,7 @@
     },
     "backup": {
       "title": "Backup & PC transfer",
-      "description": "Export your settings, handlers, saved profiles, and game list to a zip archive, or restore them on a new PC.",
+      "description": "Export your settings, handlers, saved profiles, player saves (NucleusCoop folder), and game list to a zip archive, or restore them on a new PC.",
       "export": "Export backup",
       "import": "Import backup",
       "exported": "Backup exported ({count} files): {path}",

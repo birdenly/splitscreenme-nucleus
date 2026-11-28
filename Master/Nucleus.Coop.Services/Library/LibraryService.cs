@@ -568,6 +568,26 @@ public sealed class LibraryService : ILibraryService
             }
         });
     }
+
+    public void KillLockingProcess(KillLockingProcessRequest request)
+    {
+        if (request.Pid <= 0)
+        {
+            throw new BridgeException(BridgeErrorKind.InvalidParams, "Invalid PID.");
+        }
+
+        LockedFolderUnlocker.KillProcess(request.Pid);
+    }
+
+    public int ScheduleDeleteOnReboot(ScheduleDeleteRequest request)
+    {
+        if (string.IsNullOrWhiteSpace(request.Path))
+        {
+            throw new BridgeException(BridgeErrorKind.InvalidParams, "Path is required.");
+        }
+
+        return LockedFolderUnlocker.ScheduleDeleteOnReboot(request.Path);
+    }
 }
 
 /// <summary>exFAT check of <c>UserDriveInfo.IsExFat</c>, without its message boxes.</summary>

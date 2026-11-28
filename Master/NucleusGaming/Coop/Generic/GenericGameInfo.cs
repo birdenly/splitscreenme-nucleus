@@ -1,4 +1,4 @@
-﻿using Jint;
+using Jint;
 using Nucleus.Gaming.Coop;
 using Nucleus.Gaming.Coop.Generic;
 using Nucleus.Gaming.Coop.ProtoInput;

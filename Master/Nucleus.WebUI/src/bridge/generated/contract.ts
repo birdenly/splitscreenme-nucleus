@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = '60f396bf89d184d7';
+export const contractHash = '5f34924c47119a04';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -1030,6 +1030,12 @@ export interface InstalledHandler {
   inLibrary: boolean;
 }
 
+/** Parameters of `library.killLockingProcess`. */
+export interface KillLockingProcessRequest {
+  /** Process ID to terminate. */
+  pid: number;
+}
+
 /**
  * The language in use changed (Settings, first-launch picker). The UI loads the new strings and refetches every bridge query, since host texts are built in the language in use.
  */
@@ -1388,6 +1394,12 @@ export interface RunMenuActionRequest {
   itemId: string;
   /** New value, for choice items. */
   value?: string;
+}
+
+/** Parameters of `library.scheduleDeleteOnReboot`. */
+export interface ScheduleDeleteRequest {
+  /** Folder path to schedule for deletion on reboot. */
+  path: string;
 }
 
 /** Parameters of `library.searchGames`. */
@@ -2094,6 +2106,8 @@ export interface BridgeMethods {
   'library.getMenu': { params: GameRequest; result: GameMenu };
   /** Saved sorting and filtering of the game list. */
   'library.getPreferences': { params: void; result: LibraryPreferences };
+  /** Terminates a process that is locking a game content folder. */
+  'library.killLockingProcess': { params: KillLockingProcessRequest; result: void };
   /** Every game in the library, in no particular order (the UI sorts and filters). */
   'library.list': { params: void; result: GameSummary[] };
   /** Reloads every handler from disk. */
@@ -2106,6 +2120,8 @@ export interface BridgeMethods {
    * Games installed through Steam and Epic on this PC. The UI matches them with the hub catalogue to offer ready-made handlers.
    */
   'library.scanInstalledGames': { params: void; result: InstalledGame[] };
+  /** Schedules a locked folder and its contents for deletion on the next Windows reboot. */
+  'library.scheduleDeleteOnReboot': { params: ScheduleDeleteRequest; result: number };
   /**
    * Looks for the executables of the installed handlers in the game folders (`settings.getGameFolders`; the Nucleus 2.5 automatic search). Works offline: only installed handlers are used. Sub-folders are searched, links are not followed. Progress comes as `FolderSearchProgress` events carrying `SearchGamesRequest.searchId`; cancelling the call stops the search.
    */
@@ -2354,6 +2370,8 @@ export interface BridgeHandlers {
     getMenu: (params: GameRequest) => Awaitable<GameMenu>;
     /** Saved sorting and filtering of the game list. */
     getPreferences: () => Awaitable<LibraryPreferences>;
+    /** Terminates a process that is locking a game content folder. */
+    killLockingProcess: (params: KillLockingProcessRequest) => Awaitable<void>;
     /** Every game in the library, in no particular order (the UI sorts and filters). */
     list: () => Awaitable<GameSummary[]>;
     /** Reloads every handler from disk. */
@@ -2366,6 +2384,8 @@ export interface BridgeHandlers {
      * Games installed through Steam and Epic on this PC. The UI matches them with the hub catalogue to offer ready-made handlers.
      */
     scanInstalledGames: () => Awaitable<InstalledGame[]>;
+    /** Schedules a locked folder and its contents for deletion on the next Windows reboot. */
+    scheduleDeleteOnReboot: (params: ScheduleDeleteRequest) => Awaitable<number>;
     /**
      * Looks for the executables of the installed handlers in the game folders (`settings.getGameFolders`; the Nucleus 2.5 automatic search). Works offline: only installed handlers are used. Sub-folders are searched, links are not followed. Progress comes as `FolderSearchProgress` events carrying `SearchGamesRequest.searchId`; cancelling the call stops the search.
      */
@@ -2595,11 +2615,13 @@ export const bridgeServices = {
     get: { params: true },
     getMenu: { params: true },
     getPreferences: { params: false },
+    killLockingProcess: { params: true },
     list: { params: false },
     reload: { params: false },
     remove: { params: true },
     runMenuAction: { params: true },
     scanInstalledGames: { params: false },
+    scheduleDeleteOnReboot: { params: true },
     searchGames: { params: true },
     setExecutable: { params: true },
     setFavorite: { params: true },

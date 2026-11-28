@@ -181,9 +181,10 @@ public sealed class GameMenuActions
                 core.Notifier.GamesChanged(gameId);
                 if (!deleted)
                 {
+                    List<LockingProcess> lockingProcesses = LockedFolderUnlocker.FindLockingProcesses(context.ContentFolder);
                     throw new BridgeException(BridgeErrorKind.Conflict,
                         I18n.T("host.library.errors.contentFilesLocked"),
-                        new { reason = "filesLocked", path = game.Content_Folder });
+                        new { reason = "filesLocked", path = context.ContentFolder, lockingProcesses });
                 }
 
                 return;

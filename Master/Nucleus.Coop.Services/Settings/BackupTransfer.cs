@@ -22,6 +22,8 @@ internal static class BackupTransfer
         "Settings.ini",
         "userprofile.json",
         "userGameDirectories.json",
+        "bin/userprofile.json",
+        "bin/userGameDirectories.json",
     };
 
     private static readonly string[] RootFolders =
@@ -67,18 +69,19 @@ internal static class BackupTransfer
 
             foreach (string folderName in RootFolders)
             {
-                string folderPath = Path.Combine(root, folderName);
-                if (!Directory.Exists(folderPath))
-                {
-                    continue;
-                }
+                count += AddDirectoryToZip(archive, Path.Combine(root, folderName), root, folderName);
+            }
 
-                foreach (string file in Directory.GetFiles(folderPath, "*", SearchOption.AllDirectories))
-                {
-                    string rel = file.Substring(root.TrimEnd('\\', '/').Length + 1).Replace('\\', '/');
-                    archive.CreateEntryFromFile(file, rel, CompressionLevel.Optimal);
-                    count++;
-                }
+            string userSavesRoot = Path.Combine(Globals.UserEnvironmentRoot, "NucleusCoop");
+            if (Directory.Exists(userSavesRoot))
+            {
+                count += AddDirectoryToZip(archive, userSavesRoot, userSavesRoot, "user-saves");
+            }
+
+            string docsSavesRoot = Path.Combine(Globals.UserDocumentsRoot, "NucleusCoop");
+            if (Directory.Exists(docsSavesRoot) && !string.Equals(docsSavesRoot, userSavesRoot, StringComparison.OrdinalIgnoreCase))
+            {
+                count += AddDirectoryToZip(archive, docsSavesRoot, docsSavesRoot, "documents-saves");
             }
         }
 
@@ -112,6 +115,10 @@ internal static class BackupTransfer
 
         string root = Path.GetFullPath(InstallPaths.Root);
         string rootWithSep = root.TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
+        string userSavesRoot = Path.GetFullPath(Path.Combine(Globals.UserEnvironmentRoot, "NucleusCoop"));
+        string userSavesWithSep = userSavesRoot.TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
+        string docsSavesRoot = Path.GetFullPath(Path.Combine(Globals.UserDocumentsRoot, "NucleusCoop"));
+        string docsSavesWithSep = docsSavesRoot.TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
         int count = 0;
 
         using (ZipArchive archive = ZipFile.OpenRead(dialog.FileName))
@@ -123,8 +130,28 @@ internal static class BackupTransfer
                     continue;
                 }
 
-                string target = Path.GetFullPath(Path.Combine(root, entry.FullName.Replace('/', Path.DirectorySeparatorChar)));
-                if (!target.StartsWith(rootWithSep, StringComparison.OrdinalIgnoreCase))
+                string normalizedEntry = entry.FullName.Replace('/', Path.DirectorySeparatorChar);
+                string target;
+                string allowedPrefix;
+                if (normalizedEntry.StartsWith("user-saves" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                {
+                    string subPath = normalizedEntry.Substring("user-saves".Length + 1);
+                    target = Path.GetFullPath(Path.Combine(userSavesRoot, subPath));
+                    allowedPrefix = userSavesWithSep;
+                }
+                else if (normalizedEntry.StartsWith("documents-saves" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                {
+                    string subPath = normalizedEntry.Substring("documents-saves".Length + 1);
+                    target = Path.GetFullPath(Path.Combine(docsSavesRoot, subPath));
+                    allowedPrefix = docsSavesWithSep;
+                }
+                else
+                {
+                    target = Path.GetFullPath(Path.Combine(root, normalizedEntry));
+                    allowedPrefix = rootWithSep;
+                }
+
+                if (!target.StartsWith(allowedPrefix, StringComparison.OrdinalIgnoreCase))
                 {
                     continue;
                 }
@@ -162,5 +189,27 @@ internal static class BackupTransfer
             FileCount = count,
             MissingGameExecutables = missing.Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
         };
+    }
+
+    private static int AddDirectoryToZip(ZipArchive archive, string folderPath, string basePath, string entryPrefix)
+    {
+        if (!Directory.Exists(folderPath))
+        {
+            return 0;
+        }
+
+        int added = 0;
+        string normalizedBase = basePath.TrimEnd('\\', '/');
+        bool prefixReplacesBase = string.Equals(folderPath.TrimEnd('\\', '/'), normalizedBase, StringComparison.OrdinalIgnoreCase);
+
+        foreach (string file in Directory.GetFiles(folderPath, "*", SearchOption.AllDirectories))
+        {
+            string rel = file.Substring(normalizedBase.Length + 1).Replace('\\', '/');
+            string entryName = prefixReplacesBase ? $"{entryPrefix}/{rel}" : rel;
+            archive.CreateEntryFromFile(file, entryName, CompressionLevel.Optimal);
+            added++;
+        }
+
+        return added;
     }
 }

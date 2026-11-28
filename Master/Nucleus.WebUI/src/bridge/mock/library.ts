@@ -63,5 +63,7 @@ export function createLibraryMock(context: MockContext, state: MockState): Bridg
       if (!librarySortValues.includes(sort)) invalidParams(`Unknown sort order '${sort}'.`);
       state.preferences = { sort, favoritesOnly, filterGamepads, filterKeyboard, filterMultipleKeyboards };
     },
+    killLockingProcess: () => {},
+    scheduleDeleteOnReboot: () => 1,
   };
 }

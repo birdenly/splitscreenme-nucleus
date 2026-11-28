@@ -2212,6 +2212,26 @@ export interface MessageParamsMap {
   'library.loadError': undefined;
   /** Loading your library */
   'library.loading': undefined;
+  /** Delete on reboot */
+  'library.lockedFolder.deleteOnReboot': undefined;
+  /** One or more applications are still holding files open inside this folder. Close or terminate them and retry... */
+  'library.lockedFolder.description': undefined;
+  /** Kill process */
+  'library.lockedFolder.killProcess': undefined;
+  /** Process {pid} terminated. */
+  'library.lockedFolder.killed': { pid: ParamValue };
+  /** No locking process was reported by Windows Restart Manager. */
+  'library.lockedFolder.noneFound': undefined;
+  /** {name} (PID {pid}) */
+  'library.lockedFolder.processDetail': { name: ParamValue; pid: ParamValue };
+  /** Retry delete */
+  'library.lockedFolder.retryDelete': undefined;
+  /** Scheduled {count} item(s) for deletion on next Windows reboot. */
+  'library.lockedFolder.scheduledReboot': { count: ParamValue };
+  /** Terminated */
+  'library.lockedFolder.terminated': undefined;
+  /** Folder is locked by running processes */
+  'library.lockedFolder.title': undefined;
   /** Handler notes */
   'library.notes.defaultTitle': undefined;
   /** {file}, by {maintainer} */
@@ -3238,7 +3258,7 @@ export interface MessageParamsMap {
   'settings.about.updates.done': undefined;
   /** Handler updates */
   'settings.about.updates.label': undefined;
-  /** Export your settings, handlers, saved profiles, and game list to a zip archive, or restore them on a new PC. */
+  /** Export your settings, handlers, saved profiles, player saves (NucleusCoop folder), and game list to a zip a... */
   'settings.backup.description': undefined;
   /** Export backup */
   'settings.backup.export': undefined;

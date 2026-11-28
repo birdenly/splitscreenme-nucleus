@@ -66,5 +66,11 @@ This document summarizes every feature, improvement, and policy added during rec
 ---
 
 ## 7. Backup & PC Transfer Tool (Settings UI)
-- **What changed:** Added a **Backup & PC transfer** section in Settings with **Export backup** and **Import backup** buttons. Exports `Settings.ini`, `handlers/`, `game profiles/`, `gui/` covers, `userprofile.json`, and `userGameDirectories.json` to a `.zip` file, and checks for missing game `.exe` paths after importing on a new PC.
-- **What it's used for:** Lets players move their entire Nucleus setup, handlers, custom covers, and saved split-screen profiles to a new PC (or back them up before reinstalling Windows) in two clicks.
+- **What changed:** Added a **Backup & PC transfer** section in Settings with **Export backup** and **Import backup** buttons. Exports `Settings.ini`, `handlers/`, `game profiles/`, `gui/` covers, `userprofile.json`, `userGameDirectories.json`, and player saves (`%USERPROFILE%\NucleusCoop`) to a `.zip` file, and checks for missing game `.exe` paths after importing on a new PC.
+- **What it's used for:** Lets players move their entire Nucleus setup, handlers, custom covers, saved split-screen profiles, and player save data to a new PC (or back them up before reinstalling Windows) in two clicks.
+
+---
+
+## 8. Locked Folder Inspector & Unlocker (LockHunter-style)
+- **What changed:** When deleting a game's content folder fails because files are in use (`filesLocked`), Nucleus uses the Windows Restart Manager API (`rstrtmgr.dll`) to list the processes holding open handles and opens an Unlocker dialog with **Kill Process**, **Retry Delete**, and **Delete on Reboot** (`MoveFileEx`) actions.
+- **What it's used for:** Helps players clean up stuck game instance folders without needing third-party tools or guessing which background process is locking the files.

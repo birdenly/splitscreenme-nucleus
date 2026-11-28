@@ -1,10 +1,11 @@
 // The per-game menu (library.getMenu), rendered generically: the host decides the items, their kinds, labels,
 // confirmations and file types. Ids are never interpreted here, except as keys.
 import { useState } from 'react';
-import { bridge, type GameMenuItem } from '@/bridge';
+import { bridge, BridgeError, type GameMenuItem } from '@/bridge';
 import { useT } from '@/i18n';
 import { useRun } from '@/lib/bridge-ui';
 import { Icon, MiniField, MiniSelect, Spinner, Switch, cn, useConfirm, useToast } from '@/ui';
+import { LockedFolderDialog, type LockedFolderState, type LockingProcess } from './LockedFolderDialog';
 
 export interface GameMenuProps {
   gameId: string;
@@ -35,6 +36,7 @@ export function GameMenu(props: GameMenuProps) {
   const toast = useToast();
   const t = useT();
   const [pending, setPending] = useState<ReadonlySet<string>>(new Set());
+  const [lockedState, setLockedState] = useState<LockedFolderState | null>(null);
 
   const busy = (id: string, on: boolean) =>
     setPending((s) => {
@@ -69,14 +71,52 @@ export function GameMenu(props: GameMenuProps) {
       picked = path;
     }
     busy(item.id, true);
-    const done = await run(() =>
-      bridge.library.runMenuAction({ gameId: props.gameId, itemId: item.id, value: picked }, { timeoutMs: 120_000 }).then(() => true),
-    );
-    busy(item.id, false);
-    if (done && item.kind === 'action' && (item.danger || item.clientAction === 'pickFile')) toast(t('library.gameMenu.done', { action: plainLabel(item.label) }));
+    try {
+      await bridge.library.runMenuAction({ gameId: props.gameId, itemId: item.id, value: picked }, { timeoutMs: 120_000 });
+      setLockedState(null);
+      if (item.kind === 'action' && (item.danger || item.clientAction === 'pickFile')) toast(t('library.gameMenu.done', { action: plainLabel(item.label) }));
+    } catch (err) {
+      const data = err instanceof BridgeError ? (err.data as { reason?: string; path?: string; lockingProcesses?: LockingProcess[] } | undefined) : undefined;
+      if (data?.reason === 'filesLocked' && data.path) {
+        setLockedState({
+          path: data.path,
+          processes: data.lockingProcesses ?? [],
+          itemId: item.id,
+          actionLabel: plainLabel(item.label),
+        });
+      } else {
+        await run(() => Promise.reject(err));
+      }
+    } finally {
+      busy(item.id, false);
+    }
   };
 
-  return <MenuList items={tidy(props.items)} pending={pending} onActivate={(item, value) => void activate(item, value)} depth={0} />;
+  return (
+    <>
+      <MenuList items={tidy(props.items)} pending={pending} onActivate={(item, value) => void activate(item, value)} depth={0} />
+      <LockedFolderDialog
+        state={lockedState}
+        onClose={() => setLockedState(null)}
+        onRetry={async () => {
+          if (!lockedState) return;
+          try {
+            await bridge.library.runMenuAction({ gameId: props.gameId, itemId: lockedState.itemId }, { timeoutMs: 120_000 });
+            const label = lockedState.actionLabel;
+            setLockedState(null);
+            toast(t('library.gameMenu.done', { action: label }));
+          } catch (err) {
+            const data = err instanceof BridgeError ? (err.data as { reason?: string; path?: string; lockingProcesses?: LockingProcess[] } | undefined) : undefined;
+            if (data?.reason === 'filesLocked' && data.path) {
+              setLockedState({ ...lockedState, processes: data.lockingProcesses ?? [] });
+            } else {
+              await run(() => Promise.reject(err));
+            }
+          }
+        }}
+      />
+    </>
+  );
 }
 
 function MenuList({

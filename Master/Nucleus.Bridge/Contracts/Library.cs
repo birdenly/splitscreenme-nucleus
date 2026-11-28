@@ -23,6 +23,12 @@ namespace Nucleus.Bridge.Contracts
         /// <summary>Runs a menu item. Items with <see cref="GameMenuItem.Confirm"/> must be confirmed by the user first.</summary>
         Task RunMenuAction(RunMenuActionRequest request);
 
+        /// <summary>Terminates a process that is locking a game content folder.</summary>
+        void KillLockingProcess(KillLockingProcessRequest request);
+
+        /// <summary>Schedules a locked folder and its contents for deletion on the next Windows reboot.</summary>
+        int ScheduleDeleteOnReboot(ScheduleDeleteRequest request);
+
         /// <summary>
         /// Adds a game from its executable. When several handlers match, returns them and adds nothing: call again with <see cref="AddGameRequest.HandlerGameId"/>.
         /// Throws <c>notFound</c> with reason <c>noHandler</c> when no installed handler expects that file name, and with reason
@@ -282,6 +288,33 @@ namespace Nucleus.Bridge.Contracts
 
         /// <summary>New value, for choice items.</summary>
         public string? Value { get; set; }
+    }
+
+    /// <summary>A process holding open file handles in a locked folder.</summary>
+    public sealed class LockingProcess
+    {
+        /// <summary>Process ID.</summary>
+        public int Pid { get; set; }
+
+        /// <summary>Process name.</summary>
+        public string ProcessName { get; set; } = "";
+
+        /// <summary>Friendly application name reported by Restart Manager.</summary>
+        public string AppName { get; set; } = "";
+    }
+
+    /// <summary>Parameters of <see cref="ILibraryService.KillLockingProcess"/>.</summary>
+    public sealed class KillLockingProcessRequest
+    {
+        /// <summary>Process ID to terminate.</summary>
+        public int Pid { get; set; }
+    }
+
+    /// <summary>Parameters of <see cref="ILibraryService.ScheduleDeleteOnReboot"/>.</summary>
+    public sealed class ScheduleDeleteRequest
+    {
+        /// <summary>Folder path to schedule for deletion on reboot.</summary>
+        public string Path { get; set; } = "";
     }
 
     /// <summary>Parameters of <see cref="ILibraryService.AddGame"/>.</summary>
