@@ -2876,6 +2876,12 @@ export interface MessageParamsMap {
   'profiles.settings.slots.affinityPlaceholder': undefined;
   /** Audio output */
   'profiles.settings.slots.audio': undefined;
+  /** Auto-split cores */
+  'profiles.settings.slots.autoSplitCores': undefined;
+  /** All cores */
+  'profiles.settings.slots.clearAffinity': undefined;
+  /** {count} logical CPU cores detected */
+  'profiles.settings.slots.coresDetected': { count: ParamValue };
   /** Place players in the lobby to set their nickname, Steam ID and audio output. */
   'profiles.settings.slots.empty': undefined;
   /** Ideal processor */
@@ -2926,6 +2932,16 @@ export interface MessageParamsMap {
   'profiles.toasts.loadedUnnamed': undefined;
   /** Profile unloaded. Place players freely. */
   'profiles.toasts.unloaded': undefined;
+  /** Free physical RAM before launch: {free} / {total}. */
+  'session.capacity.idleRam': { free: ParamValue; total: ParamValue };
+  /** Safe cap: {count} */
+  'session.capacity.maxPhysicalBadge': { count: ParamValue };
+  /** Instance 1 uses {instance} (1.7x spike headroom: {headroom}). */
+  'session.capacity.perInstance': { headroom: ParamValue; instance: ParamValue };
+  /** SplitCalculator */
+  'session.capacity.title': undefined;
+  /** Up to {count} instances may run using virtual memory (pagefile), which is less reliable and may stutter. */
+  'session.capacity.virtualWarning': { count: ParamValue };
   /** {game} session */
   'session.chrome.gameSession': { game: ParamValue };
   /** Library */

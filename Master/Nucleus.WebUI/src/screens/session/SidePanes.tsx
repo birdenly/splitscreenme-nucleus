@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { useBridgeQuery, type SessionActionInfo, type SessionAction } from '@/bridge';
+import { useBridgeQuery, type SessionActionInfo, type SessionAction, type SplitCapacity } from '@/bridge';
 import { HandlerNotes } from '@/components/HandlerNotes';
 import { useT, type TFunction } from '@/i18n';
 import { setupPath } from '@/lib/library';
@@ -50,6 +50,36 @@ export function NotesPane({ gameId }: { gameId?: string }) {
           {t('session.links.openLobby')}
         </Link>
       )}
+    </Pane>
+  );
+}
+
+/** Live SplitCalculator: shows measured instance RAM, safe physical cap, and virtual memory fallback. */
+export function SplitCapacityPane({ capacity }: { capacity?: SplitCapacity }) {
+  const t = useT();
+  if (!capacity) return null;
+
+  const formatGb = (mb: number) => `${(mb / 1024).toFixed(1)} GB`;
+
+  return (
+    <Pane as="section" aria-labelledby="capacity-title" className="px-5 py-4 [@media(max-height:820px)]:px-[18px] [@media(max-height:820px)]:py-3.5">
+      <div className="flex items-center justify-between gap-2">
+        <h2 id="capacity-title" className="type-h3">
+          {t('session.capacity.title')}
+        </h2>
+        <span className={cn('rounded-tag px-2 py-0.5 text-11 font-bold', capacity.exceedsPhysicalRam ? 'bg-warn/15 text-warn' : 'bg-ok/15 text-ok')}>
+          {t('session.capacity.maxPhysicalBadge', { count: capacity.maxPhysicalInstances })}
+        </span>
+      </div>
+      <div className="mt-2 grid gap-1 text-13 text-ink-2">
+        <p>{t('session.capacity.perInstance', { instance: formatGb(capacity.instanceRamMb), headroom: formatGb(capacity.projectedHeadroomMb) })}</p>
+        <p>{t('session.capacity.idleRam', { free: formatGb(capacity.idleAvailableRamMb), total: formatGb(capacity.totalRamMb) })}</p>
+        {capacity.maxVirtualInstances > capacity.maxPhysicalInstances && (
+          <p className="text-12 text-warn">
+            {t('session.capacity.virtualWarning', { count: capacity.maxVirtualInstances })}
+          </p>
+        )}
+      </div>
     </Pane>
   );
 }

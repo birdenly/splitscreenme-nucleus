@@ -74,3 +74,15 @@ This document summarizes every feature, improvement, and policy added during rec
 ## 8. Locked Folder Inspector & Unlocker (LockHunter-style)
 - **What changed:** When deleting a game's content folder fails because files are in use (`filesLocked`), Nucleus uses the Windows Restart Manager API (`rstrtmgr.dll`) to list the processes holding open handles and opens an Unlocker dialog with **Kill Process**, **Retry Delete**, and **Delete on Reboot** (`MoveFileEx`) actions.
 - **What it's used for:** Helps players clean up stuck game instance folders without needing third-party tools or guessing which background process is locking the files.
+
+---
+
+## 10. Live SplitCalculator (Hardware & Virtual Memory Cap)
+- **What changed:** Captures idle physical and virtual memory before launch, samples the first running game instance's real RAM usage, projects `1.7x` spike headroom, and displays the safe physical instance cap (plus a less-reliable virtual memory / pagefile cap warning if exceeded) in the Session UI.
+- **What it's used for:** Shows players in real time how many split-screen instances their PC can safely run (for example, 2 instances at 6 GB each on 16 GB RAM, or 3 with virtual memory warning).
+
+---
+
+## 11. CPU Affinity Core Allocation in Profile Settings
+- **What changed:** Added **Auto-split cores** and **All cores** quick actions (plus logical core count display) to the Advanced table in Profile Settings (`ProfileSettingsDialog`).
+- **What it's used for:** Lets players evenly distribute CPU cores across split-screen instances with one click instead of calculating processor masks manually.

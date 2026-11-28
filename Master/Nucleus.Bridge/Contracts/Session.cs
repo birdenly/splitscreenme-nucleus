@@ -137,6 +137,37 @@ namespace Nucleus.Bridge.Contracts
         Ending,
     }
 
+    /// <summary>Live SplitCalculator memory and instance capacity projection.</summary>
+    public sealed class SplitCapacity
+    {
+        /// <summary>Total physical RAM on this PC (MB).</summary>
+        public long TotalRamMb { get; set; }
+
+        /// <summary>Physical RAM available before the session started (MB).</summary>
+        public long IdleAvailableRamMb { get; set; }
+
+        /// <summary>Available virtual/commit memory (RAM + pagefile) before the session started (MB).</summary>
+        public long IdleAvailableVirtualMb { get; set; }
+
+        /// <summary>Measured RAM of the first running instance (MB).</summary>
+        public long InstanceRamMb { get; set; }
+
+        /// <summary>Projected RAM per instance with 1.7x spike headroom (MB).</summary>
+        public long ProjectedHeadroomMb { get; set; }
+
+        /// <summary>Maximum instances that fit in physical RAM.</summary>
+        public int MaxPhysicalInstances { get; set; }
+
+        /// <summary>Maximum instances including virtual memory / pagefile (less reliable).</summary>
+        public int MaxVirtualInstances { get; set; }
+
+        /// <summary>Number of instances requested in this session.</summary>
+        public int PlannedInstances { get; set; }
+
+        /// <summary>True when the planned instance count exceeds physical RAM.</summary>
+        public bool ExceedsPhysicalRam { get; set; }
+    }
+
     /// <summary>Progress of one game instance.</summary>
     public enum InstanceStage
     {
@@ -229,6 +260,9 @@ namespace Nucleus.Bridge.Contracts
 
         /// <summary>Hotkey that stops the session, for example "Ctrl+E".</summary>
         public string? StopHotkey { get; set; }
+
+        /// <summary>Live SplitCalculator hardware capacity projection once an instance is running.</summary>
+        public SplitCapacity? Capacity { get; set; }
 
         /// <summary>Key that locks and unlocks inputs, for example "End".</summary>
         public string? LockInputsKey { get; set; }

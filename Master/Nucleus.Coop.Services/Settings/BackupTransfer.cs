@@ -77,12 +77,6 @@ internal static class BackupTransfer
             {
                 count += AddDirectoryToZip(archive, userSavesRoot, userSavesRoot, "user-saves");
             }
-
-            string docsSavesRoot = Path.Combine(Globals.UserDocumentsRoot, "NucleusCoop");
-            if (Directory.Exists(docsSavesRoot) && !string.Equals(docsSavesRoot, userSavesRoot, StringComparison.OrdinalIgnoreCase))
-            {
-                count += AddDirectoryToZip(archive, docsSavesRoot, docsSavesRoot, "documents-saves");
-            }
         }
 
         if (File.Exists(dialog.FileName))
@@ -117,8 +111,6 @@ internal static class BackupTransfer
         string rootWithSep = root.TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
         string userSavesRoot = Path.GetFullPath(Path.Combine(Globals.UserEnvironmentRoot, "NucleusCoop"));
         string userSavesWithSep = userSavesRoot.TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
-        string docsSavesRoot = Path.GetFullPath(Path.Combine(Globals.UserDocumentsRoot, "NucleusCoop"));
-        string docsSavesWithSep = docsSavesRoot.TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
         int count = 0;
 
         using (ZipArchive archive = ZipFile.OpenRead(dialog.FileName))
@@ -138,12 +130,6 @@ internal static class BackupTransfer
                     string subPath = normalizedEntry.Substring("user-saves".Length + 1);
                     target = Path.GetFullPath(Path.Combine(userSavesRoot, subPath));
                     allowedPrefix = userSavesWithSep;
-                }
-                else if (normalizedEntry.StartsWith("documents-saves" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
-                {
-                    string subPath = normalizedEntry.Substring("documents-saves".Length + 1);
-                    target = Path.GetFullPath(Path.Combine(docsSavesRoot, subPath));
-                    allowedPrefix = docsSavesWithSep;
                 }
                 else
                 {

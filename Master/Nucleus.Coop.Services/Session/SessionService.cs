@@ -50,6 +50,7 @@ namespace Nucleus.Coop.Services.Session
         private List<SessionSummaryPlayer> sessionPlayers = new List<SessionSummaryPlayer>();
         private bool reachedRunning;
         private SessionSummary? lastSession;
+        private SplitCalculator.IdleBaseline idleBaseline;
 
         public SessionService(SetupSession setup, IBridgeEvents events, IHostShell shell, NoticeBoard? notices = null)
         {
@@ -97,6 +98,7 @@ namespace Nucleus.Coop.Services.Session
             lastError = null;
             lastErrorDetails = null;
             lastSession = null;
+            idleBaseline = SplitCalculator.CaptureIdleBaseline();
             sessionGameId = snapshot.GameId;
             sessionGameName = snapshot.GameName;
             sessionPlayers = SessionSummaryBuilder.Players(snapshot);
@@ -472,6 +474,8 @@ namespace Nucleus.Coop.Services.Session
             {
                 snapshot.Instances = Instances(generic);
                 snapshot.RestartRefusal = RestartRefusal(active, generic);
+                List<int> pids = snapshot.Instances.Where(i => i.ProcessId.HasValue).Select(i => i.ProcessId!.Value).ToList();
+                snapshot.Capacity = SplitCalculator.Evaluate(idleBaseline, pids, snapshot.Instances.Count);
             }
 
             return snapshot;

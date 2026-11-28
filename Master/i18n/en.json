@@ -1502,7 +1502,10 @@
         "priorityLabel": "Player {number} process priority",
         "idealProcessorLabel": "Player {number} ideal processor, * for any",
         "affinityLabel": "Player {number} processor affinity, numbers separated by commas",
-        "affinityPlaceholder": "All processors"
+        "affinityPlaceholder": "All processors",
+        "coresDetected": "{count} logical CPU cores detected",
+        "autoSplitCores": "Auto-split cores",
+        "clearAffinity": "All cores"
       },
       "priority": {
         "normal": "Normal",
@@ -1693,6 +1696,13 @@
         "locked": "Inputs are locked: press {key} first.",
         "lockedNoKey": "Inputs are locked: press the lock key first."
       }
+    },
+    "capacity": {
+      "title": "SplitCalculator",
+      "maxPhysicalBadge": "Safe cap: {count}",
+      "perInstance": "Instance 1 uses {instance} (1.7x spike headroom: {headroom}).",
+      "idleRam": "Free physical RAM before launch: {free} / {total}.",
+      "virtualWarning": "Up to {count} instances may run using virtual memory (pagefile), which is less reliable and may stutter."
     },
     "commands": {
       "locked": "Inputs are locked to the game windows. Press {key} to unlock them first.",

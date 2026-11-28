@@ -485,8 +485,47 @@ function SlotsTable({ settings: s, byField, setSlot }: SlotsProps) {
 function AdvancedTable({ settings: s, byField, setSlot }: SlotsProps) {
   const t = useT();
   const priorities: SettingChoice[] = PRIORITY_CLASSES.map((value) => ({ value, label: t(PRIORITY_LABELS[value]) }));
+  const totalCores = Math.max(1, globalThis.navigator?.hardwareConcurrency || 4);
+
+  const autoSplitCores = () => {
+    const count = s.slots.length;
+    if (count === 0) return;
+    for (let i = 0; i < count; i++) {
+      if (totalCores >= count) {
+        const start = Math.floor((i * totalCores) / count);
+        const end = Math.floor(((i + 1) * totalCores) / count);
+        const list: number[] = [];
+        for (let c = start; c < end; c++) list.push(c);
+        setSlot(i, 'affinity', list.join(','));
+      } else {
+        setSlot(i, 'affinity', String(i % totalCores));
+      }
+    }
+  };
+
+  const clearAffinity = () => {
+    for (let i = 0; i < s.slots.length; i++) {
+      setSlot(i, 'affinity', '');
+    }
+  };
+
   return (
-    <div className="mt-3 grid grid-cols-[44px_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-x-3 gap-y-1.5 pb-1">
+    <div className="mt-3 pb-1">
+      {s.slots.length > 0 && (
+        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-ctl bg-pane-2 px-3 py-2">
+          <span className="text-12 text-ink-3">{t('profiles.settings.slots.coresDetected', { count: totalCores })}</span>
+          <div className="flex items-center gap-1.5">
+            <Button variant="ghost" size="sm" onClick={autoSplitCores} data-nav>
+              <Icon name="bolt" />
+              {t('profiles.settings.slots.autoSplitCores')}
+            </Button>
+            <Button variant="quiet" size="sm" onClick={clearAffinity} data-nav>
+              {t('profiles.settings.slots.clearAffinity')}
+            </Button>
+          </div>
+        </div>
+      )}
+      <div className="grid grid-cols-[44px_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-x-3 gap-y-1.5">
       <span />
       <span className="text-12 font-[650] text-ink-3">{t('profiles.settings.slots.priority')}</span>
       <span className="text-12 font-[650] text-ink-3" title={t('profiles.settings.slots.idealProcessorHint')}>
@@ -538,6 +577,7 @@ function AdvancedTable({ settings: s, byField, setSlot }: SlotsProps) {
           </div>
         );
       })}
+      </div>
     </div>
   );
 }

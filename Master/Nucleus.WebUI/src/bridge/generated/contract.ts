@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = '5f34924c47119a04';
+export const contractHash = 'eb930831e6eecd31';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -1526,6 +1526,8 @@ export interface SessionSnapshot {
   actions: SessionActionInfo[];
   /** Hotkey that stops the session, for example "Ctrl+E". */
   stopHotkey?: string;
+  /** Live SplitCalculator hardware capacity projection once an instance is running. */
+  capacity?: SplitCapacity;
   /** Key that locks and unlocks inputs, for example "End". */
   lockInputsKey?: string;
   /** Summary of the last session that ended (or failed to start), kept until the next one starts. */
@@ -1984,6 +1986,28 @@ export interface SetupStep {
   customStepIndex?: number;
   /** Title to show. */
   title: string;
+}
+
+/** Live SplitCalculator memory and instance capacity projection. */
+export interface SplitCapacity {
+  /** Total physical RAM on this PC (MB). */
+  totalRamMb: number;
+  /** Physical RAM available before the session started (MB). */
+  idleAvailableRamMb: number;
+  /** Available virtual/commit memory (RAM + pagefile) before the session started (MB). */
+  idleAvailableVirtualMb: number;
+  /** Measured RAM of the first running instance (MB). */
+  instanceRamMb: number;
+  /** Projected RAM per instance with 1.7x spike headroom (MB). */
+  projectedHeadroomMb: number;
+  /** Maximum instances that fit in physical RAM. */
+  maxPhysicalInstances: number;
+  /** Maximum instances including virtual memory / pagefile (less reliable). */
+  maxVirtualInstances: number;
+  /** Number of instances requested in this session. */
+  plannedInstances: number;
+  /** True when the planned instance count exceeds physical RAM. */
+  exceedsPhysicalRam: boolean;
 }
 
 /** Answer to `supporters.get`. */
