@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = 'ab922a9ff4a14aba';
+export const contractHash = '81ffbe192ead8a3c';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -134,7 +134,7 @@ export const gameMenuItemKindValues = [
 ] as const satisfies readonly GameMenuItemKind[];
 
 /** Store a game was installed with. */
-export type GameStore = 'steam' | 'epic';
+export type GameStore = 'steam' | 'epic' | 'gog' | 'ubisoft' | 'ea';
 
 /** Every {@link GameStore}, in declaration order. */
 export const gameStoreValues = [
@@ -142,6 +142,12 @@ export const gameStoreValues = [
   'steam',
   /** Epic Games Store. */
   'epic',
+  /** GOG Galaxy. */
+  'gog',
+  /** Ubisoft Connect. */
+  'ubisoft',
+  /** EA App. */
+  'ea',
 ] as const satisfies readonly GameStore[];
 
 /** A gamepad button, by its Xbox name. */
@@ -1396,12 +1402,6 @@ export interface RunMenuActionRequest {
   value?: string;
 }
 
-<<<<<<< HEAD
-/** Parameters of `library.scheduleDeleteOnReboot`. */
-export interface ScheduleDeleteRequest {
-  /** Folder path to schedule for deletion on reboot. */
-  path: string;
-=======
 /** Parameters of `library.scanFolderExecutables`. */
 export interface ScanFolderExecutablesRequest {
   /** Folder to scan, or null/empty to scan all configured game folders. */
@@ -1416,7 +1416,12 @@ export interface ScannedExecutable {
   executablePath: string;
   /** Folder containing the executable. */
   installFolder: string;
->>>>>>> refs/rewritten/v3-folder-exe-catalog-search
+}
+
+/** Parameters of `library.scheduleDeleteOnReboot`. */
+export interface ScheduleDeleteRequest {
+  /** Folder path to schedule for deletion on reboot. */
+  path: string;
 }
 
 /** Parameters of `library.searchGames`. */
@@ -2164,7 +2169,7 @@ export interface BridgeMethods {
    */
   'library.scanFolderExecutables': { params: ScanFolderExecutablesRequest; result: ScannedExecutable[] };
   /**
-   * Games installed through Steam and Epic on this PC. The UI matches them with the hub catalogue to offer ready-made handlers.
+   * Games installed through Steam, Epic, GOG, Ubisoft Connect, and EA App on this PC. The UI matches them with the hub catalogue to offer ready-made handlers.
    */
   'library.scanInstalledGames': { params: void; result: InstalledGame[] };
   /** Schedules a locked folder and its contents for deletion on the next Windows reboot. */
@@ -2436,7 +2441,7 @@ export interface BridgeHandlers {
      */
     scanFolderExecutables: (params: ScanFolderExecutablesRequest) => Awaitable<ScannedExecutable[]>;
     /**
-     * Games installed through Steam and Epic on this PC. The UI matches them with the hub catalogue to offer ready-made handlers.
+     * Games installed through Steam, Epic, GOG, Ubisoft Connect, and EA App on this PC. The UI matches them with the hub catalogue to offer ready-made handlers.
      */
     scanInstalledGames: () => Awaitable<InstalledGame[]>;
     /** Schedules a locked folder and its contents for deletion on the next Windows reboot. */

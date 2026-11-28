@@ -47,7 +47,7 @@ namespace Nucleus.Bridge.Contracts
         /// <summary>Removes a game from the library (the handler stays installed).</summary>
         void Remove(GameRequest request);
 
-        /// <summary>Games installed through Steam and Epic on this PC. The UI matches them with the hub catalogue to offer ready-made handlers.</summary>
+        /// <summary>Games installed through Steam, Epic, GOG, Ubisoft Connect, and EA App on this PC. The UI matches them with the hub catalogue to offer ready-made handlers.</summary>
         Task<List<InstalledGame>> ScanInstalledGames();
 
         /// <summary>Looks for an executable by name under a folder (for example a Steam install folder). Returns null when not found.</summary>
@@ -417,6 +417,12 @@ namespace Nucleus.Bridge.Contracts
         Steam,
         /// <summary>Epic Games Store.</summary>
         Epic,
+        /// <summary>GOG Galaxy.</summary>
+        Gog,
+        /// <summary>Ubisoft Connect.</summary>
+        Ubisoft,
+        /// <summary>EA App.</summary>
+        Ea,
     }
 
     /// <summary>A game installed through a store.</summary>

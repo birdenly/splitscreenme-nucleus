@@ -85,7 +85,13 @@ export function storeArt(game: InstalledGame): string | undefined {
   return game.store === 'steam' && /^\d+$/.test(game.storeId) ? steamArt(Number(game.storeId), 'header') : undefined;
 }
 
-export const STORE_NAMES: Record<InstalledGame['store'], string> = { steam: 'Steam', epic: 'Epic' };
+export const STORE_NAMES: Record<InstalledGame['store'], string> = {
+  steam: 'Steam',
+  epic: 'Epic',
+  gog: 'GOG',
+  ubisoft: 'Ubisoft',
+  ea: 'EA',
+};
 
 /** A folder-scanned executable matched against a hub handler by `executableName`. */
 export interface FoundExeCandidate {
