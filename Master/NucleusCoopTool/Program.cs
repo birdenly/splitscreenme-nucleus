@@ -7,6 +7,7 @@ using Nucleus.Gaming.Localization;
 using Nucleus.Gaming.Windows;
 using System;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace Nucleus.Coop
@@ -70,6 +71,10 @@ namespace Nucleus.Coop
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
+            // HostStartup.GameId keeps args[0] (game GUID); --legacy-ui is still accepted (old shortcuts) and ignored.
+            HostStartup.Parse(args);
+            SetInteractiveTaskbarIdentity();
+
             // Strings before any message, start checks included: i18n\<language>.json, the saved language (Settings.ini
             // [Misc] AppLanguage) or the one matching Windows until the user picks one.
             I18n.Initialize();
@@ -99,14 +104,37 @@ namespace Nucleus.Coop
 
             StartChecks.CheckFilesIntegrity();
             StartChecks.CheckUserEnvironment();
-            StartChecks.CheckAppUpdate();
+            if (!HostStartup.IsCliLaunch)
+            {
+                StartChecks.CheckAppUpdate();
+            }
             StartChecks.CheckDebugLogSize();
             StartChecks.CleanLogs();
 
-            // HostStartup.GameId keeps args[0] (game GUID); --legacy-ui is still accepted (old shortcuts) and ignored.
-            HostStartup.Parse(args);
             HostApplication.Run();
         }
+
+        private static void SetInteractiveTaskbarIdentity()
+        {
+            // Profile/preset shortcuts keep the shell identity from their .lnk so Windows
+            // can use the game's icon. A normal Nucleus window gets its own taskbar group.
+            if (HostStartup.IsAutoLaunch)
+            {
+                return;
+            }
+
+            try
+            {
+                SetCurrentProcessExplicitAppUserModelID("Splitscreen.Me.NucleusCoop");
+            }
+            catch
+            {
+                // Keep startup working if this shell API is unavailable.
+            }
+        }
+
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode, PreserveSig = true)]
+        private static extern int SetCurrentProcessExplicitAppUserModelID(string appId);
 
         static void LogFatalError(Exception ex)
         {

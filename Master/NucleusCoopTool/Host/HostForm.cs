@@ -50,7 +50,7 @@ namespace Nucleus.Coop.Host
         private HostWindowSnapshot lastSnapshot;
         private int pageState = (int)UiPageState.Loading;
 
-        public HostForm(HostEnvironment environment)
+        public HostForm(HostEnvironment environment, bool startHidden = false)
         {
             this.environment = environment;
 
@@ -64,6 +64,12 @@ namespace Nucleus.Coop.Host
             MaximizeBox = true;
             AutoScaleMode = AutoScaleMode.None;
             StartPosition = FormStartPosition.Manual;
+
+            if (startHidden)
+            {
+                ShowInTaskbar = false;
+                Opacity = 0;
+            }
 
             ApplyInitialPlacement();
             CreateWebViewControl();
@@ -247,6 +253,29 @@ namespace Nucleus.Coop.Host
             {
                 HostLog.Warning($"Could not focus the page: {ex.Message}");
             }
+        }
+
+        /// <summary>Restores and focuses the main window (used when a CLI launch falls back to the interactive UI).</summary>
+        public void ShowMainWindow()
+        {
+            if (IsDisposed)
+            {
+                return;
+            }
+
+            ShowInTaskbar = true;
+            Opacity = 1;
+            if (!Visible)
+            {
+                Show();
+            }
+
+            if (WindowState == FormWindowState.Minimized)
+            {
+                WindowState = FormWindowState.Normal;
+            }
+
+            Activate();
         }
 
         /// <summary>Closes the window after the current message is handled (safe to call from a WebView2 event).</summary>

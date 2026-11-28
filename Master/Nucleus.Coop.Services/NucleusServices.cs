@@ -5,13 +5,25 @@ using Nucleus.Bridge;
 
 namespace Nucleus.Coop.Services
 {
+    /// <summary>The app services exposed to in-process hosts (e.g. CLI launch).</summary>
+    public sealed class NucleusServiceSet
+    {
+        public Bridge.Contracts.ILibraryService Library { get; internal set; } = null!;
+        public Bridge.Contracts.IHandlersService Handlers { get; internal set; } = null!;
+        public Bridge.Contracts.ISettingsService Settings { get; internal set; } = null!;
+        public Bridge.Contracts.ISetupService Setup { get; internal set; } = null!;
+        public Bridge.Contracts.IProfilesService Profiles { get; internal set; } = null!;
+        public Bridge.Contracts.ISessionService Session { get; internal set; } = null!;
+    }
+
     /// <summary>Registers the app services on the bridge. Called once by the host's composition root, on the UI thread.</summary>
     public static class NucleusServices
     {
         /// <summary>Registers library, handlers, settings, setup, profiles and session services.</summary>
         /// <param name="bridge">Bridge to register the services on.</param>
         /// <param name="shell">Host window.</param>
-        public static void Register(BridgeHost bridge, IHostShell shell)
+        /// <param name="onReady">Optional callback invoked on the UI thread once the services are ready.</param>
+        public static void Register(BridgeHost bridge, IHostShell shell, Action<NucleusServiceSet>? onReady = null)
         {
             // Languages first: the page needs its strings before the library has loaded.
             bridge.Register<Bridge.Contracts.II18nService>(new Localization.I18nService(bridge.Events));
@@ -28,8 +40,13 @@ namespace Nucleus.Coop.Services
             // library). It loads in the background while the window and the page start; the services are created on
             // the UI thread once it is ready, and calls made meanwhile wait for them without blocking the UI thread.
             var ui = new Startup.UiDispatcher(shell.UiContext);
-            Task<AppServices> services = Startup.NucleusCore.StartAsync(ui, bridge.Events)
-                .ContinueWith(t => ui.InvokeAsync(() => AppServices.Create(t.GetAwaiter().GetResult(), bridge, shell, notices)),
+            Task<NucleusServiceSet> services = Startup.NucleusCore.StartAsync(ui, bridge.Events)
+                .ContinueWith(t => ui.InvokeAsync(() =>
+                {
+                    NucleusServiceSet set = CreateServices(t.GetAwaiter().GetResult(), bridge, shell, notices);
+                    onReady?.Invoke(set);
+                    return set;
+                }),
                     CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default)
                 .Unwrap();
 
@@ -41,37 +58,26 @@ namespace Nucleus.Coop.Services
             bridge.RegisterDeferred(Select<Bridge.Contracts.ISessionService>(services, s => s.Session));
         }
 
-        private static Task<T> Select<T>(Task<AppServices> services, Func<AppServices, T> pick) =>
+        private static Task<T> Select<T>(Task<NucleusServiceSet> services, Func<NucleusServiceSet, T> pick) =>
             services.ContinueWith(t => pick(t.GetAwaiter().GetResult()), CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
 
-        /// <summary>The services that need the library, created together on the UI thread once it has loaded.</summary>
-        private sealed class AppServices
+        private static NucleusServiceSet CreateServices(Startup.NucleusCore core, BridgeHost bridge, IHostShell shell, Notices.NoticeBoard notices)
         {
-            public Bridge.Contracts.ILibraryService Library = null!;
-            public Bridge.Contracts.IHandlersService Handlers = null!;
-            public Bridge.Contracts.ISettingsService Settings = null!;
-            public Bridge.Contracts.ISetupService Setup = null!;
-            public Bridge.Contracts.IProfilesService Profiles = null!;
-            public Bridge.Contracts.ISessionService Session = null!;
+            var handlersService = new Handlers.HandlersService(core);
+            Handlers.IHandlerUpdater handlerUpdater = handlersService; // for the setup's "handler up to date" check before a launch
 
-            public static AppServices Create(Startup.NucleusCore core, BridgeHost bridge, IHostShell shell, Notices.NoticeBoard notices)
+            // Setup, profiles and session: one shared headless setup state (device timers post to the UI thread).
+            var setupSession = new Setup.SetupSession(bridge.Events, shell) { HandlerUpdater = handlerUpdater };
+
+            return new NucleusServiceSet
             {
-                var handlersService = new Handlers.HandlersService(core);
-                Handlers.IHandlerUpdater handlerUpdater = handlersService; // for the setup's "handler up to date" check before a launch
-
-                // Setup, profiles and session: one shared headless setup state (device timers post to the UI thread).
-                var setupSession = new Setup.SetupSession(bridge.Events, shell) { HandlerUpdater = handlerUpdater };
-
-                return new AppServices
-                {
-                    Library = new Library.LibraryService(core),
-                    Handlers = handlersService,
-                    Settings = new Settings.SettingsService(core),
-                    Setup = new Setup.SetupService(setupSession),
-                    Profiles = new Profiles.ProfilesService(setupSession),
-                    Session = new Session.SessionService(setupSession, bridge.Events, shell, notices),
-                };
-            }
+                Library = new Library.LibraryService(core),
+                Handlers = handlersService,
+                Settings = new Settings.SettingsService(core),
+                Setup = new Setup.SetupService(setupSession),
+                Profiles = new Profiles.ProfilesService(setupSession),
+                Session = new Session.SessionService(setupSession, bridge.Events, shell, notices),
+            };
         }
     }
 }

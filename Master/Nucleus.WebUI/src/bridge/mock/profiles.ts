@@ -68,5 +68,15 @@ export function createProfilesMock(context: MockContext, state: MockState): Brid
       context.emit('profiles.changed', { gameId: setup.gameId });
       return [];
     },
+    createShortcut: ({ profileId, preset }) => {
+      const setup = requireSetup(state);
+      let label = preset?.trim() || '';
+      if (profileId > 0) {
+        const profile = findProfile(setup, profileId);
+        label = profile.settings.title.trim() || `Profile ${profileId}`;
+      }
+      const name = label ? `Nucleus Co-op - ${label} - ${setup.gameName}` : `Nucleus Co-op - ${setup.gameName}`;
+      return { path: `C:\\Users\\Public\\Desktop\\${name}.lnk`, name };
+    },
   };
 }

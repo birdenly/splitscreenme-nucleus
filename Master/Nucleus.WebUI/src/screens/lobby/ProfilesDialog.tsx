@@ -61,6 +61,11 @@ export function ProfilesManager({ snap, profiles, open, onClose, onLoad, onUnloa
     if (deleted) toast(t('profiles.delete.done', { profile: name }));
   };
 
+  const createShortcut = async (p: ProfileSummary) => {
+    const res = await run(() => bridge.profiles.createShortcut({ profileId: p.id }));
+    if (res) toast(t('profiles.manager.shortcutCreated', { name: res.name }));
+  };
+
   return (
     <>
       <Dialog open={open} onClose={onClose} title={t('profiles.manager.title', { game: snap.gameName })} icon="users" className="w-[min(720px,92vw)]">
@@ -77,6 +82,7 @@ export function ProfilesManager({ snap, profiles, open, onClose, onLoad, onUnloa
                 onLoad={() => void onLoad(p.id)}
                 onUnload={() => void onUnload()}
                 onEdit={() => void edit(p)}
+                onShortcut={() => void createShortcut(p)}
                 onDelete={() => void remove(p)}
               />
             ))}
@@ -111,6 +117,7 @@ function ProfileRow({
   onLoad,
   onUnload,
   onEdit,
+  onShortcut,
   onDelete,
 }: {
   profile: ProfileSummary;
@@ -118,6 +125,7 @@ function ProfileRow({
   onLoad: () => void;
   onUnload: () => void;
   onEdit: () => void;
+  onShortcut: () => void;
   onDelete: () => void;
 }) {
   const t = useT();
@@ -168,6 +176,16 @@ function ProfileRow({
           data-nav
         >
           <Icon name="sliders" />
+        </Button>
+        <Button
+          variant="quiet"
+          size="icon"
+          aria-label={t('profiles.manager.shortcutLabel', { profile: name })}
+          title={t('profiles.manager.shortcutTitle')}
+          onClick={onShortcut}
+          data-nav
+        >
+          <Icon name="external" />
         </Button>
         <Button variant="quiet" size="icon" aria-label={t('profiles.manager.deleteLabel', { profile: name })} title={t('common.delete')} onClick={onDelete} data-nav>
           <Icon name="trash" />

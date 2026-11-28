@@ -384,5 +384,40 @@ namespace Nucleus.Coop.Services.Profiles
 
             return resolutions.Select(r => new SettingChoice { Value = r, Label = r.Replace("X", " × ") }).ToList();
         }
+
+        public CreateShortcutResponse CreateShortcut(CreateShortcutRequest request)
+        {
+            session.EnsureOpen();
+
+            UserGameInfo gameInfo = GameProfile.GameInfo
+                ?? throw new BridgeException(BridgeErrorKind.Conflict, I18n.T("host.setup.errors.noSetup"));
+
+            string profileTitle = "";
+            if (request.ProfileId > 0)
+            {
+                List<KeyValuePair<int, JObject>> profiles = GameProfile.ReadProfiles();
+                if (!profiles.Any(p => p.Key == request.ProfileId))
+                {
+                    throw new BridgeException(BridgeErrorKind.NotFound, I18n.T("host.profiles.errors.notFound"), new { profileId = request.ProfileId });
+                }
+
+                JObject? json = profiles.First(p => p.Key == request.ProfileId).Value;
+                profileTitle = (string?)json?["Title"] ?? "";
+            }
+
+            string path = ProfileShortcut.CreateDesktopShortcut(
+                gameInfo.GameGuid,
+                gameInfo.Game?.GameName ?? gameInfo.GameGuid,
+                request.ProfileId,
+                profileTitle,
+                request.Preset,
+                gameInfo.ExePath);
+
+            return new CreateShortcutResponse
+            {
+                Path = path,
+                Name = Path.GetFileNameWithoutExtension(path),
+            };
+        }
     }
 }

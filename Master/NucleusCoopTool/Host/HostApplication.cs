@@ -30,14 +30,16 @@ namespace Nucleus.Coop.Host
             HostNative.TryEnablePerMonitorV2ForThread();
 
             HostEnvironment environment = HostEnvironment.Resolve();
-            HostLog.Info($"Starting the web UI (debug={environment.IsDebug}, start={environment.StartUri}, game={HostStartup.GameId ?? "none"}).");
+            HostLog.Info($"Starting the web UI (debug={environment.IsDebug}, start={environment.StartUri}, game={HostStartup.GameId ?? "none"}, autoLaunch={HostStartup.IsAutoLaunch}).");
 
-            using (HostForm form = new HostForm(environment))
+            using (HostForm form = new HostForm(environment, startHidden: HostStartup.IsAutoLaunch))
+            using (CliLaunchController cli = HostStartup.IsAutoLaunch ? new CliLaunchController(form) : null)
             {
                 form.FormClosing += OnFormClosing;
                 form.Shown += OnFirstShown;
+                cli?.Start();
 
-                using (new CompositionRoot(form, environment))
+                using (new CompositionRoot(form, environment, cli != null ? cli.OnServicesReady : (Action<Nucleus.Coop.Services.NucleusServiceSet>)null))
                 {
                     Application.Run(form);
                 }

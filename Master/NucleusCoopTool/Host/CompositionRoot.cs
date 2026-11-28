@@ -19,7 +19,7 @@ namespace Nucleus.Coop.Host
         private WebView2Transport transport;
 
         /// <summary>Must run on the UI thread, after the host form is constructed.</summary>
-        public CompositionRoot(HostForm form, HostEnvironment environment)
+        public CompositionRoot(HostForm form, HostEnvironment environment, Action<NucleusServiceSet> onServicesReady = null)
         {
             this.form = form;
             this.environment = environment;
@@ -38,7 +38,7 @@ namespace Nucleus.Coop.Host
             Bridge.Register<IWindowService>(new WindowService(form, Bridge.Events));
             Bridge.Register<IDialogsService>(new DialogsService(form));
 
-            RegisterAppServices(Bridge, new HostShell(form, uiContext));
+            RegisterAppServices(Bridge, new HostShell(form, uiContext), onServicesReady);
 
             form.CoreWebView2Ready += OnCoreWebView2Ready;
             form.CoreWebView2Closing += OnCoreWebView2Closing;
@@ -51,9 +51,9 @@ namespace Nucleus.Coop.Host
         /// services register themselves in <see cref="NucleusServices.Register"/>. Runs once, on the UI thread, before
         /// the first page load.
         /// </summary>
-        private static void RegisterAppServices(BridgeHost bridge, IHostShell shell)
+        private static void RegisterAppServices(BridgeHost bridge, IHostShell shell, Action<NucleusServiceSet> onServicesReady)
         {
-            NucleusServices.Register(bridge, shell);
+            NucleusServices.Register(bridge, shell, onServicesReady);
         }
 
         private void OnCoreWebView2Ready(object sender, CoreWebView2 core)

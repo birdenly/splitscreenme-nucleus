@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = 'cde6fd3756542b16';
+export const contractHash = 'c8db5a806850a9e8';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -565,6 +565,24 @@ export interface CheckActionRequest {
 export interface CheckHubRequest {
   /** The user asked for it: check now, even when the last check is recent. */
   force: boolean;
+}
+
+/** Parameters of `profiles.createShortcut`. */
+export interface CreateShortcutRequest {
+  /** Profile number, or 0 for a preset or game-only shortcut. */
+  profileId: number;
+  /**
+   * Optional CLI preset name (for example "auto", "2p-horizontal", "4p-grid") when `CreateShortcutRequest.profileId` is 0.
+   */
+  preset?: string;
+}
+
+/** Result of `profiles.createShortcut`. */
+export interface CreateShortcutResponse {
+  /** Full path to the created .lnk file on the Desktop. */
+  path: string;
+  /** Display name of the shortcut (without the .lnk extension). */
+  name: string;
 }
 
 /**
@@ -2061,6 +2079,8 @@ export interface BridgeMethods {
   'notices.dismiss': { params: DismissNoticeRequest; result: void };
   /** Notices waiting to be read, oldest first. */
   'notices.list': { params: void; result: AppNotice[] };
+  /** Creates a desktop shortcut (.lnk) for a saved profile, preset, or the open game. */
+  'profiles.createShortcut': { params: CreateShortcutRequest; result: CreateShortcutResponse };
   /** Deletes a profile. The following profiles are renumbered. */
   'profiles.delete': { params: ProfileRequest; result: void };
   /** Settings of the loaded profile, or of the profile that will be saved at launch. */
@@ -2321,6 +2341,8 @@ export interface BridgeHandlers {
   };
   /** Saved setups (profiles) of the game whose setup is open. */
   profiles: {
+    /** Creates a desktop shortcut (.lnk) for a saved profile, preset, or the open game. */
+    createShortcut: (params: CreateShortcutRequest) => Awaitable<CreateShortcutResponse>;
     /** Deletes a profile. The following profiles are renumbered. */
     delete: (params: ProfileRequest) => Awaitable<void>;
     /** Settings of the loaded profile, or of the profile that will be saved at launch. */
@@ -2534,6 +2556,7 @@ export const bridgeServices = {
     list: { params: false },
   },
   profiles: {
+    createShortcut: { params: true },
     delete: { params: true },
     getSettings: { params: false },
     list: { params: false },

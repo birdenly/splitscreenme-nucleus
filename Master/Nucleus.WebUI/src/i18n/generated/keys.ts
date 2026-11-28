@@ -2632,6 +2632,12 @@ export interface MessageParamsMap {
   'profiles.manager.settingsHint': undefined;
   /** Settings of {profile} */
   'profiles.manager.settingsLabel': { profile: ParamValue };
+  /** Desktop shortcut created: {name} */
+  'profiles.manager.shortcutCreated': { name: ParamValue };
+  /** Create desktop shortcut for {profile} */
+  'profiles.manager.shortcutLabel': { profile: ParamValue };
+  /** Create desktop shortcut */
+  'profiles.manager.shortcutTitle': undefined;
   /** Profiles of {game} */
   'profiles.manager.title': { game: ParamValue };
   /** Unload */

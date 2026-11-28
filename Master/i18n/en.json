@@ -1337,6 +1337,9 @@
       "unload": "Unload",
       "settingsLabel": "Settings of {profile}",
       "settingsHint": "Load it and open its settings",
+      "shortcutLabel": "Create desktop shortcut for {profile}",
+      "shortcutTitle": "Create desktop shortcut",
+      "shortcutCreated": "Desktop shortcut created: {name}",
       "deleteLabel": "Delete {profile}"
     },
     "delete": {

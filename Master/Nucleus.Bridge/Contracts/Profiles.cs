@@ -23,6 +23,29 @@ namespace Nucleus.Bridge.Contracts
 
         /// <summary>Saves profile settings. Returns the invalid fields; nothing is saved when the list is not empty.</summary>
         List<ValidationError> SaveSettings(ProfileSettings settings);
+
+        /// <summary>Creates a desktop shortcut (.lnk) for a saved profile, preset, or the open game.</summary>
+        CreateShortcutResponse CreateShortcut(CreateShortcutRequest request);
+    }
+
+    /// <summary>Parameters of <see cref="IProfilesService.CreateShortcut"/>.</summary>
+    public sealed class CreateShortcutRequest
+    {
+        /// <summary>Profile number, or 0 for a preset or game-only shortcut.</summary>
+        public int ProfileId { get; set; }
+
+        /// <summary>Optional CLI preset name (for example "auto", "2p-horizontal", "4p-grid") when <see cref="ProfileId"/> is 0.</summary>
+        public string? Preset { get; set; }
+    }
+
+    /// <summary>Result of <see cref="IProfilesService.CreateShortcut"/>.</summary>
+    public sealed class CreateShortcutResponse
+    {
+        /// <summary>Full path to the created .lnk file on the Desktop.</summary>
+        public string Path { get; set; } = "";
+
+        /// <summary>Display name of the shortcut (without the .lnk extension).</summary>
+        public string Name { get; set; } = "";
     }
 
     /// <summary>Identifies a profile of the current game.</summary>
