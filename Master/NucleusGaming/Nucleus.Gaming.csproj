@@ -345,6 +345,7 @@
     <Compile Include="Tools\WindowFakeFocus\WindowFakeFocus.cs" />
     <Compile Include="Tools\FlawlessWidescreen\FlawlessWidescreen.cs" />
     <Compile Include="Tools\HexEdit\HexEdit.cs" />
+    <Compile Include="Tools\HexEdit\HexPattern.cs" />
     <Compile Include="Tools\Network\Network.cs" />
     <Compile Include="Tools\Steam\SteamFunctions.cs" />
     <Compile Include="Tools\MonitorsDpiScaling\MonitorsDpiScaling.cs" />

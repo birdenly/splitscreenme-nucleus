@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Management;
 using Microsoft.Win32;
 using Nucleus.Bridge.Contracts;
@@ -30,6 +32,7 @@ public static class EnvironmentChecker
             CheckAntivirusExclusion(installFolder),
             CheckVcRedist(),
             CheckDirectX(),
+            CheckOverlaysAndHooks(),
         };
     }
 
@@ -301,5 +304,79 @@ public static class EnvironmentChecker
             ActionUrl = DirectXUrl,
             ActionLabel = I18n.T("host.app.envChecks.download"),
         };
+    }
+
+    private static readonly (string ProcessName, string Label)[] KnownOverlayProcesses =
+    {
+        ("RTSS", "RivaTuner Statistics Server"),
+        ("RTSSHooksLoader", "RivaTuner Statistics Server"),
+        ("MSIAfterburner", "MSI Afterburner"),
+        ("Overwolf", "Overwolf"),
+        ("Medal", "Medal"),
+        ("MedalEncoder", "Medal"),
+        ("obs64", "OBS Studio"),
+        ("obs32", "OBS Studio"),
+        ("GameBar", "Xbox Game Bar"),
+        ("GameBarFTServer", "Xbox Game Bar"),
+        ("nvsphelper64", "NVIDIA Overlay"),
+        ("NVIDIA Share", "NVIDIA Overlay"),
+    };
+
+    /// <summary>Detects running overlay/hook applications that commonly conflict with DirectX and Nucleus hooks.</summary>
+    public static EnvironmentCheck CheckOverlaysAndHooks()
+    {
+        List<string> detected = DetectRunningOverlays();
+        if (detected.Count == 0)
+        {
+            return new EnvironmentCheck
+            {
+                Id = "overlays",
+                Status = EnvironmentCheckStatus.Ok,
+                Title = I18n.T("host.app.envChecks.overlays.title"),
+                Detail = I18n.T("host.app.envChecks.overlays.ok"),
+            };
+        }
+
+        return new EnvironmentCheck
+        {
+            Id = "overlays",
+            Status = EnvironmentCheckStatus.Warning,
+            Title = I18n.T("host.app.envChecks.overlays.title"),
+            Detail = I18n.T("host.app.envChecks.overlays.warning", new { apps = string.Join(", ", detected) }),
+        };
+    }
+
+    internal static List<string> DetectRunningOverlays()
+    {
+        HashSet<string> found = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            foreach (Process proc in Process.GetProcesses())
+            {
+                try
+                {
+                    string name = proc.ProcessName;
+                    foreach ((string processName, string label) in KnownOverlayProcesses)
+                    {
+                        if (string.Equals(name, processName, StringComparison.OrdinalIgnoreCase))
+                        {
+                            found.Add(label);
+                        }
+                    }
+                }
+                catch
+                {
+                }
+                finally
+                {
+                    proc.Dispose();
+                }
+            }
+        }
+        catch
+        {
+        }
+
+        return found.OrderBy(s => s, StringComparer.OrdinalIgnoreCase).ToList();
     }
 }

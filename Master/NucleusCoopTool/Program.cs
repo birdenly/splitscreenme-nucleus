@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using Nucleus.Coop.Host;
 using Nucleus.Gaming;
 using Nucleus.Gaming.App.Settings;

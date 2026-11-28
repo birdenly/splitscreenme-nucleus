@@ -40,6 +40,28 @@ namespace Nucleus.Bridge.Contracts
 
         /// <summary>Removes a game folder. Unknown folders are ignored.</summary>
         GameFolders RemoveGameFolder(GameFolderRequest request);
+
+        /// <summary>Exports settings, handlers, profiles and custom covers to a backup zip archive.</summary>
+        BackupResult ExportBackup();
+
+        /// <summary>Imports a backup zip archive and reports any game executables missing on this PC.</summary>
+        BackupResult ImportBackup();
+    }
+
+    /// <summary>Result of <see cref="ISettingsService.ExportBackup"/> or <see cref="ISettingsService.ImportBackup"/>.</summary>
+    public sealed class BackupResult
+    {
+        /// <summary>True when the user cancelled the file dialog.</summary>
+        public bool Cancelled { get; set; }
+
+        /// <summary>Full path to the backup archive.</summary>
+        public string ArchivePath { get; set; } = "";
+
+        /// <summary>Number of files archived or restored.</summary>
+        public int FileCount { get; set; }
+
+        /// <summary>Game executables referenced by the restored library that were not found on this PC.</summary>
+        public List<string> MissingGameExecutables { get; set; } = new List<string>();
     }
 
     /// <summary>The folders where the user keeps games, searched for the executables of installed handlers (Nucleus 2.5).</summary>

@@ -6,6 +6,7 @@ import { useSettingsValues } from '@/lib/live';
 import { useScreenChrome } from '@/shell/chrome';
 import { cn, Icon, Pane, Spinner } from '@/ui';
 import { About } from './About';
+import { BackupSection } from './BackupSection';
 import { SettingRow } from './fields';
 import { GameFoldersEditor } from './GameFoldersEditor';
 import { holds, sectionIcon, useSettingsSaver } from './model';
@@ -45,7 +46,7 @@ export default function SettingsScreen() {
       const at = list.findIndex((e) => e.id === 'general');
       list.splice(at + 1, 0, { id: 'players', title: t('settings.players.title'), description: t('settings.players.description') });
     }
-    return [...list, { id: 'about', title: t('settings.about.title') }];
+    return [...list, { id: 'backup', title: t('settings.backup.title') }, { id: 'about', title: t('settings.about.title') }];
   }, [schema.data, t]);
 
   const keys = useMemo(() => new Set((schema.data?.sections ?? []).flatMap((s) => s.fields.map((f) => f.key))), [schema.data]);
@@ -130,6 +131,7 @@ export default function SettingsScreen() {
 
       <div className="grid min-w-0 gap-gutter">
         {entries.map((entry) => {
+          if (entry.id === 'backup') return <BackupSection key="backup" />;
           if (entry.id === 'about') return <About key="about" />;
           const fields = (entry.section?.fields ?? []).filter((f) => holds(f.visibleWhen, current_values));
           return (

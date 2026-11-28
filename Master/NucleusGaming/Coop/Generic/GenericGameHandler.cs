@@ -2128,25 +2128,13 @@ namespace Nucleus.Gaming
                         if (gen.DirSymlinkExclusions != null)
                         {
                             Log($"{gen.DirSymlinkExclusions.Length} Directories in Game.DirSymlinkExclusions will be ignored");
-                            string[] symlinkExclusions = gen.DirSymlinkExclusions;
-                            for (int k = 0; k < symlinkExclusions.Length; k++)
-                            {
-                                string s = symlinkExclusions[k];
-                                // make sure it's lower case
-                                dirExclusions.Add(s.ToLower());
-                            }
+                            AddDirectoryExclusions(rootFolder, gen.DirSymlinkExclusions, dirExclusions);
                         }
 
                         if (gen.DirExclusions != null)
                         {
                             Log($"{gen.DirExclusions.Length} Directories (and their contents) in Game.DirExclusions will be skipped");
-                            string[] skipExclusions = gen.DirExclusions;
-                            for (int k = 0; k < skipExclusions.Length; k++)
-                            {
-                                string s = skipExclusions[k];
-                                // make sure it's lower case
-                                dirExclusions.Add($"direxskip{s.ToLower()}");
-                            }
+                            AddDirectoryExclusions(rootFolder, gen.DirExclusions, dirExclusions, "direxskip");
                         }
 
                         if (gen.DirSymlinkCopyInstead != null)
@@ -2906,6 +2894,11 @@ namespace Nucleus.Gaming
                     {
                         Log("Unable to find intermediary proc to kill");
                     }
+                }
+
+                if (gen.AltEnterBetweenInstances)
+                {
+                    TrySendAltEnterToInstance(player, proc);
                 }
 
                 if (GameProfile.PauseBetweenInstanceLaunch > 0)
@@ -4103,5 +4096,137 @@ namespace Nucleus.Gaming
 
             DebugLogFile.Write("HANDLER", logMessage);
         }
+
+        private void AddDirectoryExclusions(string rootFolder, string[] patterns, List<string> target, string prefix = "")
+        {
+            if (patterns == null || string.IsNullOrEmpty(rootFolder) || !Directory.Exists(rootFolder))
+            {
+                return;
+            }
+
+            string normalizedRoot = rootFolder.TrimEnd('\\', '/');
+            string[] allDirs = null;
+
+            foreach (string raw in patterns)
+            {
+                if (string.IsNullOrWhiteSpace(raw))
+                {
+                    continue;
+                }
+
+                string pattern = raw.Trim().Replace('/', '\\').Trim('\\');
+                if (string.IsNullOrEmpty(pattern))
+                {
+                    continue;
+                }
+
+                bool hasWildcard = pattern.IndexOf('*') >= 0 || pattern.IndexOf('?') >= 0;
+                if (!hasWildcard && Directory.Exists(Path.Combine(normalizedRoot, pattern)))
+                {
+                    target.Add(prefix + pattern.ToLowerInvariant());
+                    continue;
+                }
+
+                if (allDirs == null)
+                {
+                    try
+                    {
+                        allDirs = Directory.GetDirectories(normalizedRoot, "*", SearchOption.AllDirectories);
+                    }
+                    catch
+                    {
+                        allDirs = Array.Empty<string>();
+                    }
+                }
+
+                Regex regex = hasWildcard
+                    ? new Regex("^" + Regex.Escape(pattern).Replace("\\*", ".*").Replace("\\?", ".") + "$", RegexOptions.IgnoreCase)
+                    : null;
+
+                int matched = 0;
+                foreach (string dir in allDirs)
+                {
+                    if (dir.Length <= normalizedRoot.Length + 1)
+                    {
+                        continue;
+                    }
+
+                    string rel = dir.Substring(normalizedRoot.Length + 1);
+                    string folderName = Path.GetFileName(rel);
+                    bool isMatch = regex != null
+                        ? (regex.IsMatch(rel) || (!pattern.Contains("\\") && regex.IsMatch(folderName)))
+                        : (rel.IndexOf(pattern, StringComparison.OrdinalIgnoreCase) >= 0);
+
+                    if (isMatch)
+                    {
+                        string entry = prefix + rel.ToLowerInvariant();
+                        if (!target.Contains(entry))
+                        {
+                            target.Add(entry);
+                            matched++;
+                        }
+                    }
+                }
+
+                if (matched == 0 && !hasWildcard)
+                {
+                    target.Add(prefix + pattern.ToLowerInvariant());
+                }
+                else if (matched > 0)
+                {
+                    Log($"Dynamic exclusion '{raw}' matched {matched} directory(ies).");
+                }
+            }
+        }
+
+        private void TrySendAltEnterToInstance(PlayerInfo player, Process instanceProc)
+        {
+            if (instanceProc == null)
+            {
+                Log($"AltEnterBetweenInstances: skipped for player {player.PlayerID + 1} (no tracked process).");
+                return;
+            }
+
+            IntPtr hwnd = IntPtr.Zero;
+            DateTime deadline = DateTime.UtcNow.AddSeconds(15);
+            while (DateTime.UtcNow < deadline && !processingExit)
+            {
+                if (instanceProc.HasExited)
+                {
+                    Log($"AltEnterBetweenInstances: skipped for player {player.PlayerID + 1} (PID {instanceProc.Id} exited before creating a window).");
+                    return;
+                }
+
+                hwnd = instanceProc.NucleusGetMainWindowHandle();
+                if (hwnd != IntPtr.Zero)
+                {
+                    break;
+                }
+
+                Thread.Sleep(200);
+            }
+
+            if (hwnd == IntPtr.Zero)
+            {
+                Log($"AltEnterBetweenInstances: skipped for player {player.PlayerID + 1} (PID {instanceProc.Id} had no main window handle within timeout).");
+                return;
+            }
+
+            const uint WM_SYSKEYDOWN = 0x0104;
+            const uint WM_SYSKEYUP = 0x0105;
+            const uint WM_SYSCHAR = 0x0106;
+            const int VK_RETURN = 0x0D;
+            IntPtr lParamDown = new IntPtr(0x201C0001);
+            IntPtr lParamUp = new IntPtr(unchecked((int)0xE01C0001));
+
+            bool sentDown = PostMessage(hwnd, WM_SYSKEYDOWN, new IntPtr(VK_RETURN), lParamDown);
+            PostMessage(hwnd, WM_SYSCHAR, new IntPtr(VK_RETURN), lParamDown);
+            bool sentUp = PostMessage(hwnd, WM_SYSKEYUP, new IntPtr(VK_RETURN), lParamUp);
+
+            Log($"AltEnterBetweenInstances: player {player.PlayerID + 1} (PID {instanceProc.Id}, HWND 0x{hwnd.ToInt64():X}) -> down={sentDown}, up={sentUp}");
+        }
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern bool PostMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
     }
 }

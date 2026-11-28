@@ -1,7 +1,10 @@
 ﻿using Ionic.Zip;
 using Microsoft.Win32;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Nucleus.Gaming.Coop;
 using Nucleus.Gaming.Tools;
+using Nucleus.Gaming.Tools.HexEdit;
 using Nucleus.Gaming.Tools.NemirtingasEpicEmu;
 using Nucleus.Gaming.Tools.NemirtingasGalaxyEmu;
 using Nucleus.Gaming.Tools.Network;
@@ -1095,6 +1098,171 @@ namespace Nucleus.Gaming
             return true;
         }
 
+        public bool AppendTextFile(string path, string text)
+        {
+            EnsureParentDirectory(path);
+            File.AppendAllText(path, text ?? string.Empty, Encoding.UTF8);
+            return true;
+        }
+
+        public bool AppendLineToTextFile(string path, string line)
+        {
+            EnsureParentDirectory(path);
+            File.AppendAllLines(path, new[] { line ?? string.Empty }, Encoding.UTF8);
+            return true;
+        }
+
+        public bool AppendLinesToTextFile(string path, params string[] lines)
+        {
+            EnsureParentDirectory(path);
+            File.AppendAllLines(path, lines ?? Array.Empty<string>(), Encoding.UTF8);
+            return true;
+        }
+
+        public object GetJsonValue(string path, object keyOrPath)
+        {
+            if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+            {
+                return null;
+            }
+
+            string[] keys = ResolveJsonPath(keyOrPath);
+            if (keys.Length == 0)
+            {
+                return null;
+            }
+
+            JObject root = JObject.Parse(File.ReadAllText(path, Encoding.UTF8));
+            JToken current = root;
+            for (int i = 0; i < keys.Length; i++)
+            {
+                if (!(current is JObject obj) || !obj.TryGetValue(keys[i], out JToken next))
+                {
+                    return null;
+                }
+                current = next;
+            }
+
+            return current is JValue jv ? jv.Value : current;
+        }
+
+        public bool SetJsonValue(string path, object keyOrPath, object value)
+        {
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                return false;
+            }
+
+            string[] keys = ResolveJsonPath(keyOrPath);
+            if (keys.Length == 0)
+            {
+                return false;
+            }
+
+            JObject root = File.Exists(path)
+                ? JObject.Parse(File.ReadAllText(path, Encoding.UTF8))
+                : new JObject();
+
+            JObject current = root;
+            for (int i = 0; i < keys.Length - 1; i++)
+            {
+                if (!(current[keys[i]] is JObject child))
+                {
+                    child = new JObject();
+                    current[keys[i]] = child;
+                }
+                current = child;
+            }
+
+            current[keys[keys.Length - 1]] = value == null ? JValue.CreateNull() : JToken.FromObject(value);
+            WriteJsonAtomic(path, root);
+            return true;
+        }
+
+        public bool RemoveJsonValue(string path, object keyOrPath)
+        {
+            if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+            {
+                return false;
+            }
+
+            string[] keys = ResolveJsonPath(keyOrPath);
+            if (keys.Length == 0)
+            {
+                return false;
+            }
+
+            JObject root = JObject.Parse(File.ReadAllText(path, Encoding.UTF8));
+            JObject current = root;
+            for (int i = 0; i < keys.Length - 1; i++)
+            {
+                if (!(current[keys[i]] is JObject child))
+                {
+                    return false;
+                }
+                current = child;
+            }
+
+            if (!current.Remove(keys[keys.Length - 1]))
+            {
+                return false;
+            }
+
+            WriteJsonAtomic(path, root);
+            return true;
+        }
+
+        private static void EnsureParentDirectory(string path)
+        {
+            string dir = Path.GetDirectoryName(path);
+            if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+            {
+                Directory.CreateDirectory(dir);
+            }
+        }
+
+        private static string[] ResolveJsonPath(object keyOrPath)
+        {
+            if (keyOrPath is string single)
+            {
+                return string.IsNullOrEmpty(single) ? Array.Empty<string>() : new[] { single };
+            }
+
+            if (keyOrPath is System.Collections.IEnumerable enumerable)
+            {
+                List<string> list = new List<string>();
+                foreach (object item in enumerable)
+                {
+                    if (item != null)
+                    {
+                        string s = item.ToString();
+                        if (!string.IsNullOrEmpty(s))
+                        {
+                            list.Add(s);
+                        }
+                    }
+                }
+                return list.ToArray();
+            }
+
+            return Array.Empty<string>();
+        }
+
+        private static void WriteJsonAtomic(string path, JObject root)
+        {
+            EnsureParentDirectory(path);
+            string tempPath = path + ".tmp";
+            File.WriteAllText(tempPath, root.ToString(Newtonsoft.Json.Formatting.Indented), new UTF8Encoding(false));
+            if (File.Exists(path))
+            {
+                File.Replace(tempPath, path, null);
+            }
+            else
+            {
+                File.Move(tempPath, path);
+            }
+        }
+
         public int FindLineNumberInTextFile(string path, string searchValue, SearchType type)
         {
             string[] lines;
@@ -1675,177 +1843,125 @@ namespace Nucleus.Gaming
             return true;
         }
 
+        public bool PatchFileFindAll(string originalFile, string patchedFile, string origPattern, string patchPattern)
+        {
+            return PatchFileHexPattern(originalFile, patchedFile, origPattern, patchPattern, true);
+        }
+
+        public bool PatchFileHexPattern(string originalFile, string patchedFile, string origPattern, string patchPattern, bool patchall)
+        {
+            return PatchFileFindPattern(originalFile, patchedFile, origPattern, patchPattern, patchall);
+        }
+
         public bool PatchFileFindPattern(string originalFile, string patchedFile, string origPattern, string patchPattern, bool patchall) // 2.1.2
         {
-            //if (!File.Exists(originalFile))
-            //{
-            //    Log(originalFile + " not Found!");
-            //    //MessageBox.Show($"File not found at : \n{originalFile}\nStart the game out of Nucleus Co-op once in order to create the required file(s). ", "File not found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            //    return;
-            //}
+            if (!File.Exists(originalFile))
+            {
+                Log($"PatchFileFindPattern: '{originalFile}' not found.");
+                return false;
+            }
+
+            HexPattern search;
+            HexPattern replacement;
+            try
+            {
+                search = HexPattern.Parse(origPattern);
+                replacement = HexPattern.Parse(patchPattern);
+            }
+            catch (Exception ex)
+            {
+                Log($"PatchFileFindPattern: invalid hex pattern ({ex.Message}).");
+                return false;
+            }
+
+            if (search.Length != replacement.Length)
+            {
+                Log($"PatchFileFindPattern: search pattern length ({search.Length} bytes) does not match replacement length ({replacement.Length} bytes).");
+                return false;
+            }
 
             Log($"Patching {patchedFile}");
 
-            //Format original hex pattern
-            string formatedOrigPattern = origPattern.Replace(" ", "");
-
-            byte[] origBytePattern = new byte[formatedOrigPattern.Length / 2];
-
-            for (int i = 0, h = 0; h < formatedOrigPattern.Length; i++, h += 2)
-            {
-                origBytePattern[i] = (byte)Int32.Parse(formatedOrigPattern.Substring(h, 2), System.Globalization.NumberStyles.HexNumber);
-            }
-
-            //Format patch hex pattern
-            string formatedPatchPattern = patchPattern.Replace(" ", "");
-
-            byte[] patchBytePattern = new byte[formatedPatchPattern.Length / 2];
-
-            for (int i = 0, h = 0; h < formatedPatchPattern.Length; i++, h += 2)
-            {
-                patchBytePattern[i] = (byte)Int32.Parse(formatedPatchPattern.Substring(h, 2), System.Globalization.NumberStyles.HexNumber);
-            }
-
-            string checkpatchBytePattern = BitConverter.ToString(patchBytePattern).Replace("-", " ");
-
             byte[] fileContent = File.ReadAllBytes(originalFile);
-
-            for (int p = 0; p < fileContent.Length; p++)
+            List<int> matches = search.FindMatches(fileContent);
+            if (matches.Count == 0)
             {
-                if (p + origBytePattern.Length > fileContent.Length)
-                {
-                    continue;
-                }
+                Log($"PatchFileFindPattern: 0 matches found in '{originalFile}'.");
+                return false;
+            }
 
-                bool toContinue = false;
-
-                for (int i = 0; i < origBytePattern.Length; i++)
-                {
-                    if (origBytePattern[i] != fileContent[p + i])
-                    {
-                        toContinue = true;
-                        break;
-                    }
-                }
-
-                if (toContinue)
-                {
-                    continue;
-                }
-
-                for (int i = 0; i < origBytePattern.Length; i++)
-                {
-                    fileContent[p + i] = patchBytePattern[i];
-                }
-
+            int applied = 0;
+            foreach (int offset in matches)
+            {
+                search.Apply(fileContent, offset, replacement);
+                applied++;
                 if (!patchall)
                 {
                     break;
                 }
             }
 
-            // Save it to another location.
             File.WriteAllBytes(patchedFile, fileContent);
-            Log("Patching finished");
+            Log($"Patching finished ({matches.Count} match(es) found, {applied} patched, patchall={patchall}).");
 
             return true;
         }
 
         public bool PatchFileFindPattern(string originalFile, string patchedFile, string origPattern, int insert, int offset, bool patchall) // 2.1.2
         {
-            //if (!File.Exists(originalFile))
-            //{
-            //    Log(originalFile + " not Found!");
-            //    //MessageBox.Show($"File not found at : \n{originalFile}\nStart the game out of Nucleus Co-op once in order to create the required file(s). ", "File not found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            //    return;
-            //}
-            Log($"Patching {patchedFile}");
-
-            //Format original hex pattern
-            string formatedOrigPattern = origPattern.Replace(" ", "");
-
-            byte[] origBytePattern = new byte[formatedOrigPattern.Length / 2];
-
-            for (int i = 0, h = 0; h < formatedOrigPattern.Length; i++, h += 2)
+            if (!File.Exists(originalFile))
             {
-                origBytePattern[i] = (byte)Int32.Parse(formatedOrigPattern.Substring(h, 2), System.Globalization.NumberStyles.HexNumber);
+                Log($"PatchFileFindPattern: '{originalFile}' not found.");
+                return false;
             }
 
-            //Format patch hex pattern
-            string formatedPatchPattern = origPattern.Replace(" ", "");
-
-            byte[] patchBytePattern = new byte[formatedPatchPattern.Length / 2];
-
-            for (int i = 0, h = 0; h < formatedPatchPattern.Length; i++, h += 2)
+            HexPattern search;
+            try
             {
-                patchBytePattern[i] = (byte)Int32.Parse(formatedPatchPattern.Substring(h, 2), System.Globalization.NumberStyles.HexNumber);
+                search = HexPattern.Parse(origPattern);
+            }
+            catch (Exception ex)
+            {
+                Log($"PatchFileFindPattern: invalid hex pattern ({ex.Message}).");
+                return false;
             }
 
             byte[] insertdef = BitConverter.GetBytes(insert);
             byte[] formatedInsert = new byte[] { insertdef[0], insertdef[1] };
 
-            string insertStr = BitConverter.ToString(formatedInsert).Replace("-", " ");
-
-            int _offset = offset - 1;
-
-            for (int i = 0; i < formatedInsert.Length; i++)
+            int zeroBasedOffset = offset - 1;
+            if (zeroBasedOffset < 0 || zeroBasedOffset + formatedInsert.Length > search.Length)
             {
-                patchBytePattern[_offset] = formatedInsert[i];
-                _offset++;
+                Log($"PatchFileFindPattern: offset {offset} is out of range for {search.Length}-byte pattern.");
+                return false;
             }
 
-            string checkpatchBytePattern = BitConverter.ToString(patchBytePattern).Replace("-", " ");
+            Log($"Patching {patchedFile}");
 
             byte[] fileContent = File.ReadAllBytes(originalFile);
-
-            for (int p = 0; p < fileContent.Length; p++)
+            List<int> matches = search.FindMatches(fileContent);
+            if (matches.Count == 0)
             {
+                Log($"PatchFileFindPattern: 0 matches found in '{originalFile}'.");
+                return false;
+            }
 
-                if (p + origBytePattern.Length > fileContent.Length)
+            int applied = 0;
+            foreach (int matchOffset in matches)
+            {
+                for (int i = 0; i < formatedInsert.Length; i++)
                 {
-                    continue;
+                    fileContent[matchOffset + zeroBasedOffset + i] = formatedInsert[i];
                 }
-
-                bool toContinue = false;
-                for (int i = 0; i < origBytePattern.Length; i++)
-                {
-                    if (origBytePattern[i] != fileContent[p + i])
-                    {
-                        toContinue = true;
-                        break;
-                    }
-                }
-
-                if (toContinue)
-                {
-                    continue;
-                }
-
-                bool patchFirst = false;
-                for (int i = 0; i < origBytePattern.Length; i++)
-                {
-                    if (fileContent[p + i] == origBytePattern[i])
-                    {
-                        fileContent[p + i] = patchBytePattern[i];
-
-                        if (!patchall && i == origBytePattern.Length - 1)
-                        {
-                            patchFirst = true;
-                            break;
-                        }
-                    }
-                }
-
-                if (patchFirst)
+                applied++;
+                if (!patchall)
                 {
                     break;
                 }
-
             }
 
-            // Save it to another location.
             File.WriteAllBytes(patchedFile, fileContent);
-            Log("Patching finished");
+            Log($"Patching finished ({matches.Count} match(es) found, {applied} patched, patchall={patchall}).");
 
             return true;
         }

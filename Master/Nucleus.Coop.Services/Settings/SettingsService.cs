@@ -481,6 +481,10 @@ public sealed class SettingsService : ISettingsService
         }
     }
 
+    public BackupResult ExportBackup() => BackupTransfer.Export(core);
+
+    public BackupResult ImportBackup() => BackupTransfer.Import(core);
+
     private void RenderRemindersInBackground(bool keyboard, bool gamepad) =>
         Task.Run(() => RenderReminders(keyboard, gamepad));
 

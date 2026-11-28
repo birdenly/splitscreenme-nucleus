@@ -1020,6 +1020,12 @@ export interface MessageParamsMap {
   'host.app.envChecks.oneDrive.problem': undefined;
   /** Documents folder */
   'host.app.envChecks.oneDrive.title': undefined;
+  /** No conflicting overlay or hook applications detected. */
+  'host.app.envChecks.overlays.ok': undefined;
+  /** Overlays & DirectX hooks */
+  'host.app.envChecks.overlays.title': undefined;
+  /** Running overlay/hook software detected ({apps}). If games crash or fail to split, disable these overlays (a... */
+  'host.app.envChecks.overlays.warning': { apps: ParamValue };
   /** Visual C++ 2015-2022 (x86 and x64) installed. */
   'host.app.envChecks.vcRedist.ok': undefined;
   /** Install both x86 and x64 Visual C++ 2015-2022 Redistributables. */
@@ -3232,6 +3238,22 @@ export interface MessageParamsMap {
   'settings.about.updates.done': undefined;
   /** Handler updates */
   'settings.about.updates.label': undefined;
+  /** Export your settings, handlers, saved profiles, and game list to a zip archive, or restore them on a new PC. */
+  'settings.backup.description': undefined;
+  /** Export backup */
+  'settings.backup.export': undefined;
+  /** Backup exported ({count} files): {path} */
+  'settings.backup.exported': { count: ParamValue; path: ParamValue };
+  /** Import backup */
+  'settings.backup.import': undefined;
+  /** Backup restored ({count} files). */
+  'settings.backup.imported': { count: ParamValue };
+  /** Use “Search my games” in the Library or Game Folders to remap them on this PC. */
+  'settings.backup.missingExecutablesHint': undefined;
+  /** Some games from this backup were not found at their old paths: */
+  'settings.backup.missingExecutablesTitle': undefined;
+  /** Backup & PC transfer */
+  'settings.backup.title': undefined;
   /** Nucleus Co-op did not return its settings. Restart the app; if it keeps happening, check the app log. */
   'settings.error.message': undefined;
   /** Settings could not be read */

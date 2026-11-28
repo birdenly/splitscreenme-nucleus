@@ -20,6 +20,7 @@ export function sectionIcon(id: string): IconName {
     audio: 'speaker',
     layout: 'layers',
     advanced: 'terminal',
+    backup: 'download',
     about: 'info',
   };
   return icons[id] ?? 'sliders';

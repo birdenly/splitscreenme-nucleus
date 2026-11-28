@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = 'ca2296bd23554f06';
+export const contractHash = '60f396bf89d184d7';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -560,6 +560,18 @@ export interface AssignToSlotRequest {
   screenIndex: number;
   /** Slot index. */
   slotIndex: number;
+}
+
+/** Result of `settings.exportBackup` or `settings.importBackup`. */
+export interface BackupResult {
+  /** True when the user cancelled the file dialog. */
+  cancelled: boolean;
+  /** Full path to the backup archive. */
+  archivePath: string;
+  /** Number of files archived or restored. */
+  fileCount: number;
+  /** Game executables referenced by the restored library that were not found on this PC. */
+  missingGameExecutables: string[];
 }
 
 /** Parameters of `settings.captureGamepadCombo`. */
@@ -2150,6 +2162,8 @@ export interface BridgeMethods {
    * Waits for the user to press a gamepad button combination and returns it (for gamepad shortcut fields). Cancel to stop waiting.
    */
   'settings.captureGamepadCombo': { params: CaptureComboRequest; result: string };
+  /** Exports settings, handlers, profiles and custom covers to a backup zip archive. */
+  'settings.exportBackup': { params: void; result: BackupResult };
   /**
    * The game folders of the automatic game search (`library.searchGames`) and whether the search runs after a handler install. The switch itself is the setting `misc.autoSearchGame` (section `gameFolders`).
    */
@@ -2160,6 +2174,8 @@ export interface BridgeMethods {
   'settings.getSchema': { params: void; result: SettingsSchema };
   /** Current values, by field key. */
   'settings.getValues': { params: void; result: Record<string, string> };
+  /** Imports a backup zip archive and reports any game executables missing on this PC. */
+  'settings.importBackup': { params: void; result: BackupResult };
   /** Removes a game folder. Unknown folders are ignored. */
   'settings.removeGameFolder': { params: GameFolderRequest; result: GameFolders };
   /**
@@ -2422,6 +2438,8 @@ export interface BridgeHandlers {
      * Waits for the user to press a gamepad button combination and returns it (for gamepad shortcut fields). Cancel to stop waiting.
      */
     captureGamepadCombo: (params: CaptureComboRequest) => Awaitable<string>;
+    /** Exports settings, handlers, profiles and custom covers to a backup zip archive. */
+    exportBackup: () => Awaitable<BackupResult>;
     /**
      * The game folders of the automatic game search (`library.searchGames`) and whether the search runs after a handler install. The switch itself is the setting `misc.autoSearchGame` (section `gameFolders`).
      */
@@ -2432,6 +2450,8 @@ export interface BridgeHandlers {
     getSchema: () => Awaitable<SettingsSchema>;
     /** Current values, by field key. */
     getValues: () => Awaitable<Record<string, string>>;
+    /** Imports a backup zip archive and reports any game executables missing on this PC. */
+    importBackup: () => Awaitable<BackupResult>;
     /** Removes a game folder. Unknown folders are ignored. */
     removeGameFolder: (params: GameFolderRequest) => Awaitable<GameFolders>;
     /**
@@ -2609,10 +2629,12 @@ export const bridgeServices = {
   settings: {
     addGameFolder: { params: true },
     captureGamepadCombo: { params: true },
+    exportBackup: { params: false },
     getGameFolders: { params: false },
     getPlayers: { params: false },
     getSchema: { params: false },
     getValues: { params: false },
+    importBackup: { params: false },
     removeGameFolder: { params: true },
     setPlayers: { params: true },
     setValues: { params: true },

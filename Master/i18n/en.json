@@ -1751,6 +1751,16 @@
       "add": "Add a folder",
       "searchNow": "Search now"
     },
+    "backup": {
+      "title": "Backup & PC transfer",
+      "description": "Export your settings, handlers, saved profiles, and game list to a zip archive, or restore them on a new PC.",
+      "export": "Export backup",
+      "import": "Import backup",
+      "exported": "Backup exported ({count} files): {path}",
+      "imported": "Backup restored ({count} files).",
+      "missingExecutablesTitle": "Some games from this backup were not found at their old paths:",
+      "missingExecutablesHint": "Use “Search my games” in the Library or Game Folders to remap them on this PC."
+    },
     "about": {
       "title": "About",
       "tagline": "Free, open-source split-screen for PC games. Made by players, for couches everywhere.",
@@ -2548,6 +2558,11 @@
           "title": "DirectX End-User Runtime",
           "ok": "Legacy DirectX runtime DLLs are present.",
           "warning": "Older games may need the DirectX End-User Runtime (June 2010)."
+        },
+        "overlays": {
+          "title": "Overlays & DirectX hooks",
+          "ok": "No conflicting overlay or hook applications detected.",
+          "warning": "Running overlay/hook software detected ({apps}). If games crash or fail to split, disable these overlays (and Discord Overlay) before launching."
         }
       }
     },

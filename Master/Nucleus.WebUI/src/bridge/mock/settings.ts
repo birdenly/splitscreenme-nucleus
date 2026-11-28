@@ -131,5 +131,17 @@ export function createSettingsMock(context: MockContext, state: MockState): Brid
     getGameFolders: () => gameFolders(state),
     addGameFolder: ({ path }) => addGameFolder(context, state, path),
     removeGameFolder: ({ path }) => removeGameFolder(context, state, path),
+    exportBackup: () => ({
+      cancelled: false,
+      archivePath: 'C:\\Users\\Public\\Documents\\Nucleus-Backup-mock.zip',
+      fileCount: 14,
+      missingGameExecutables: [],
+    }),
+    importBackup: () => ({
+      cancelled: false,
+      archivePath: 'C:\\Users\\Public\\Documents\\Nucleus-Backup-mock.zip',
+      fileCount: 14,
+      missingGameExecutables: [],
+    }),
   };
 }

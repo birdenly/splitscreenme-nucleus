@@ -247,6 +247,7 @@ namespace Nucleus.Gaming
         public string[] ExtWindowStyleValues;
         public bool KillLastInstanceMutex;
         public bool RefreshWindowAfterStart = false;
+        public bool AltEnterBetweenInstances = false;
         public bool CreateSingleDeviceFile;
         public bool KillMutexAtEnd;
         public bool CMDStartArgsInside;
