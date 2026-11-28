@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = 'cde6fd3756542b16';
+export const contractHash = '5f7137698dff0e92';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -1331,6 +1331,22 @@ export interface RunMenuActionRequest {
   value?: string;
 }
 
+/** Parameters of `library.scanFolderExecutables`. */
+export interface ScanFolderExecutablesRequest {
+  /** Folder to scan, or null/empty to scan all configured game folders. */
+  folder?: string;
+}
+
+/** An executable discovered inside a user-selected folder. */
+export interface ScannedExecutable {
+  /** Executable file name, e.g. `portal2.exe`. */
+  executableName: string;
+  /** Full path to the executable. */
+  executablePath: string;
+  /** Folder containing the executable. */
+  installFolder: string;
+}
+
 /** Parameters of `library.searchGames`. */
 export interface SearchGamesRequest {
   /** Id chosen by the UI, repeated in the `FolderSearchProgress` events of this search. */
@@ -2042,6 +2058,10 @@ export interface BridgeMethods {
   /** Runs a menu item. Items with `GameMenuItem.confirm` must be confirmed by the user first. */
   'library.runMenuAction': { params: RunMenuActionRequest; result: void };
   /**
+   * Lists game executables found under a folder (or all configured game folders when `ScanFolderExecutablesRequest.folder` is null), skipping common crash reporters and redistributables so the UI can match them against the hub catalogue by `executableName`.
+   */
+  'library.scanFolderExecutables': { params: ScanFolderExecutablesRequest; result: ScannedExecutable[] };
+  /**
    * Games installed through Steam and Epic on this PC. The UI matches them with the hub catalogue to offer ready-made handlers.
    */
   'library.scanInstalledGames': { params: void; result: InstalledGame[] };
@@ -2294,6 +2314,10 @@ export interface BridgeHandlers {
     /** Runs a menu item. Items with `GameMenuItem.confirm` must be confirmed by the user first. */
     runMenuAction: (params: RunMenuActionRequest) => Awaitable<void>;
     /**
+     * Lists game executables found under a folder (or all configured game folders when `ScanFolderExecutablesRequest.folder` is null), skipping common crash reporters and redistributables so the UI can match them against the hub catalogue by `executableName`.
+     */
+    scanFolderExecutables: (params: ScanFolderExecutablesRequest) => Awaitable<ScannedExecutable[]>;
+    /**
      * Games installed through Steam and Epic on this PC. The UI matches them with the hub catalogue to offer ready-made handlers.
      */
     scanInstalledGames: () => Awaitable<InstalledGame[]>;
@@ -2523,6 +2547,7 @@ export const bridgeServices = {
     reload: { params: false },
     remove: { params: true },
     runMenuAction: { params: true },
+    scanFolderExecutables: { params: true },
     scanInstalledGames: { params: false },
     searchGames: { params: true },
     setExecutable: { params: true },

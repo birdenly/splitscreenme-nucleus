@@ -1,6 +1,6 @@
 // "Found on this PC": games installed through Steam and Epic, matched with the hub catalogue by name.
 // The host only lists installed games (library.scanInstalledGames); the matching is the UI's job.
-import type { GameSummary, InstalledGame, InstalledHandler } from '@/bridge';
+import type { GameSummary, InstalledGame, InstalledHandler, ScannedExecutable } from '@/bridge';
 import type { HubHandler } from '@/hub';
 import { steamArt } from '@/lib/art';
 import { normalizeName } from '@/lib/library';
@@ -86,3 +86,50 @@ export function storeArt(game: InstalledGame): string | undefined {
 }
 
 export const STORE_NAMES: Record<InstalledGame['store'], string> = { steam: 'Steam', epic: 'Epic' };
+
+/** A folder-scanned executable matched against a hub handler by `executableName`. */
+export interface FoundExeCandidate {
+  key: string;
+  executable: ScannedExecutable;
+  handler: HubHandler;
+}
+
+/**
+ * Matches folder executables against hub handlers that declare `executableName` (case-insensitive),
+ * excluding games already in the library or handlers already installed for a library game.
+ */
+export function matchExecutablesToCatalog(
+  executables: readonly ScannedExecutable[],
+  hub: readonly HubHandler[],
+  library: readonly GameSummary[],
+  installedHandlers: readonly InstalledHandler[],
+): FoundExeCandidate[] {
+  const byExe = new Map<string, HubHandler[]>();
+  for (const handler of hub) {
+    const exe = handler.executableName?.trim().toLowerCase();
+    if (!exe) continue;
+    const list = byExe.get(exe);
+    if (list) list.push(handler);
+    else byExe.set(exe, [handler]);
+  }
+
+  const ownedIds = new Set<string>([
+    ...library.flatMap((g) => (g.handlerId ? [g.handlerId] : [])),
+    ...installedHandlers.flatMap((h) => (h.inLibrary && h.handlerId ? [h.handlerId] : [])),
+  ]);
+  const ownedNames = new Set(library.flatMap((g) => nameKeys(g.name)));
+
+  const found: FoundExeCandidate[] = [];
+  const seen = new Set<string>();
+  for (const executable of executables) {
+    const exeKey = executable.executableName.trim().toLowerCase();
+    if (!exeKey) continue;
+    const pool = (byExe.get(exeKey) ?? []).filter((h) => !ownedIds.has(h.id));
+    const handler = [...pool].sort(better)[0];
+    if (!handler || seen.has(handler.id)) continue;
+    if (nameKeys(handler.gameName).some((key) => ownedNames.has(key))) continue;
+    seen.add(handler.id);
+    found.push({ key: `${executable.executablePath}:${handler.id}`, executable, handler });
+  }
+  return found.sort((a, b) => a.handler.gameName.localeCompare(b.handler.gameName, 'en'));
+}

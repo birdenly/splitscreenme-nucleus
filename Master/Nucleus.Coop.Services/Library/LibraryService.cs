@@ -238,6 +238,33 @@ public sealed class LibraryService : ILibraryService
     }
 
     /// <inheritdoc />
+    public Task<List<ScannedExecutable>> ScanFolderExecutables(ScanFolderExecutablesRequest request, CancellationToken cancellationToken)
+    {
+        string? singleFolder = request?.Folder?.Trim().Trim('"');
+        IReadOnlyList<string> roots = !string.IsNullOrWhiteSpace(singleFolder)
+            ? new[] { singleFolder! }
+            : core.AutoSearch.ExistingFolders;
+
+        return Task.Run(() =>
+        {
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var list = new List<ScannedExecutable>();
+            foreach (string root in roots)
+            {
+                foreach (ScannedExecutable exe in ExecutableFinder.ScanFolder(root, cancellationToken))
+                {
+                    if (seen.Add(exe.ExecutablePath))
+                    {
+                        list.Add(exe);
+                    }
+                }
+            }
+
+            return list;
+        }, cancellationToken);
+    }
+
+    /// <inheritdoc />
     public async Task<FolderSearchResult> SearchGames(SearchGamesRequest request, CancellationToken cancellationToken)
     {
         string searchId = request?.SearchId?.Trim() ?? "";

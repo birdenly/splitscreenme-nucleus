@@ -32,6 +32,7 @@ export function normalizeHandler(raw: HubHandlerDetailRaw): HubHandler {
     verified: raw.verified === true,
     comments: Math.max(0, num(raw.comments)),
     version: num(raw.version, 1),
+    executableName: opt(raw.executableName),
     createdAt,
     updatedAt,
     publishedAt: str(raw.publishedAt, createdAt),
