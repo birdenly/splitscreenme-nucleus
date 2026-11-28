@@ -393,4 +393,95 @@ public static class ExecutableFinder
 
         return null;
     }
+
+    private static readonly string[] IgnoredExePrefixes =
+    {
+        "unins",
+        "unitycrashhandler",
+        "crashreport",
+        "crashhandler",
+        "vcredist",
+        "vc_redist",
+        "dxsetup",
+        "dotnet",
+        "ue4prereq",
+        "ueprereq",
+        "easyanticheat",
+        "battleye",
+    };
+
+    /// <summary>Lists candidate game executables under <paramref name="folder"/> (breadth-first, ignoring common redist/crash binaries).</summary>
+    public static List<ScannedExecutable> ScanFolder(string folder, CancellationToken cancellationToken)
+    {
+        var results = new List<ScannedExecutable>();
+        if (!Directory.Exists(folder))
+        {
+            return results;
+        }
+
+        var queue = new Queue<(string Path, int Depth)>();
+        queue.Enqueue((folder, 0));
+        int visited = 0;
+
+        while (queue.Count > 0 && visited < MaxFolders)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            (string current, int depth) = queue.Dequeue();
+            visited++;
+
+            try
+            {
+                foreach (string exePath in Directory.EnumerateFiles(current, "*.exe"))
+                {
+                    string fileName = Path.GetFileName(exePath);
+                    if (IsIgnoredExecutable(fileName))
+                    {
+                        continue;
+                    }
+
+                    results.Add(new ScannedExecutable
+                    {
+                        ExecutableName = fileName,
+                        ExecutablePath = exePath,
+                        InstallFolder = current,
+                    });
+                }
+
+                if (depth >= MaxDepth)
+                {
+                    continue;
+                }
+
+                foreach (string child in Directory.EnumerateDirectories(current))
+                {
+                    var info = new DirectoryInfo(child);
+                    if (SkippedFolders.Contains(info.Name) || (info.Attributes & FileAttributes.ReparsePoint) != 0)
+                    {
+                        continue;
+                    }
+
+                    queue.Enqueue((child, depth + 1));
+                }
+            }
+            catch (Exception e) when (e is UnauthorizedAccessException || e is IOException || e is System.Security.SecurityException)
+            {
+                // Unreadable folder: skip it.
+            }
+        }
+
+        return results;
+    }
+
+    private static bool IsIgnoredExecutable(string fileName)
+    {
+        foreach (string prefix in IgnoredExePrefixes)
+        {
+            if (fileName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

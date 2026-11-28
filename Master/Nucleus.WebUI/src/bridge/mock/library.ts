@@ -52,6 +52,10 @@ export function createLibraryMock(context: MockContext, state: MockState): Bridg
       await sleep(400);
       return findExecutable(state, request);
     },
+    scanFolderExecutables: async () => {
+      await sleep(400);
+      return [];
+    },
     searchGames: (request) => searchGames(context, state, request),
     downloadArtwork: ({ gameId }) => downloadArtwork(context, state, gameId),
     reload: async () => {

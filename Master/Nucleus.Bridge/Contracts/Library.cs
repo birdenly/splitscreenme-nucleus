@@ -54,6 +54,12 @@ namespace Nucleus.Bridge.Contracts
         Task<string?> FindExecutable(FindExecutableRequest request);
 
         /// <summary>
+        /// Lists game executables found under a folder (or all configured game folders when <see cref="ScanFolderExecutablesRequest.Folder"/> is null),
+        /// skipping common crash reporters and redistributables so the UI can match them against the hub catalogue by <c>executableName</c>.
+        /// </summary>
+        Task<List<ScannedExecutable>> ScanFolderExecutables(ScanFolderExecutablesRequest request, System.Threading.CancellationToken cancellationToken);
+
+        /// <summary>
         /// Looks for the executables of the installed handlers in the game folders (<c>settings.getGameFolders</c>; the Nucleus 2.5
         /// automatic search). Works offline: only installed handlers are used. Sub-folders are searched, links are not followed.
         /// Progress comes as <see cref="FolderSearchProgress"/> events carrying <see cref="SearchGamesRequest.SearchId"/>;
@@ -437,6 +443,26 @@ namespace Nucleus.Bridge.Contracts
 
         /// <summary>File name, for example "eldenring.exe".</summary>
         public string ExecutableName { get; set; } = "";
+    }
+
+    /// <summary>Parameters of <see cref="ILibraryService.ScanFolderExecutables"/>.</summary>
+    public sealed class ScanFolderExecutablesRequest
+    {
+        /// <summary>Folder to scan, or null/empty to scan all configured game folders.</summary>
+        public string? Folder { get; set; }
+    }
+
+    /// <summary>An executable discovered inside a user-selected folder.</summary>
+    public sealed class ScannedExecutable
+    {
+        /// <summary>Executable file name, e.g. <c>portal2.exe</c>.</summary>
+        public string ExecutableName { get; set; } = "";
+
+        /// <summary>Full path to the executable.</summary>
+        public string ExecutablePath { get; set; } = "";
+
+        /// <summary>Folder containing the executable.</summary>
+        public string InstallFolder { get; set; } = "";
     }
 
     /// <summary>Parameters of <see cref="ILibraryService.SearchGames"/>.</summary>

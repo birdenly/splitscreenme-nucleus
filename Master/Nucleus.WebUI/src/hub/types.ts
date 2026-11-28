@@ -25,6 +25,7 @@ export interface HubHandlerSummaryRaw {
   /** null when the account was deleted or suspended. */
   authorUrl?: string | null;
   version?: number;
+  executableName?: string | null;
   verified?: boolean;
   maxPlayers?: number;
   inputs?: HubInputsRaw;
@@ -103,6 +104,8 @@ export interface HubHandler {
   comments: number;
   /** Current version number. */
   version: number;
+  /** Executable file name declared by handler.js, when known. */
+  executableName?: string;
   createdAt: string;
   updatedAt: string;
   /** Last time the handler was made public (falls back to createdAt). */
