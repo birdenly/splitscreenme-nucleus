@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using Nucleus.Gaming;
 using Nucleus.Gaming.Coop.ProtoInput;
 using Nucleus.Gaming.Interop;
@@ -296,7 +296,7 @@ namespace Nucleus
                     Process owner = Process.GetProcessById(handle.ProcessID);
                     string strObjectName = Win32Processes.getObjectName(handle, owner);
 
-                    if (DefaultMutexes.MatchesAny(strObjectName, patterns))
+                    if (DefaultMutexes.MatchesAny(strObjectName, patterns, process.Id))
                     {
                         Log(string.Format("Killing default-matched mutex located at '{0}'", strObjectName));
                         IntPtr ipHandle = IntPtr.Zero;

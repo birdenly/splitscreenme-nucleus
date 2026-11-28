@@ -60,5 +60,27 @@ namespace Nucleus.Coop.Services.Tests.Engine
 
             Assert.False(DefaultMutexes.MatchesAny(@"\Sessions\1\BaseNamedObjects\Unrelated", patterns));
         }
+
+        [Fact]
+        public void MatchesAny_MatchesNormalizedPunctuationAndHighConfidenceFuzzy()
+        {
+            string[] patterns = DefaultMutexes.BuildPatterns("Tom Clancy's H.A.W.X.", "HAWX.exe");
+
+            Assert.True(DefaultMutexes.MatchesAny(@"\Sessions\1\BaseNamedObjects\TomClancysHAWX", patterns));
+            Assert.True(DefaultMutexes.MatchesAny(@"\Sessions\1\BaseNamedObjects\TomClancysHAWX_App", patterns));
+
+            string[] fuzzyPatterns = DefaultMutexes.BuildPatterns("Sledgehammer", "GearGrinder.exe");
+            Assert.True(DefaultMutexes.MatchesAny(@"\Sessions\1\BaseNamedObjects\Sledgehamer1", fuzzyPatterns));
+            Assert.False(DefaultMutexes.MatchesAny(@"\Sessions\1\BaseNamedObjects\CompletelyDifferent", fuzzyPatterns));
+        }
+
+        [Fact]
+        public void MatchesAny_SkipsPidScopedMutexes()
+        {
+            string[] patterns = DefaultMutexes.BuildPatterns("Cool Game", "CoolGame.exe");
+
+            Assert.False(DefaultMutexes.MatchesAny(@"\Sessions\1\BaseNamedObjects\CoolGame_7108_Lock", patterns, processId: 7108));
+            Assert.True(DefaultMutexes.MatchesAny(@"\Sessions\1\BaseNamedObjects\CoolGame_7108_Lock", patterns, processId: 9999));
+        }
     }
 }
