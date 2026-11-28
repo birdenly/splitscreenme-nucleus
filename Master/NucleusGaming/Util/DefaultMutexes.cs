@@ -21,14 +21,26 @@ namespace Nucleus.Gaming.Util
             "valveplatform",
             "singleinstance",
             "singleton",
+            "instance",
             "alreadyrunning",
             "isrunning",
             "running_mutex",
             "mutex"
         };
 
-        private static readonly string[] SystemMutexExclusions =
+        private static readonly string[] ProtectedPrefixes =
         {
+            "steam",
+            "galaxy",
+            "gog",
+            "eos",
+            "epic",
+            "playfab",
+            "msctf",
+            "gameinput",
+            "gamebar",
+            "xbox",
+            "xgame",
             "dbwinmutex",
             "shimcachemutex",
             "zoneslockedcachecountermutex",
@@ -79,9 +91,9 @@ namespace Nucleus.Gaming.Util
                 return false;
             }
 
-            foreach (string excluded in SystemMutexExclusions)
+            foreach (string prefix in ProtectedPrefixes)
             {
-                if (string.Equals(leafName, excluded, StringComparison.OrdinalIgnoreCase))
+                if (leafName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
                 {
                     return false;
                 }

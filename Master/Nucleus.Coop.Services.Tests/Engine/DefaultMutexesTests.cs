@@ -37,9 +37,13 @@ namespace Nucleus.Coop.Services.Tests.Engine
         [InlineData(@"\Sessions\1\BaseNamedObjects\ValvePlatformWaitMutex", true)]
         [InlineData(@"\Sessions\1\BaseNamedObjects\RainbowSixVegasIsRunning", true)]
         [InlineData(@"\Sessions\1\BaseNamedObjects\SomeGameSingleInstance", true)]
+        [InlineData(@"\Sessions\1\BaseNamedObjects\AppInstanceCheck", true)]
         [InlineData(@"\Sessions\1\BaseNamedObjects\CoolGame_Running", true)]
         [InlineData(@"\Sessions\1\BaseNamedObjects\COOLGAME_LOCK", true)]
         [InlineData(@"\Sessions\1\BaseNamedObjects\UnrelatedHandle", false)]
+        [InlineData(@"\Sessions\1\BaseNamedObjects\GameInputMutex", false)]
+        [InlineData(@"\Sessions\1\BaseNamedObjects\SteamClientMutex", false)]
+        [InlineData(@"\Sessions\1\BaseNamedObjects\EOS_Instance", false)]
         [InlineData(@"\Sessions\1\BaseNamedObjects\DBWinMutex", false)]
         [InlineData(@"\Sessions\1\BaseNamedObjects\ShimCacheMutex", false)]
         public void MatchesAny_MatchesLeafNameCaseInsensitivelyAndSkipsSystemMutexes(string objectName, bool expected)
