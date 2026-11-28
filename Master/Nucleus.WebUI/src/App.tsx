@@ -56,7 +56,7 @@ export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BridgeProvider connecting={<Splash />} renderMismatch={(m) => <Mismatch {...m} />} renderError={(e) => <HostDown error={e} />}>
-        <I18nProvider loading={<Splash />} tags={RICH_TAGS}>
+        <I18nProvider loading={<Splash />} switching={<LanguageSwitching />} tags={RICH_TAGS}>
           <ToastProvider>
             <ConfirmProvider>
               <AddGameProvider>
@@ -78,6 +78,17 @@ function Splash() {
     <div className="grid h-screen place-items-center bg-bezel" role="status">
       <span className="inline-flex items-center gap-3 text-small text-ink-2">
         <Spinner /> {t('shell.startup.starting')}
+      </span>
+    </div>
+  );
+}
+
+function LanguageSwitching() {
+  const t = useT();
+  return (
+    <div role="status" aria-live="polite" className="fixed inset-0 z-50 grid place-items-center bg-bezel/80 backdrop-blur-xs">
+      <span className="inline-flex items-center gap-3 rounded-pane border border-line bg-pane px-5 py-3.5 text-small font-medium text-ink shadow-xl">
+        <Spinner /> {t('common.loading')}
       </span>
     </div>
   );

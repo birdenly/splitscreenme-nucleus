@@ -73,8 +73,7 @@ export function Segmented<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className={cn('grid gap-1 rounded-[10px] bg-pane-2 p-1', className)}
-      style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
+      className={cn('flex gap-1 rounded-[10px] bg-pane-2 p-1', className)}
     >
       {options.map((o) => (
         <button
@@ -84,7 +83,7 @@ export function Segmented<T extends string>({
           aria-label={o.ariaLabel}
           onClick={() => onChange(o.value)}
           className={cn(
-            'h-[34px] rounded-[7px] border-0 text-14 font-[650] stretch-narrow tabular-nums transition-colors duration-(--dur-1)',
+            'h-[34px] min-w-fit flex-1 rounded-[7px] border-0 px-2 text-14 font-[650] whitespace-nowrap stretch-narrow tabular-nums transition-colors duration-(--dur-1)',
             o.value === value ? 'bg-ink text-on-light' : 'bg-transparent text-ink-2 hover:bg-pane-3 hover:text-ink',
           )}
         >

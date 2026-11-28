@@ -53,7 +53,7 @@ function ShellBody() {
   return (
     <GlyphStyleProvider value={glyphs}>
       <CouchNavProvider enabled>
-        <div className="grid h-screen min-h-[600px] min-w-[1080px] grid-cols-[84px_minmax(0,1fr)] grid-rows-[46px_auto_minmax(0,1fr)_42px] gap-x-gutter px-gutter [grid-template-areas:'title_title'_'rail_banner'_'rail_stage'_'hints_hints']">
+        <div className="grid h-screen min-h-[600px] min-w-[1080px] grid-cols-[minmax(84px,max-content)_minmax(0,1fr)] grid-rows-[46px_auto_minmax(0,1fr)_42px] gap-x-gutter px-gutter [grid-template-areas:'title_title'_'rail_banner'_'rail_stage'_'hints_hints']">
           <a
             href="#stage"
             onClick={(e) => {

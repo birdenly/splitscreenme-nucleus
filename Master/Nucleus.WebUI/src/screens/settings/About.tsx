@@ -21,7 +21,6 @@ export function About() {
     { label: t('settings.about.links.faq'), url: LINKS.faq, icon: 'info' },
     { label: 'Discord', url: LINKS.discord, icon: 'discord' }, // i18n-ignore: brand name
     { label: t('settings.about.links.hub'), url: hubCatalogueUrl(info?.hubUrl || DEFAULT_HUB_URL), icon: 'compass' },
-    { label: 'Patreon', url: LINKS.patreon, icon: 'heart' }, // i18n-ignore: brand name
   ];
 
   const once = async (what: 'updates' | 'reload', call: () => Promise<unknown>, success: string) => {

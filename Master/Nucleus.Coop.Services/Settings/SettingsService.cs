@@ -51,19 +51,23 @@ public sealed class SettingsService : ISettingsService
     /// The definitions, built again after a change of language: their labels and descriptions are texts of the
     /// language in use (docs/webui/i18n.md, "Texts built by the host").
     /// </summary>
+    private readonly object catalogGate = new object();
     private List<SettingDefinition> Catalog
     {
         get
         {
-            LocalizedCatalog? current = localized;
-            string locale = I18n.Locale;
-            if (current == null || current.Locale != locale)
+            lock (catalogGate)
             {
-                current = new LocalizedCatalog(locale, SettingsCatalog.Create());
-                localized = current;
-            }
+                LocalizedCatalog? current = localized;
+                string locale = I18n.Locale;
+                if (current == null || current.Locale != locale)
+                {
+                    current = new LocalizedCatalog(locale, SettingsCatalog.Create());
+                    localized = current;
+                }
 
-            return current.Definitions;
+                return current.Definitions;
+            }
         }
     }
 
@@ -101,7 +105,9 @@ public sealed class SettingsService : ISettingsService
     }
 
     /// <inheritdoc />
-    public SettingsSchema GetSchema()
+    public Task<SettingsSchema> GetSchema() => Task.Run(BuildSchema);
+
+    private SettingsSchema BuildSchema()
     {
         var schema = new SettingsSchema();
         foreach (SettingSectionDefinition section in SettingsCatalog.Sections)

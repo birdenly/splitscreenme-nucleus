@@ -25,7 +25,7 @@ export function Rail() {
   const active = useActiveDownloadCount();
   const t = useT();
   return (
-    <nav aria-label={t('shell.rail.label')} className="flex flex-col items-stretch gap-0.5 rounded-pane bg-pane px-2 py-2.5 [grid-area:rail]">
+    <nav aria-label={t('shell.rail.label')} className="flex min-w-[84px] flex-col items-stretch gap-0.5 rounded-pane bg-pane px-2 py-2.5 [grid-area:rail]">
       {TOP.map((item) => (
         <RailLink key={item.to} item={item} badge={item.to === '/downloads' ? active : 0} />
       ))}
@@ -54,7 +54,7 @@ function RailLogsButton() {
       data-nav
       data-rail-link
       onClick={() => void openLogs()}
-      className="relative flex cursor-pointer flex-col items-center gap-[5px] rounded-[10px] border-0 bg-transparent px-1 pt-2.5 pb-[9px] text-center text-11 leading-tight font-[650] text-ink-3 hover:bg-pane-2 hover:text-ink"
+      className="relative flex cursor-pointer flex-col items-center gap-[5px] rounded-[10px] border-0 bg-transparent px-2 pt-2.5 pb-[9px] text-center text-11 leading-tight font-[650] whitespace-nowrap text-ink-3 hover:bg-pane-2 hover:text-ink"
     >
       <Icon name="terminal" className="size-[22px]" />
       {t('shell.rail.logs')}
@@ -75,7 +75,7 @@ function RailLink({ item, badge = 0 }: { item: RailItem; badge?: number }) {
       aria-current={current ? 'page' : undefined}
       aria-label={badge ? t('shell.rail.inProgress', { label, count: badge }) : undefined}
       className={cn(
-        'relative flex flex-col items-center gap-[5px] rounded-[10px] px-1 pt-2.5 pb-[9px] text-center text-11 leading-tight font-[650] no-underline',
+        'relative flex flex-col items-center gap-[5px] rounded-[10px] px-2 pt-2.5 pb-[9px] text-center text-11 leading-tight font-[650] whitespace-nowrap no-underline',
         current ? 'bg-ink text-on-light' : 'text-ink-3 hover:bg-pane-2 hover:text-ink',
       )}
     >

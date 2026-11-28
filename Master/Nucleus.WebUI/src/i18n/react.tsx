@@ -9,6 +9,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   useSyncExternalStore,
   type ReactElement,
   type ReactNode,
@@ -64,6 +65,8 @@ export interface I18nProviderProps {
   children: ReactNode;
   /** Shown until the strings of the host's language are in (only on a start in a language not cached yet). */
   loading?: ReactNode;
+  /** Overlay shown while switching languages and reloading host texts. */
+  switching?: ReactNode;
   /** App-wide tag renderers (for example `kbd` as the design system's Kbd). */
   tags?: RichTags;
 }
@@ -73,7 +76,7 @@ export interface I18nProviderProps {
  * `i18n.languageChanged` refetches every bridge query, since host texts come in the language in use. Place it inside
  * BridgeProvider.
  */
-export function I18nProvider({ children, loading = null, tags }: I18nProviderProps): ReactNode {
+export function I18nProvider({ children, loading = null, switching = null, tags }: I18nProviderProps): ReactNode {
   const queryClient = useQueryClient();
   const snapshot = useSyncExternalStore(subscribeI18n, getI18n, getI18n);
   const state = useBridgeQuery('i18n.getState', undefined, { staleTime: Infinity });
@@ -81,6 +84,7 @@ export function I18nProvider({ children, loading = null, tags }: I18nProviderPro
   const foreign = current !== undefined && current !== DEFAULT_LOCALE;
   const strings = useBridgeQuery('i18n.getStrings', { locale: current ?? DEFAULT_LOCALE }, { enabled: foreign, staleTime: Infinity });
   const rtl = state.data?.languages.find((l) => l.locale === current)?.rightToLeft ?? false;
+  const [isSwitching, setIsSwitching] = useState(false);
 
   useEffect(() => {
     if (current === undefined) return;
@@ -89,10 +93,16 @@ export function I18nProvider({ children, loading = null, tags }: I18nProviderPro
   }, [current, foreign, rtl, strings.data, strings.isError]);
 
   useBridgeEvent('i18n.languageChanged', () => {
-    void queryClient.invalidateQueries({ predicate: holdsHostText });
-    // Hub data holds stand-ins worded when it was fetched (hub.fallbacks.*): fetch it again (the browser cache
-    // revalidates with the ETags). Hub errors word themselves when read (HubError).
-    void queryClient.invalidateQueries({ queryKey: HUB_QUERIES });
+    setIsSwitching(true);
+    void Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['i18n.getState'] }),
+      queryClient.invalidateQueries({ predicate: holdsHostText }),
+      // Hub data holds stand-ins worded when it was fetched (hub.fallbacks.*): fetch it again (the browser cache
+      // revalidates with the ETags). Hub errors word themselves when read (HubError).
+      queryClient.invalidateQueries({ queryKey: HUB_QUERIES }),
+    ]).finally(() => {
+      setIsSwitching(false);
+    });
   });
 
   const setLanguage = useCallback(
@@ -109,7 +119,8 @@ export function I18nProvider({ children, loading = null, tags }: I18nProviderPro
   // until the new strings are in.
   const started = useRef(false);
   if (state.isError || (current !== undefined && (snapshot.locale === current || (foreign && strings.isError)))) started.current = true;
-  return createElement(I18nContext.Provider, { value }, started.current ? children : loading);
+  const showSwitching = started.current && (isSwitching || (current !== undefined && snapshot.locale !== current && !(foreign && strings.isError)));
+  return createElement(I18nContext.Provider, { value }, started.current ? children : loading, showSwitching ? switching : null);
 }
 
 /**

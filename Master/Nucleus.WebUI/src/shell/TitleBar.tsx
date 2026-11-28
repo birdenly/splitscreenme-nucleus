@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { bridge, useBridgeEvent, type SetupDevice, type SetupPlayer } from '@/bridge';
 import { deviceIcon, devicesIcon, isGamepadKind } from '@/lib/devices';
+import { LINKS } from '@/lib/links';
 import { isSessionLive, useSessionSnapshot, useSetupSnapshot, useWindowState } from '@/lib/live';
 import { useI18n, useT } from '@/i18n';
 import { cn, Icon, Kbd, Logo, playerClass } from '@/ui';
@@ -69,6 +70,17 @@ export function TitleBar({ onOpenPalette }: { onOpenPalette: () => void }) {
         <Kbd className="ml-auto h-5 text-11">Ctrl K</Kbd>
       </button>
       <div data-nav="off" className="contents">
+        <a
+          href={LINKS.patreon}
+          target="_blank"
+          rel="noreferrer"
+          title="Patreon" // i18n-ignore: brand name
+          aria-label="Patreon" // i18n-ignore: brand name
+          className={cn('app-no-drag shrink-0 cursor-pointer text-ink-2 no-underline hover:text-ink', chipClass)}
+        >
+          <Icon name="heart" className="size-3.5 text-ink-2" />
+          <span>Patreon</span>{/* i18n-ignore: brand name */}
+        </a>
         <DeviceTray />
         <WindowControls />
       </div>

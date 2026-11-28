@@ -201,7 +201,6 @@ export const SETTINGS_SCHEMA: SettingsSchema = {
       fields: [
         number('misc.windowSetupDelay', 'Window setup delay', 1000, { min: 0, max: 10000, step: 100, unit: 'ms' }),
         number('misc.pauseBetweenInstances', 'Pause between instances', 0, { min: 0, max: 60, step: 1, unit: 's' }),
-        toggle('misc.debugLog', 'Write a debug log', false, { requiresRestart: true }),
         toggle('misc.nucleusMultiInstances', 'Allow several Nucleus windows', false, { requiresRestart: true }),
         field('filePath', 'dev.textEditorPath', 'Text editor', 'C:\\Windows\\notepad.exe', { description: 'Opens handler files.' }),
         field('folderPath', 'misc.autoSearchLocation', 'Games folder', 'D:\\SteamLibrary\\steamapps\\common', {

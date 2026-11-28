@@ -193,7 +193,7 @@ public class SettingsCatalogTests
     public void Schema_summary()
     {
         var counts = Catalog.GroupBy(d => d.Section).ToDictionary(g => g.Key, g => g.Count());
-        Assert.Equal(12, counts["general"]);
+        Assert.Equal(10, counts["general"]);
         Assert.Equal(SettingsCatalog.LanguageKey, Catalog.First(d => d.Section == "general").Field.Key);
         Assert.Equal(2, counts["players"]);
         Assert.Equal(SettingsCatalog.AutoSearchKey, Catalog.Single(d => d.Section == SettingsCatalog.GameFoldersSection).Field.Key);

@@ -12,7 +12,7 @@ namespace Nucleus.Bridge.Contracts
     public interface ISettingsService
     {
         /// <summary>Sections and fields.</summary>
-        SettingsSchema GetSchema();
+        Task<SettingsSchema> GetSchema();
 
         /// <summary>Current values, by field key.</summary>
         Dictionary<string, string> GetValues();

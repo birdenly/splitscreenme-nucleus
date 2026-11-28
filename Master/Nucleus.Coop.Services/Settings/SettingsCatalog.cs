@@ -125,6 +125,14 @@ public static class SettingsCatalog
         "Italian", "Japanese", "Koreana", "Norwegian", "Polish", "Portuguese", "Romanian", "Russian", "Spanish", "Swedish", "Thai", "Turkish", "Ukrainian",
     };
 
+    private static string MapToEpicLanguage(string steamLanguage) => steamLanguage switch
+    {
+        "Automatic" or "" => "English",
+        "Schinese" or "Tchinese" => "Chinese",
+        "Latam" => "Spanish",
+        _ => EpicLanguages.Contains(steamLanguage) ? steamLanguage : "English",
+    };
+
     /// <summary>Keys accepted as input lock key (<c>App_Hotkeys.lockKeysDict</c>).</summary>
     public static readonly IReadOnlyList<string> LockKeys = new[]
     {
@@ -200,12 +208,10 @@ public static class SettingsCatalog
         language.DynamicChoices = () => I18nService.Choices(I18n.Current);
         list.Add(language);
         // The emulator languages are what the game sees: their names stay as they are, only "Automatic" is a UI text.
-        list.Add(Choice("general", "misc.steamLanguage", T("host.settings.fields.misc.steamLanguage.label"), T("host.settings.fields.misc.steamLanguage.description"), "Automatic",
-            SteamLanguages.Select(l => new SettingChoice { Value = l.Value, Label = l.Value == "Automatic" ? T("host.settings.fields.misc.steamLanguage.automatic") : l.Label }).ToList(),
-            () => App_Misc.SteamLang ?? "", v => App_Misc.SteamLang = v));
-        list.Add(Choice("general", "misc.epicLanguage", T("host.settings.fields.misc.epicLanguage.label"), T("host.settings.fields.misc.epicLanguage.description"), "English",
-            EpicLanguages.Select(l => new SettingChoice { Value = l, Label = l }).ToList(),
-            () => App_Misc.EpicLang ?? "", v => App_Misc.EpicLang = v));
+        list.Add(Choice("general", "misc.gameLanguage", T("host.settings.fields.misc.gameLanguage.label"), T("host.settings.fields.misc.gameLanguage.description"), "Automatic",
+            SteamLanguages.Select(l => new SettingChoice { Value = l.Value, Label = l.Value == "Automatic" ? T("host.settings.fields.misc.gameLanguage.automatic") : l.Label }).ToList(),
+            () => string.IsNullOrEmpty(App_Misc.SteamLang) ? "Automatic" : App_Misc.SteamLang,
+            v => { App_Misc.SteamLang = v; App_Misc.EpicLang = MapToEpicLanguage(v); }));
         SettingDefinition network = Choice("general", "misc.network", T("host.settings.fields.misc.network.label"), T("host.settings.fields.misc.network.description"), "Automatic",
             new List<SettingChoice>(), () => App_Misc.Network ?? "", v => App_Misc.Network = v);
         network.DynamicChoices = SystemChoices.NetworkAdapters;
@@ -228,8 +234,6 @@ public static class SettingsCatalog
             () => App_Misc.FastLaunch, v => App_Misc.FastLaunch = v));
         list.Add(Toggle("general", "misc.ignoreInputLockReminder", T("host.settings.fields.misc.ignoreInputLockReminder.label"), T("host.settings.fields.misc.ignoreInputLockReminder.description"), true,
             () => App_Misc.IgnoreInputLockReminder, v => App_Misc.IgnoreInputLockReminder = v));
-        list.Add(Toggle("general", "misc.debugLog", T("host.settings.fields.misc.debugLog.label"), T("host.settings.fields.misc.debugLog.description"), true,
-            () => App_Misc.DebugLog, v => App_Misc.DebugLog = v));
         SettingDefinition profiles = Toggle("general", "misc.disableGameProfiles", T("host.settings.fields.misc.disableGameProfiles.label"), T("host.settings.fields.misc.disableGameProfiles.description"), false,
             () => App_Misc.DisableGameProfiles, v => App_Misc.DisableGameProfiles = v);
         profiles.Effects = SettingEffects.GameProfiles;

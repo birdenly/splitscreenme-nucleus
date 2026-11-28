@@ -1848,15 +1848,6 @@
             "label": "Sprache",
             "description": "Sprache der Fenster und Meldungen von Nucleus Co-op. Handler-Hinweise und Spielnamen bleiben so, wie ihre Autoren sie geschrieben haben."
           },
-          "steamLanguage": {
-            "label": "Steam-Sprache",
-            "description": "Sprache, die der Steam-Emulator meldet. Ein Spiel kann sie in seinem Menü überschreiben.",
-            "automatic": "Automatisch (Sprache des Steam-Clients)"
-          },
-          "epicLanguage": {
-            "label": "Epic-/GOG-Sprache",
-            "description": "Sprache, die die Epic- und GOG-Emulatoren melden."
-          },
           "network": {
             "label": "Netzwerkadapter",
             "description": "Adapter für Handler, die die IP-Adresse jeder Instanz ändern."
@@ -1889,10 +1880,6 @@
           "ignoreInputLockReminder": {
             "label": "Nicht ans Sperren der Eingaben erinnern",
             "description": "Wenn aus, erklärt beim Start eine Meldung, wie du Tastatur- und Mauseingaben sperrst."
-          },
-          "debugLog": {
-            "label": "Debug-Log aktivieren",
-            "description": "Schreibt debug-log.txt in den Nucleus-Ordner. Wird automatisch ausgeschaltet, wenn das Log größer als 150 KB wird."
           },
           "disableGameProfiles": {
             "label": "Spielprofile deaktivieren",

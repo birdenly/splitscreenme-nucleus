@@ -1922,15 +1922,6 @@
             "label": "Idioma",
             "description": "Idioma de las ventanas y los mensajes de Nucleus Co-op. Las notas de los handlers y los nombres de los juegos se mantienen tal como los escribieron sus autores."
           },
-          "steamLanguage": {
-            "label": "Idioma de Steam",
-            "description": "Idioma que comunica el emulador de Steam. Un juego puede cambiarlo desde su menú.",
-            "automatic": "Automático (idioma del cliente de Steam)"
-          },
-          "epicLanguage": {
-            "label": "Idioma de Epic / GOG",
-            "description": "Idioma que comunican los emuladores de Epic y GOG."
-          },
           "network": {
             "label": "Adaptador de red",
             "description": "Adaptador que usan los handlers que cambian la dirección IP de cada instancia."
@@ -1963,10 +1954,6 @@
           "ignoreInputLockReminder": {
             "label": "No recordarme bloquear las entradas",
             "description": "Si está desactivado, al iniciar se muestra un mensaje que explica cómo bloquear la entrada de teclado y ratón."
-          },
-          "debugLog": {
-            "label": "Activar registro de depuración",
-            "description": "Escribe debug-log.txt en la carpeta de Nucleus. Se desactiva automáticamente cuando el registro supera los 150 KB."
           },
           "disableGameProfiles": {
             "label": "Desactivar perfiles de juego",

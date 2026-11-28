@@ -1922,15 +1922,6 @@
             "label": "Langue",
             "description": "Langue des fenêtres et des messages de Nucleus Co-op. Les notes des handlers et les noms des jeux restent tels que leurs auteurs les ont écrits."
           },
-          "steamLanguage": {
-            "label": "Langue Steam",
-            "description": "Langue transmise par l’émulateur Steam. Un jeu peut la remplacer depuis son menu.",
-            "automatic": "Automatique (langue du client Steam)"
-          },
-          "epicLanguage": {
-            "label": "Langue Epic / GOG",
-            "description": "Langue transmise par les émulateurs Epic et GOG."
-          },
           "network": {
             "label": "Carte réseau",
             "description": "Carte utilisée par les handlers qui modifient l’adresse IP de chaque instance."
@@ -1963,10 +1954,6 @@
           "ignoreInputLockReminder": {
             "label": "Ne pas me rappeler de verrouiller les entrées",
             "description": "Si cette option est désactivée, un message au lancement explique comment verrouiller les entrées clavier et souris."
-          },
-          "debugLog": {
-            "label": "Activer le journal de débogage",
-            "description": "Écrit debug-log.txt dans le dossier de Nucleus. Se désactive automatiquement quand le journal dépasse 150 Ko."
           },
           "disableGameProfiles": {
             "label": "Désactiver les profils de jeu",
