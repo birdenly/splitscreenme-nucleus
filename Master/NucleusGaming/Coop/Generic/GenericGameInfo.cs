@@ -160,6 +160,7 @@ namespace Nucleus.Gaming
         public bool HideDesktop;
         public bool ResetWindows;
         public bool PartialMutexSearch;
+        public bool DefaultMutexKilling;
         public bool UseGoldberg;
         public bool GoldbergNoWarning = false;
         public string OrigSteamDllPath;

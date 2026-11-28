@@ -858,6 +858,13 @@ namespace StartGame
                     {
                         mt = splited[1];
                     }
+                    else if (key.Contains("defaultmutex"))
+                    {
+                        string[] patterns = splited[1].Split(new string[] { "|==|" }, StringSplitOptions.RemoveEmptyEntries);
+                        ConsoleU.WriteLine("Trying default mutex killing", Palette.Wait);
+                        int killed = ProcessUtil.KillDefaultMutexes(proc, mt, patterns);
+                        ConsoleU.WriteLine($"Default mutex killing finished ({killed} killed)", killed > 0 ? Palette.Success : Palette.Feedback);
+                    }
                     else if (key.Contains("mutex"))
                     {
                         string[] mutex = splited[1].Split(new string[] { "|==|" }, StringSplitOptions.None);

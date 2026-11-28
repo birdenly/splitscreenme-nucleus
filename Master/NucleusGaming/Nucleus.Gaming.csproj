@@ -367,6 +367,7 @@
     <Compile Include="Util\Palette.cs" />
     <Compile Include="Util\ConsoleU.cs" />
     <Compile Include="Util\FileUtil.cs" />
+    <Compile Include="Util\DefaultMutexes.cs" />
     <Compile Include="Util\ProcessUtil.cs" />
     <Compile Include="Util\RegistryUtil.cs" />
     <Compile Include="Util\ScreensUtil.cs" />

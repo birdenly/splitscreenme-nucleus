@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using Nucleus.Gaming;
 using Nucleus.Gaming.Coop.ProtoInput;
 using Nucleus.Gaming.Interop;
@@ -275,6 +275,49 @@ namespace Nucleus
             Log("Mutex was not killed");
             //Log("----------------END-----------------");
             return false;
+        }
+
+        /// <summary>
+        /// Kills all mutexes whose leaf name matches any of the default partial patterns (case-insensitive).
+        /// </summary>
+        public static int KillDefaultMutexes(Process process, string mutexType, string[] patterns)
+        {
+            if (process == null || patterns == null || patterns.Length == 0)
+            {
+                return 0;
+            }
+
+            int killed = 0;
+            try
+            {
+                List<Win32API.SYSTEM_HANDLE_INFORMATION> handles = Win32Processes.GetHandles(process, mutexType);
+                foreach (Win32API.SYSTEM_HANDLE_INFORMATION handle in handles)
+                {
+                    Process owner = Process.GetProcessById(handle.ProcessID);
+                    string strObjectName = Win32Processes.getObjectName(handle, owner);
+
+                    if (DefaultMutexes.MatchesAny(strObjectName, patterns, process.Id))
+                    {
+                        Log(string.Format("Killing default-matched mutex located at '{0}'", strObjectName));
+                        IntPtr ipHandle = IntPtr.Zero;
+                        if (!Win32API.DuplicateHandle(owner.Handle, handle.Handle, Win32API.GetCurrentProcess(), out ipHandle, 0, false, Win32API.DUPLICATE_CLOSE_SOURCE))
+                        {
+                            Log(string.Format("DuplicateHandle() failed, error = {0}", Marshal.GetLastWin32Error()));
+                        }
+                        else
+                        {
+                            Log("Mutex was killed successfully");
+                            killed++;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Log("KillDefaultMutexes failed: " + ex.Message);
+            }
+
+            return killed;
         }
 
         public static bool MutexExists(Process process, string mutexType, string mutexName, bool partial)
