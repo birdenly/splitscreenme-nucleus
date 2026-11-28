@@ -73,5 +73,20 @@ export function createAppMock(context: MockContext, state: MockState): BridgeHan
       console.info('[bridge mock] restart as administrator');
       state.elevated = true;
     },
+    checkEnvironment: async () => [
+      { id: 'installLocation', status: 'ok', title: 'Nucleus folder', detail: 'C:\\NucleusCoop' },
+      { id: 'writeAccess', status: 'ok', title: 'Write permissions', detail: 'Folder is writable' },
+      { id: 'oneDrive', status: 'ok', title: 'Documents folder', detail: 'Local Documents folder' },
+      {
+        id: 'antivirus',
+        status: 'warning',
+        title: 'Antivirus exclusion',
+        detail: 'Add the Nucleus folder to your antivirus exclusions to avoid false positives.',
+        actionUrl: 'https://www.splitscreen.me/docs/faq/#8--does-nucleus-co-op-have-any-malware',
+        actionLabel: 'Learn more',
+      },
+      { id: 'vcRedist', status: 'ok', title: 'Visual C++ Runtimes', detail: 'x86 and x64 installed' },
+      { id: 'directX', status: 'ok', title: 'DirectX End-User Runtime', detail: 'Legacy components present' },
+    ],
   };
 }

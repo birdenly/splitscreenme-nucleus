@@ -994,6 +994,44 @@ export interface MessageParamsMap {
   'host.app.dialogs.selectFile': undefined;
   /** Select a folder */
   'host.app.dialogs.selectFolder': undefined;
+  /** Nucleus Co-op folder is excluded in Windows Defender. */
+  'host.app.envChecks.antivirus.ok': undefined;
+  /** Antivirus exclusion */
+  'host.app.envChecks.antivirus.title': undefined;
+  /** Add the Nucleus Co-op folder to your antivirus exclusions so hook and emulator files are not removed. */
+  'host.app.envChecks.antivirus.warning': undefined;
+  /** Legacy DirectX runtime DLLs are present. */
+  'host.app.envChecks.directX.ok': undefined;
+  /** DirectX End-User Runtime */
+  'host.app.envChecks.directX.title': undefined;
+  /** Older games may need the DirectX End-User Runtime (June 2010). */
+  'host.app.envChecks.directX.warning': undefined;
+  /** Download */
+  'host.app.envChecks.download': undefined;
+  /** Move Nucleus Co-op to a short, unprotected folder such as C:\NucleusCoop (currently {path}). */
+  'host.app.envChecks.installLocation.problem': { path: ParamValue };
+  /** Nucleus folder */
+  'host.app.envChecks.installLocation.title': undefined;
+  /** Learn more */
+  'host.app.envChecks.learnMore': undefined;
+  /** Your Documents folder is local. */
+  'host.app.envChecks.oneDrive.ok': undefined;
+  /** Documents is inside OneDrive, which can break game saves and handler environments. */
+  'host.app.envChecks.oneDrive.problem': undefined;
+  /** Documents folder */
+  'host.app.envChecks.oneDrive.title': undefined;
+  /** Visual C++ 2015-2022 (x86 and x64) installed. */
+  'host.app.envChecks.vcRedist.ok': undefined;
+  /** Install both x86 and x64 Visual C++ 2015-2022 Redistributables. */
+  'host.app.envChecks.vcRedist.problem': undefined;
+  /** Visual C++ Runtimes */
+  'host.app.envChecks.vcRedist.title': undefined;
+  /** Nucleus Co-op can write to its folder. */
+  'host.app.envChecks.writeAccess.ok': undefined;
+  /** Nucleus Co-op cannot write to its folder. Move it out of protected folders or check permissions. */
+  'host.app.envChecks.writeAccess.problem': undefined;
+  /** Folder permissions */
+  'host.app.envChecks.writeAccess.title': undefined;
   /** Administrator rights were not granted. */
   'host.app.errors.adminDeclined': undefined;
   /** Nucleus Co-op could not be restarted as administrator. */
@@ -1868,6 +1906,18 @@ export interface MessageParamsMap {
   'hub.sort.updated': undefined;
   /** Up to {count} players */
   'hub.upToPlayers': { count: number };
+  /** Continue */
+  'initialChecks.continue': undefined;
+  /** Checking your PC setup before you add your first game. */
+  'initialChecks.description': undefined;
+  /** Learn more */
+  'initialChecks.learnMore': undefined;
+  /** Re-check */
+  'initialChecks.recheck': undefined;
+  /** Checking your system... */
+  'initialChecks.running': undefined;
+  /** System check */
+  'initialChecks.title': undefined;
   /** {percent} translated */
   'language.firstRun.completion': { percent: ParamValue };
   /** Continue in {language} */
