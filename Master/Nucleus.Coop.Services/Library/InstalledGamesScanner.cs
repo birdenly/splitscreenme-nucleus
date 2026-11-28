@@ -175,6 +175,33 @@ public static class InstalledGamesScanner
             ServiceLog.Warn("Epic library scan failed", e);
         }
 
+        try
+        {
+            games.AddRange(ScanGog());
+        }
+        catch (Exception e)
+        {
+            ServiceLog.Warn("GOG library scan failed", e);
+        }
+
+        try
+        {
+            games.AddRange(ScanUbisoft());
+        }
+        catch (Exception e)
+        {
+            ServiceLog.Warn("Ubisoft library scan failed", e);
+        }
+
+        try
+        {
+            games.AddRange(ScanEa());
+        }
+        catch (Exception e)
+        {
+            ServiceLog.Warn("EA library scan failed", e);
+        }
+
         return games.OrderBy(g => g.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
     }
 
@@ -323,6 +350,194 @@ public static class InstalledGamesScanner
             StoreId = appName!,
             Name = string.IsNullOrWhiteSpace(display) ? appName! : display!,
             InstallFolder = location!.Replace('/', '\\'),
+        };
+    }
+
+    /// <summary>Installed GOG Galaxy games from <c>HKLM\SOFTWARE\[WOW6432Node\]GOG.com\Games</c>.</summary>
+    public static List<InstalledGame> ScanGog()
+    {
+        var games = new List<InstalledGame>();
+        foreach (RegistryView view in new[] { RegistryView.Registry32, RegistryView.Registry64 })
+        {
+            using RegistryKey baseKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, view);
+            using RegistryKey? gogKey = baseKey.OpenSubKey(@"SOFTWARE\GOG.com\Games");
+            if (gogKey == null)
+            {
+                continue;
+            }
+
+            foreach (string subKeyName in gogKey.GetSubKeyNames())
+            {
+                using RegistryKey? gameKey = gogKey.OpenSubKey(subKeyName);
+                if (gameKey == null)
+                {
+                    continue;
+                }
+
+                InstalledGame? game = ParseGogRegistryEntry(
+                    subKeyName,
+                    gameKey.GetValue("gameID") as string,
+                    gameKey.GetValue("gameName") as string,
+                    gameKey.GetValue("path") as string);
+                if (game != null && Directory.Exists(game.InstallFolder) && !games.Any(g => g.StoreId == game.StoreId))
+                {
+                    games.Add(game);
+                }
+            }
+        }
+
+        return games;
+    }
+
+    /// <summary>Builds an <see cref="InstalledGame"/> from a GOG registry entry.</summary>
+    public static InstalledGame? ParseGogRegistryEntry(string subKeyName, string? gameId, string? gameName, string? path)
+    {
+        string id = string.IsNullOrWhiteSpace(gameId) ? subKeyName : gameId!;
+        if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(path))
+        {
+            return null;
+        }
+
+        string folder = path!.Replace('/', '\\').TrimEnd('\\');
+        string name = string.IsNullOrWhiteSpace(gameName) ? Path.GetFileName(folder) : gameName!.Trim();
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return null;
+        }
+
+        return new InstalledGame
+        {
+            Store = GameStore.Gog,
+            StoreId = id,
+            Name = name,
+            InstallFolder = folder,
+        };
+    }
+
+    /// <summary>Installed Ubisoft Connect games from <c>HKLM\SOFTWARE\[WOW6432Node\]Ubisoft\Launcher\Installs</c>.</summary>
+    public static List<InstalledGame> ScanUbisoft()
+    {
+        var games = new List<InstalledGame>();
+        foreach (RegistryView view in new[] { RegistryView.Registry32, RegistryView.Registry64 })
+        {
+            using RegistryKey baseKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, view);
+            using RegistryKey? installsKey = baseKey.OpenSubKey(@"SOFTWARE\Ubisoft\Launcher\Installs");
+            if (installsKey == null)
+            {
+                continue;
+            }
+
+            foreach (string installId in installsKey.GetSubKeyNames())
+            {
+                using RegistryKey? gameKey = installsKey.OpenSubKey(installId);
+                string? installDir = gameKey?.GetValue("InstallDir") as string;
+                string? displayName = null;
+                using (RegistryKey? uninstallKey = baseKey.OpenSubKey($@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Uplay Install {installId}"))
+                {
+                    displayName = uninstallKey?.GetValue("DisplayName") as string;
+                }
+
+                InstalledGame? game = ParseUbisoftEntry(installId, displayName, installDir);
+                if (game != null && Directory.Exists(game.InstallFolder) && !games.Any(g => g.StoreId == game.StoreId))
+                {
+                    games.Add(game);
+                }
+            }
+        }
+
+        return games;
+    }
+
+    /// <summary>Builds an <see cref="InstalledGame"/> from a Ubisoft Connect registry entry.</summary>
+    public static InstalledGame? ParseUbisoftEntry(string installId, string? displayName, string? installDir)
+    {
+        if (string.IsNullOrWhiteSpace(installId) || string.IsNullOrWhiteSpace(installDir))
+        {
+            return null;
+        }
+
+        string folder = installDir!.Replace('/', '\\').TrimEnd('\\');
+        string name = string.IsNullOrWhiteSpace(displayName) ? Path.GetFileName(folder) : displayName!.Trim();
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return null;
+        }
+
+        return new InstalledGame
+        {
+            Store = GameStore.Ubisoft,
+            StoreId = installId,
+            Name = name,
+            InstallFolder = folder,
+        };
+    }
+
+    /// <summary>Installed EA App / Origin games from <c>HKLM\SOFTWARE\[WOW6432Node\]Electronic Arts</c> and <c>EA Games</c>.</summary>
+    public static List<InstalledGame> ScanEa()
+    {
+        var games = new List<InstalledGame>();
+        string[] roots = { @"SOFTWARE\Electronic Arts", @"SOFTWARE\EA Games" };
+
+        foreach (RegistryView view in new[] { RegistryView.Registry32, RegistryView.Registry64 })
+        {
+            using RegistryKey baseKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, view);
+            foreach (string rootPath in roots)
+            {
+                using RegistryKey? rootKey = baseKey.OpenSubKey(rootPath);
+                if (rootKey == null)
+                {
+                    continue;
+                }
+
+                foreach (string subKeyName in rootKey.GetSubKeyNames())
+                {
+                    if (string.Equals(subKeyName, "EA Desktop", StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(subKeyName, "EA Core", StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    using RegistryKey? gameKey = rootKey.OpenSubKey(subKeyName);
+                    if (gameKey == null)
+                    {
+                        continue;
+                    }
+
+                    string? installDir = gameKey.GetValue("Install Dir") as string ?? gameKey.GetValue("InstallLocation") as string;
+                    string? displayName = gameKey.GetValue("DisplayName") as string;
+                    InstalledGame? game = ParseEaEntry(subKeyName, displayName, installDir);
+                    if (game != null && Directory.Exists(game.InstallFolder) && !games.Any(g => string.Equals(g.InstallFolder, game.InstallFolder, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        games.Add(game);
+                    }
+                }
+            }
+        }
+
+        return games;
+    }
+
+    /// <summary>Builds an <see cref="InstalledGame"/> from an EA registry entry.</summary>
+    public static InstalledGame? ParseEaEntry(string subKeyName, string? displayName, string? installDir)
+    {
+        if (string.IsNullOrWhiteSpace(subKeyName) || string.IsNullOrWhiteSpace(installDir))
+        {
+            return null;
+        }
+
+        string folder = installDir!.Replace('/', '\\').TrimEnd('\\');
+        string name = string.IsNullOrWhiteSpace(displayName) ? subKeyName.Trim() : displayName!.Trim();
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return null;
+        }
+
+        return new InstalledGame
+        {
+            Store = GameStore.Ea,
+            StoreId = name,
+            Name = name,
+            InstallFolder = folder,
         };
     }
 }

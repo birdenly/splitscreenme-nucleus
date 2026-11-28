@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = 'cde6fd3756542b16';
+export const contractHash = '781573ed70556b4a';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -121,7 +121,7 @@ export const gameMenuItemKindValues = [
 ] as const satisfies readonly GameMenuItemKind[];
 
 /** Store a game was installed with. */
-export type GameStore = 'steam' | 'epic';
+export type GameStore = 'steam' | 'epic' | 'gog' | 'ubisoft' | 'ea';
 
 /** Every {@link GameStore}, in declaration order. */
 export const gameStoreValues = [
@@ -129,6 +129,12 @@ export const gameStoreValues = [
   'steam',
   /** Epic Games Store. */
   'epic',
+  /** GOG Galaxy. */
+  'gog',
+  /** Ubisoft Connect. */
+  'ubisoft',
+  /** EA App. */
+  'ea',
 ] as const satisfies readonly GameStore[];
 
 /** A gamepad button, by its Xbox name. */
@@ -2042,7 +2048,7 @@ export interface BridgeMethods {
   /** Runs a menu item. Items with `GameMenuItem.confirm` must be confirmed by the user first. */
   'library.runMenuAction': { params: RunMenuActionRequest; result: void };
   /**
-   * Games installed through Steam and Epic on this PC. The UI matches them with the hub catalogue to offer ready-made handlers.
+   * Games installed through Steam, Epic, GOG, Ubisoft Connect, and EA App on this PC. The UI matches them with the hub catalogue to offer ready-made handlers.
    */
   'library.scanInstalledGames': { params: void; result: InstalledGame[] };
   /**
@@ -2294,7 +2300,7 @@ export interface BridgeHandlers {
     /** Runs a menu item. Items with `GameMenuItem.confirm` must be confirmed by the user first. */
     runMenuAction: (params: RunMenuActionRequest) => Awaitable<void>;
     /**
-     * Games installed through Steam and Epic on this PC. The UI matches them with the hub catalogue to offer ready-made handlers.
+     * Games installed through Steam, Epic, GOG, Ubisoft Connect, and EA App on this PC. The UI matches them with the hub catalogue to offer ready-made handlers.
      */
     scanInstalledGames: () => Awaitable<InstalledGame[]>;
     /**
