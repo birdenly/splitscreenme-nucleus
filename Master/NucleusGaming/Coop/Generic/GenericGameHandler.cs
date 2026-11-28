@@ -1788,7 +1788,7 @@ namespace Nucleus.Gaming
 
                 if (!gen.KillMutexAtEnd)
                 {
-                    if (!gen.RenameNotKillMutex && i > 0 && (gen.KillMutex?.Length > 0 || !hasSetted))
+                    if (!gen.RenameNotKillMutex && i > 0 && (gen.KillMutex?.Length > 0 || gen.DefaultMutexKilling || !hasSetted))
                     {
                         PlayerInfo before = players[i - 1];
 
@@ -1800,7 +1800,7 @@ namespace Nucleus.Gaming
                             }
 
                             //Fast launch: without mutexes to kill this loop has nothing to wait for.
-                            LaunchWait.Sleep(1000, $"p{i + 1}.mutexLoop", LaunchWait.Tier1, () => gen.KillMutex == null);
+                            LaunchWait.Sleep(1000, $"p{i + 1}.mutexLoop", LaunchWait.Tier1, () => gen.KillMutex == null && !gen.DefaultMutexKilling);
 
                             if (gen.KillMutex != null)
                             {
@@ -1821,11 +1821,13 @@ namespace Nucleus.Gaming
                                     {
                                         // mutexes still exist, must kill
                                         StartGameUtil.KillMutex(pdata.Process, gen.KillMutexType, gen.PartialMutexSearch, gen.KillMutex);
+                                        KillDefaultMutexesIfEnabled(pdata, waitForDelay: false);
                                         pdata.KilledMutexes = true;
                                         break;
                                     }
                                     else
                                     {
+                                        KillDefaultMutexesIfEnabled(pdata, waitForDelay: false);
                                         // mutexes dont exist anymore
                                         break;
                                     }
@@ -1834,6 +1836,7 @@ namespace Nucleus.Gaming
                             }
                             else
                             {
+                                KillDefaultMutexesIfEnabled(before.ProcessData, waitForDelay: true);
                                 break;
                             }
 
@@ -3212,11 +3215,13 @@ namespace Nucleus.Gaming
                                     {
                                         // mutexes still exist, must kill
                                         StartGameUtil.KillMutex(players[i].ProcessData.Process, gen.KillMutexType, gen.PartialMutexSearch, gen.KillMutex);
+                                        KillDefaultMutexesIfEnabled(players[i].ProcessData, waitForDelay: false);
                                         players[i].ProcessData.KilledMutexes = true;
                                         break;
                                     }
                                     else
                                     {
+                                        KillDefaultMutexesIfEnabled(players[i].ProcessData, waitForDelay: false);
                                         // mutexes dont exist anymore
                                         break;
                                     }
@@ -3224,6 +3229,7 @@ namespace Nucleus.Gaming
                             }
                             else
                             {
+                                KillDefaultMutexesIfEnabled(players[i].ProcessData, waitForDelay: true);
                                 break;
                             }
 
@@ -3629,11 +3635,13 @@ namespace Nucleus.Gaming
                                 {
                                     // mutexes still exist, must kill
                                     StartGameUtil.KillMutex(pdata.Process, gen.KillMutexType, gen.PartialMutexSearch, gen.KillMutex);
+                                    KillDefaultMutexesIfEnabled(pdata, waitForDelay: false);
                                     pdata.KilledMutexes = true;
                                     break;
                                 }
                                 else
                                 {
+                                    KillDefaultMutexesIfEnabled(pdata, waitForDelay: false);
                                     // mutexes dont exist anymore
                                     break;
                                 }
@@ -3641,6 +3649,7 @@ namespace Nucleus.Gaming
                         }
                         else
                         {
+                            KillDefaultMutexesIfEnabled(pdata, waitForDelay: true);
                             break;
                         }
 
@@ -4084,6 +4093,24 @@ namespace Nucleus.Gaming
             }
 
             return true;
+        }
+
+        private void KillDefaultMutexesIfEnabled(ProcessData pdata, bool waitForDelay)
+        {
+            if (!gen.DefaultMutexKilling || pdata?.Process == null || pdata.Process.HasExited || pdata.KilledMutexes)
+            {
+                return;
+            }
+
+            if (waitForDelay && gen.KillMutexDelay > 0)
+            {
+                Thread.Sleep(gen.KillMutexDelay * 1000);
+            }
+
+            string[] patterns = DefaultMutexes.BuildPatterns(gen.GameName, gen.ExecutableName);
+            Log("Running DefaultMutexKilling for patterns: " + string.Join(", ", patterns));
+            StartGameUtil.KillDefaultMutexes(pdata.Process, gen.KillMutexType, patterns);
+            pdata.KilledMutexes = true;
         }
 
         public void Log(StreamWriter writer)

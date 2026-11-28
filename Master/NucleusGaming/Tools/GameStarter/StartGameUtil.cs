@@ -52,6 +52,33 @@ namespace Nucleus.Gaming.Tools.GameStarter
             }
         }
 
+        public static void KillDefaultMutexes(Process p, string mutexType, params string[] patterns)
+        {
+            if (p == null || patterns == null || patterns.Length == 0)
+            {
+                return;
+            }
+
+            lock (locker)
+            {
+                string startGamePath = GetStartGamePath();
+                string joined = string.Join("|==|", patterns);
+                ProcessStartInfo startInfo = new ProcessStartInfo
+                {
+                    FileName = startGamePath,
+                    Arguments = $"\"proc|::|{p.Id}\" \"mutextype|::|{mutexType}\" \"defaultmutex|::|{joined}\"",
+                    RedirectStandardOutput = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true
+                };
+
+                Process proc = Process.Start(startInfo);
+                proc.OutputDataReceived += Proc_OutputDataReceived;
+                proc.BeginOutputReadLine();
+                proc.WaitForExit();
+            }
+        }
+
         public static bool MutexExists(Process p, string mutexType, bool partial, params string[] mutex)
         {
             lock (locker)
