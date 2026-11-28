@@ -2,6 +2,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router';
 import { FileDrop } from '@/features/file-drop';
 import { FirstRunLanguageDialog } from '@/features/language';
+import { FirstRunSetupChecksDialog } from '@/features/initial-checks';
 import { NoticeDialog } from '@/features/notices';
 import { useT } from '@/i18n';
 import { offlineBannerState, useHubRetry, useHubStatusSync, type HubKnown } from '@/lib/hub-status';
@@ -77,6 +78,7 @@ function ShellBody() {
         <FileDrop />
         <NoticeDialog />
         <FirstRunLanguageDialog />
+        <FirstRunSetupChecksDialog />
       </CouchNavProvider>
     </GlyphStyleProvider>
   );

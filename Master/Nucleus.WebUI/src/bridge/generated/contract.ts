@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = 'c8db5a806850a9e8';
+export const contractHash = 'ca2296bd23554f06';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -89,6 +89,19 @@ export const edgeValues = [
   /** Bottom edge. */
   'bottom',
 ] as const satisfies readonly Edge[];
+
+/** Result status of an `EnvironmentCheck`. */
+export type EnvironmentCheckStatus = 'ok' | 'warning' | 'problem';
+
+/** Every {@link EnvironmentCheckStatus}, in declaration order. */
+export const environmentCheckStatusValues = [
+  /** Check passed. */
+  'ok',
+  /** Non-fatal warning (for example antivirus exclusion not confirmed). */
+  'warning',
+  /** Likely cause of failures (for example OneDrive Documents or missing VC++ runtime). */
+  'problem',
+] as const satisfies readonly EnvironmentCheckStatus[];
 
 /** What the UI does itself for a menu item. */
 export type GameMenuClientAction = 'showNotes' | 'showDetails' | 'pickFile';
@@ -627,6 +640,22 @@ export interface DismissNoticeRequest {
 export interface DownloadArtworkRequest {
   /** Game id, or null for every game. */
   gameId?: string;
+}
+
+/** One item of `app.checkEnvironment`. */
+export interface EnvironmentCheck {
+  /** Stable identifier of the check. */
+  id: string;
+  /** Check outcome. */
+  status: EnvironmentCheckStatus;
+  /** Short localized title. */
+  title: string;
+  /** Localized explanation or remediation. */
+  detail: string;
+  /** Optional external help or download link. */
+  actionUrl?: string;
+  /** Optional localized label for `EnvironmentCheck.actionUrl`. */
+  actionLabel?: string;
 }
 
 /**
@@ -1983,6 +2012,8 @@ export interface WindowStateChanged {
  * Every method, by wire name: its `params` (`void` when it takes none) and its `result` (`void` when it returns nothing).
  */
 export interface BridgeMethods {
+  /** Runs initial environment checks (install folder, write access, OneDrive, antivirus exclusion, runtimes). */
+  'app.checkEnvironment': { params: void; result: EnvironmentCheck[] };
   /** Versions, paths and connectivity. */
   'app.getInfo': { params: void; result: AppInfo };
   /** Handshake. The UI calls it first and refuses to run when `HelloResponse.contractHash` differs from its own. */
@@ -2221,6 +2252,8 @@ export interface BridgeMethods {
 export interface BridgeHandlers {
   /** Application-level information and actions. */
   app: {
+    /** Runs initial environment checks (install folder, write access, OneDrive, antivirus exclusion, runtimes). */
+    checkEnvironment: () => Awaitable<EnvironmentCheck[]>;
     /** Versions, paths and connectivity. */
     getInfo: () => Awaitable<AppInfo>;
     /** Handshake. The UI calls it first and refuses to run when `HelloResponse.contractHash` differs from its own. */
@@ -2508,6 +2541,7 @@ export interface BridgeHandlers {
  */
 export const bridgeServices = {
   app: {
+    checkEnvironment: { params: false },
     getInfo: { params: false },
     hello: { params: false },
     log: { params: true },

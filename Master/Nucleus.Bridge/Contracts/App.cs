@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace Nucleus.Bridge.Contracts
@@ -23,6 +24,42 @@ namespace Nucleus.Bridge.Contracts
 
         /// <summary>Restarts Nucleus as administrator (some handlers require it). The current process exits.</summary>
         void RestartAsAdmin();
+
+        /// <summary>Runs initial environment checks (install folder, write access, OneDrive, antivirus exclusion, runtimes).</summary>
+        Task<List<EnvironmentCheck>> CheckEnvironment();
+    }
+
+    /// <summary>Result status of an <see cref="EnvironmentCheck"/>.</summary>
+    public enum EnvironmentCheckStatus
+    {
+        /// <summary>Check passed.</summary>
+        Ok,
+        /// <summary>Non-fatal warning (for example antivirus exclusion not confirmed).</summary>
+        Warning,
+        /// <summary>Likely cause of failures (for example OneDrive Documents or missing VC++ runtime).</summary>
+        Problem,
+    }
+
+    /// <summary>One item of <see cref="IAppService.CheckEnvironment"/>.</summary>
+    public sealed class EnvironmentCheck
+    {
+        /// <summary>Stable identifier of the check.</summary>
+        public string Id { get; set; } = "";
+
+        /// <summary>Check outcome.</summary>
+        public EnvironmentCheckStatus Status { get; set; }
+
+        /// <summary>Short localized title.</summary>
+        public string Title { get; set; } = "";
+
+        /// <summary>Localized explanation or remediation.</summary>
+        public string Detail { get; set; } = "";
+
+        /// <summary>Optional external help or download link.</summary>
+        public string? ActionUrl { get; set; }
+
+        /// <summary>Optional localized label for <see cref="ActionUrl"/>.</summary>
+        public string? ActionLabel { get; set; }
     }
 
     /// <summary>Answer to <see cref="IAppService.Hello"/>.</summary>

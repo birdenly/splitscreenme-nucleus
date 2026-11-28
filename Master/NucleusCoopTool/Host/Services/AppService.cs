@@ -1,5 +1,6 @@
 using Nucleus.Bridge;
 using Nucleus.Bridge.Contracts;
+using Nucleus.Coop.Services.Startup;
 using Nucleus.Gaming;
 using Nucleus.Gaming.App.Settings;
 using Nucleus.Gaming.Coop;
@@ -11,6 +12,7 @@ using System.IO;
 using System.Linq;
 using System.Security.Principal;
 using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Nucleus.Coop.Host.Services
@@ -101,6 +103,11 @@ namespace Nucleus.Coop.Host.Services
             // The new instance waits a second before its single-instance check (StartChecks.IsAlreadyRunning).
             HostLog.Info("Restarting as administrator.");
             quit();
+        }
+
+        public Task<System.Collections.Generic.List<EnvironmentCheck>> CheckEnvironment()
+        {
+            return Task.Run(() => EnvironmentChecker.RunAll(environment.InstallFolder));
         }
 
         /// <summary>Quotes one argument for the Windows command line (CommandLineToArgvW rules).</summary>

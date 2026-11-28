@@ -386,6 +386,14 @@
       "several_other": "{count} handlers reloaded"
     }
   },
+  "initialChecks": {
+    "title": "System check",
+    "description": "Checking your PC setup before you add your first game.",
+    "running": "Checking your system...",
+    "recheck": "Re-check",
+    "continue": "Continue",
+    "learnMore": "Learn more"
+  },
   "language": {
     "firstRun": {
       "title": "Choose your language",
@@ -2508,6 +2516,39 @@
         "selectFile": "Select a file",
         "selectFolder": "Select a folder",
         "allFiles": "All files"
+      },
+      "envChecks": {
+        "learnMore": "Learn more",
+        "download": "Download",
+        "installLocation": {
+          "title": "Nucleus folder",
+          "problem": "Move Nucleus Co-op to a short, unprotected folder such as C:\\NucleusCoop (currently {path})."
+        },
+        "writeAccess": {
+          "title": "Folder permissions",
+          "ok": "Nucleus Co-op can write to its folder.",
+          "problem": "Nucleus Co-op cannot write to its folder. Move it out of protected folders or check permissions."
+        },
+        "oneDrive": {
+          "title": "Documents folder",
+          "ok": "Your Documents folder is local.",
+          "problem": "Documents is inside OneDrive, which can break game saves and handler environments."
+        },
+        "antivirus": {
+          "title": "Antivirus exclusion",
+          "ok": "Nucleus Co-op folder is excluded in Windows Defender.",
+          "warning": "Add the Nucleus Co-op folder to your antivirus exclusions so hook and emulator files are not removed."
+        },
+        "vcRedist": {
+          "title": "Visual C++ Runtimes",
+          "ok": "Visual C++ 2015-2022 (x86 and x64) installed.",
+          "problem": "Install both x86 and x64 Visual C++ 2015-2022 Redistributables."
+        },
+        "directX": {
+          "title": "DirectX End-User Runtime",
+          "ok": "Legacy DirectX runtime DLLs are present.",
+          "warning": "Older games may need the DirectX End-User Runtime (June 2010)."
+        }
       }
     },
     "supporters": {
