@@ -16,8 +16,14 @@ namespace Nucleus.Gaming.Util
         {
             "unrealengine",
             "unity",
+            "crytek",
+            "hl2_singleton",
+            "valveplatform",
             "singleinstance",
+            "singleton",
             "alreadyrunning",
+            "isrunning",
+            "running_mutex",
             "mutex"
         };
 
