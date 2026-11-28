@@ -1,4 +1,4 @@
-﻿using Nucleus.Gaming.App.Settings;
+using Nucleus.Gaming.App.Settings;
 using System;
 using System.IO;
 using System.Threading;
@@ -18,22 +18,29 @@ namespace Nucleus.Gaming
         private const int Attempts = 3;
         private static readonly object WriteLock = new object();
 
-        /// <summary>Appends a line when <see cref="App_Misc.DebugLog"/> is on.</summary>
+        /// <summary>Appends a line to the always-on debug log.</summary>
         public static void Write(string prefix, string message)
         {
-            bool enabled;
+            Append(prefix, message);
+        }
+
+        /// <summary>Deletes the previous debug log so logs do not accumulate across handler runs.</summary>
+        public static void Reset(string directory = null)
+        {
             try
             {
-                enabled = App_Misc.DebugLog;
+                string path = string.IsNullOrWhiteSpace(directory) ? FileName : Path.Combine(directory, FileName);
+                lock (WriteLock)
+                {
+                    if (File.Exists(path))
+                    {
+                        File.Delete(path);
+                    }
+                }
             }
             catch
             {
-                return;
-            }
-
-            if (enabled)
-            {
-                Append(prefix, message);
+                // Resetting the log must never break the caller.
             }
         }
 

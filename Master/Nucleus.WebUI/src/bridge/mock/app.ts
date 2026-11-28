@@ -68,6 +68,10 @@ export function createAppMock(context: MockContext, state: MockState): BridgeHan
       globalThis.open?.(url, '_blank', 'noopener,noreferrer');
     },
     openPath: ({ path }) => console.info('[bridge mock] open in File Explorer:', path),
+    openDebugLog: () => {
+      console.info('[bridge mock] open debug-log.txt in File Explorer');
+      return 'C:\\Nucleus Co-op\\debug-log.txt';
+    },
     log: ({ level, message, source }) => console[consoleMethods[level]]('[ui]', source ?? '', message),
     restartAsAdmin: () => {
       console.info('[bridge mock] restart as administrator');

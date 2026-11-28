@@ -1513,6 +1513,7 @@ namespace Nucleus.Gaming
 
         public string Play()
         {
+            DebugLogFile.Reset();
             IsRunning = true;
             GlobalWindowMethods.RestartThreadIsRunning = true; //block remote calls
 
