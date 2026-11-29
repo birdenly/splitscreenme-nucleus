@@ -248,6 +248,9 @@
         "menu": "Touche Options",
         "view": "Touche Create"
       }
+    },
+    "cover": {
+      "notVerified": "Non vérifié"
     }
   },
   "features": {
@@ -622,7 +625,8 @@
         "failed": "Échec",
         "cancelled": "Annulé",
         "addLater": "Ajoutez le jeu plus tard depuis Vos jeux",
-        "addFailed": "Impossible d’ajouter le jeu"
+        "addFailed": "Impossible d’ajouter le jeu",
+        "needsDependencies": "Dépendances requises"
       },
       "toasts": {
         "added_one": "{count} jeu ajouté à votre bibliothèque",
@@ -641,7 +645,18 @@
         "playersUnknown": "nombre de joueurs inconnu",
         "meta": "{store}, {players}",
         "metaVerified": "{store}, {players}, vérifié",
-        "addLabel": "Ajouter {game}"
+        "addLabel": "Ajouter {game}",
+        "localSource": "Local"
+      },
+      "addFolder": "Ajouter un dossier à analyser",
+      "dependenciesDialog": {
+        "title": "Dépendances requises",
+        "message_one": "Ce jeu n’a pas pu être ajouté automatiquement car son handler nécessite des fichiers supplémentaires ou des mods prérequis :",
+        "message_many": "Ces {count} jeux n’ont pas pu être ajoutés automatiquement car leurs handlers nécessitent des fichiers supplémentaires ou des mods prérequis :",
+        "message_other": "Ces {count} jeux n’ont pas pu être ajoutés automatiquement car leurs handlers nécessitent des fichiers supplémentaires ou des mods prérequis :",
+        "missing": "Manquant :",
+        "excluded": "Incompatible :",
+        "hint": "Installez manuellement les dépendances requises, puis ajoutez le jeu depuis Vos jeux."
       }
     }
   },
@@ -1858,7 +1873,8 @@
         "label": "Soutiens Patreon",
         "description": "Nucleus Co-op reste gratuit grâce aux personnes qui le soutiennent sur Patreon.",
         "button": "Lancer le générique"
-      }
+      },
+      "overview": "Nucleus Co-op lance plusieurs instances isolées du même jeu sur un seul PC pour jouer en écran partagé, en écran partagé + LAN ou sur plusieurs écrans. Grâce aux handlers créés par la communauté, il gère le placement des fenêtres, les correctifs, les changements de configuration, la sauvegarde du jeu, le routage audio ainsi que les manettes, claviers et souris indépendants pour chaque joueur."
     },
     "supporters": {
       "crumb": "Soutiens",
@@ -1881,6 +1897,16 @@
       "errorTitle": "La liste des soutiens n’est pas disponible",
       "keys": "Clavier : <b>{pause}</b> pour mettre en pause, <b>{mute}</b> pour couper le son, <b>{back}</b> pour revenir",
       "keysStill": "Clavier : <b>{mute}</b> pour couper le son, <b>{back}</b> pour revenir"
+    },
+    "infoTools": {
+      "title": "Informations et Outils",
+      "description": "Détails de l’environnement, dossiers Nucleus et actions de maintenance."
+    },
+    "backup": {
+      "exportingTitle": "Création de la sauvegarde…",
+      "exportingMessage": "Compression des paramètres, handlers, profils et sauvegardes. Veuillez patienter.",
+      "importingTitle": "Importation de la sauvegarde…",
+      "importingMessage": "Restauration des paramètres, handlers, profils et sauvegardes. Veuillez patienter."
     }
   },
   "host": {
@@ -1962,6 +1988,11 @@
           "autoSearchGame": {
             "label": "Chercher dans ces dossiers après l’installation d’un handler",
             "description": "Quand vous installez un handler, Nucleus cherche son jeu dans les dossiers ci-dessous avant de vous demander où se trouve l’exécutable."
+          },
+          "gameLanguage": {
+            "label": "Langue du jeu",
+            "description": "Langue transmise au jeu. Si le jeu ne vérifie pas la langue du système, celle-ci sera utilisée.",
+            "automatic": "Automatique (langue du client Steam)"
           }
         },
         "players": {

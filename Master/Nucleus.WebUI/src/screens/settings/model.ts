@@ -21,6 +21,7 @@ export function sectionIcon(id: string): IconName {
     layout: 'layers',
     advanced: 'terminal',
     backup: 'download',
+    infoTools: 'terminal',
     about: 'info',
   };
   return icons[id] ?? 'sliders';

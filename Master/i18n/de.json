@@ -242,6 +242,9 @@
         "menu": "Options-Taste",
         "view": "Create-Taste"
       }
+    },
+    "cover": {
+      "notVerified": "Nicht verifiziert"
     }
   },
   "features": {
@@ -597,7 +600,8 @@
         "failed": "Fehlgeschlagen",
         "cancelled": "Abgebrochen",
         "addLater": "Füg das Spiel später unter „Deine Spiele“ hinzu",
-        "addFailed": "Das Spiel konnte nicht hinzugefügt werden"
+        "addFailed": "Das Spiel konnte nicht hinzugefügt werden",
+        "needsDependencies": "Abhängigkeiten erforderlich"
       },
       "toasts": {
         "added_one": "{count} Spiel zu deiner Bibliothek hinzugefügt",
@@ -613,7 +617,17 @@
         "playersUnknown": "Spielerzahl unbekannt",
         "meta": "{store}, {players}",
         "metaVerified": "{store}, {players}, verifiziert",
-        "addLabel": "{game} hinzufügen"
+        "addLabel": "{game} hinzufügen",
+        "localSource": "Lokal"
+      },
+      "addFolder": "Neuen Ordner zum Scannen hinzufügen",
+      "dependenciesDialog": {
+        "title": "Abhängigkeiten erforderlich",
+        "message_one": "Dieses Spiel konnte nicht automatisch hinzugefügt werden, da der Handler zusätzliche Dateien oder vorausgesetzte Mods benötigt:",
+        "message_other": "Diese {count} Spiele konnten nicht automatisch hinzugefügt werden, da ihre Handler zusätzliche Dateien oder vorausgesetzte Mods benötigen:",
+        "missing": "Fehlt:",
+        "excluded": "Inkompatibel:",
+        "hint": "Installiere die benötigten Abhängigkeiten manuell und füge das Spiel anschließend über Deine Spiele hinzu."
       }
     }
   },
@@ -1785,7 +1799,8 @@
         "label": "Patreon-Unterstützer",
         "description": "Nucleus Co-op bleibt kostenlos dank der Menschen, die es auf Patreon unterstützen.",
         "button": "Abspann ansehen"
-      }
+      },
+      "overview": "Nucleus Co-op startet mehrere isolierte Instanzen desselben Spiels auf einem einzigen PC für Splitscreen, Splitscreen + LAN oder mehrere Monitore. Mithilfe von Community-Handlern verwaltet es Fensterpositionen, Patches, Konfigurationsänderungen, Spielstände, Audio-Routing sowie unabhängige Controller, Tastaturen und Mäuse für jeden Spieler."
     },
     "supporters": {
       "crumb": "Unterstützer",
@@ -1807,6 +1822,16 @@
       "errorTitle": "Die Unterstützerliste ist nicht verfügbar",
       "keys": "Tastatur: <b>{pause}</b> pausiert, <b>{mute}</b> schaltet stumm, <b>{back}</b> geht zurück",
       "keysStill": "Tastatur: <b>{mute}</b> schaltet stumm, <b>{back}</b> geht zurück"
+    },
+    "infoTools": {
+      "title": "Informationen & Werkzeuge",
+      "description": "Umgebungsdetails, Nucleus-Ordner und Wartungsaktionen."
+    },
+    "backup": {
+      "exportingTitle": "Backup wird erstellt…",
+      "exportingMessage": "Einstellungen, Handler, Profile und Spielstände werden gepackt. Bitte warten.",
+      "importingTitle": "Backup wird importiert…",
+      "importingMessage": "Einstellungen, Handler, Profile und Spielstände werden wiederhergestellt. Bitte warten."
     }
   },
   "host": {
@@ -1888,6 +1913,11 @@
           "autoSearchGame": {
             "label": "Diese Ordner nach einer Handler-Installation durchsuchen",
             "description": "Wenn du einen Handler installierst, sucht Nucleus sein Spiel in den Ordnern unten, bevor es dich nach der ausführbaren Datei fragt."
+          },
+          "gameLanguage": {
+            "label": "Spielsprache",
+            "description": "Sprache, die dem Spiel gemeldet wird. Wenn das Spiel die Systemsprache nicht prüft, wird diese verwendet.",
+            "automatic": "Automatisch (Steam-Client-Sprache)"
           }
         },
         "players": {

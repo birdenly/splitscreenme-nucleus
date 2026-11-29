@@ -248,6 +248,9 @@
         "menu": "Botón Options",
         "view": "Botón Create"
       }
+    },
+    "cover": {
+      "notVerified": "No verificado"
     }
   },
   "features": {
@@ -622,7 +625,8 @@
         "failed": "Error",
         "cancelled": "Cancelado",
         "addLater": "Añade el juego más tarde desde Tus juegos",
-        "addFailed": "No se pudo añadir el juego"
+        "addFailed": "No se pudo añadir el juego",
+        "needsDependencies": "Requiere dependencias"
       },
       "toasts": {
         "added_one": "{count} juego añadido a tu biblioteca",
@@ -641,7 +645,18 @@
         "playersUnknown": "jugadores desconocidos",
         "meta": "{store}, {players}",
         "metaVerified": "{store}, {players}, verificado",
-        "addLabel": "Añadir {game}"
+        "addLabel": "Añadir {game}",
+        "localSource": "Local"
+      },
+      "addFolder": "Añadir nueva carpeta para escanear",
+      "dependenciesDialog": {
+        "title": "Dependencias necesarias",
+        "message_one": "Este juego no se pudo añadir automáticamente porque su handler requiere archivos adicionales o mods previos:",
+        "message_many": "Estos {count} juegos no se pudieron añadir automáticamente porque sus handlers requieren archivos adicionales o mods previos:",
+        "message_other": "Estos {count} juegos no se pudieron añadir automáticamente porque sus handlers requieren archivos adicionales o mods previos:",
+        "missing": "Falta:",
+        "excluded": "Incompatible:",
+        "hint": "Instala manualmente las dependencias necesarias y vuelve a añadir el juego desde Tus juegos."
       }
     }
   },
@@ -1858,7 +1873,8 @@
         "label": "Mecenas de Patreon",
         "description": "Nucleus Co-op sigue siendo gratis gracias a las personas que lo apoyan en Patreon.",
         "button": "Ver los créditos"
-      }
+      },
+      "overview": "Nucleus Co-op ejecuta múltiples instancias aisladas del mismo juego en una sola PC para jugar en pantalla dividida, pantalla dividida + LAN o en varios monitores. Mediante handlers creados por la comunidad, gestiona la posición de las ventanas, parches, cambios de configuración, guardado del juego, enrutamiento de audio y mandos, teclados y ratones independientes para cada jugador."
     },
     "supporters": {
       "crumb": "Mecenas",
@@ -1881,6 +1897,16 @@
       "errorTitle": "La lista de mecenas no está disponible",
       "keys": "Teclado: <b>{pause}</b> pausa, <b>{mute}</b> silencia, <b>{back}</b> vuelve",
       "keysStill": "Teclado: <b>{mute}</b> silencia, <b>{back}</b> vuelve"
+    },
+    "infoTools": {
+      "title": "Información y Herramientas",
+      "description": "Detalles del entorno, carpetas de Nucleus y acciones de mantenimiento."
+    },
+    "backup": {
+      "exportingTitle": "Creando copia de seguridad…",
+      "exportingMessage": "Empaquetando ajustes, handlers, perfiles y partidas guardadas. Espera un momento.",
+      "importingTitle": "Importando copia de seguridad…",
+      "importingMessage": "Restaurando ajustes, handlers, perfiles y partidas guardadas. Espera un momento."
     }
   },
   "host": {
@@ -1962,6 +1988,11 @@
           "autoSearchGame": {
             "label": "Buscar en estas carpetas tras instalar un handler",
             "description": "Cuando instalas un handler, Nucleus busca su juego en las carpetas de abajo antes de preguntarte dónde está el ejecutable."
+          },
+          "gameLanguage": {
+            "label": "Idioma del juego",
+            "description": "Idioma informado al juego. Si el juego no comprueba el idioma del sistema, se usará este.",
+            "automatic": "Automático (idioma del cliente de Steam)"
           }
         },
         "players": {

@@ -248,6 +248,9 @@
         "menu": "Botão Options",
         "view": "Botão Create"
       }
+    },
+    "cover": {
+      "notVerified": "Não verificado"
     }
   },
   "features": {
@@ -584,6 +587,7 @@
     },
     "found": {
       "title": "Encontrados neste PC",
+      "addFolder": "Adicionar nova pasta para verificação",
       "selectNone": "Desmarcar todos",
       "selectAll": "Selecionar todos",
       "readingLibraries": "Lendo suas bibliotecas da Steam e da Epic…",
@@ -622,7 +626,17 @@
         "failed": "Falhou",
         "cancelled": "Cancelado",
         "addLater": "Adicione o jogo mais tarde em Seus jogos",
-        "addFailed": "Não foi possível adicionar o jogo"
+        "addFailed": "Não foi possível adicionar o jogo",
+        "needsDependencies": "Requer dependências"
+      },
+      "dependenciesDialog": {
+        "title": "Dependências necessárias",
+        "message_one": "Este jogo não pôde ser adicionado automaticamente porque o handler requer arquivos extras ou mods pré-requisitos:",
+        "message_many": "Estes {count} jogos não puderam ser adicionados automaticamente porque os handlers requerem arquivos extras ou mods pré-requisitos:",
+        "message_other": "Estes {count} jogos não puderam ser adicionados automaticamente porque os handlers requerem arquivos extras ou mods pré-requisitos:",
+        "missing": "Faltando:",
+        "excluded": "Incompatível:",
+        "hint": "Instale as dependências necessárias manualmente e adicione o jogo novamente em Seus jogos."
       },
       "toasts": {
         "added_one": "{count} jogo adicionado à sua biblioteca",
@@ -641,7 +655,8 @@
         "playersUnknown": "nº de jogadores desconhecido",
         "meta": "{store}, {players}",
         "metaVerified": "{store}, {players}, verificado",
-        "addLabel": "Adicionar {game}"
+        "addLabel": "Adicionar {game}",
+        "localSource": "Local"
       }
     }
   },
@@ -1804,9 +1819,14 @@
       "add": "Adicionar uma pasta",
       "searchNow": "Procurar agora"
     },
+    "infoTools": {
+      "title": "Informações e Ferramentas",
+      "description": "Detalhes do ambiente, pastas do Nucleus e ações de manutenção."
+    },
     "about": {
       "title": "Sobre",
       "tagline": "Tela dividida gratuita e de código aberto para jogos de PC. Feita por jogadores, para sofás do mundo todo.",
+      "overview": "O Nucleus Co-op executa várias instâncias isoladas do mesmo jogo em um único PC para jogar em tela dividida, tela dividida + LAN ou em múltiplos monitores. Usando handlers feitos pela comunidade, ele gerencia posicionamento de janelas, patches, alterações de configuração, salvamento do jogo, roteamento de áudio e controles, teclados e mouses independentes para cada jogador.",
       "facts": {
         "version": "Versão",
         "hub": "Hub",
@@ -1881,6 +1901,12 @@
       "errorTitle": "A lista de apoiadores não está disponível",
       "keys": "Teclado: <b>{pause}</b> pausa, <b>{mute}</b> silencia, <b>{back}</b> volta",
       "keysStill": "Teclado: <b>{mute}</b> silencia, <b>{back}</b> volta"
+    },
+    "backup": {
+      "exportingTitle": "Fazendo backup…",
+      "exportingMessage": "Compactando configurações, handlers, perfis e saves. Aguarde.",
+      "importingTitle": "Importando backup…",
+      "importingMessage": "Restaurando configurações, handlers, perfis e saves. Aguarde."
     }
   },
   "host": {
@@ -1962,6 +1988,11 @@
           "autoSearchGame": {
             "label": "Procurar nestas pastas após instalar um handler",
             "description": "Quando você instala um handler, o Nucleus procura o jogo dele nas pastas abaixo antes de perguntar onde está o executável."
+          },
+          "gameLanguage": {
+            "label": "Idioma do jogo",
+            "description": "Idioma informado ao jogo. Se o jogo não verificar o idioma do sistema, este será o utilizado.",
+            "automatic": "Automático (idioma do cliente Steam)"
           }
         },
         "players": {

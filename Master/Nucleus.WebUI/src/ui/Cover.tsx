@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { useT } from '@/i18n';
 import { cn } from './cn';
 
 export interface CoverProps {
@@ -19,6 +20,7 @@ const RATIO = { '3/4': 'aspect-[3/4]', '2/3': 'aspect-[2/3]', '16/9': 'aspect-vi
 
 /** Game cover art. Decorative: the game name is always written next to it. */
 export function Cover({ src, fallbackSrc, title, ratio = '3/4', eager, className, imgClassName, children }: CoverProps) {
+  const t = useT();
   const [stage, setStage] = useState(0);
   const url = stage === 0 ? src || fallbackSrc : stage === 1 && src && fallbackSrc ? fallbackSrc : null;
   return (
@@ -36,13 +38,14 @@ export function Cover({ src, fallbackSrc, title, ratio = '3/4', eager, className
       ) : (
         <span
           aria-hidden="true"
-          className="absolute inset-0 grid place-items-center p-4 text-center text-[1.05rem] leading-[1.05] font-[800] text-ink-2 stretch-wide"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 p-4 text-center"
           style={{
             background:
               'repeating-linear-gradient(135deg, var(--color-pane-2) 0 10px, var(--color-pane-3) 10px 11px)',
           }}
         >
-          {title}
+          <span className="text-[1.05rem] leading-[1.05] font-[800] text-ink-2 stretch-wide">{title}</span>
+          <span className="text-11 font-semibold text-ink-3">{t('ui.cover.notVerified')}</span>
         </span>
       )}
       {children}
