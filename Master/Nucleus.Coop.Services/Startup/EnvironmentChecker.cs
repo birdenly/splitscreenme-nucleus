@@ -36,6 +36,19 @@ public static class EnvironmentChecker
         };
     }
 
+    /// <summary>Runs the fast initial health checks (excluding antivirus and overlays) for session log diagnostics.</summary>
+    internal static List<EnvironmentCheck> RunNonAntivirusChecks(string installFolder)
+    {
+        return new List<EnvironmentCheck>
+        {
+            CheckInstallLocation(installFolder),
+            CheckWriteAccess(installFolder),
+            CheckOneDriveDocuments(),
+            CheckVcRedist(),
+            CheckDirectX(),
+        };
+    }
+
     /// <summary>Checks whether <paramref name="installFolder"/> is in a protected or overly long path.</summary>
     public static EnvironmentCheck CheckInstallLocation(string installFolder)
     {

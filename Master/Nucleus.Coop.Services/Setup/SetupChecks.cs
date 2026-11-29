@@ -31,6 +31,7 @@ namespace Nucleus.Coop.Services.Setup
         public const string Devices = "devices";
         public const string Players = "players";
         public const string InputLock = "inputLock";
+        public const string Overlays = "overlays";
 
         private static readonly Lazy<bool> IsAdministrator = new Lazy<bool>(() =>
         {
@@ -146,6 +147,13 @@ namespace Nucleus.Coop.Services.Setup
             {
                 checks.Add(InputLockReminder());
             }
+
+            List<string> overlays = EnvironmentChecker.DetectRunningOverlays();
+            checks.Add(overlays.Count == 0
+                ? Check(Overlays, CheckState.Ok, I18n.T("host.app.envChecks.overlays.title"), I18n.T("host.app.envChecks.overlays.ok"))
+                : Check(Overlays, CheckState.Warning, I18n.T("host.app.envChecks.overlays.title"),
+                    I18n.T("host.app.envChecks.overlays.warning", new { apps = string.Join(", ", overlays) }),
+                    I18n.T("initialChecks.recheck")));
 
             //blocking first, then warnings, information, busy and fine checks (stable within a state)
             return checks.Select((c, i) => (c, i)).OrderBy(x => Rank(x.c.State)).ThenBy(x => x.i).Select(x => x.c).ToList();

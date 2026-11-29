@@ -91,6 +91,7 @@ export function createAppMock(context: MockContext, state: MockState): BridgeHan
       },
       { id: 'vcRedist', status: 'ok', title: 'Visual C++ Runtimes', detail: 'x86 and x64 installed' },
       { id: 'directX', status: 'ok', title: 'DirectX End-User Runtime', detail: 'Legacy components present' },
+      { id: 'overlays', status: 'ok', title: 'Overlays & DirectX hooks', detail: 'No conflicting overlay or hook applications detected.' },
     ],
   };
 }

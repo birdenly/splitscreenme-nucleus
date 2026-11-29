@@ -434,6 +434,9 @@ namespace Nucleus.Coop.Services.Setup
                     session.Events.Emit(new SettingsChanged { Keys = { "misc.ignoreInputLockReminder" } });
                     return session.CommitCommand();
 
+                case SetupChecks.Overlays:
+                    return session.CommitCommand();
+
                 default:
                     throw SetupSession.Conflict("noAction", I18n.T("host.setup.errors.noFix"));
             }
