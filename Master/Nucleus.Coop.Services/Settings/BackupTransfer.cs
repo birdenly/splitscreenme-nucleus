@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Nucleus.Bridge.Contracts;
 using Nucleus.Coop.Services.Startup;
@@ -30,10 +33,12 @@ internal static class BackupTransfer
     {
         "handlers",
         "game profiles",
-        "gui",
+        "gui/covers",
+        "gui/icons",
+        "gui/screenshots",
     };
 
-    public static BackupResult Export(NucleusCore core)
+    public static async Task<BackupResult> ExportAsync(NucleusCore core, CancellationToken cancellationToken)
     {
         using SaveFileDialog dialog = new SaveFileDialog
         {
@@ -47,53 +52,99 @@ internal static class BackupTransfer
             return new BackupResult { Cancelled = true };
         }
 
+        string archivePath = dialog.FileName;
         string root = InstallPaths.Root;
-        string tempZip = dialog.FileName + ".tmp";
-        if (File.Exists(tempZip))
-        {
-            File.Delete(tempZip);
-        }
+        string userSavesRoot = Path.Combine(Globals.UserEnvironmentRoot, "NucleusCoop");
 
-        int count = 0;
-        using (ZipArchive archive = ZipFile.Open(tempZip, ZipArchiveMode.Create))
+        return await Task.Run(() =>
         {
+            string tempZip = archivePath + ".tmp";
+            if (File.Exists(tempZip))
+            {
+                File.Delete(tempZip);
+            }
+
+            string fullTargetZip = Path.GetFullPath(archivePath);
+            string fullTempZip = Path.GetFullPath(tempZip);
+            core.Events.Emit(new BackupProgress { Operation = "export", Done = 0, Total = 0 });
+
+            var entries = new List<(string FilePath, string EntryName)>();
             foreach (string fileName in RootFiles)
             {
+                cancellationToken.ThrowIfCancellationRequested();
                 string full = Path.Combine(root, fileName);
                 if (File.Exists(full))
                 {
-                    archive.CreateEntryFromFile(full, fileName, CompressionLevel.Optimal);
-                    count++;
+                    entries.Add((full, fileName));
                 }
             }
 
             foreach (string folderName in RootFolders)
             {
-                count += AddDirectoryToZip(archive, Path.Combine(root, folderName), root, folderName);
+                CollectDirectoryFiles(Path.Combine(root, folderName), root, folderName, fullTargetZip, fullTempZip, entries, cancellationToken);
             }
 
-            string userSavesRoot = Path.Combine(Globals.UserEnvironmentRoot, "NucleusCoop");
             if (Directory.Exists(userSavesRoot))
             {
-                count += AddDirectoryToZip(archive, userSavesRoot, userSavesRoot, "user-saves");
+                CollectDirectoryFiles(userSavesRoot, userSavesRoot, "user-saves", fullTargetZip, fullTempZip, entries, cancellationToken);
             }
-        }
 
-        if (File.Exists(dialog.FileName))
-        {
-            File.Delete(dialog.FileName);
-        }
-        File.Move(tempZip, dialog.FileName);
+            int total = entries.Count;
+            int done = 0;
+            int added = 0;
+            Stopwatch clock = Stopwatch.StartNew();
+            long lastEmitMs = -100;
+            core.Events.Emit(new BackupProgress { Operation = "export", Done = 0, Total = total });
 
-        return new BackupResult
-        {
-            Cancelled = false,
-            ArchivePath = dialog.FileName,
-            FileCount = count,
-        };
+            try
+            {
+                using (ZipArchive archive = ZipFile.Open(tempZip, ZipArchiveMode.Create))
+                {
+                    foreach ((string filePath, string entryName) in entries)
+                    {
+                        cancellationToken.ThrowIfCancellationRequested();
+                        if (AddFileToZip(archive, filePath, entryName))
+                        {
+                            added++;
+                        }
+
+                        done++;
+                        if (done == total || clock.ElapsedMilliseconds - lastEmitMs >= 100)
+                        {
+                            lastEmitMs = clock.ElapsedMilliseconds;
+                            core.Events.Emit(new BackupProgress { Operation = "export", Done = done, Total = total });
+                        }
+                    }
+                }
+
+                if (File.Exists(archivePath))
+                {
+                    File.Delete(archivePath);
+                }
+                File.Move(tempZip, archivePath);
+            }
+            catch (OperationCanceledException)
+            {
+                CleanupTemp(tempZip);
+                throw;
+            }
+            catch (Exception e)
+            {
+                ServiceLog.Error("backup export failed", e);
+                CleanupTemp(tempZip);
+                throw;
+            }
+
+            return new BackupResult
+            {
+                Cancelled = false,
+                ArchivePath = archivePath,
+                FileCount = added,
+            };
+        }, cancellationToken).ConfigureAwait(false);
     }
 
-    public static BackupResult Import(NucleusCore core)
+    public static async Task<BackupResult> ImportAsync(NucleusCore core, CancellationToken cancellationToken)
     {
         using OpenFileDialog dialog = new OpenFileDialog
         {
@@ -107,16 +158,25 @@ internal static class BackupTransfer
             return new BackupResult { Cancelled = true };
         }
 
+        string archivePath = dialog.FileName;
         string root = Path.GetFullPath(InstallPaths.Root);
         string rootWithSep = root.TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
         string userSavesRoot = Path.GetFullPath(Path.Combine(Globals.UserEnvironmentRoot, "NucleusCoop"));
         string userSavesWithSep = userSavesRoot.TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
-        int count = 0;
 
-        using (ZipArchive archive = ZipFile.OpenRead(dialog.FileName))
+        int count = await Task.Run(() =>
         {
+            using ZipArchive archive = ZipFile.OpenRead(archivePath);
+            int total = archive.Entries.Count(e => !string.IsNullOrEmpty(e.Name));
+            int done = 0;
+            int extracted = 0;
+            Stopwatch clock = Stopwatch.StartNew();
+            long lastEmitMs = -100;
+            core.Events.Emit(new BackupProgress { Operation = "import", Done = 0, Total = total });
+
             foreach (ZipArchiveEntry entry in archive.Entries)
             {
+                cancellationToken.ThrowIfCancellationRequested();
                 if (string.IsNullOrEmpty(entry.Name))
                 {
                     continue;
@@ -137,21 +197,35 @@ internal static class BackupTransfer
                     allowedPrefix = rootWithSep;
                 }
 
-                if (!target.StartsWith(allowedPrefix, StringComparison.OrdinalIgnoreCase))
+                if (target.StartsWith(allowedPrefix, StringComparison.OrdinalIgnoreCase))
                 {
-                    continue;
+                    try
+                    {
+                        string? dir = Path.GetDirectoryName(target);
+                        if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+                        {
+                            Directory.CreateDirectory(dir);
+                        }
+
+                        entry.ExtractToFile(target, overwrite: true);
+                        extracted++;
+                    }
+                    catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is PathTooLongException)
+                    {
+                        ServiceLog.Warn($"backup import skipped '{entry.FullName}'", e);
+                    }
                 }
 
-                string? dir = Path.GetDirectoryName(target);
-                if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+                done++;
+                if (done == total || clock.ElapsedMilliseconds - lastEmitMs >= 100)
                 {
-                    Directory.CreateDirectory(dir);
+                    lastEmitMs = clock.ElapsedMilliseconds;
+                    core.Events.Emit(new BackupProgress { Operation = "import", Done = done, Total = total });
                 }
-
-                entry.ExtractToFile(target, overwrite: true);
-                count++;
             }
-        }
+
+            return extracted;
+        }, cancellationToken);
 
         core.Notifier.Everything();
 
@@ -171,31 +245,99 @@ internal static class BackupTransfer
         return new BackupResult
         {
             Cancelled = false,
-            ArchivePath = dialog.FileName,
+            ArchivePath = archivePath,
             FileCount = count,
             MissingGameExecutables = missing.Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
         };
     }
 
-    private static int AddDirectoryToZip(ZipArchive archive, string folderPath, string basePath, string entryPrefix)
+    private static void CleanupTemp(string tempZip)
+    {
+        try
+        {
+            if (File.Exists(tempZip))
+            {
+                File.Delete(tempZip);
+            }
+        }
+        catch
+        {
+            // Ignore cleanup failure.
+        }
+    }
+
+    private static bool AddFileToZip(ZipArchive archive, string filePath, string entryName)
+    {
+        try
+        {
+            ZipArchiveEntry entry = archive.CreateEntry(entryName, CompressionLevel.Fastest);
+            using FileStream source = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            using Stream dest = entry.Open();
+            source.CopyTo(dest);
+            return true;
+        }
+        catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is PathTooLongException)
+        {
+            ServiceLog.Warn($"backup skipped '{filePath}'", e);
+            return false;
+        }
+    }
+
+    private static void CollectDirectoryFiles(
+        string folderPath,
+        string basePath,
+        string entryPrefix,
+        string fullTargetZip,
+        string fullTempZip,
+        List<(string FilePath, string EntryName)> entries,
+        CancellationToken cancellationToken)
     {
         if (!Directory.Exists(folderPath))
         {
-            return 0;
+            return;
         }
 
-        int added = 0;
         string normalizedBase = basePath.TrimEnd('\\', '/');
         bool prefixReplacesBase = string.Equals(folderPath.TrimEnd('\\', '/'), normalizedBase, StringComparison.OrdinalIgnoreCase);
 
-        foreach (string file in Directory.GetFiles(folderPath, "*", SearchOption.AllDirectories))
+        var queue = new Queue<string>();
+        queue.Enqueue(folderPath);
+        while (queue.Count > 0)
         {
-            string rel = file.Substring(normalizedBase.Length + 1).Replace('\\', '/');
-            string entryName = prefixReplacesBase ? $"{entryPrefix}/{rel}" : rel;
-            archive.CreateEntryFromFile(file, entryName, CompressionLevel.Optimal);
-            added++;
-        }
+            cancellationToken.ThrowIfCancellationRequested();
+            string current = queue.Dequeue();
+            try
+            {
+                foreach (string file in Directory.EnumerateFiles(current))
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    string full = Path.GetFullPath(file);
+                    if (string.Equals(full, fullTargetZip, StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(full, fullTempZip, StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
 
-        return added;
+                    string rel = file.Substring(normalizedBase.Length + 1).Replace('\\', '/');
+                    string entryName = prefixReplacesBase ? $"{entryPrefix}/{rel}" : rel;
+                    entries.Add((file, entryName));
+                }
+
+                foreach (string child in Directory.EnumerateDirectories(current))
+                {
+                    var info = new DirectoryInfo(child);
+                    if ((info.Attributes & FileAttributes.ReparsePoint) != 0)
+                    {
+                        continue;
+                    }
+
+                    queue.Enqueue(child);
+                }
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is PathTooLongException)
+            {
+                ServiceLog.Warn($"backup skipped folder '{current}'", e);
+            }
+        }
     }
 }

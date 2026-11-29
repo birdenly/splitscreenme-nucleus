@@ -15,10 +15,12 @@ export interface DialogProps {
   className?: string;
   /** Extra content in the header, before the close button. */
   headerExtra?: ReactNode;
+  /** Whether clicking the backdrop closes the dialog. Default: true. */
+  closeOnBackdrop?: boolean;
 }
 
 /** Modal dialog on the native <dialog>: focus trap, Escape and top layer come from the platform. */
-export function Dialog({ open, onClose, title, icon, iconClassName, children, className, headerExtra }: DialogProps) {
+export function Dialog({ open, onClose, title, icon, iconClassName, children, className, headerExtra, closeOnBackdrop = true }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const t = useT();
@@ -41,7 +43,7 @@ export function Dialog({ open, onClose, title, icon, iconClassName, children, cl
       }}
       onClick={(e) => {
         // A click on the backdrop lands on the dialog element itself.
-        if (e.target === e.currentTarget) onClose();
+        if (closeOnBackdrop && e.target === e.currentTarget) onClose();
       }}
       className={cn(
         'm-auto max-h-[80vh] w-[min(640px,90vw)] overflow-hidden rounded-pane border-0 bg-pane p-0 text-ink',
