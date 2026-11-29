@@ -31,54 +31,16 @@ public static class CliPresetResolver
         ScreenLayout? layout = null;
         int targetPlayers = 0;
 
-        string normalizedPreset = (preset ?? string.Empty).Trim().ToLowerInvariant();
-        switch (normalizedPreset)
+        string normalizedPreset = (preset ?? string.Empty).Trim();
+        if (!string.IsNullOrEmpty(normalizedPreset) &&
+            !string.Equals(normalizedPreset, "auto", StringComparison.OrdinalIgnoreCase))
         {
-            case "1p":
-            case "fullscreen":
-            case "full":
-                layout = ScreenLayout.FullScreen;
-                targetPlayers = 1;
-                break;
-            case "2p":
-            case "2p-horizontal":
-            case "2h":
-            case "horizontal":
-                layout = ScreenLayout.DualHorizontal;
-                targetPlayers = 2;
-                break;
-            case "2p-vertical":
-            case "2v":
-            case "vertical":
-                layout = ScreenLayout.DualVertical;
-                targetPlayers = 2;
-                break;
-            case "3p":
-                layout = ScreenLayout.FourPlayers;
-                targetPlayers = 3;
-                break;
-            case "4p":
-            case "4p-grid":
-            case "grid":
-                layout = ScreenLayout.FourPlayers;
-                targetPlayers = 4;
-                break;
-            case "6p":
-                layout = ScreenLayout.SixPlayers;
-                targetPlayers = 6;
-                break;
-            case "8p":
-                layout = ScreenLayout.EightPlayers;
-                targetPlayers = 8;
-                break;
-            case "16p":
-                layout = ScreenLayout.SixteenPlayers;
-                targetPlayers = 16;
-                break;
-            case "":
-            case "auto":
-            case "default":
-                break;
+            ScreenLayout? parsedPreset = ParseLayout(normalizedPreset);
+            if (parsedPreset.HasValue)
+            {
+                layout = parsedPreset.Value;
+                targetPlayers = DefaultPlayersForLayout(parsedPreset.Value);
+            }
         }
 
         if (!string.IsNullOrWhiteSpace(layoutOverride))
@@ -108,46 +70,29 @@ public static class CliPresetResolver
         return new ResolvedPreset(layout.Value, targetPlayers);
     }
 
-    /// <summary>Parses a CLI layout name into a <see cref="ScreenLayout"/>.</summary>
+    /// <summary>Parses an official <see cref="ScreenLayout"/> name (excluding <see cref="ScreenLayout.Manual"/>).</summary>
     public static ScreenLayout? ParseLayout(string value)
     {
-        switch (value.Trim().ToLowerInvariant())
+        if (Enum.TryParse(value.Trim(), ignoreCase: true, out ScreenLayout parsed) && parsed != ScreenLayout.Manual)
         {
-            case "1p":
-            case "fullscreen":
-            case "full":
-                return ScreenLayout.FullScreen;
-            case "horizontal":
-            case "2h":
-            case "2p-horizontal":
-            case "dualhorizontal":
-                return ScreenLayout.DualHorizontal;
-            case "vertical":
-            case "2v":
-            case "2p-vertical":
-            case "dualvertical":
-                return ScreenLayout.DualVertical;
-            case "4p":
-            case "four":
-            case "grid":
-            case "fourplayers":
-                return ScreenLayout.FourPlayers;
-            case "6p":
-            case "six":
-            case "sixplayers":
-                return ScreenLayout.SixPlayers;
-            case "8p":
-            case "eight":
-            case "eightplayers":
-                return ScreenLayout.EightPlayers;
-            case "16p":
-            case "sixteen":
-            case "sixteenplayers":
-                return ScreenLayout.SixteenPlayers;
-            case "custom":
-                return ScreenLayout.Custom;
-            default:
-                return null;
+            return parsed;
+        }
+
+        return null;
+    }
+
+    private static int DefaultPlayersForLayout(ScreenLayout layout)
+    {
+        switch (layout)
+        {
+            case ScreenLayout.FullScreen: return 1;
+            case ScreenLayout.DualHorizontal:
+            case ScreenLayout.DualVertical: return 2;
+            case ScreenLayout.FourPlayers: return 4;
+            case ScreenLayout.SixPlayers: return 6;
+            case ScreenLayout.EightPlayers: return 8;
+            case ScreenLayout.SixteenPlayers: return 16;
+            default: return 0; // Custom: fall back to availableDevices or --players
         }
     }
 
