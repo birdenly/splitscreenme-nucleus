@@ -11,12 +11,11 @@ export interface CatalogState {
   q: string;
   players: PlayersFilter;
   inputs: InputFilter[];
-  verified: boolean;
-  genre: string;
+  genres: string[];
   sort: SortKey;
 }
 
-export const EMPTY_FILTERS: Omit<CatalogState, 'sort'> = { q: '', players: '', inputs: [], verified: false, genre: '' };
+export const EMPTY_FILTERS: Omit<CatalogState, 'sort'> = { q: '', players: '', inputs: [], genres: [] };
 
 /** Player ranges: `range` is digits ("3–4"), empty for any number (shown as `hub.players.any`). */
 export const PLAYERS: ReadonlyArray<{ key: PlayersFilter; range: string; test: (n: number) => boolean }> = [
@@ -87,7 +86,7 @@ export interface IndexedHandler {
 export const buildIndex = (handlers: HubHandler[]): IndexedHandler[] =>
   handlers.map((h) => ({ h, text: norm(`${h.gameName} ${h.title} ${h.author}`) }));
 
-type Facet = 'players' | 'inputs' | 'verified' | 'genre';
+type Facet = 'players' | 'inputs' | 'genres';
 
 export function matches(s: Omit<CatalogState, 'sort'>, { h, text }: IndexedHandler, skip?: Facet): boolean {
   if (s.q) {
@@ -99,8 +98,7 @@ export function matches(s: Omit<CatalogState, 'sort'>, { h, text }: IndexedHandl
     if (rule && !(h.maxPlayers && rule.test(h.maxPlayers))) return false;
   }
   if (skip !== 'inputs' && s.inputs.some((k) => !INPUTS.find((i) => i.key === k)?.test(h))) return false;
-  if (skip !== 'verified' && s.verified && !h.verified) return false;
-  if (skip !== 'genre' && s.genre && !h.genres.includes(s.genre)) return false;
+  if (skip !== 'genres' && s.genres.some((g) => !h.genres.includes(g))) return false;
   return true;
 }
 
@@ -132,13 +130,19 @@ export function genreStats(handlers: HubHandler[]): Array<{ genre: string; count
 export function readState(p: URLSearchParams, genres?: ReadonlySet<string>): CatalogState {
   const players = p.get('players') ?? '';
   const sort = p.get('sort') ?? '';
-  const genre = p.get('genre') ?? '';
+  const selectedGenres = [
+    ...new Set(
+      (p.get('genres') ?? p.get('genre') ?? '')
+        .split(',')
+        .map((g) => g.trim())
+        .filter((g) => Boolean(g) && (!genres || genres.has(g))),
+    ),
+  ];
   return {
     q: p.get('q') ?? '',
     players: PLAYERS.some((x) => x.key === players) ? (players as PlayersFilter) : '',
     inputs: (p.get('input') ?? '').split(',').filter((k): k is InputFilter => INPUTS.some((i) => i.key === k)),
-    verified: p.get('verified') === '1',
-    genre: !genres || genres.has(genre) ? genre : '',
+    genres: selectedGenres,
     sort: SORTS.some((x) => x.key === sort) ? (sort as SortKey) : 'trending',
   };
 }
@@ -148,8 +152,7 @@ export function writeState(s: CatalogState): URLSearchParams {
   if (s.q) p.set('q', s.q);
   if (s.players) p.set('players', s.players);
   if (s.inputs.length) p.set('input', s.inputs.join(','));
-  if (s.verified) p.set('verified', '1');
-  if (s.genre) p.set('genre', s.genre);
+  if (s.genres.length) p.set('genres', s.genres.join(','));
   if (s.sort !== 'trending') p.set('sort', s.sort);
   return p;
 }

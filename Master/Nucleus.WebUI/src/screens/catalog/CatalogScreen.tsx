@@ -24,7 +24,7 @@ import { LINKS } from '@/lib/links';
 import { igdbImage } from '@/lib/art';
 import { useInstalledHandlers, useLibrary } from '@/lib/library';
 import { useScreenChrome } from '@/shell/chrome';
-import { Button, Field, Icon, Pane, Segmented, Select, Spinner, Switch, cn } from '@/ui';
+import { Button, Field, Icon, Pane, Segmented, Select, Spinner, cn } from '@/ui';
 import { HandlerCard, HandlerCardSkeleton } from './HandlerCard';
 import { installStatuses } from './install-state';
 
@@ -37,7 +37,7 @@ export default function CatalogScreen() {
   const { data: library = [] } = useLibrary();
   const { t, format } = useI18n();
   const [params, setParams] = useSearchParams();
-  const all = useMemo(() => handlers ?? [], [handlers]);
+  const all = useMemo(() => (handlers ?? []).filter((h) => h.verified), [handlers]);
 
   const genres = useMemo(() => genreStats(all), [all]);
   const genreSet = useMemo(() => new Set(genres.map((g) => g.genre)), [genres]);
@@ -65,6 +65,10 @@ export default function CatalogScreen() {
     setShown(PAGE);
     setParams(writeState({ ...state, ...patch }), { replace: true });
   };
+  const toggleGenre = (genre: string) =>
+    update({
+      genres: state.genres.includes(genre) ? state.genres.filter((g) => g !== genre) : [...state.genres, genre],
+    });
 
   // Typing filters after a short pause; the URL keeps the query.
   const onType = (value: string) => {
@@ -89,8 +93,7 @@ export default function CatalogScreen() {
     tokens.push({ key: 'players', label: t('catalog.filters.playersRange', { range }), clear: { players: '' } });
   }
   for (const k of state.inputs) tokens.push({ key: `input-${k}`, label: t(INPUTS.find((i) => i.key === k)!.label), clear: { inputs: state.inputs.filter((x) => x !== k) } });
-  if (state.verified) tokens.push({ key: 'verified', label: t('catalog.filters.verifiedToken'), clear: { verified: false } });
-  if (state.genre) tokens.push({ key: 'genre', label: genreLabel(state.genre), clear: { genre: '' } });
+  for (const g of state.genres) tokens.push({ key: `genre-${g}`, label: genreLabel(g), clear: { genres: state.genres.filter((x) => x !== g) } });
 
   const clearAll = () => {
     setQ('');
@@ -138,8 +141,8 @@ export default function CatalogScreen() {
                 genre={genre}
                 count={count}
                 covers={top3(all, genre)}
-                pressed={state.genre === genre}
-                onClick={() => update({ genre: state.genre === genre ? '' : genre })}
+                pressed={state.genres.includes(genre)}
+                onClick={() => toggleGenre(genre)}
               />
             ))}
           </div>
@@ -192,36 +195,29 @@ export default function CatalogScreen() {
             })}
           </div>
 
-          <div className="flex items-center justify-between gap-3 border-t border-line pt-6">
-            <span id="f-verified" className="text-15 text-ink">
-              {t('catalog.filters.verifiedOnly')}
-              <small className="block text-micro text-ink-3">{t('catalog.filters.verifiedHint')}</small>
-            </span>
-            <Switch checked={state.verified} onChange={(verified) => update({ verified })} aria-labelledby="f-verified" />
-          </div>
-
           <div role="group" aria-labelledby="f-genres" className="grid min-w-0 border-t border-line pt-6">
             <span id="f-genres" className="mb-3 block text-small font-[650] text-ink">
               {t('catalog.filters.genres')}
             </span>
-            <ul className="m-0 grid list-none gap-0.5 p-0">
-              {genres.map(({ genre }) => (
-                <li key={genre}>
-                  <button
-                    type="button"
-                    aria-pressed={state.genre === genre}
-                    onClick={() => update({ genre: state.genre === genre ? '' : genre })}
-                    className={cn(
-                      '-mx-2.5 flex w-[calc(100%+20px)] items-center justify-between gap-2 rounded-ctl border-0 px-2.5 py-2 text-left text-15',
-                      state.genre === genre ? 'bg-pane-3 font-semibold text-ink' : 'bg-transparent text-ink-2 hover:bg-pane-2 hover:text-ink',
-                    )}
-                  >
-                    <span>{genreLabel(genre)}</span>
-                    <span className="data text-small text-ink-3">{format.number(countWith(index, state, { genre }))}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            {genres.map(({ genre }) => {
+              const on = state.genres.includes(genre);
+              const n = countWith(index, state, { genres: [...new Set([...state.genres, genre])] });
+              return (
+                <label key={genre} className="-mx-2.5 flex cursor-pointer items-center gap-2.5 rounded-ctl px-2.5 py-2 text-14 text-ink-2 hover:bg-pane-2 hover:text-ink min-[1400px]:gap-3 min-[1400px]:text-15">
+                  <input
+                    type="checkbox"
+                    className="peer sr-only"
+                    checked={on}
+                    onChange={() => toggleGenre(genre)}
+                  />
+                  <span className="grid size-[18px] shrink-0 place-items-center rounded-[5px] shadow-[inset_0_0_0_1.5px_var(--color-line-strong)] peer-checked:bg-ink peer-checked:shadow-none peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-ink">
+                    <Icon name="check" strokeWidth={2.5} className={cn('size-3.5 text-on-light', !on && 'opacity-0')} />
+                  </span>
+                  <span className={cn(on && 'text-ink')}>{genreLabel(genre)}</span>
+                  <span className="data ml-auto text-small text-ink-3">{format.number(n)}</span>
+                </label>
+              );
+            })}
           </div>
 
           {tokens.length > 0 && (
