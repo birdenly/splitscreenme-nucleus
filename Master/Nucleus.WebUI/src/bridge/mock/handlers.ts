@@ -34,6 +34,9 @@ export function createHandlersMock(context: MockContext, state: MockState): Brid
         handlerId: info.handlerId,
         version,
         inLibrary: inLibrary(state, info.gameId),
+        executableNames: info.executableName ? [info.executableName] : [],
+        maxPlayers: info.maxPlayers,
+        inputs: info.inputs,
       })),
     install: ({ handlerId }) => {
       const info = findHubHandler(handlerId) ?? unknownHandler(`Hub ${handlerId}`, `Hub handler ${handlerId}`, handlerId);

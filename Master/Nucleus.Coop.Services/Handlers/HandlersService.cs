@@ -45,8 +45,34 @@ public sealed class HandlersService : IHandlersService, IHandlerUpdater
                 HandlerId = string.IsNullOrWhiteSpace(g.Hub?.Handler?.Id) ? null : g.Hub!.Handler.Id,
                 Version = g.Hub?.Handler != null && g.Hub.Handler.Version >= 0 ? g.Hub.Handler.Version : (int?)null,
                 InLibrary = library.Contains(g.GUID),
+                ExecutableNames = ExecutableNamesOf(g),
+                MaxPlayers = g.MaxPlayers,
+                Inputs = GameInputRules.ToInputs(GameDtoFactory.Flags(g)),
             })
             .ToList();
+    }
+
+    private static List<string> ExecutableNamesOf(GenericGameInfo game)
+    {
+        var list = new List<string>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (!string.IsNullOrWhiteSpace(game.ExecutableName) && seen.Add(game.ExecutableName))
+        {
+            list.Add(game.ExecutableName);
+        }
+
+        if (game.ExecutableNames != null)
+        {
+            foreach (string name in game.ExecutableNames)
+            {
+                if (!string.IsNullOrWhiteSpace(name) && seen.Add(name))
+                {
+                    list.Add(name);
+                }
+            }
+        }
+
+        return list;
     }
 
     /// <inheritdoc />

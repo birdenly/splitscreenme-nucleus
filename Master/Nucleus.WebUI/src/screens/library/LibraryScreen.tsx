@@ -48,7 +48,7 @@ export default function LibraryScreen() {
   const { data: hub = [] } = useAllHandlers();
   const { data: installed = [] } = useInstalledHandlers();
   const offered = useMemo(
-    () => new Set(matchInstalledGames(scan.data ?? [], hub, games ?? [], installed).map((f) => f.handler.id)),
+    () => new Set(matchInstalledGames(scan.data ?? [], hub, games ?? [], installed).flatMap((f) => (f.handler?.id ? [f.handler.id] : []))),
     [scan.data, hub, games, installed],
   );
 

@@ -124,6 +124,15 @@ namespace Nucleus.Bridge.Contracts
 
         /// <summary>Whether a game uses it in the library.</summary>
         public bool InLibrary { get; set; }
+
+        /// <summary>Executable file names declared by the handler (e.g. "game.exe").</summary>
+        public List<string> ExecutableNames { get; set; } = new List<string>();
+
+        /// <summary>Maximum players supported by the handler.</summary>
+        public int MaxPlayers { get; set; }
+
+        /// <summary>Supported input types derived from the handler's hooks.</summary>
+        public GameInputs Inputs { get; set; } = new GameInputs();
     }
 
     /// <summary>Parameters of <see cref="IHandlersService.Install"/>.</summary>
