@@ -19,13 +19,15 @@ namespace Nucleus.Coop.Host
     {
         private readonly HostForm form;
         private CliLaunchPrompt prompt;
+        private Timer profileWaitTimer;
         private Timer pollTimer;
         private Timer cleanupCloseTimer;
         private NucleusServiceSet services;
         private bool cancelled;
+        private bool launchStarted;
         private bool handlerStarted;
         private bool closing;
-        private DateTime startedAt;
+        private SessionState? lastObservedState;
 
         public CliLaunchController(HostForm form)
         {
@@ -39,21 +41,20 @@ namespace Nucleus.Coop.Host
                 return;
             }
 
-            startedAt = DateTime.UtcNow;
             prompt = new CliLaunchPrompt();
             prompt.CancelRequested += OnPromptCancelRequested;
             prompt.Show();
             prompt.Refresh();
-            Application.DoEvents();
         }
 
         public void OnServicesReady(NucleusServiceSet serviceSet)
         {
-            if (!HostStartup.IsAutoLaunch || cancelled || closing)
+            if (!HostStartup.IsAutoLaunch || cancelled || closing || launchStarted)
             {
                 return;
             }
 
+            launchStarted = true;
             services = serviceSet;
 
             try
@@ -90,9 +91,8 @@ namespace Nucleus.Coop.Host
             else
             {
                 LaunchWithPreset(snap);
+                StartSessionMonitor();
             }
-
-            StartSessionMonitor();
         }
 
         private string ResolveGameId()
@@ -124,18 +124,103 @@ namespace Nucleus.Coop.Host
             prompt?.SetStatus($"Loading profile {profileId}...");
             SetupSnapshot loaded = services.Profiles.Load(new ProfileRequest { ProfileId = profileId });
 
-            // CLI profile launches always start automatically once all profile devices match.
-            GameProfile.AutoPlay = true;
-
+            bool missingDevices = NeedsDeviceAssignment(loaded);
+            HostLog.Info($"CLI: profile {profileId} loaded (missingDevices={missingDevices}, canPlay={loaded.Flow.CanPlay}).");
             if (loaded.Flow.CanPlay)
             {
                 StartPlay();
+                StartSessionMonitor();
+                return;
+            }
+
+            if (!missingDevices)
+            {
+                // All profile devices are connected, but a custom step or blocking check prevents auto-launch.
+                ClosePrompt();
+                form.ShowMainWindow();
+                return;
+            }
+
+            // Gamepad enumeration runs asynchronously right after Setup.Open; give the initial scan a brief window
+            // before concluding that profile devices are disconnected and prompting for reassignment.
+            prompt?.SetStatus("Detecting profile devices...");
+            DateTime deadline = DateTime.UtcNow.AddMilliseconds(1500);
+            profileWaitTimer?.Stop();
+            profileWaitTimer?.Dispose();
+            profileWaitTimer = new Timer { Interval = 150 };
+            profileWaitTimer.Tick += (s, e) =>
+            {
+                if (cancelled || closing)
+                {
+                    StopProfileWaitTimer();
+                    return;
+                }
+
+                SetupSnapshot current = services.Setup.Get() ?? loaded;
+                bool stillMissing = NeedsDeviceAssignment(current);
+
+                if (current.Flow.CanPlay)
+                {
+                    StopProfileWaitTimer();
+                    StartPlay();
+                    StartSessionMonitor();
+                    return;
+                }
+
+                if (!stillMissing)
+                {
+                    StopProfileWaitTimer();
+                    ClosePrompt();
+                    form.ShowMainWindow();
+                    return;
+                }
+
+                if (DateTime.UtcNow >= deadline)
+                {
+                    StopProfileWaitTimer();
+                    ShowDeviceAssignFallback(current);
+                }
+            };
+            profileWaitTimer.Start();
+        }
+
+        private void StopProfileWaitTimer()
+        {
+            profileWaitTimer?.Stop();
+            profileWaitTimer?.Dispose();
+            profileWaitTimer = null;
+        }
+
+        private void ShowDeviceAssignFallback(SetupSnapshot current)
+        {
+            prompt?.Hide();
+            using (CliDeviceAssignDialog assignDialog = new CliDeviceAssignDialog(services, current))
+            {
+                if (assignDialog.ShowDialog() != DialogResult.OK)
+                {
+                    OnPromptCancelRequested(this, EventArgs.Empty);
+                    return;
+                }
+            }
+
+            SetupSnapshot afterAssign = services.Setup.Get();
+            if (afterAssign?.Flow.CanPlay == true)
+            {
+                prompt?.Show();
+                StartPlay();
+                StartSessionMonitor();
             }
             else
             {
-                prompt?.SetStatus("Waiting for profile devices... press a button or key on each device when prompted.");
+                // Devices are assigned, but a custom step or blocking check still requires the main UI.
+                ClosePrompt();
+                form.ShowMainWindow();
             }
         }
+
+        internal static bool NeedsDeviceAssignment(SetupSnapshot snap) =>
+            snap.Screens.SelectMany(s => s.Slots).Any(sl => sl.Expected && string.IsNullOrEmpty(sl.PlayerId))
+            || snap.Players.Count == 0;
 
         private void LaunchWithPreset(SetupSnapshot openSnap)
         {
@@ -210,14 +295,26 @@ namespace Nucleus.Coop.Host
 
         private void StartPlay()
         {
+            if (handlerStarted || cancelled || closing)
+            {
+                return;
+            }
+
             handlerStarted = true;
+            lastObservedState = SessionState.Launching;
             prompt?.AllowBackgroundSession();
             prompt?.SetStatus("Starting game instances...");
+            HostLog.Info("CLI: calling Session.Play().");
             services.Session.Play();
         }
 
         private void StartSessionMonitor()
         {
+            if (!handlerStarted || cancelled || closing)
+            {
+                return;
+            }
+
             pollTimer?.Stop();
             pollTimer?.Dispose();
             pollTimer = new Timer { Interval = 500 };
@@ -233,6 +330,12 @@ namespace Nucleus.Coop.Host
             }
 
             SessionSnapshot session = services.Session.Get();
+            if (session.State == lastObservedState)
+            {
+                return;
+            }
+
+            lastObservedState = session.State;
             switch (session.State)
             {
                 case SessionState.Launching:
@@ -243,12 +346,13 @@ namespace Nucleus.Coop.Host
                 case SessionState.Running:
                     handlerStarted = true;
                     prompt?.AllowBackgroundSession();
-                    prompt?.SetStatus("Game instances are ready. This window will close when the session ends.");
+                    prompt?.SetHeadline(string.IsNullOrWhiteSpace(session.GameName) ? "Setup finished" : $"{session.GameName} — Setup finished");
+                    prompt?.SetStatus("Game instances are ready. Press Ctrl+Q to clean up and close.");
                     break;
                 case SessionState.Ending:
                     if (handlerStarted)
                     {
-                        prompt?.SetStatus("Ending session...");
+                        prompt?.SetCleaningUp();
                     }
                     break;
                 case SessionState.Setup:
@@ -256,10 +360,6 @@ namespace Nucleus.Coop.Host
                     if (handlerStarted)
                     {
                         FinishAndClose();
-                    }
-                    else if ((DateTime.UtcNow - startedAt).TotalSeconds > 10)
-                    {
-                        prompt?.SetStatus("Still waiting for profile devices. Connect them and press a button or key on each device.");
                     }
                     break;
             }
@@ -274,17 +374,19 @@ namespace Nucleus.Coop.Host
 
             closing = true;
             pollTimer?.Stop();
-            ClosePrompt();
+            prompt?.SetHeadline("Cleanup finished");
+            prompt?.SetStatus("Closing Nucleus Co-op...");
 
             cleanupCloseTimer?.Stop();
             cleanupCloseTimer?.Dispose();
-            cleanupCloseTimer = new Timer { Interval = 1200 };
+            cleanupCloseTimer = new Timer { Interval = 700 };
             cleanupCloseTimer.Tick += (s, e) =>
             {
                 cleanupCloseTimer?.Stop();
                 cleanupCloseTimer?.Dispose();
                 cleanupCloseTimer = null;
 
+                ClosePrompt();
                 if (!form.IsDisposed)
                 {
                     form.CloseWindow();
@@ -295,6 +397,7 @@ namespace Nucleus.Coop.Host
 
         private void Abort(string message)
         {
+            StopProfileWaitTimer();
             ClosePrompt();
             pollTimer?.Stop();
             MessageBox.Show(message, "Nucleus Co-op CLI", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -306,8 +409,37 @@ namespace Nucleus.Coop.Host
 
         private void OnPromptCancelRequested(object sender, EventArgs e)
         {
+            if (closing)
+            {
+                return;
+            }
+
+            StopProfileWaitTimer();
+
+            if (handlerStarted && services != null)
+            {
+                SessionState state = services.Session.Get().State;
+                if (state == SessionState.Launching || state == SessionState.Running || state == SessionState.Ending)
+                {
+                    prompt?.SetCleaningUp();
+                    if (state != SessionState.Ending)
+                    {
+                        try
+                        {
+                            services.Session.Stop();
+                        }
+                        catch (Exception ex)
+                        {
+                            HostLog.Warning($"CLI stop failed: {ex.Message}");
+                        }
+                    }
+                    return;
+                }
+            }
+
             cancelled = true;
             pollTimer?.Stop();
+            ClosePrompt();
             if (!form.IsDisposed)
             {
                 form.CloseWindow();
@@ -322,13 +454,14 @@ namespace Nucleus.Coop.Host
             }
 
             prompt.CancelRequested -= OnPromptCancelRequested;
-            prompt.Close();
+            prompt.AllowCloseNow();
             prompt.Dispose();
             prompt = null;
         }
 
         public void Dispose()
         {
+            StopProfileWaitTimer();
             pollTimer?.Stop();
             pollTimer?.Dispose();
             cleanupCloseTimer?.Stop();

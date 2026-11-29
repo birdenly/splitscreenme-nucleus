@@ -100,6 +100,9 @@ namespace Nucleus.Coop.Services.Setup
         /// <summary>A loaded profile matched every player with AutoPlay on and the flow allows playing: start the session.</summary>
         public Action? AutoPlayRequested { get; set; }
 
+        /// <summary>When true (headless CLI launch), the CLI controller owns starting the session instead of AutoPlay.</summary>
+        public bool SuppressAutoPlay { get; set; }
+
         /// <summary>Profiles of the open game were saved, deleted or renamed.</summary>
         public void ProfilesChanged()
         {
@@ -434,6 +437,11 @@ namespace Nucleus.Coop.Services.Setup
         public SetupSnapshot CommitCommand()
         {
             Pump();
+            if (GameProfile.Loaded && CurrentStep.Kind == SetupStepKind.Players && PlayersValid())
+            {
+                RefreshRequired();
+                CurrentStep = SetupFlowRules.AfterProfileMatched(FlowInput());
+            }
             return Commit() ?? throw Conflict("noSetup", I18n.T("host.setup.errors.noSetup"));
         }
 
@@ -553,7 +561,7 @@ namespace Nucleus.Coop.Services.Setup
                 CurrentStep = SetupFlowRules.AfterProfileMatched(input);
             }
 
-            if (autoPlay && ComputeFlow().CanPlay)
+            if (autoPlay && !SuppressAutoPlay && ComputeFlow().CanPlay)
             {
                 AutoPlayRequested?.Invoke();
             }

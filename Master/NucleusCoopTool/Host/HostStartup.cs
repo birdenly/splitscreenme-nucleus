@@ -31,9 +31,6 @@ namespace Nucleus.Coop.Host
         /// <summary>Explicit layout override for preset/default launches.</summary>
         public static string Layout { get; private set; }
 
-        /// <summary>True when auto-play was explicitly requested or implied by a profile/preset launch.</summary>
-        public static bool AutoPlay { get; private set; }
-
         /// <summary>True when a game was passed on the command line.</summary>
         public static bool IsCliLaunch => !string.IsNullOrWhiteSpace(GameId);
 
@@ -44,8 +41,7 @@ namespace Nucleus.Coop.Host
              !string.IsNullOrWhiteSpace(ProfileTitle) ||
              !string.IsNullOrWhiteSpace(Preset) ||
              Players > 0 ||
-             !string.IsNullOrWhiteSpace(Layout) ||
-             AutoPlay);
+             !string.IsNullOrWhiteSpace(Layout));
 
         /// <summary>The arguments without the host switches, in their original order (passed on by a restart as administrator).</summary>
         internal static string[] ForwardedArgs { get; private set; } = new string[0];
@@ -67,7 +63,6 @@ namespace Nucleus.Coop.Host
             Preset = null;
             Players = 0;
             Layout = null;
-            AutoPlay = false;
 
             List<string> positional = new List<string>();
 
@@ -116,10 +111,6 @@ namespace Nucleus.Coop.Host
                     case "--layout":
                         if (next != null) { Layout = next.Trim(); i++; }
                         break;
-                    case "--autoplay":
-                    case "--play":
-                        AutoPlay = true;
-                        break;
                     default:
                         if (!raw.StartsWith("-", StringComparison.Ordinal))
                         {
@@ -132,12 +123,6 @@ namespace Nucleus.Coop.Host
             if (string.IsNullOrWhiteSpace(GameId) && positional.Count > 0)
             {
                 GameId = positional[0];
-            }
-
-            if (ProfileId > 0 || !string.IsNullOrWhiteSpace(ProfileTitle) ||
-                !string.IsNullOrWhiteSpace(Preset) || Players > 0 || !string.IsNullOrWhiteSpace(Layout))
-            {
-                AutoPlay = true;
             }
         }
 

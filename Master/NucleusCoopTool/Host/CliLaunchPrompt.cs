@@ -15,7 +15,7 @@ namespace Nucleus.Coop.Host
     {
         private const int WM_NCLBUTTONDOWN = 0xA1;
         private const int HT_CAPTION = 0x2;
-        private const string PatreonUrl = "https://www.patreon.com/SplitScreenMe";
+        private const string PatreonUrl = "https://www.patreon.com/nucleus_coop";
 
         private readonly Label brandLabel;
         private readonly Label messageLabel;
@@ -24,6 +24,7 @@ namespace Nucleus.Coop.Host
         private readonly Button closeBtn;
 
         private string gameName;
+        private bool closingByController;
 
         public event EventHandler CancelRequested;
 
@@ -34,7 +35,7 @@ namespace Nucleus.Coop.Host
             SuspendLayout();
 
             AutoScaleMode = AutoScaleMode.None;
-            BackColor = Color.FromArgb(18, 21, 27);
+            BackColor = Color.FromArgb(20, 23, 30);
             ClientSize = new Size(470, 180);
             FormBorderStyle = FormBorderStyle.None;
             StartPosition = FormStartPosition.CenterScreen;
@@ -47,10 +48,10 @@ namespace Nucleus.Coop.Host
             brandLabel = new Label
             {
                 Location = new Point(20, 16),
-                Size = new Size(340, 26),
+                Size = new Size(340, 22),
                 BackColor = Color.Transparent,
-                ForeColor = Color.FromArgb(255, 107, 53),
-                Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point),
+                ForeColor = Color.FromArgb(107, 115, 131),
+                Font = new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point),
                 Text = "NUCLEUS CO-OP",
                 TextAlign = ContentAlignment.MiddleLeft,
             };
@@ -101,9 +102,9 @@ namespace Nucleus.Coop.Host
                 Location = new Point(20, 148),
                 AutoSize = true,
                 BackColor = Color.Transparent,
-                LinkColor = Color.FromArgb(255, 140, 90),
-                ActiveLinkColor = Color.White,
-                VisitedLinkColor = Color.FromArgb(255, 140, 90),
+                LinkColor = Color.FromArgb(163, 171, 186),
+                ActiveLinkColor = Color.FromArgb(243, 244, 246),
+                VisitedLinkColor = Color.FromArgb(163, 171, 186),
                 Font = new Font("Segoe UI", 9F, FontStyle.Underline, GraphicsUnit.Point),
                 Cursor = Cursors.Hand,
             };
@@ -127,6 +128,52 @@ namespace Nucleus.Coop.Host
             ResumeLayout(false);
 
             ApplyRoundedCorners(16);
+        }
+
+        public void SetHeadline(string text)
+        {
+            if (IsDisposed)
+            {
+                return;
+            }
+
+            if (InvokeRequired)
+            {
+                try
+                {
+                    BeginInvoke((MethodInvoker)(() => SetHeadline(text)));
+                }
+                catch
+                {
+                }
+                return;
+            }
+
+            messageLabel.Text = text ?? string.Empty;
+        }
+
+        public void SetCleaningUp()
+        {
+            if (IsDisposed)
+            {
+                return;
+            }
+
+            if (InvokeRequired)
+            {
+                try
+                {
+                    BeginInvoke((MethodInvoker)SetCleaningUp);
+                }
+                catch
+                {
+                }
+                return;
+            }
+
+            closeBtn.Enabled = false;
+            messageLabel.Text = "Cleaning up...";
+            statusLabel.Text = "Ending game instances and restoring files...";
         }
 
         public void SetGameName(string name)
@@ -216,10 +263,33 @@ namespace Nucleus.Coop.Host
             }
         }
 
+        public void AllowCloseNow()
+        {
+            closingByController = true;
+            Close();
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (!closingByController && e.CloseReason == CloseReason.UserClosing)
+            {
+                e.Cancel = true;
+                CloseByUser();
+                return;
+            }
+
+            base.OnFormClosing(e);
+        }
+
         private void CloseByUser()
         {
+            if (closingByController)
+            {
+                Close();
+                return;
+            }
+
             CancelRequested?.Invoke(this, EventArgs.Empty);
-            Close();
         }
 
         private void DragWindow(object sender, MouseEventArgs e)
