@@ -35,7 +35,7 @@ namespace Nucleus.Coop.Host
             SuspendLayout();
 
             AutoScaleMode = AutoScaleMode.None;
-            BackColor = Color.FromArgb(18, 21, 27);
+            BackColor = Color.FromArgb(20, 23, 30);
             ClientSize = new Size(470, 180);
             FormBorderStyle = FormBorderStyle.None;
             StartPosition = FormStartPosition.CenterScreen;
@@ -48,10 +48,10 @@ namespace Nucleus.Coop.Host
             brandLabel = new Label
             {
                 Location = new Point(20, 16),
-                Size = new Size(340, 26),
+                Size = new Size(340, 22),
                 BackColor = Color.Transparent,
-                ForeColor = Color.FromArgb(255, 107, 53),
-                Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point),
+                ForeColor = Color.FromArgb(107, 115, 131),
+                Font = new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point),
                 Text = "NUCLEUS CO-OP",
                 TextAlign = ContentAlignment.MiddleLeft,
             };
@@ -102,9 +102,9 @@ namespace Nucleus.Coop.Host
                 Location = new Point(20, 148),
                 AutoSize = true,
                 BackColor = Color.Transparent,
-                LinkColor = Color.FromArgb(255, 140, 90),
-                ActiveLinkColor = Color.White,
-                VisitedLinkColor = Color.FromArgb(255, 140, 90),
+                LinkColor = Color.FromArgb(163, 171, 186),
+                ActiveLinkColor = Color.FromArgb(243, 244, 246),
+                VisitedLinkColor = Color.FromArgb(163, 171, 186),
                 Font = new Font("Segoe UI", 9F, FontStyle.Underline, GraphicsUnit.Point),
                 Cursor = Cursors.Hand,
             };
