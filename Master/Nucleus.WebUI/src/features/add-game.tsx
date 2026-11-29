@@ -33,7 +33,10 @@ export interface AddGameApi {
   /** Asks for the executable, then adds the game (choosing the handler when several match). Null when cancelled or refused. */
   addGame(options?: PickExecutableOptions & { handlerGameId?: string }): Promise<GameSummary | null>;
   /** Adds the game of a known executable path (choosing the handler when several match). */
-  addGameAt(executablePath: string, options?: { handlerGameId?: string; quiet?: boolean }): Promise<GameSummary | null>;
+  addGameAt(
+    executablePath: string,
+    options?: { handlerGameId?: string; quiet?: boolean; onContextMismatch?: (report: ContextReport) => void },
+  ): Promise<GameSummary | null>;
   /** Asks for the executable of a game whose file moved, then relinks it. True when done. */
   locateGame(game: { id: string; name: string }, options?: Omit<PickExecutableOptions, 'gameName'>): Promise<boolean>;
   /**
@@ -108,7 +111,13 @@ export function AddGameProvider({ children }: { children: ReactNode }) {
    * picker in that folder, then `retry` runs with the new path. Other failures are toasted. Null when not done.
    */
   const withReport = useCallback(
-    async <R,>(path: string, call: (path: string) => Promise<R>, retry: (path: string) => Promise<R | null>, gameName?: string): Promise<R | null> => {
+    async <R,>(
+      path: string,
+      call: (path: string) => Promise<R>,
+      retry: (path: string) => Promise<R | null>,
+      gameName?: string,
+      onContextMismatch?: (report: ContextReport) => void,
+    ): Promise<R | null> => {
       const refusal: { report?: ContextReport } = {};
       const result = await run(() => call(path), {
         onError: (error) => {
@@ -120,6 +129,10 @@ export function AddGameProvider({ children }: { children: ReactNode }) {
       if (result !== undefined) return result;
       const refused = refusal.report;
       if (!refused) return null;
+      if (onContextMismatch) {
+        onContextMismatch(refused);
+        return null;
+      }
       if (!(await ask<boolean>({ kind: 'context', report: refused }, false))) return null;
       const single = refused.data.handlers.length === 1 ? refused.data.handlers[0]?.name : undefined;
       const next = await pickExecutable({
@@ -133,13 +146,15 @@ export function AddGameProvider({ children }: { children: ReactNode }) {
   );
 
   const addGameAt: AddGameApi['addGameAt'] = useCallback<AddGameApi['addGameAt']>(
-    async (executablePath, { handlerGameId, quiet = false } = {}) => {
+    async (executablePath, { handlerGameId, quiet = false, onContextMismatch } = {}) => {
       // A file picked again after a refusal goes through the whole flow (chooser included); this call says "added".
       const add = (path: string, handler: string | undefined): Promise<AddGameResult | null> =>
         withReport(
           path,
           (target) => bridge.library.addGame({ executablePath: target, handlerGameId: handler }),
-          (target) => addGameAt(target, { handlerGameId: handler, quiet: true }).then((game) => (game ? { game, candidates: [] } : null)),
+          (target) => addGameAt(target, { handlerGameId: handler, quiet: true, onContextMismatch }).then((game) => (game ? { game, candidates: [] } : null)),
+          undefined,
+          onContextMismatch,
         );
       let result = await add(executablePath, handlerGameId);
       if (result && !result.game && result.candidates.length > 0) {

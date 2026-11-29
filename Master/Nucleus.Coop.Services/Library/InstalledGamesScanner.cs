@@ -202,6 +202,25 @@ public static class InstalledGamesScanner
             ServiceLog.Warn("EA library scan failed", e);
         }
 
+        foreach (InstalledGame game in games)
+        {
+            if (string.IsNullOrWhiteSpace(game.InstallFolder) || !Directory.Exists(game.InstallFolder))
+            {
+                continue;
+            }
+
+            try
+            {
+                game.Executables = ExecutableFinder.ScanFolder(game.InstallFolder, CancellationToken.None)
+                    .Select(e => e.ExecutablePath)
+                    .ToList();
+            }
+            catch (Exception e)
+            {
+                ServiceLog.Warn($"executable scan failed for '{game.InstallFolder}'", e);
+            }
+        }
+
         return games.OrderBy(g => g.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
     }
 

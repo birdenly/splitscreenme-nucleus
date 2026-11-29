@@ -123,16 +123,16 @@ export function setExecutable(context: MockContext, state: MockState, { gameId, 
 export function installedGames(): InstalledGame[] {
   const steam = HUB_HANDLERS.flatMap((info): InstalledGame[] =>
     info.steamAppId && info.gameId !== 'Palworld'
-      ? [{ store: 'steam', storeId: String(info.steamAppId), name: info.gameName, installFolder: info.installFolder }]
+      ? [{ store: 'steam', storeId: String(info.steamAppId), name: info.gameName, installFolder: info.installFolder, executables: [`${info.installFolder}\\${info.executableSubpath}`] }]
       : [],
   );
   const steamFolder = 'D:\\SteamLibrary\\steamapps\\common';
   return [
     ...steam,
-    { store: 'steam', storeId: '730', name: 'Counter-Strike 2', installFolder: `${steamFolder}\\Counter-Strike Global Offensive` },
-    { store: 'steam', storeId: '413150', name: 'Stardew Valley', installFolder: `${steamFolder}\\Stardew Valley` },
-    { store: 'epic', storeId: 'Pal', name: 'Palworld', installFolder: 'C:\\Program Files\\Epic Games\\Palworld' },
-    { store: 'epic', storeId: 'Sugar', name: 'Rocket League', installFolder: 'C:\\Program Files\\Epic Games\\rocketleague' },
+    { store: 'steam', storeId: '730', name: 'Counter-Strike 2', installFolder: `${steamFolder}\\Counter-Strike Global Offensive`, executables: [] },
+    { store: 'steam', storeId: '413150', name: 'Stardew Valley', installFolder: `${steamFolder}\\Stardew Valley`, executables: [] },
+    { store: 'epic', storeId: 'Pal', name: 'Palworld', installFolder: 'C:\\Program Files\\Epic Games\\Palworld', executables: ['C:\\Program Files\\Epic Games\\Palworld\\Palworld.exe'] },
+    { store: 'epic', storeId: 'Sugar', name: 'Rocket League', installFolder: 'C:\\Program Files\\Epic Games\\rocketleague', executables: [] },
   ];
 }
 
