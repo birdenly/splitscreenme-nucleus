@@ -331,11 +331,13 @@ export function LaunchPane({
   commands,
   launching,
   onLaunch,
+  onOpenSplitTest,
 }: {
   snap: SetupSnapshot;
   commands: LobbyCommands;
   launching: boolean;
   onLaunch: () => void;
+  onOpenSplitTest: () => void;
 }) {
   const t = useT();
   const { flow } = snap;
@@ -432,6 +434,16 @@ export function LaunchPane({
       >
         {launching ? <Spinner /> : <Icon name="play" />}
         {launching ? t('setup.launch.launching') : t('setup.launch.button', { count: n })}
+      </Button>
+      <Button
+        variant="ghost"
+        size="sm"
+        disabled={launching || snap.checks.some((c) => c.id === 'gameFound' && c.state === 'blocking')}
+        onClick={onOpenSplitTest}
+        className="w-full"
+      >
+        <Icon name="sliders" />
+        {t('splitCalculator.launcher.button')}
       </Button>
       <label className="flex items-center justify-between gap-3 text-13 text-ink-2">
         <span>{t('setup.launch.saveProfile')}</span>

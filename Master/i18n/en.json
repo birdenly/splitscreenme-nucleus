@@ -249,6 +249,9 @@
         "menu": "Options button",
         "view": "Create button"
       }
+    },
+    "cover": {
+      "notVerified": "Not verified"
     }
   },
   "features": {
@@ -496,6 +499,26 @@
       "deleteOnReboot": "Delete on reboot",
       "scheduledReboot": "Scheduled {count} item(s) for deletion on next Windows reboot."
     },
+    "createHandler": {
+      "button": "Create handler",
+      "title": "Create handler from template",
+      "description": "Generates a starter Unity or Unreal Engine 4/5 handler with dynamic window titles and adds the game to your library.",
+      "engine": "Game engine",
+      "engines": {
+        "unity": "Unity",
+        "unreal": "Unreal Engine 4 / 5"
+      },
+      "executable": "Game executable",
+      "executablePlaceholder": "Select the game's .exe file...",
+      "pickExeTitle": "Select game executable",
+      "exeFilter": "Executables (*.exe)",
+      "browse": "Browse",
+      "gameName": "Game name",
+      "gameNamePlaceholder": "My Game",
+      "maxPlayers": "Max players",
+      "create": "Create handler",
+      "created": "Created starter handler for {game}"
+    },
     "gameInfo": {
       "readError": "Nucleus Co-op could not read this game."
     },
@@ -588,9 +611,10 @@
     },
     "found": {
       "title": "Found on this PC",
+      "addFolder": "Add new folder for Scan",
       "selectNone": "Select none",
       "selectAll": "Select all",
-      "readingLibraries": "Reading your Steam and Epic libraries…",
+      "readingLibraries": "Reading your game libraries…",
       "matching": "Matching with the Hub catalogue…",
       "readError": "Your game libraries could not be read",
       "running": "Installing handlers and adding games. Keep Nucleus open.",
@@ -610,7 +634,7 @@
       "noneNew_other": "None of the {count} games installed through {stores} has a handler you don't already have.",
       "noneNewAnyStore_one": "None of the {count} game installed through your stores has a handler you don't already have.",
       "noneNewAnyStore_other": "None of the {count} games installed through your stores has a handler you don't already have.",
-      "noGames": "Nucleus looks for games installed through Steam and Epic. Install a game, then scan again.",
+      "noGames": "Nucleus looks for games installed through Steam, Epic, GOG, Ubisoft, EA, and your game folders. Install a game or add a folder, then scan again.",
       "steps": {
         "waiting": "Waiting",
         "installing": "Installing the handler",
@@ -623,7 +647,16 @@
         "failed": "Failed",
         "cancelled": "Cancelled",
         "addLater": "Add the game later from Your games",
-        "addFailed": "The game could not be added"
+        "addFailed": "The game could not be added",
+        "needsDependencies": "Requires dependencies"
+      },
+      "dependenciesDialog": {
+        "title": "Dependencies required",
+        "message_one": "This game could not be added automatically because its handler requires extra files or prerequisite mods:",
+        "message_other": "These {count} games could not be added automatically because their handlers require extra files or prerequisite mods:",
+        "missing": "Missing:",
+        "excluded": "Incompatible:",
+        "hint": "Install the required dependencies manually, then add the game from Your games."
       },
       "toasts": {
         "added_one": "{count} game added to your library",
@@ -639,7 +672,8 @@
         "playersUnknown": "players unknown",
         "meta": "{store}, {players}",
         "metaVerified": "{store}, {players}, verified",
-        "addLabel": "Add {game}"
+        "addLabel": "Add {game}",
+        "localSource": "Local"
       }
     }
   },
@@ -1775,18 +1809,45 @@
       "searchNow": "Search now"
     },
     "backup": {
-      "title": "Backup & PC transfer",
+      "title": "Backup & transfer",
       "description": "Export your settings, handlers, saved profiles, player saves (NucleusCoop folder), and game list to a zip archive, or restore them on a new PC.",
       "export": "Export backup",
       "import": "Import backup",
       "exported": "Backup exported ({count} files): {path}",
       "imported": "Backup restored ({count} files).",
       "missingExecutablesTitle": "Some games from this backup were not found at their old paths:",
-      "missingExecutablesHint": "Use “Search my games” in the Library or Game Folders to remap them on this PC."
+      "missingExecutablesHint": "Use “Search my games” in the Library or Game Folders to remap them on this PC.",
+      "exportingTitle": "Creating backup…",
+      "exportingMessage": "Packaging settings, handlers, profiles and saves. Please wait.",
+      "importingTitle": "Importing backup…",
+      "importingMessage": "Restoring settings, handlers, profiles and saves. Please wait."
+    },
+    "savesFolder": {
+      "title": "Nucleus saves folder",
+      "description": "Where Nucleus stores per-player saves, AppData, and Documents (defaults to %USERPROFILE%\\NucleusCoop).",
+      "change": "Change folder",
+      "reset": "Reset to default",
+      "pickTitle": "Select new Nucleus saves folder",
+      "movingTitle": "Moving saves folder…",
+      "phaseScanning": "Scanning existing saves…",
+      "phaseCopying": "Copying saves to the new folder…",
+      "phaseVerifying": "Verifying file integrity…",
+      "movedToast": "Saves folder moved and verified ({count} files): {path}",
+      "deleteConfirmTitle": "Delete old saves folder?",
+      "deleteConfirmBody": "All {count} files were copied and verified with 100% SHA-256 match in {newPath}. Do you want to delete the old folder ({oldPath})?",
+      "keepOld": "I will delete it later",
+      "deleteOld": "Delete old folder",
+      "deletedOldToast": "Old saves folder deleted.",
+      "deletedOldPartialToast": "Old saves folder cleaned up ({skipped} files in use were skipped)."
+    },
+    "infoTools": {
+      "title": "Information & Tools",
+      "description": "Environment details, Nucleus folders and maintenance actions."
     },
     "about": {
       "title": "About",
       "tagline": "Free, open-source split-screen for PC games. Made by players, for couches everywhere.",
+      "overview": "Nucleus Co-op launches multiple isolated instances of the same game on a single PC so you can play in split-screen, and split-screen + LAN, or across multiple monitors. Using community-made handlers, it manages window placement, patching, configuration changes, game saving, audio routing and independent controllers, keyboards and mice for each player.",
       "facts": {
         "version": "Version",
         "hub": "Hub",
@@ -1900,14 +1961,10 @@
             "label": "Language",
             "description": "Language of Nucleus Co-op's windows and messages. Handler notes and game names stay as their authors wrote them."
           },
-          "steamLanguage": {
-            "label": "Steam language",
-            "description": "Language reported by the Steam emulator. A game can override it from its menu.",
+          "gameLanguage": {
+            "label": "Game Language",
+            "description": "Language reported to the game. If the game doesn't check your system language, this will be the one used.",
             "automatic": "Automatic (Steam client language)"
-          },
-          "epicLanguage": {
-            "label": "Epic / GOG language",
-            "description": "Language reported by the Epic and GOG emulators."
           },
           "network": {
             "label": "Network adapter",
@@ -1941,10 +1998,6 @@
           "ignoreInputLockReminder": {
             "label": "Don't remind me to lock inputs",
             "description": "When off, a message at launch explains how to lock keyboard and mouse input."
-          },
-          "debugLog": {
-            "label": "Enable debug log",
-            "description": "Writes debug-log.txt in the Nucleus folder. Turned off automatically when the log grows past 150 KB."
           },
           "disableGameProfiles": {
             "label": "Disable game profiles",
@@ -2861,6 +2914,45 @@
         "noSelection": "No process has been selected.",
         "alreadyAssigned": "(DO NOT USE - Already assigned in Nucleus) {process}"
       }
+    }
+  },
+  "splitCalculator": {
+    "launcher": {
+      "button": "SplitCalculator: Test your PC on this handler"
+    },
+    "setup": {
+      "title": "SplitCalculator — PC capacity test",
+      "intro": "SplitCalculator is a simulation to test how far your PC can go with this handler. Nucleus monitors average CPU, RAM, and GPU usage while idle and after each instance opens, then summarizes how your PC handled the setup you chose. Before launching the next instance, it is highly recommended to get in-game for a more accurate test.",
+      "description": "Choose a target split layout for {game}.",
+      "slots": "{count} slots",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical",
+      "custom": "Custom",
+      "customCount": "Instances:",
+      "customHint": "{count} instances on {grid} grid ({empty} empty)",
+      "monitor": "Monitor",
+      "monitorItem": "Monitor {number} ({width}×{height})",
+      "monitorPrimary": "Primary",
+      "devices": "Controller and/or Keyboard/Mouse (controls all instances) — Press anything for the device to light up",
+      "noDevices": "No connected devices detected; a virtual controller will be used.",
+      "start": "Start test"
+    },
+    "disclaimer": "Warning: This simulation is not perfect and does not work for every game due to how each handler is built. There may be issues controlling all instances or with window focus.",
+    "live": {
+      "title": "SplitCalculator — {current} / {max} instances",
+      "launching": "Launching instance {number}…",
+      "warnLoadWarning": "Warning: Average system usage reached 85%+. Your PC is getting close to its limit.",
+      "highLoadWarning": "Danger: Average system usage reached 95%+. Adding more instances will likely cause instability, crashes, or severe stuttering — you can still continue if you want.",
+      "noInstances": "No instances running",
+      "instanceRow": "Instance {count}",
+      "finish": "Finish & see summary",
+      "nextInstance": "Launch instance {number}",
+      "minimize": "Minimize Nucleus"
+    },
+    "summary": {
+      "safeResult": "Estimated safe limit: {safe} instances ({unsafe}+ may cause problems).",
+      "avgIncrease": "Average increase per instance: CPU {cpu} · RAM {ram} · GPU {gpu}",
+      "stopAndClose": "Stop & close test instances"
     }
   }
 }

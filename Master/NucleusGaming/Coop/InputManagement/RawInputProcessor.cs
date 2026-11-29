@@ -1,4 +1,4 @@
-﻿using Nucleus.Gaming.App.Settings;
+using Nucleus.Gaming.App.Settings;
 using Nucleus.Gaming.Coop.BasicTypes;
 using Nucleus.Gaming.Coop.InputManagement.Enums;
 using Nucleus.Gaming.Coop.InputManagement.Structs;
@@ -59,8 +59,8 @@ namespace Nucleus.Gaming.Coop.InputManagement
         }
         private readonly Dictionary<IntPtr, MouseMoveSender> mouseMoveMessageSenders = new Dictionary<IntPtr, MouseMoveSender>();
 
-        private readonly Dictionary<IntPtr, Window> mouseHandleWindows = new Dictionary<IntPtr, Window>();
-        private readonly Dictionary<IntPtr, Window> keyboardHandleWindows = new Dictionary<IntPtr, Window>();
+        private readonly Dictionary<IntPtr, List<Window>> mouseHandleWindows = new Dictionary<IntPtr, List<Window>>();
+        private readonly Dictionary<IntPtr, List<Window>> keyboardHandleWindows = new Dictionary<IntPtr, List<Window>>();
 
         private readonly int rawInputHeaderSize = Marshal.SizeOf(typeof(RAWINPUTHEADER));
 
@@ -94,12 +94,42 @@ namespace Nucleus.Gaming.Coop.InputManagement
             {
                 if (window.MouseAttached != (IntPtr)(-1))
                 {
-                    mouseHandleWindows[window.MouseAttached] = window;
+                    if (!GenericGameHandler.SplitTestActive)
+                    {
+                        mouseHandleWindows[window.MouseAttached] = new List<Window> { window };
+                    }
+                    else
+                    {
+                        if (!mouseHandleWindows.TryGetValue(window.MouseAttached, out List<Window> list))
+                        {
+                            list = new List<Window>();
+                            mouseHandleWindows[window.MouseAttached] = list;
+                        }
+                        if (!list.Contains(window))
+                        {
+                            list.Add(window);
+                        }
+                    }
                 }
 
                 if (window.KeyboardAttached != (IntPtr)(-1))
                 {
-                    keyboardHandleWindows[window.KeyboardAttached] = window;
+                    if (!GenericGameHandler.SplitTestActive)
+                    {
+                        keyboardHandleWindows[window.KeyboardAttached] = new List<Window> { window };
+                    }
+                    else
+                    {
+                        if (!keyboardHandleWindows.TryGetValue(window.KeyboardAttached, out List<Window> list))
+                        {
+                            list = new List<Window>();
+                            keyboardHandleWindows[window.KeyboardAttached] = list;
+                        }
+                        if (!list.Contains(window))
+                        {
+                            list.Add(window);
+                        }
+                    }
                 }
             }
         }
@@ -464,18 +494,24 @@ namespace Nucleus.Gaming.Coop.InputManagement
                     }
                 }
 
-                //foreach (var window in Windows.Where(x => x.KeyboardAttached == hDevice))
-                if (keyboardHandleWindows.TryGetValue(hDevice, out Window window))
+                if (keyboardHandleWindows.TryGetValue(hDevice, out List<Window> kbWindows))
                 {
-                    ProcessKeyboard(hRawInput, window, window.hWnd, keyboardMessage, keyUpOrDown);
+                    for (int i = 0; i < kbWindows.Count; i++)
+                    {
+                        Window window = kbWindows[i];
+                        ProcessKeyboard(hRawInput, window, window.hWnd, keyboardMessage, keyUpOrDown);
+                    }
                 }
             }
             else if (type == HeaderDwType.RIM_TYPEMOUSE)
             {
-                //foreach (var window in Windows.Where(x => x.MouseAttached == hDevice))
-                if (mouseHandleWindows.TryGetValue(hDevice, out Window window))
+                if (mouseHandleWindows.TryGetValue(hDevice, out List<Window> mWindows))
                 {
-                    ProcessMouse(hRawInput, window, window.hWnd);
+                    for (int i = 0; i < mWindows.Count; i++)
+                    {
+                        Window window = mWindows[i];
+                        ProcessMouse(hRawInput, window, window.hWnd);
+                    }
                 }
             }
         }

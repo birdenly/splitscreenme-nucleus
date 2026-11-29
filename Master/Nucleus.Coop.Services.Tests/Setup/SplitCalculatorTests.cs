@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Nucleus.Bridge.Contracts;
 using Nucleus.Coop.Services.Session;
 using Xunit;
@@ -7,30 +8,61 @@ namespace Nucleus.Coop.Services.Tests;
 public sealed class SplitCalculatorTests
 {
     [Fact]
-    public void ComputeCapacity_16GbWith6GbPerInstance_Allows2PhysicalAnd3Virtual()
+    public void ComputeSummary_StopsSafeCountBefore95PercentAndAveragesDeltas()
     {
-        // Idle PC: 16 GB total RAM, ~13.5 GB free physical RAM, ~20 GB free virtual/commit memory
-        var baseline = new SplitCalculator.IdleBaseline(
-            totalRamMb: 16384,
-            availableRamMb: 13824,
-            availableVirtualMb: 20480);
+        var baseline = new SplitTestSample { InstanceCount = 0, CpuPercent = 10, RamPercent = 30, GpuPercent = 5 };
+        var samples = new List<SplitTestSample>
+        {
+            new SplitTestSample { InstanceCount = 1, CpuPercent = 30, RamPercent = 45, GpuPercent = 25 },
+            new SplitTestSample { InstanceCount = 2, CpuPercent = 50, RamPercent = 60, GpuPercent = 45 },
+            new SplitTestSample { InstanceCount = 3, CpuPercent = 70, RamPercent = 75, GpuPercent = 65 },
+            new SplitTestSample { InstanceCount = 4, CpuPercent = 90, RamPercent = 90, GpuPercent = 85 },
+            new SplitTestSample { InstanceCount = 5, CpuPercent = 96, RamPercent = 95, GpuPercent = 92 },
+        };
 
-        SplitCapacity result = SplitCalculator.ComputeCapacity(baseline, instanceRamMb: 6144, plannedInstances: 3);
+        SplitTestSummary summary = SplitCalculatorCoordinator.ComputeSummary(samples, baseline);
 
-        Assert.Equal(2, result.MaxPhysicalInstances);
-        Assert.Equal(3, result.MaxVirtualInstances);
-        Assert.True(result.ExceedsPhysicalRam);
-        Assert.Equal((long)System.Math.Ceiling(6144 * 1.7), result.ProjectedHeadroomMb);
+        Assert.Equal(4, summary.SafeInstances);
+        Assert.Equal(5, summary.TestedInstances);
+        Assert.Equal(17.2, summary.AvgCpuDelta);
+        Assert.Equal(13.0, summary.AvgRamDelta);
+        Assert.Equal(17.4, summary.AvgGpuDelta);
     }
 
     [Fact]
-    public void ComputeCapacity_WithinPhysicalRam_DoesNotFlagExceeds()
+    public void ComputeSummary_AllUnder95_ProjectsAdditionalSafeInstances()
     {
-        var baseline = new SplitCalculator.IdleBaseline(16384, 14000, 20000);
+        var baseline = new SplitTestSample { InstanceCount = 0, CpuPercent = 10, RamPercent = 20, GpuPercent = null };
+        var samples = new List<SplitTestSample>
+        {
+            new SplitTestSample { InstanceCount = 1, CpuPercent = 25, RamPercent = 35, GpuPercent = null },
+            new SplitTestSample { InstanceCount = 2, CpuPercent = 40, RamPercent = 50, GpuPercent = null },
+        };
 
-        SplitCapacity result = SplitCalculator.ComputeCapacity(baseline, instanceRamMb: 6000, plannedInstances: 2);
+        SplitTestSummary summary = SplitCalculatorCoordinator.ComputeSummary(samples, baseline);
 
-        Assert.Equal(2, result.MaxPhysicalInstances);
-        Assert.False(result.ExceedsPhysicalRam);
+        // From 2 instances (CPU 40%, RAM 50%) with +15%/inst: RAM headroom 45% / 15% = +3 -> 5 safe instances
+        Assert.Equal(5, summary.SafeInstances);
+        Assert.Equal(2, summary.TestedInstances);
+        Assert.Equal(15.0, summary.AvgCpuDelta);
+        Assert.Equal(15.0, summary.AvgRamDelta);
+        Assert.Null(summary.AvgGpuDelta);
+    }
+
+    [Fact]
+    public void SessionMetricsTracker_LogsOverallAverageAndLast30sAverage()
+    {
+        var tracker = new SessionMetricsTracker();
+        var t0 = new System.DateTime(2026, 11, 29, 17, 0, 0, System.DateTimeKind.Utc);
+        tracker.RecordSampleForTest(t0, 20.0, 40.0, 30.0);
+        tracker.RecordSampleForTest(t0.AddSeconds(40), 80.0, 70.0, 90.0);
+        tracker.RecordSampleForTest(t0.AddSeconds(50), 90.0, 80.0, 95.0);
+
+        List<string> lines = tracker.StopAndFormatLines(t0.AddSeconds(55));
+
+        Assert.Equal(2, lines.Count);
+        Assert.Contains("Session average (3 samples)", lines[0]);
+        Assert.Contains("Last 30s before end/crash (2 samples)", lines[1]);
+        Assert.Contains("85", lines[1]); // avg CPU of last 30s = 85.0%
     }
 }

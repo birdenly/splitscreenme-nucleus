@@ -77,6 +77,14 @@ namespace Nucleus.Gaming
         public string JsFilename;
         public string HandlerGUID;
         public static string ofdPath;
+        /// <summary>When true, disables focus balancing and gates each instance launch via <see cref="SplitTestGate"/>.</summary>
+        public static bool SplitTestActive;
+        public static Func<int, bool> SplitTestGate;
+        public static Action<int> SplitTestCompleted;
+        /// <summary>Raw CLI arguments when Nucleus was launched via CLI (consumed on first session start).</summary>
+        public static string CliLaunchCommand;
+        /// <summary>Additional diagnostic header lines populated by the host before launch.</summary>
+        public static List<string> LaunchMetadataLines;
         public string ssePath = string.Empty;
         public string[] folderUsers;
 
@@ -744,21 +752,23 @@ namespace Nucleus.Gaming
 
                             if (gen.UseNucleusEnvironment)
                             {
-                                cmd.StartInfo.EnvironmentVariables["APPDATA"] = Globals.UserEnvironmentRoot + $@"\NucleusCoop\{player.Nickname}\AppData\Roaming";
-                                cmd.StartInfo.EnvironmentVariables["LOCALAPPDATA"] = Globals.UserEnvironmentRoot + $@"\NucleusCoop\{player.Nickname}\AppData\Local";
-                                cmd.StartInfo.EnvironmentVariables["USERPROFILE"] = Globals.UserEnvironmentRoot + $@"\NucleusCoop\{player.Nickname}";
-                                cmd.StartInfo.EnvironmentVariables["HOMEPATH"] = Environment.GetEnvironmentVariable("homepath") + $@"\NucleusCoop\{player.Nickname}";
-                                NucleusEnvironmentPaths.SetTemp(cmd.StartInfo.EnvironmentVariables, NucleusEnvironmentPaths.PlayerTemp(Globals.UserEnvironmentRoot, player.Nickname));
+                                string playerProfile = NucleusEnvironmentPaths.ActivePlayerProfile(player.Nickname);
+                                string playerDocs = NucleusEnvironmentPaths.ActivePlayerDocuments(player.Nickname);
+                                string playerTemp = NucleusEnvironmentPaths.ActivePlayerTemp(player.Nickname);
 
-                                Directory.CreateDirectory(Globals.UserEnvironmentRoot + $@"\NucleusCoop");
-                                Directory.CreateDirectory(Globals.UserEnvironmentRoot + $@"\NucleusCoop\{player.Nickname}");
-                                Directory.CreateDirectory(Globals.UserEnvironmentRoot + $@"\NucleusCoop\{player.Nickname}\Documents");
-                                Directory.CreateDirectory(Globals.UserEnvironmentRoot + $@"\NucleusCoop\{player.Nickname}\AppData\Roaming");
-                                Directory.CreateDirectory(Globals.UserEnvironmentRoot + $@"\NucleusCoop\{player.Nickname}\AppData\Local");
-                                Directory.CreateDirectory(NucleusEnvironmentPaths.PlayerTemp(Globals.UserEnvironmentRoot, player.Nickname));
-                                Directory.CreateDirectory(Path.GetDirectoryName(Globals.UserDocumentsRoot) + $@"\NucleusCoop\{player.Nickname}\Documents");
+                                cmd.StartInfo.EnvironmentVariables["APPDATA"] = Path.Combine(playerProfile, "AppData", "Roaming");
+                                cmd.StartInfo.EnvironmentVariables["LOCALAPPDATA"] = Path.Combine(playerProfile, "AppData", "Local");
+                                cmd.StartInfo.EnvironmentVariables["USERPROFILE"] = playerProfile;
+                                NucleusEnvironmentPaths.SetHomeDriveAndPath(cmd.StartInfo.EnvironmentVariables, playerProfile);
+                                NucleusEnvironmentPaths.SetTemp(cmd.StartInfo.EnvironmentVariables, playerTemp);
 
-                                Directory.CreateDirectory(Path.GetDirectoryName(Globals.UserDocumentsRoot) + $@"\NucleusCoop\{player.Nickname}\Documents");
+                                Directory.CreateDirectory(Globals.NucleusSavesRoot);
+                                Directory.CreateDirectory(playerProfile);
+                                Directory.CreateDirectory(Path.Combine(playerProfile, "Documents"));
+                                Directory.CreateDirectory(Path.Combine(playerProfile, "AppData", "Roaming"));
+                                Directory.CreateDirectory(Path.Combine(playerProfile, "AppData", "Local"));
+                                Directory.CreateDirectory(playerTemp);
+                                Directory.CreateDirectory(playerDocs);
 
                                 if (gen.DocumentsConfigPath?.Length > 0 || gen.DocumentsSavePath?.Length > 0)
                                 {
@@ -771,7 +781,7 @@ namespace Nucleus.Gaming
 
                                     if (key.GetValue("Personal").ToString() != "%USERPROFILE%\\Documents")
                                     {
-                                        key.SetValue("Personal", Path.GetDirectoryName(Globals.UserDocumentsRoot) + $@"\NucleusCoop\{player.Nickname}\Documents", (RegistryValueKind)(int)RegType.ExpandString);
+                                        key.SetValue("Personal", playerDocs, (RegistryValueKind)(int)RegType.ExpandString);
                                     }
                                 }
 
@@ -891,23 +901,29 @@ namespace Nucleus.Gaming
                                         Log("ERROR - getting current user's username, defaulting to using environment's username");
                                     }
 
+                                    string playerProfile = NucleusEnvironmentPaths.ActivePlayerProfile(player.Nickname);
+                                    string playerDocs = NucleusEnvironmentPaths.ActivePlayerDocuments(player.Nickname);
+                                    string playerTemp = NucleusEnvironmentPaths.ActivePlayerTemp(player.Nickname);
+                                    (string homeDrive, string homePath) = NucleusEnvironmentPaths.SplitHomeDriveAndPath(playerProfile);
+
                                     scriptContent.AppendLine("@echo off");
                                     scriptContent.AppendLine("chcp 65001 >nul"); // UTF-8
 
-                                    scriptContent.AppendLine($"set APPDATA={Globals.UserEnvironmentRoot}\\NucleusCoop\\{player.Nickname}\\AppData\\Roaming");
-                                    scriptContent.AppendLine($"set LOCALAPPDATA={Globals.UserEnvironmentRoot}\\NucleusCoop\\{player.Nickname}\\AppData\\Local");
-                                    scriptContent.AppendLine($"set USERPROFILE={Globals.UserEnvironmentRoot}\\NucleusCoop\\{player.Nickname}");
-                                    scriptContent.AppendLine($"set HOMEPATH=\\Users\\{username}\\NucleusCoop\\{player.Nickname}");
-                                    scriptContent.AppendLine($"set TEMP={Globals.UserEnvironmentRoot}\\NucleusCoop\\{player.Nickname}\\AppData\\Local\\Temp");
-                                    scriptContent.AppendLine($"set TMP={Globals.UserEnvironmentRoot}\\NucleusCoop\\{player.Nickname}\\AppData\\Local\\Temp");
+                                    scriptContent.AppendLine($"set APPDATA={Path.Combine(playerProfile, "AppData", "Roaming")}");
+                                    scriptContent.AppendLine($"set LOCALAPPDATA={Path.Combine(playerProfile, "AppData", "Local")}");
+                                    scriptContent.AppendLine($"set USERPROFILE={playerProfile}");
+                                    scriptContent.AppendLine($"set HOMEDRIVE={homeDrive}");
+                                    scriptContent.AppendLine($"set HOMEPATH={homePath}");
+                                    scriptContent.AppendLine($"set TEMP={playerTemp}");
+                                    scriptContent.AppendLine($"set TMP={playerTemp}");
 
-                                    Directory.CreateDirectory($@"{Globals.UserEnvironmentRoot}\NucleusCoop");
-                                    Directory.CreateDirectory($@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}");
-                                    Directory.CreateDirectory($@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Roaming");
-                                    Directory.CreateDirectory($@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Local");
-                                    Directory.CreateDirectory(NucleusEnvironmentPaths.PlayerTemp(Globals.UserEnvironmentRoot, player.Nickname));
-                                    Directory.CreateDirectory($@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\Documents");
-                                    Directory.CreateDirectory(Path.GetDirectoryName(Globals.UserDocumentsRoot) + $@"\NucleusCoop\{player.Nickname}\Documents");
+                                    Directory.CreateDirectory(Globals.NucleusSavesRoot);
+                                    Directory.CreateDirectory(playerProfile);
+                                    Directory.CreateDirectory(Path.Combine(playerProfile, "AppData", "Roaming"));
+                                    Directory.CreateDirectory(Path.Combine(playerProfile, "AppData", "Local"));
+                                    Directory.CreateDirectory(playerTemp);
+                                    Directory.CreateDirectory(Path.Combine(playerProfile, "Documents"));
+                                    Directory.CreateDirectory(playerDocs);
 
                                     if (gen.DocumentsConfigPath?.Length > 0 || gen.DocumentsSavePath?.Length > 0)
                                     {
@@ -918,7 +934,7 @@ namespace Nucleus.Gaming
                                         }
 
                                         RegistryKey dkey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders", true);
-                                        dkey.SetValue("Personal", Path.GetDirectoryName(Globals.UserDocumentsRoot) + $@"\NucleusCoop\{player.Nickname}\Documents", (RegistryValueKind)(int)RegType.ExpandString);
+                                        dkey.SetValue("Personal", playerDocs, (RegistryValueKind)(int)RegType.ExpandString);
                                     }
                                 }
 
@@ -1008,26 +1024,30 @@ namespace Nucleus.Gaming
 
                                 if (gen.UseNucleusEnvironment)
                                 {
-                                    string username = WindowsIdentity.GetCurrent().Name.Split('\\')[1];
+                                    string playerProfile = NucleusEnvironmentPaths.ActivePlayerProfile(player.Nickname);
+                                    string playerDocs = NucleusEnvironmentPaths.ActivePlayerDocuments(player.Nickname);
+                                    string playerTemp = NucleusEnvironmentPaths.ActivePlayerTemp(player.Nickname);
+                                    (string homeDrive, string homePath) = NucleusEnvironmentPaths.SplitHomeDriveAndPath(playerProfile);
 
                                     scriptContent.AppendLine("@echo off");
                                     scriptContent.AppendLine("chcp 65001 >nul");
 
-                                    scriptContent.AppendLine($"set APPDATA={Globals.UserEnvironmentRoot}\\NucleusCoop\\{player.Nickname}\\AppData\\Roaming");
-                                    scriptContent.AppendLine($"set LOCALAPPDATA={Globals.UserEnvironmentRoot}\\NucleusCoop\\{player.Nickname}\\AppData\\Local");
-                                    scriptContent.AppendLine($"set TEMP={Globals.UserEnvironmentRoot}\\NucleusCoop\\{player.Nickname}\\AppData\\Local\\Temp");
-                                    scriptContent.AppendLine($"set TMP={Globals.UserEnvironmentRoot}\\NucleusCoop\\{player.Nickname}\\AppData\\Local\\Temp");
-                                    scriptContent.AppendLine($"set USERPROFILE={Globals.UserEnvironmentRoot}\\NucleusCoop\\{player.Nickname}");
-                                    scriptContent.AppendLine($"set HOMEPATH=\\Users\\{Globals.UserEnvironmentRoot}\\NucleusCoop\\{player.Nickname}");
+                                    scriptContent.AppendLine($"set APPDATA={Path.Combine(playerProfile, "AppData", "Roaming")}");
+                                    scriptContent.AppendLine($"set LOCALAPPDATA={Path.Combine(playerProfile, "AppData", "Local")}");
+                                    scriptContent.AppendLine($"set TEMP={playerTemp}");
+                                    scriptContent.AppendLine($"set TMP={playerTemp}");
+                                    scriptContent.AppendLine($"set USERPROFILE={playerProfile}");
+                                    scriptContent.AppendLine($"set HOMEDRIVE={homeDrive}");
+                                    scriptContent.AppendLine($"set HOMEPATH={homePath}");
 
                                     //Some games will crash if the directories don't exist
-                                    Directory.CreateDirectory($@"{Globals.UserEnvironmentRoot}\NucleusCoop");
-                                    Directory.CreateDirectory($@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Roaming");
-                                    Directory.CreateDirectory($@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Local");
-                                    Directory.CreateDirectory(NucleusEnvironmentPaths.PlayerTemp(Globals.UserEnvironmentRoot, player.Nickname));
-                                    Directory.CreateDirectory($@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}");
-                                    Directory.CreateDirectory($@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\Documents");
-                                    Directory.CreateDirectory(Path.GetDirectoryName(Globals.UserDocumentsRoot) + $@"\NucleusCoop\{player.Nickname}\Documents");
+                                    Directory.CreateDirectory(Globals.NucleusSavesRoot);
+                                    Directory.CreateDirectory(Path.Combine(playerProfile, "AppData", "Roaming"));
+                                    Directory.CreateDirectory(Path.Combine(playerProfile, "AppData", "Local"));
+                                    Directory.CreateDirectory(playerTemp);
+                                    Directory.CreateDirectory(playerProfile);
+                                    Directory.CreateDirectory(Path.Combine(playerProfile, "Documents"));
+                                    Directory.CreateDirectory(playerDocs);
 
                                     if (gen.DocumentsConfigPath?.Length > 0 || gen.DocumentsSavePath?.Length > 0)
                                     {
@@ -1038,7 +1058,7 @@ namespace Nucleus.Gaming
                                         }
 
                                         RegistryKey dkey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders", true);
-                                        dkey.SetValue("Personal", Path.GetDirectoryName(Globals.UserDocumentsRoot) + $@"\NucleusCoop\{player.Nickname}\Documents", (RegistryValueKind)(int)RegType.ExpandString);
+                                        dkey.SetValue("Personal", playerDocs, (RegistryValueKind)(int)RegType.ExpandString);
                                     }
 
                                     if (gen.CMDBatchBefore?.Length > 0 || gen.CMDBatchAfter?.Length > 0)
@@ -1564,7 +1584,23 @@ namespace Nucleus.Gaming
 
                 MachineSpecs.GetPCspecs();
                 Log(string.Format("-Game: {0}, Arch: {1}, Executable: {2}, Launcher: {3}, SteamID: {4}, Handler: {5}, Content Folder: {6}", gen.GameName, garch, gen.ExecutableName, gen.LauncherExe, gen.SteamID, gen.FileName, gen.GUID));
-                Log(string.Format("-Number of players: {0}", profile.DevicesList.Count) + "\n");
+                Log(string.Format("-Number of players: {0}", profile.DevicesList.Count));
+                if (LaunchMetadataLines != null)
+                {
+                    foreach (string metaLine in LaunchMetadataLines)
+                    {
+                        Log(metaLine);
+                    }
+                }
+                if (profile.Options != null && profile.Options.Count > 0)
+                {
+                    Log("-Handler options / custom prompts:");
+                    foreach (KeyValuePair<string, object> opt in profile.Options)
+                    {
+                        Log($"    {opt.Key} = {opt.Value}");
+                    }
+                }
+                Log("");
                 Log("--------------------- START ---------------------");
             }
 
@@ -3031,7 +3067,17 @@ namespace Nucleus.Gaming
                 //Fast launch (tier 2) never shortens a pause the user set in the game profile.
                 int startsTier = GameProfile.PauseBetweenInstanceLaunch > 0 ? LaunchWait.Never : LaunchWait.Tier2;
 
-                if (gen.PromptBetweenInstances && i < (players.Count - 1))
+                if (SplitTestActive && SplitTestGate != null && i < (players.Count - 1))
+                {
+                    if (!SplitTestGate(i + 1))
+                    {
+                        players.RemoveRange(i + 1, players.Count - (i + 1));
+                        totalPlayers = players.Count;
+                        break;
+                    }
+                }
+
+                if (!SplitTestActive && gen.PromptBetweenInstances && i < (players.Count - 1))
                 {
                     if (gen.PauseBetweenStarts > 0)
                     {
@@ -3044,7 +3090,7 @@ namespace Nucleus.Gaming
 
                     UserPrompts.WaitForOk(T("engine.launch.waitForOk.launchInstance", new { number = i + 2 }));
                 }
-                else if (gen.PromptBetweenInstances && i == players.Count - 1 && (gen.HookFocus || gen.FakeFocus || gen.SetWindowHook || gen.HideCursor || gen.PreventWindowDeactivation || gen.SetTopMostAtEnd))
+                else if (!SplitTestActive && gen.PromptBetweenInstances && i == players.Count - 1 && (gen.HookFocus || gen.FakeFocus || gen.SetWindowHook || gen.HideCursor || gen.PreventWindowDeactivation || gen.SetTopMostAtEnd))
                 {
                     if (gen.PauseBetweenStarts > 0)
                     {
@@ -3391,7 +3437,12 @@ namespace Nucleus.Gaming
                 }
             }
 
-            if (gen.LockInputAtStart)
+            if (SplitTestActive)
+            {
+                SplitTestCompleted?.Invoke(players.Count);
+            }
+
+            if (gen.LockInputAtStart && !SplitTestActive)
             {
                 //Fast launch: lock once every game window went through the window setup.
                 LaunchWait.Sleep(5000, "lockInputAtStart", LaunchWait.Tier2, () => players.All(pl => pl.ProcessData != null && pl.ProcessData.Finished), settleMs: 1000);
@@ -3435,8 +3486,15 @@ namespace Nucleus.Gaming
 
             if (!processingExit)
             {
-                gen.MetaInfo.StartGameplayTimerThread();
-                GameProfile.SaveGameProfile(profile);
+                if (!SplitTestActive)
+                {
+                    gen.MetaInfo.StartGameplayTimerThread();
+                    GameProfile.SaveGameProfile(profile);
+                }
+                else
+                {
+                    LaunchOverlay.SetupFinished(string.Empty);
+                }
             }
 
             WindowsMerger.Instance?.InsertGameWindows();
@@ -3692,8 +3750,15 @@ namespace Nucleus.Gaming
 
             if (!processingExit)
             {
-                gen.MetaInfo.StartGameplayTimerThread();
-                GameProfile.SaveGameProfile(profile);
+                if (!SplitTestActive)
+                {
+                    gen.MetaInfo.StartGameplayTimerThread();
+                    GameProfile.SaveGameProfile(profile);
+                }
+                else
+                {
+                    LaunchOverlay.SetupFinished(string.Empty);
+                }
             }
 
             WindowsMerger.Instance?.InsertGameWindows();

@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = '81ffbe192ead8a3c';
+export const contractHash = '9f17261cfa078aa4';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -468,6 +468,34 @@ export const setupStepKindValues = [
   'custom',
 ] as const satisfies readonly SetupStepKind[];
 
+/** Load severity derived from average CPU/RAM/GPU usage. */
+export type SplitLoadLevel = 'normal' | 'warning' | 'danger';
+
+/** Every {@link SplitLoadLevel}, in declaration order. */
+export const splitLoadLevelValues = [
+  /** Average usage below 85%. */
+  'normal',
+  /** Average usage at or above 85% and below 95%. */
+  'warning',
+  /** Average usage at or above 95%. */
+  'danger',
+] as const satisfies readonly SplitLoadLevel[];
+
+/** Lifecycle phase of an interactive SplitCalculator capacity simulation. */
+export type SplitTestPhase = 'idle' | 'launching' | 'waitingForNext' | 'finished';
+
+/** Every {@link SplitTestPhase}, in declaration order. */
+export const splitTestPhaseValues = [
+  /** No test running. */
+  'idle',
+  /** Launching the next instance. */
+  'launching',
+  /** Waiting for the user to inspect metrics and launch the next instance or finish. */
+  'waitingForNext',
+  /** Test finished; summary available. */
+  'finished',
+] as const satisfies readonly SplitTestPhase[];
+
 // Types -----------------------------------------------------------------------------------------------
 
 /** Parameters of `library.addGame`. */
@@ -568,6 +596,16 @@ export interface AssignToSlotRequest {
   slotIndex: number;
 }
 
+/** Progress of `settings.exportBackup` or `settings.importBackup`. */
+export interface BackupProgress {
+  /** "export" or "import". */
+  operation: string;
+  /** Files processed so far. */
+  done: number;
+  /** Total files to process (0 while scanning). */
+  total: number;
+}
+
 /** Result of `settings.exportBackup` or `settings.importBackup`. */
 export interface BackupResult {
   /** True when the user cancelled the file dialog. */
@@ -614,6 +652,12 @@ export interface CreateShortcutResponse {
   path: string;
   /** Display name of the shortcut (without the .lnk extension). */
   name: string;
+}
+
+/** Result of `settings.deleteOldSavesFolder`. */
+export interface DeleteOldSavesResult {
+  deleted: boolean;
+  skippedFiles: number;
 }
 
 /**
@@ -1020,6 +1064,8 @@ export interface InstalledGame {
   name: string;
   /** Install folder. */
   installFolder: string;
+  /** Candidate game executables found inside `InstalledGame.installFolder`. */
+  executables: string[];
 }
 
 /** A handler installed on this PC. */
@@ -1034,6 +1080,12 @@ export interface InstalledHandler {
   version?: number;
   /** Whether a game uses it in the library. */
   inLibrary: boolean;
+  /** Executable file names declared by the handler (e.g. "game.exe"). */
+  executableNames: string[];
+  /** Maximum players supported by the handler. */
+  maxPlayers: number;
+  /** Supported input types derived from the handler's hooks. */
+  inputs: GameInputs;
 }
 
 /** Parameters of `library.killLockingProcess`. */
@@ -1116,6 +1168,12 @@ export interface LogRequest {
   message: string;
   /** Where it comes from in the UI, for example a component name. */
   source?: string;
+}
+
+/** Parameters of `settings.moveSavesFolder`. */
+export interface MoveSavesFolderRequest {
+  /** Target folder path, or empty to reset back to the default `%USERPROFILE%\NucleusCoop`. */
+  targetPath: string;
 }
 
 /** A notice was added or dismissed. */
@@ -1402,6 +1460,32 @@ export interface RunMenuActionRequest {
   value?: string;
 }
 
+/** Current NucleusCoop saves/environment folder state. */
+export interface SavesFolderInfo {
+  currentPath: string;
+  defaultPath: string;
+  isCustom: boolean;
+}
+
+/** Result of `settings.moveSavesFolder`. */
+export interface SavesMigrationResult {
+  oldPath: string;
+  newPath: string;
+  fileCount: number;
+  verifiedCount: number;
+  totalBytes: number;
+  verified: boolean;
+  canDeleteOld: boolean;
+}
+
+/** Progress of `settings.moveSavesFolder`. */
+export interface SavesMoveProgress {
+  /** "scanning", "copying", or "verifying". */
+  phase: string;
+  done: number;
+  total: number;
+}
+
 /** Parameters of `library.scanFolderExecutables`. */
 export interface ScanFolderExecutablesRequest {
   /** Folder to scan, or null/empty to scan all configured game folders. */
@@ -1548,8 +1632,8 @@ export interface SessionSnapshot {
   actions: SessionActionInfo[];
   /** Hotkey that stops the session, for example "Ctrl+E". */
   stopHotkey?: string;
-  /** Live SplitCalculator hardware capacity projection once an instance is running. */
-  capacity?: SplitCapacity;
+  /** Live SplitCalculator simulation state while a capacity test is active. */
+  splitTest?: SplitTestSnapshot;
   /** Key that locks and unlocks inputs, for example "End". */
   lockInputsKey?: string;
   /** Summary of the last session that ended (or failed to start), kept until the next one starts. */
@@ -2010,26 +2094,82 @@ export interface SetupStep {
   title: string;
 }
 
-/** Live SplitCalculator memory and instance capacity projection. */
-export interface SplitCapacity {
-  /** Total physical RAM on this PC (MB). */
-  totalRamMb: number;
-  /** Physical RAM available before the session started (MB). */
-  idleAvailableRamMb: number;
-  /** Available virtual/commit memory (RAM + pagefile) before the session started (MB). */
-  idleAvailableVirtualMb: number;
-  /** Measured RAM of the first running instance (MB). */
-  instanceRamMb: number;
-  /** Projected RAM per instance with 1.7x spike headroom (MB). */
-  projectedHeadroomMb: number;
-  /** Maximum instances that fit in physical RAM. */
-  maxPhysicalInstances: number;
-  /** Maximum instances including virtual memory / pagefile (less reliable). */
-  maxVirtualInstances: number;
-  /** Number of instances requested in this session. */
-  plannedInstances: number;
-  /** True when the planned instance count exceeds physical RAM. */
-  exceedsPhysicalRam: boolean;
+/** Metrics recorded for one instance count during a SplitCalculator test. */
+export interface SplitTestSample {
+  /** Number of running instances when this sample was taken. */
+  instanceCount: number;
+  /** System CPU usage (%). */
+  cpuPercent: number;
+  /** System RAM usage (%). */
+  ramPercent: number;
+  /** System GPU usage (%), if available. */
+  gpuPercent?: number;
+  /** CPU percentage point change compared to the previous instance. */
+  cpuDelta?: number;
+  /** RAM percentage point change compared to the previous instance. */
+  ramDelta?: number;
+  /** GPU percentage point change compared to the previous instance. */
+  gpuDelta?: number;
+}
+
+/** Live SplitCalculator interactive simulation state. */
+export interface SplitTestSnapshot {
+  /** Current phase of the simulation. */
+  phase: SplitTestPhase;
+  /** Target layout grid. */
+  layout: ScreenLayout;
+  /** Maximum slots in the selected layout. */
+  maxSlots: number;
+  /** Number of instances launched so far. */
+  currentInstance: number;
+  /** Live system CPU usage (%). */
+  liveCpuPercent: number;
+  /** Live system RAM usage (%). */
+  liveRamPercent: number;
+  /** Live system GPU usage (%), if available. */
+  liveGpuPercent?: number;
+  /** Live CPU delta vs previous instance. */
+  liveCpuDelta?: number;
+  /** Live RAM delta vs previous instance. */
+  liveRamDelta?: number;
+  /** Live GPU delta vs previous instance. */
+  liveGpuDelta?: number;
+  /** True when average CPU, RAM, or GPU is at or above 95%. */
+  highLoadWarning: boolean;
+  /** Average load severity: Normal (<85%), Warning (85%-94.9%), or Danger (>=95%). */
+  loadLevel: SplitLoadLevel;
+  /** Recorded samples per instance count. */
+  history: SplitTestSample[];
+  /** Final summary once `SplitTestSnapshot.phase` is `"finished"`. */
+  summary?: SplitTestSummary;
+}
+
+/** Summary computed at the end of a SplitCalculator test. */
+export interface SplitTestSummary {
+  /** Estimated safe instance count (instances staying below 95% load). */
+  safeInstances: number;
+  /** Total instances tested. */
+  testedInstances: number;
+  /** Average CPU % increase per added instance. */
+  avgCpuDelta: number;
+  /** Average RAM % increase per added instance. */
+  avgRamDelta: number;
+  /** Average GPU % increase per added instance, if available. */
+  avgGpuDelta?: number;
+}
+
+/** Parameters of `session.startSplitTest`. */
+export interface StartSplitTestRequest {
+  /** Game id to test. */
+  gameId: string;
+  /** Monitor index (`SetupScreen.index`). */
+  screenIndex: number;
+  /** Target split layout (e.g. FourPlayers for 2x2, SixteenPlayers for 4x4). */
+  layout: ScreenLayout;
+  /** Optional custom instance count (e.g. 5 on a 2x3 grid leaves 1 slot empty). */
+  instanceCount?: number;
+  /** Selected device ids (controller and/or K/M) cloned to control all test instances. */
+  deviceIds: string[];
 }
 
 /** Answer to `supporters.get`. */
@@ -2204,6 +2344,10 @@ export interface BridgeMethods {
   'profiles.saveSettings': { params: ProfileSettings; result: ValidationError[] };
   /** Unloads the profile and goes back to a free setup. */
   'profiles.unload': { params: void; result: SetupSnapshot };
+  /** Records the current instance metrics and launches the next instance in the SplitCalculator test. */
+  'session.continueSplitTest': { params: void; result: SessionSnapshot };
+  /** Finishes the SplitCalculator test, computes the summary, and stops launching more instances. */
+  'session.finishSplitTest': { params: void; result: SessionSnapshot };
   /** Current session state. */
   'session.get': { params: void; result: SessionSnapshot };
   /** Log lines of the current or last session. */
@@ -2220,6 +2364,8 @@ export interface BridgeMethods {
    * Runs a session action, the same as its hotkey. Throws `conflict` when no session is running or the action doesn't apply (see `SessionSnapshot.actions`).
    */
   'session.runAction': { params: SessionActionRequest; result: SessionSnapshot };
+  /** Starts a SplitCalculator capacity simulation on the given game and grid layout. */
+  'session.startSplitTest': { params: StartSplitTestRequest; result: SessionSnapshot };
   /**
    * Stops the session and closes every instance. Throws `conflict` while inputs are locked (unlock them first with the hotkey).
    */
@@ -2230,6 +2376,8 @@ export interface BridgeMethods {
    * Waits for the user to press a gamepad button combination and returns it (for gamepad shortcut fields). Cancel to stop waiting.
    */
   'settings.captureGamepadCombo': { params: CaptureComboRequest; result: string };
+  /** Deletes the previous saves folder after the user confirms the verified migration. */
+  'settings.deleteOldSavesFolder': { params: GameFolderRequest; result: DeleteOldSavesResult };
   /** Exports settings, handlers, profiles and custom covers to a backup zip archive. */
   'settings.exportBackup': { params: void; result: BackupResult };
   /**
@@ -2238,12 +2386,18 @@ export interface BridgeMethods {
   'settings.getGameFolders': { params: void; result: GameFolders };
   /** Global player nicknames and Steam IDs. */
   'settings.getPlayers': { params: void; result: PlayerIdentities };
+  /** Returns the current NucleusCoop saves folder and whether a custom location is configured. */
+  'settings.getSavesFolder': { params: void; result: SavesFolderInfo };
   /** Sections and fields. */
   'settings.getSchema': { params: void; result: SettingsSchema };
   /** Current values, by field key. */
   'settings.getValues': { params: void; result: Record<string, string> };
   /** Imports a backup zip archive and reports any game executables missing on this PC. */
   'settings.importBackup': { params: void; result: BackupResult };
+  /**
+   * Copies all files from the current saves folder to a new folder, verifies 100% SHA-256 integrity, and switches Settings.ini only after verification passes. Never deletes the old folder automatically.
+   */
+  'settings.moveSavesFolder': { params: MoveSavesFolderRequest; result: SavesMigrationResult };
   /** Removes a game folder. Unknown folders are ignored. */
   'settings.removeGameFolder': { params: GameFolderRequest; result: GameFolders };
   /**
@@ -2487,6 +2641,10 @@ export interface BridgeHandlers {
   };
   /** The play session: launch, live state, stop. */
   session: {
+    /** Records the current instance metrics and launches the next instance in the SplitCalculator test. */
+    continueSplitTest: () => Awaitable<SessionSnapshot>;
+    /** Finishes the SplitCalculator test, computes the summary, and stops launching more instances. */
+    finishSplitTest: () => Awaitable<SessionSnapshot>;
     /** Current session state. */
     get: () => Awaitable<SessionSnapshot>;
     /** Log lines of the current or last session. */
@@ -2503,6 +2661,8 @@ export interface BridgeHandlers {
      * Runs a session action, the same as its hotkey. Throws `conflict` when no session is running or the action doesn't apply (see `SessionSnapshot.actions`).
      */
     runAction: (params: SessionActionRequest) => Awaitable<SessionSnapshot>;
+    /** Starts a SplitCalculator capacity simulation on the given game and grid layout. */
+    startSplitTest: (params: StartSplitTestRequest) => Awaitable<SessionSnapshot>;
     /**
      * Stops the session and closes every instance. Throws `conflict` while inputs are locked (unlock them first with the hotkey).
      */
@@ -2518,6 +2678,8 @@ export interface BridgeHandlers {
      * Waits for the user to press a gamepad button combination and returns it (for gamepad shortcut fields). Cancel to stop waiting.
      */
     captureGamepadCombo: (params: CaptureComboRequest) => Awaitable<string>;
+    /** Deletes the previous saves folder after the user confirms the verified migration. */
+    deleteOldSavesFolder: (params: GameFolderRequest) => Awaitable<DeleteOldSavesResult>;
     /** Exports settings, handlers, profiles and custom covers to a backup zip archive. */
     exportBackup: () => Awaitable<BackupResult>;
     /**
@@ -2526,12 +2688,18 @@ export interface BridgeHandlers {
     getGameFolders: () => Awaitable<GameFolders>;
     /** Global player nicknames and Steam IDs. */
     getPlayers: () => Awaitable<PlayerIdentities>;
+    /** Returns the current NucleusCoop saves folder and whether a custom location is configured. */
+    getSavesFolder: () => Awaitable<SavesFolderInfo>;
     /** Sections and fields. */
     getSchema: () => Awaitable<SettingsSchema>;
     /** Current values, by field key. */
     getValues: () => Awaitable<Record<string, string>>;
     /** Imports a backup zip archive and reports any game executables missing on this PC. */
     importBackup: () => Awaitable<BackupResult>;
+    /**
+     * Copies all files from the current saves folder to a new folder, verifies 100% SHA-256 integrity, and switches Settings.ini only after verification passes. Never deletes the old folder automatically.
+     */
+    moveSavesFolder: (params: MoveSavesFolderRequest) => Awaitable<SavesMigrationResult>;
     /** Removes a game folder. Unknown folders are ignored. */
     removeGameFolder: (params: GameFolderRequest) => Awaitable<GameFolders>;
     /**
@@ -2703,22 +2871,28 @@ export const bridgeServices = {
     unload: { params: false },
   },
   session: {
+    continueSplitTest: { params: false },
+    finishSplitTest: { params: false },
     get: { params: false },
     getLog: { params: false },
     play: { params: false },
     restartInstance: { params: true },
     runAction: { params: true },
+    startSplitTest: { params: true },
     stop: { params: false },
   },
   settings: {
     addGameFolder: { params: true },
     captureGamepadCombo: { params: true },
+    deleteOldSavesFolder: { params: true },
     exportBackup: { params: false },
     getGameFolders: { params: false },
     getPlayers: { params: false },
+    getSavesFolder: { params: false },
     getSchema: { params: false },
     getValues: { params: false },
     importBackup: { params: false },
+    moveSavesFolder: { params: true },
     removeGameFolder: { params: true },
     setPlayers: { params: true },
     setValues: { params: true },
@@ -2794,8 +2968,12 @@ export interface BridgeEvents {
   'session.log': SessionLogAppended;
   /** A short message the app shows on screen during a session (mirror of the on-screen display). */
   'session.notice': SessionNotice;
+  /** Progress of `settings.exportBackup` or `settings.importBackup`. */
+  'settings.backupProgress': BackupProgress;
   /** Settings were saved. */
   'settings.changed': SettingsChanged;
+  /** Progress of `settings.moveSavesFolder`. */
+  'settings.savesMoveProgress': SavesMoveProgress;
   /**
    * The setup changed (device plugged, button pressed, player placed, profile matched…). Coalesced to about 10 per second.
    */
@@ -2824,7 +3002,9 @@ export const eventInvalidations: { readonly [E in keyof BridgeEvents]: readonly 
   'session.changed': [],
   'session.log': [],
   'session.notice': [],
+  'settings.backupProgress': [],
   'settings.changed': ['settings.getValues', 'settings.getPlayers', 'settings.getGameFolders'],
+  'settings.savesMoveProgress': [],
   'setup.changed': [],
   'setup.deviceActivity': [],
   'setup.deviceLost': [],

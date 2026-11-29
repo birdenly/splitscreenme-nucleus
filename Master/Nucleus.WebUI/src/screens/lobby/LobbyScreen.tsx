@@ -8,6 +8,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { bridge, bridgeQueryKey, useBridgeEvent, useBridgeQuery, type SetupPlayer, type SetupSnapshot } from '@/bridge';
 import { HandlerNotes } from '@/components/HandlerNotes';
 import { useAddGame } from '@/features/add-game';
+import { SplitTestSetupDialog } from '@/features/split-calculator';
 import { T, useI18n, type MessageKey } from '@/i18n';
 import { errorMessage } from '@/lib/bridge-ui';
 import { heroOf, useLibrary } from '@/lib/library';
@@ -68,6 +69,7 @@ export default function LobbyScreen() {
 
   const [openError, setOpenError] = useState<string | null>(null);
   const [notesOpen, setNotesOpen] = useState(false);
+  const [splitTestOpen, setSplitTestOpen] = useState(false);
   const [launching, setLaunching] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const [pings, setPings] = useState<Record<string, number>>({});
@@ -370,8 +372,17 @@ export default function LobbyScreen() {
 
       <aside aria-label={t('lobby.asideLabel')} className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-gutter">
         <SidePanel snap={snap} commands={commands} pings={pings} announce={announce} waitingGuestOf={spot?.guestOf} onWaitGuest={waitGuest} />
-        <LaunchPane snap={snap} commands={commands} launching={launching} onLaunch={() => void launch()} />
+        <LaunchPane snap={snap} commands={commands} launching={launching} onLaunch={() => void launch()} onOpenSplitTest={() => setSplitTestOpen(true)} />
       </aside>
+
+      <SplitTestSetupDialog
+        open={splitTestOpen}
+        gameId={snap.gameId}
+        gameName={snap.gameName}
+        screens={snap.screens}
+        devices={snap.devices}
+        onClose={() => setSplitTestOpen(false)}
+      />
 
       <Dialog open={notesOpen} onClose={() => setNotesOpen(false)} title={t('lobby.notes.title')} icon="book" className="w-[min(720px,90vw)]">
         <p className="mb-4 text-13 text-ink-3">{notesByline(t, snap.gameName, details?.summary.handlerVersion, details?.maintainer)}</p>
