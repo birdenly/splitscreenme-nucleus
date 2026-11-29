@@ -33,7 +33,9 @@ internal static class BackupTransfer
     {
         "handlers",
         "game profiles",
-        "gui",
+        "gui/covers",
+        "gui/icons",
+        "gui/screenshots",
     };
 
     public static async Task<BackupResult> ExportAsync(NucleusCore core, CancellationToken cancellationToken)
