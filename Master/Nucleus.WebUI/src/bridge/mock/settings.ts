@@ -143,5 +143,23 @@ export function createSettingsMock(context: MockContext, state: MockState): Brid
       fileCount: 14,
       missingGameExecutables: [],
     }),
+    getSavesFolder: () => ({
+      currentPath: 'C:\\Users\\Player\\NucleusCoop',
+      defaultPath: 'C:\\Users\\Player\\NucleusCoop',
+      isCustom: false,
+    }),
+    moveSavesFolder: ({ targetPath }) => ({
+      oldPath: 'C:\\Users\\Player\\NucleusCoop',
+      newPath: targetPath || 'C:\\Users\\Player\\NucleusCoop',
+      fileCount: 12,
+      verifiedCount: 12,
+      totalBytes: 24576,
+      verified: true,
+      canDeleteOld: Boolean(targetPath),
+    }),
+    deleteOldSavesFolder: () => ({
+      deleted: true,
+      skippedFiles: 0,
+    }),
   };
 }

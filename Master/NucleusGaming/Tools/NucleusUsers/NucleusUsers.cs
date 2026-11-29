@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using Nucleus.Gaming.Coop;
 using Nucleus.Gaming.Util;
 using System;
@@ -21,7 +21,7 @@ namespace Nucleus.Gaming.Tools.NucleusUsers
         {
             var handlerInstance = GenericGameHandler.Instance;
 
-            string nucConfigPath = Path.Combine($@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\", handlerInstance.CurrentGameInfo.UserProfileConfigPath);
+            string nucConfigPath = Path.Combine(NucleusEnvironmentPaths.ActivePlayerProfile(player.Nickname), handlerInstance.CurrentGameInfo.UserProfileConfigPath);
             string realConfigPath = Path.Combine(Globals.UserEnvironmentRoot, handlerInstance.CurrentGameInfo.UserProfileConfigPath);
             if ((!Directory.Exists(nucConfigPath) && Directory.Exists(realConfigPath)) || (Directory.Exists(realConfigPath) && handlerInstance.CurrentGameInfo.ForceUserProfileConfigCopy))
             {
@@ -53,7 +53,7 @@ namespace Nucleus.Gaming.Tools.NucleusUsers
         {
             var handlerInstance = GenericGameHandler.Instance;
 
-            string nucSavePath = Path.Combine($@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\", handlerInstance.CurrentGameInfo.UserProfileSavePath);
+            string nucSavePath = Path.Combine(NucleusEnvironmentPaths.ActivePlayerProfile(player.Nickname), handlerInstance.CurrentGameInfo.UserProfileSavePath);
             string realSavePath = Path.Combine(Globals.UserEnvironmentRoot, handlerInstance.CurrentGameInfo.UserProfileSavePath);
             if ((!Directory.Exists(nucSavePath) && Directory.Exists(realSavePath)) || (Directory.Exists(realSavePath) && handlerInstance.CurrentGameInfo.ForceUserProfileSaveCopy))
             {
@@ -86,7 +86,7 @@ namespace Nucleus.Gaming.Tools.NucleusUsers
         {
             var handlerInstance = GenericGameHandler.Instance;
 
-            string nucConfigPath = Path.Combine($@"{Path.GetDirectoryName(Globals.UserDocumentsRoot)}\NucleusCoop\{player.Nickname}\Documents\", handlerInstance.CurrentGameInfo.DocumentsConfigPath);
+            string nucConfigPath = Path.Combine(NucleusEnvironmentPaths.ActivePlayerDocuments(player.Nickname), handlerInstance.CurrentGameInfo.DocumentsConfigPath);
             string realConfigPath = Path.Combine(Globals.UserDocumentsRoot, handlerInstance.CurrentGameInfo.DocumentsConfigPath);
             if ((!Directory.Exists(nucConfigPath) && Directory.Exists(realConfigPath)) || (Directory.Exists(realConfigPath) && handlerInstance.CurrentGameInfo.ForceDocumentsConfigCopy))
             {
@@ -119,7 +119,7 @@ namespace Nucleus.Gaming.Tools.NucleusUsers
         {
             var handlerInstance = GenericGameHandler.Instance;
 
-            string nucSavePath = Path.Combine($@"{Path.GetDirectoryName(Globals.UserDocumentsRoot)}\NucleusCoop\{player.Nickname}\Documents\", handlerInstance.CurrentGameInfo.DocumentsSavePath);
+            string nucSavePath = Path.Combine(NucleusEnvironmentPaths.ActivePlayerDocuments(player.Nickname), handlerInstance.CurrentGameInfo.DocumentsSavePath);
             string realSavePath = Path.Combine(Globals.UserDocumentsRoot, handlerInstance.CurrentGameInfo.DocumentsSavePath);
 
             if ((!Directory.Exists(nucSavePath) && Directory.Exists(realSavePath)) || (Directory.Exists(realSavePath) && handlerInstance.CurrentGameInfo.ForceDocumentsSaveCopy))
@@ -151,7 +151,7 @@ namespace Nucleus.Gaming.Tools.NucleusUsers
         public static void DeleteFilesInConfigPath(PlayerInfo player)
         {
             var handlerInstance = GenericGameHandler.Instance;
-            string path = Path.Combine($@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\", handlerInstance.CurrentGameInfo.UserProfileConfigPath);
+            string path = Path.Combine(NucleusEnvironmentPaths.ActivePlayerProfile(player.Nickname), handlerInstance.CurrentGameInfo.UserProfileConfigPath);
 
             foreach (string fileName in handlerInstance.CurrentGameInfo.DeleteFilesInConfigPath)
             {
@@ -176,7 +176,7 @@ namespace Nucleus.Gaming.Tools.NucleusUsers
         public static void DeleteFilesInSavePath(PlayerInfo player)
         {
             var handlerInstance = GenericGameHandler.Instance;
-            string path = Path.Combine($@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\", handlerInstance.CurrentGameInfo.UserProfileConfigPath);
+            string path = Path.Combine(NucleusEnvironmentPaths.ActivePlayerProfile(player.Nickname), handlerInstance.CurrentGameInfo.UserProfileConfigPath);
 
             foreach (string fileName in handlerInstance.CurrentGameInfo.DeleteFilesInSavePath)
             {
@@ -204,7 +204,8 @@ namespace Nucleus.Gaming.Tools.NucleusUsers
             handlerInstance.Log("Transfer Nucleus user account profiles is enabled");
             foreach (PlayerInfo player in data)
             {
-                handlerInstance.Log("Backing up AppData and Documents from " + Path.Combine($@"{Path.GetDirectoryName(Globals.UserEnvironmentRoot)}\{player.UserProfile}") + " to " + Path.Combine(Globals.UserEnvironmentRoot + $@"\NucleusCoop\UserAccounts"));
+                string accountsRoot = Path.Combine(Globals.NucleusSavesRoot, "UserAccounts");
+                handlerInstance.Log("Backing up AppData and Documents from " + Path.Combine($@"{Path.GetDirectoryName(Globals.UserEnvironmentRoot)}\{player.UserProfile}") + " to " + accountsRoot);
                 string subFolder;
                 for (int fol = 0; fol < 2; fol++)
                 {
@@ -218,7 +219,7 @@ namespace Nucleus.Gaming.Tools.NucleusUsers
                     }
 
                     string SourcePath = $@"{Path.GetDirectoryName(Globals.UserEnvironmentRoot)}\{player.UserProfile}\{subFolder}";
-                    string DestinationPath = Globals.UserEnvironmentRoot + $@"\NucleusCoop\UserAccounts\{player.UserProfile}\{subFolder}";
+                    string DestinationPath = Path.Combine(accountsRoot, player.UserProfile, subFolder);
 
                     try
                     {
@@ -249,21 +250,22 @@ namespace Nucleus.Gaming.Tools.NucleusUsers
             handlerInstance.Log("Setting up Nucleus environment");
             var sb = new StringBuilder();
             System.Collections.IDictionary envVars = Environment.GetEnvironmentVariables();
-            string username = WindowsIdentity.GetCurrent().Name.Split('\\')[1];
-            envVars["USERPROFILE"] = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}";
-            envVars["HOMEPATH"] = $@"\Users\{username}\NucleusCoop\{player.Nickname}";
-            envVars["APPDATA"] = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Roaming";
-            envVars["LOCALAPPDATA"] = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Local";
-            NucleusEnvironmentPaths.SetTemp(envVars, NucleusEnvironmentPaths.PlayerTemp(Globals.UserEnvironmentRoot, player.Nickname));
+            string playerProfile = NucleusEnvironmentPaths.ActivePlayerProfile(player.Nickname);
+            string playerDocs = NucleusEnvironmentPaths.ActivePlayerDocuments(player.Nickname);
+            envVars["USERPROFILE"] = playerProfile;
+            NucleusEnvironmentPaths.SetHomeDriveAndPath(envVars, playerProfile);
+            envVars["APPDATA"] = Path.Combine(playerProfile, "AppData", "Roaming");
+            envVars["LOCALAPPDATA"] = Path.Combine(playerProfile, "AppData", "Local");
+            NucleusEnvironmentPaths.SetTemp(envVars, NucleusEnvironmentPaths.ActivePlayerTemp(player.Nickname));
 
             //Some games will crash if the directories don't exist
-            Directory.CreateDirectory($@"{Globals.UserEnvironmentRoot}\NucleusCoop");
-            Directory.CreateDirectory(envVars["USERPROFILE"].ToString());
-            Directory.CreateDirectory(Path.Combine(envVars["USERPROFILE"].ToString(), "Documents"));
+            Directory.CreateDirectory(Globals.NucleusSavesRoot);
+            Directory.CreateDirectory(playerProfile);
+            Directory.CreateDirectory(Path.Combine(playerProfile, "Documents"));
             Directory.CreateDirectory(envVars["APPDATA"].ToString());
             Directory.CreateDirectory(envVars["LOCALAPPDATA"].ToString());
             Directory.CreateDirectory(envVars["TEMP"].ToString());
-            Directory.CreateDirectory(Path.GetDirectoryName(Globals.UserDocumentsRoot) + $@"\NucleusCoop\{player.Nickname}\Documents");
+            Directory.CreateDirectory(playerDocs);
 
             if (handlerInstance.CurrentGameInfo.DocumentsConfigPath?.Length > 0 || handlerInstance.CurrentGameInfo.DocumentsSavePath?.Length > 0)
             {
@@ -273,7 +275,7 @@ namespace Nucleus.Gaming.Tools.NucleusUsers
                 }
 
                 RegistryKey dkey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders", true);
-                dkey.SetValue("Personal", Path.GetDirectoryName(Globals.UserDocumentsRoot) + $@"\NucleusCoop\{player.Nickname}\Documents", (RegistryValueKind)(int)RegType.ExpandString);
+                dkey.SetValue("Personal", playerDocs, (RegistryValueKind)(int)RegType.ExpandString);
             }
 
             foreach (object envVarKey in envVars.Keys)

@@ -146,23 +146,29 @@ namespace Nucleus
                     Log("ERROR - getting current user's username, defaulting to using environment's username");
                 }
 
-                cmd.StandardInput.WriteLine($@"set APPDATA={UserEnvironmentRoot}\NucleusCoop\{playerNickname}\AppData\Roaming");
-                cmd.StandardInput.WriteLine($@"set LOCALAPPDATA={UserEnvironmentRoot}\NucleusCoop\{playerNickname}\AppData\Local");
-                cmd.StandardInput.WriteLine($@"set USERPROFILE={UserEnvironmentRoot}\NucleusCoop\{playerNickname}");
-                cmd.StandardInput.WriteLine($@"set HOMEPATH=\Users\{username}\NucleusCoop\{playerNickname}");
-                cmd.StandardInput.WriteLine($@"set TEMP={UserEnvironmentRoot}\NucleusCoop\{playerNickname}\AppData\Local\Temp");
-                cmd.StandardInput.WriteLine($@"set TMP={UserEnvironmentRoot}\NucleusCoop\{playerNickname}\AppData\Local\Temp");
+                string playerProfile = Nucleus.Gaming.Tools.NucleusUsers.NucleusEnvironmentPaths.ActivePlayerProfile(playerNickname);
+                string playerLocalAppData = Nucleus.Gaming.Tools.NucleusUsers.NucleusEnvironmentPaths.ActivePlayerLocalAppData(playerNickname);
+                string playerRoamingAppData = Path.Combine(playerProfile, "AppData", "Roaming");
+                string playerTemp = Nucleus.Gaming.Tools.NucleusUsers.NucleusEnvironmentPaths.ActivePlayerTemp(playerNickname);
+                string playerDocuments = Nucleus.Gaming.Tools.NucleusUsers.NucleusEnvironmentPaths.ActivePlayerDocuments(playerNickname);
+                (string homeDrive, string homePath) = Nucleus.Gaming.Tools.NucleusUsers.NucleusEnvironmentPaths.SplitHomeDriveAndPath(playerProfile);
+
+                cmd.StandardInput.WriteLine($@"set APPDATA={playerRoamingAppData}");
+                cmd.StandardInput.WriteLine($@"set LOCALAPPDATA={playerLocalAppData}");
+                cmd.StandardInput.WriteLine($@"set USERPROFILE={playerProfile}");
+                cmd.StandardInput.WriteLine($@"set HOMEDRIVE={homeDrive}");
+                cmd.StandardInput.WriteLine($@"set HOMEPATH={homePath}");
+                cmd.StandardInput.WriteLine($@"set TEMP={playerTemp}");
+                cmd.StandardInput.WriteLine($@"set TMP={playerTemp}");
 
                 //Some games will crash if the directories don't exist
-                Directory.CreateDirectory($@"{UserEnvironmentRoot}\NucleusCoop");
-                Directory.CreateDirectory($@"{UserEnvironmentRoot}\NucleusCoop\{playerNickname}");
-                Directory.CreateDirectory($@"{UserEnvironmentRoot}\NucleusCoop\{playerNickname}\AppData\Roaming");
-                Directory.CreateDirectory($@"{UserEnvironmentRoot}\NucleusCoop\{playerNickname}\AppData\Local");
-                Directory.CreateDirectory($@"{UserEnvironmentRoot}\NucleusCoop\{playerNickname}\AppData\Local\Temp");
-                //Directory.CreateDirectory($@"\Users\{username}\NucleusCoop\{playerNickname}");
-                Directory.CreateDirectory($@"{UserEnvironmentRoot}\NucleusCoop\{playerNickname}\Documents");
-
-                Directory.CreateDirectory(Path.GetDirectoryName(Globals.UserDocumentsRoot) + $@"\NucleusCoop\{playerNickname}\Documents");
+                Directory.CreateDirectory(Globals.NucleusSavesRoot);
+                Directory.CreateDirectory(playerProfile);
+                Directory.CreateDirectory(playerRoamingAppData);
+                Directory.CreateDirectory(playerLocalAppData);
+                Directory.CreateDirectory(playerTemp);
+                Directory.CreateDirectory(Path.Combine(playerProfile, "Documents"));
+                Directory.CreateDirectory(playerDocuments);
 
                 if (!File.Exists(Path.Combine(Globals.NucleusInstallRoot, @"utils\backup\User Shell Folders.reg")))
                 {
@@ -171,7 +177,7 @@ namespace Nucleus
                 }
 
                 RegistryKey key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders", true);
-                key.SetValue("Personal", Path.GetDirectoryName(Globals.UserDocumentsRoot) + $@"\NucleusCoop\{playerNickname}\Documents", (RegistryValueKind)(int)RegType.ExpandString);
+                key.SetValue("Personal", playerDocuments, (RegistryValueKind)(int)RegType.ExpandString);
             }
 
             cmd.StandardInput.WriteLine("\"" + path + "\" " + arguments);

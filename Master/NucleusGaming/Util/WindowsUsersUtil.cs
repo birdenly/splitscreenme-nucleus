@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using Nucleus.Gaming.Coop;
 using System;
 using System.Collections;
@@ -216,7 +216,7 @@ namespace Nucleus.Gaming.Util
                 handlerInstance.Log("Transfer Nucleus user account profiles is enabled");
 
                 List<string> SourcePath = new List<string>();
-                string OrigSourcePath = Globals.UserEnvironmentRoot + $@"\NucleusCoop\UserAccounts\{player.UserProfile}";
+                string OrigSourcePath = Path.Combine(Globals.NucleusSavesRoot, "UserAccounts", player.UserProfile);
                 SourcePath.Add(OrigSourcePath);
 
                 if (handlerInstance.CurrentGameInfo.CopyEnvFoldersToNucleusAccounts?.Length > 0)

@@ -1,4 +1,4 @@
-﻿using Jint.Native;
+using Jint.Native;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Nucleus.Gaming.App.Settings;
@@ -18,7 +18,7 @@ namespace Nucleus.Gaming.Coop
         /// <summary>Folder of metaInfo.json, null for the default %USERPROFILE%\NucleusCoop (another folder: tests, or a host keeping user data elsewhere). Read when a GameMetaInfo is created.</summary>
         public static string StorageFolder { get; set; }
 
-        private readonly string nucleusEnvironment = StorageFolder ?? $@"{Globals.UserEnvironmentRoot}\NucleusCoop";
+        private readonly string nucleusEnvironment = StorageFolder ?? Globals.NucleusSavesRoot;
 #if DEBUG
  private readonly string metaInfoJson = "metaInfo_DEBUG.json";
 #else

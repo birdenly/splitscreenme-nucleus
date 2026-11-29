@@ -135,7 +135,7 @@ namespace Nucleus.Gaming
 
         public string UtilFolder = Globals.NucleusInstallRoot + "\\utils";
 
-        public string PlayerGameFilesBackupFolder => $@"{Globals.UserEnvironmentRoot}\NucleusCoop\_Game Files Backup_\{HandlerGUID}\{Nickname}";
+        public string PlayerGameFilesBackupFolder => Path.Combine(Globals.NucleusSavesRoot, "_Game Files Backup_", HandlerGUID, Nickname);
 
         public Type HandlerType => typeof(GenericGameHandler);
 
@@ -354,7 +354,9 @@ namespace Nucleus.Gaming
             {
                 if (!UserProfileConvertedToDocuments)
                 {
-                    return $@"{NucleusEnvironmentRoot}\NucleusCoop\{Nickname}\";
+                    return Globals.HasCustomSavesFolder
+                        ? $@"{Globals.NucleusSavesRoot}\{Nickname}\"
+                        : $@"{NucleusEnvironmentRoot}\NucleusCoop\{Nickname}\";
                 }
                 else
                 {
@@ -369,7 +371,9 @@ namespace Nucleus.Gaming
             {
                 if (!UserProfileConvertedToDocuments)
                 {
-                    return $@"{NucleusEnvironmentRoot}\NucleusCoop\";
+                    return Globals.HasCustomSavesFolder
+                        ? $@"{Globals.NucleusSavesRoot}\"
+                        : $@"{NucleusEnvironmentRoot}\NucleusCoop\";
                 }
                 else
                 {
@@ -378,9 +382,9 @@ namespace Nucleus.Gaming
             }
         }
 
-        public string DocumentsPlayer => $@"{Path.GetDirectoryName(Globals.UserDocumentsRoot)}\NucleusCoop\{Nickname}\Documents\";
+        public string DocumentsPlayer => $@"{Globals.NucleusDocumentsSavesRoot}\{Nickname}\Documents\";
 
-        public string DocumentsRoot => $@"{Path.GetDirectoryName(Globals.UserDocumentsRoot)}\NucleusCoop\";
+        public string DocumentsRoot => $@"{Globals.NucleusDocumentsSavesRoot}\";
 
         public string UserProfileConfigPath
         {

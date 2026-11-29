@@ -491,6 +491,14 @@ public sealed class SettingsService : ISettingsService
 
     public Task<BackupResult> ImportBackup(CancellationToken cancellationToken) => BackupTransfer.ImportAsync(core, cancellationToken);
 
+    public SavesFolderInfo GetSavesFolder() => SavesFolderMigration.GetInfo();
+
+    public Task<SavesMigrationResult> MoveSavesFolder(MoveSavesFolderRequest request, CancellationToken cancellationToken) =>
+        SavesFolderMigration.MoveAsync(core, request?.TargetPath ?? string.Empty, cancellationToken);
+
+    public DeleteOldSavesResult DeleteOldSavesFolder(GameFolderRequest request) =>
+        SavesFolderMigration.DeleteOldFolder(request?.Path ?? string.Empty);
+
     private void RenderRemindersInBackground(bool keyboard, bool gamepad) =>
         Task.Run(() => RenderReminders(keyboard, gamepad));
 
