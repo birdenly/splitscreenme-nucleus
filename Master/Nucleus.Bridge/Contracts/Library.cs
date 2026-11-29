@@ -439,6 +439,9 @@ namespace Nucleus.Bridge.Contracts
 
         /// <summary>Install folder.</summary>
         public string InstallFolder { get; set; } = "";
+
+        /// <summary>Candidate game executables found inside <see cref="InstallFolder"/>.</summary>
+        public List<string> Executables { get; set; } = new List<string>();
     }
 
     /// <summary>Parameters of <see cref="ILibraryService.FindExecutable"/>.</summary>
