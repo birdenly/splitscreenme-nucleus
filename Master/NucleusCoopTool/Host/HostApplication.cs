@@ -35,6 +35,11 @@ namespace Nucleus.Coop.Host
             using (HostForm form = new HostForm(environment, startHidden: HostStartup.IsAutoLaunch))
             using (CliLaunchController cli = HostStartup.IsAutoLaunch ? new CliLaunchController(form) : null)
             {
+                // Force the form handle on the UI thread and bind SynchronizationContext to form.BeginInvoke
+                // so UiDispatcher / SetupSession / HostShell never fall back to ThreadPool.QueueUserWorkItem.
+                IntPtr _ = form.Handle;
+                SynchronizationContext.SetSynchronizationContext(new ControlSynchronizationContext(form));
+
                 form.FormClosing += OnFormClosing;
                 form.Shown += OnFirstShown;
                 cli?.Start();
@@ -147,6 +152,54 @@ namespace Nucleus.Coop.Host
             // Give the asynchronous app log a moment to flush its last lines.
             Thread.Sleep(200);
             Process.GetCurrentProcess().Kill();
+        }
+
+        private sealed class ControlSynchronizationContext : SynchronizationContext
+        {
+            private readonly Control control;
+
+            public ControlSynchronizationContext(Control control)
+            {
+                this.control = control;
+            }
+
+            public override SynchronizationContext CreateCopy() => this;
+
+            public override void Post(SendOrPostCallback d, object state)
+            {
+                if (control.IsDisposed || !control.IsHandleCreated)
+                {
+                    return;
+                }
+
+                try
+                {
+                    control.BeginInvoke(d, state);
+                }
+                catch (ObjectDisposedException)
+                {
+                }
+                catch (InvalidOperationException)
+                {
+                }
+            }
+
+            public override void Send(SendOrPostCallback d, object state)
+            {
+                if (control.IsDisposed || !control.IsHandleCreated)
+                {
+                    return;
+                }
+
+                if (control.InvokeRequired)
+                {
+                    control.Invoke(d, state);
+                }
+                else
+                {
+                    d(state);
+                }
+            }
         }
     }
 }

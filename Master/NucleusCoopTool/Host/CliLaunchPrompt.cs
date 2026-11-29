@@ -15,7 +15,7 @@ namespace Nucleus.Coop.Host
     {
         private const int WM_NCLBUTTONDOWN = 0xA1;
         private const int HT_CAPTION = 0x2;
-        private const string PatreonUrl = "https://www.patreon.com/SplitScreenMe";
+        private const string PatreonUrl = "https://www.patreon.com/nucleus_coop";
 
         private readonly Label brandLabel;
         private readonly Label messageLabel;
@@ -24,6 +24,7 @@ namespace Nucleus.Coop.Host
         private readonly Button closeBtn;
 
         private string gameName;
+        private bool closingByController;
 
         public event EventHandler CancelRequested;
 
@@ -129,6 +130,52 @@ namespace Nucleus.Coop.Host
             ApplyRoundedCorners(16);
         }
 
+        public void SetHeadline(string text)
+        {
+            if (IsDisposed)
+            {
+                return;
+            }
+
+            if (InvokeRequired)
+            {
+                try
+                {
+                    BeginInvoke((MethodInvoker)(() => SetHeadline(text)));
+                }
+                catch
+                {
+                }
+                return;
+            }
+
+            messageLabel.Text = text ?? string.Empty;
+        }
+
+        public void SetCleaningUp()
+        {
+            if (IsDisposed)
+            {
+                return;
+            }
+
+            if (InvokeRequired)
+            {
+                try
+                {
+                    BeginInvoke((MethodInvoker)SetCleaningUp);
+                }
+                catch
+                {
+                }
+                return;
+            }
+
+            closeBtn.Enabled = false;
+            messageLabel.Text = "Cleaning up...";
+            statusLabel.Text = "Ending game instances and restoring files...";
+        }
+
         public void SetGameName(string name)
         {
             if (string.IsNullOrWhiteSpace(name) || name == gameName)
@@ -216,10 +263,33 @@ namespace Nucleus.Coop.Host
             }
         }
 
+        public void AllowCloseNow()
+        {
+            closingByController = true;
+            Close();
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (!closingByController && e.CloseReason == CloseReason.UserClosing)
+            {
+                e.Cancel = true;
+                CloseByUser();
+                return;
+            }
+
+            base.OnFormClosing(e);
+        }
+
         private void CloseByUser()
         {
+            if (closingByController)
+            {
+                Close();
+                return;
+            }
+
             CancelRequested?.Invoke(this, EventArgs.Empty);
-            Close();
         }
 
         private void DragWindow(object sender, MouseEventArgs e)

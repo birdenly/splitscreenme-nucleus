@@ -42,8 +42,8 @@ namespace Nucleus.Coop.Host
         {
             Post(() =>
             {
-                // While the app quits at the end of a session, the window stays hidden.
-                if (HostApplication.IsExiting || !form.Visible)
+                // While the app quits at the end of a session, or runs headless via CLI, the window stays hidden.
+                if (HostApplication.IsExiting || form.IsHeadlessHidden || !form.Visible)
                 {
                     return;
                 }

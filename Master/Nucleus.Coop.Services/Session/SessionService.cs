@@ -43,6 +43,7 @@ namespace Nucleus.Coop.Services.Session
         private string? lastSignature;
         private int endedOnce;
         private int pollQueued;
+        private bool starting;
 
         //What the summary of the session needs from the moment it started.
         private string sessionGameId = "";
@@ -81,60 +82,72 @@ namespace Nucleus.Coop.Services.Session
 
         public SessionSnapshot Play()
         {
-            if (active != null)
+            if (active != null || starting)
             {
                 throw SetupSession.Conflict("sessionRunning", I18n.T("host.session.errors.alreadyRunning"));
             }
 
             setup.EnsureOpen();
-
-            SetupSnapshot snapshot = setup.CommitCommand();//pump once more: identities are fresh
-
-            if (!snapshot.Flow.CanPlay)
-            {
-                throw SetupSession.Conflict("cannotPlay", I18n.T("host.session.errors.notReady"));
-            }
-
-            lastError = null;
-            lastErrorDetails = null;
-            lastSession = null;
-            idleBaseline = SplitCalculator.CaptureIdleBaseline();
-            sessionGameId = snapshot.GameId;
-            sessionGameName = snapshot.GameName;
-            sessionPlayers = SessionSummaryBuilder.Players(snapshot);
-            reachedRunning = false;
-            notices?.TakeLaunchFailure();//a stale report of an earlier launch
-            log.Clear();
-            log.Start();
-            setup.SessionActive = true;
-            active = SessionState.Launching;
-            startedAt = DateTime.UtcNow;
-            Interlocked.Exchange(ref endedOnce, 0);
-
+            starting = true;
             try
             {
-                //Disposes the device timers, reloads the handler script, clones the setup (CleanClone) and starts the
-                //handler's threads; Ended is subscribed before the handler starts (R10).
-                GameProfile.InitializeHandlerStartup(OnHandlerEnded);
-                handler = GameProfile.I_GameHandler;
+                SetupSnapshot snapshot = setup.CommitCommand();//pump once more: identities are fresh
+
+                if (!snapshot.Flow.CanPlay)
+                {
+                    throw SetupSession.Conflict("cannotPlay", I18n.T("host.session.errors.notReady"));
+                }
+
+                lastError = null;
+                lastErrorDetails = null;
+                lastSession = null;
+                idleBaseline = SplitCalculator.CaptureIdleBaseline();
+                sessionGameId = snapshot.GameId;
+                sessionGameName = snapshot.GameName;
+                sessionPlayers = SessionSummaryBuilder.Players(snapshot);
+                reachedRunning = false;
+                notices?.TakeLaunchFailure();//a stale report of an earlier launch
+                log.Clear();
+                log.Start();
+                setup.SessionActive = true;
+                active = SessionState.Launching;
+                startedAt = DateTime.UtcNow;
+                Interlocked.Exchange(ref endedOnce, 0);
+
+                try
+                {
+                    //Disposes the device timers, reloads the handler script, clones the setup (CleanClone) and starts the
+                    //handler's threads; Ended is subscribed before the handler starts (R10).
+                    GameProfile.InitializeHandlerStartup(OnHandlerEnded);
+                    handler = GameProfile.I_GameHandler;
+                }
+                catch (Exception e)
+                {
+                    ServiceLog.Error($"session: launch failed\n{e.StackTrace}", e);
+                    lastError = e.Message;
+                    Finish();
+                    throw new BridgeException(BridgeErrorKind.Unavailable, I18n.T("host.session.errors.startFailed", new { error = e.Message }), new { reason = "launchFailed" });
+                }
+
+                shell.MinimizeWindow();
+                pollTimer.Change(500, 500);
+                EmitIfChanged(force: true);
+
+                return Build();
             }
-            catch (Exception e)
+            finally
             {
-                ServiceLog.Error("session: launch failed", e);
-                lastError = e.Message;
-                Finish();
-                throw new BridgeException(BridgeErrorKind.Unavailable, I18n.T("host.session.errors.startFailed", new { error = e.Message }), new { reason = "launchFailed" });
+                starting = false;
             }
-
-            shell.MinimizeWindow();
-            pollTimer.Change(500, 500);
-            EmitIfChanged(force: true);
-
-            return Build();
         }
 
         private void AutoPlay()
         {
+            if (active != null || starting)
+            {
+                return;
+            }
+
             try
             {
                 Play();

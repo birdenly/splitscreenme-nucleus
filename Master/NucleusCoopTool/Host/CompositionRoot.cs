@@ -53,7 +53,7 @@ namespace Nucleus.Coop.Host
         /// </summary>
         private static void RegisterAppServices(BridgeHost bridge, IHostShell shell, Action<NucleusServiceSet> onServicesReady)
         {
-            NucleusServices.Register(bridge, shell, onServicesReady);
+            NucleusServices.Register(bridge, shell, onServicesReady, suppressAutoPlay: onServicesReady != null);
         }
 
         private void OnCoreWebView2Ready(object sender, CoreWebView2 core)

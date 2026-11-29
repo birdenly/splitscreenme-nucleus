@@ -23,7 +23,8 @@ namespace Nucleus.Coop.Services
         /// <param name="bridge">Bridge to register the services on.</param>
         /// <param name="shell">Host window.</param>
         /// <param name="onReady">Optional callback invoked on the UI thread once the services are ready.</param>
-        public static void Register(BridgeHost bridge, IHostShell shell, Action<NucleusServiceSet>? onReady = null)
+        /// <param name="suppressAutoPlay">When true (CLI auto-launch), the caller owns starting the session instead of profile AutoPlay.</param>
+        public static void Register(BridgeHost bridge, IHostShell shell, Action<NucleusServiceSet>? onReady = null, bool suppressAutoPlay = false)
         {
             // Languages first: the page needs its strings before the library has loaded.
             bridge.Register<Bridge.Contracts.II18nService>(new Localization.I18nService(bridge.Events));
@@ -43,7 +44,7 @@ namespace Nucleus.Coop.Services
             Task<NucleusServiceSet> services = Startup.NucleusCore.StartAsync(ui, bridge.Events)
                 .ContinueWith(t => ui.InvokeAsync(() =>
                 {
-                    NucleusServiceSet set = CreateServices(t.GetAwaiter().GetResult(), bridge, shell, notices);
+                    NucleusServiceSet set = CreateServices(t.GetAwaiter().GetResult(), bridge, shell, notices, suppressAutoPlay);
                     onReady?.Invoke(set);
                     return set;
                 }),
@@ -61,13 +62,17 @@ namespace Nucleus.Coop.Services
         private static Task<T> Select<T>(Task<NucleusServiceSet> services, Func<NucleusServiceSet, T> pick) =>
             services.ContinueWith(t => pick(t.GetAwaiter().GetResult()), CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
 
-        private static NucleusServiceSet CreateServices(Startup.NucleusCore core, BridgeHost bridge, IHostShell shell, Notices.NoticeBoard notices)
+        private static NucleusServiceSet CreateServices(Startup.NucleusCore core, BridgeHost bridge, IHostShell shell, Notices.NoticeBoard notices, bool suppressAutoPlay)
         {
             var handlersService = new Handlers.HandlersService(core);
             Handlers.IHandlerUpdater handlerUpdater = handlersService; // for the setup's "handler up to date" check before a launch
 
             // Setup, profiles and session: one shared headless setup state (device timers post to the UI thread).
-            var setupSession = new Setup.SetupSession(bridge.Events, shell) { HandlerUpdater = handlerUpdater };
+            var setupSession = new Setup.SetupSession(bridge.Events, shell)
+            {
+                HandlerUpdater = handlerUpdater,
+                SuppressAutoPlay = suppressAutoPlay,
+            };
 
             return new NucleusServiceSet
             {

@@ -49,6 +49,7 @@ namespace Nucleus.Coop.Host
         private DateTime firstCrashUtc;
         private HostWindowSnapshot lastSnapshot;
         private int pageState = (int)UiPageState.Loading;
+        private bool webViewDeferred;
 
         public HostForm(HostEnvironment environment, bool startHidden = false)
         {
@@ -69,10 +70,14 @@ namespace Nucleus.Coop.Host
             {
                 ShowInTaskbar = false;
                 Opacity = 0;
+                webViewDeferred = true;
             }
 
             ApplyInitialPlacement();
-            CreateWebViewControl();
+            if (!webViewDeferred)
+            {
+                CreateWebViewControl();
+            }
         }
 
         /// <summary>Whether the web UI can show messages (see <see cref="IHostShell.PageState"/>). Any thread.</summary>
@@ -126,8 +131,16 @@ namespace Nucleus.Coop.Host
                 dpi / 96.0);
         }
 
+        /// <summary>True while the main window is hidden in headless CLI mode (WebView2 not yet shown).</summary>
+        public bool IsHeadlessHidden => webViewDeferred;
+
         public void MinimizeWindow()
         {
+            if (webViewDeferred)
+            {
+                return;
+            }
+
             HostNative.ShowWindow(Handle, HostNative.SW_MINIMIZE);
         }
 
@@ -145,6 +158,11 @@ namespace Nucleus.Coop.Host
         /// </summary>
         public void BringToForeground()
         {
+            if (webViewDeferred)
+            {
+                return;
+            }
+
             IntPtr hwnd = Handle;
 
             if (HostNative.GetForegroundWindow() != hwnd && !HostNative.SetForegroundWindow(hwnd))
@@ -225,13 +243,18 @@ namespace Nucleus.Coop.Host
         {
             WebView2 view = webView;
 
-            if (isClosing || IsDisposed || view == null || view.IsDisposed || !view.IsHandleCreated || view.CoreWebView2 == null || !isActive)
+            if (isClosing || IsDisposed || view == null || view.IsDisposed || !view.IsHandleCreated || !isActive)
             {
                 return;
             }
 
             try
             {
+                if (view.CoreWebView2 == null)
+                {
+                    return;
+                }
+
                 IntPtr focus = HostNative.GetFocus();
 
                 // The browser's window is a child of the WebView2 control: the page has the focus.
@@ -273,6 +296,13 @@ namespace Nucleus.Coop.Host
             if (WindowState == FormWindowState.Minimized)
             {
                 WindowState = FormWindowState.Normal;
+            }
+
+            if (webViewDeferred)
+            {
+                webViewDeferred = false;
+                CreateWebViewControl();
+                _ = StartWebViewAsync();
             }
 
             Activate();
@@ -731,7 +761,10 @@ namespace Nucleus.Coop.Host
         protected override async void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-            await StartWebViewAsync();
+            if (!webViewDeferred)
+            {
+                await StartWebViewAsync();
+            }
         }
 
         private async Task StartWebViewAsync()
