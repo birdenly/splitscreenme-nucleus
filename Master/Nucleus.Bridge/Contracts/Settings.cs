@@ -46,6 +46,62 @@ namespace Nucleus.Bridge.Contracts
 
         /// <summary>Imports a backup zip archive and reports any game executables missing on this PC.</summary>
         Task<BackupResult> ImportBackup(CancellationToken cancellationToken);
+
+        /// <summary>Returns the current NucleusCoop saves folder and whether a custom location is configured.</summary>
+        SavesFolderInfo GetSavesFolder();
+
+        /// <summary>
+        /// Copies all files from the current saves folder to a new folder, verifies 100% SHA-256 integrity,
+        /// and switches Settings.ini only after verification passes. Never deletes the old folder automatically.
+        /// </summary>
+        Task<SavesMigrationResult> MoveSavesFolder(MoveSavesFolderRequest request, CancellationToken cancellationToken);
+
+        /// <summary>Deletes the previous saves folder after the user confirms the verified migration.</summary>
+        DeleteOldSavesResult DeleteOldSavesFolder(GameFolderRequest request);
+    }
+
+    /// <summary>Current NucleusCoop saves/environment folder state.</summary>
+    public sealed class SavesFolderInfo
+    {
+        public string CurrentPath { get; set; } = "";
+        public string DefaultPath { get; set; } = "";
+        public bool IsCustom { get; set; }
+    }
+
+    /// <summary>Parameters of <see cref="ISettingsService.MoveSavesFolder"/>.</summary>
+    public sealed class MoveSavesFolderRequest
+    {
+        /// <summary>Target folder path, or empty to reset back to the default <c>%USERPROFILE%\NucleusCoop</c>.</summary>
+        public string TargetPath { get; set; } = "";
+    }
+
+    /// <summary>Progress of <see cref="ISettingsService.MoveSavesFolder"/>.</summary>
+    [BridgeEvent("settings.savesMoveProgress")]
+    public sealed class SavesMoveProgress
+    {
+        /// <summary>"scanning", "copying", or "verifying".</summary>
+        public string Phase { get; set; } = "";
+        public int Done { get; set; }
+        public int Total { get; set; }
+    }
+
+    /// <summary>Result of <see cref="ISettingsService.MoveSavesFolder"/>.</summary>
+    public sealed class SavesMigrationResult
+    {
+        public string OldPath { get; set; } = "";
+        public string NewPath { get; set; } = "";
+        public int FileCount { get; set; }
+        public int VerifiedCount { get; set; }
+        public long TotalBytes { get; set; }
+        public bool Verified { get; set; }
+        public bool CanDeleteOld { get; set; }
+    }
+
+    /// <summary>Result of <see cref="ISettingsService.DeleteOldSavesFolder"/>.</summary>
+    public sealed class DeleteOldSavesResult
+    {
+        public bool Deleted { get; set; }
+        public int SkippedFiles { get; set; }
     }
 
     /// <summary>Progress of <see cref="ISettingsService.ExportBackup"/> or <see cref="ISettingsService.ImportBackup"/>.</summary>

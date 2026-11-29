@@ -35,7 +35,7 @@ public sealed class GameMenuActions
     }
 
     /// <summary>Backups of player files (<c>BackupDatas</c>): <c>%USERPROFILE%\NucleusCoop\_Game Files Backup_\&lt;GUID&gt;</c>.</summary>
-    public static string BackupRoot(string gameId) => Path.Combine(Globals.UserEnvironmentRoot, "NucleusCoop", "_Game Files Backup_", gameId);
+    public static string BackupRoot(string gameId) => Path.Combine(Globals.NucleusSavesRoot, "_Game Files Backup_", gameId);
 
     /// <summary>Snapshot of what the menu depends on. Call on the UI thread.</summary>
     public static GameMenuContext CreateContext(UserGameInfo entry)

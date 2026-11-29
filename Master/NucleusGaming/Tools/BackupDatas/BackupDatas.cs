@@ -1,4 +1,4 @@
-﻿using Nucleus.Gaming.Coop;
+using Nucleus.Gaming.Coop;
 using System;
 using System.IO;
 using System.Linq;
@@ -7,7 +7,7 @@ namespace Nucleus.Gaming.Tools.BackupDatas
 {
     public static class BackupDatas
     {
-        private static readonly string BackupDirectory = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\_Game Files Backup_";
+        private static string BackupDirectory => Path.Combine(Globals.NucleusSavesRoot, "_Game Files Backup_");
 
         public static void StartFilesBackup(string[] filesToBackup)
         {

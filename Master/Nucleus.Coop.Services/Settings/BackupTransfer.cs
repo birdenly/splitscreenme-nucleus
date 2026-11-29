@@ -54,7 +54,7 @@ internal static class BackupTransfer
 
         string archivePath = dialog.FileName;
         string root = InstallPaths.Root;
-        string userSavesRoot = Path.Combine(Globals.UserEnvironmentRoot, "NucleusCoop");
+        string userSavesRoot = Globals.NucleusSavesRoot;
 
         return await Task.Run(() =>
         {
@@ -161,7 +161,7 @@ internal static class BackupTransfer
         string archivePath = dialog.FileName;
         string root = Path.GetFullPath(InstallPaths.Root);
         string rootWithSep = root.TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
-        string userSavesRoot = Path.GetFullPath(Path.Combine(Globals.UserEnvironmentRoot, "NucleusCoop"));
+        string userSavesRoot = Path.GetFullPath(Globals.NucleusSavesRoot);
         string userSavesWithSep = userSavesRoot.TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
 
         int count = await Task.Run(() =>

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -116,6 +116,17 @@ namespace Nucleus.Gaming.App.Settings
             {
                 nucleusAccountPassword = value;
                 Globals.ini.IniWriteValue("Misc", "NucleusAccountPassword", value);
+            }
+        }
+
+        private static string customSavesFolder;
+        public static string CustomSavesFolder
+        {
+            get => customSavesFolder;
+            set
+            {
+                customSavesFolder = string.IsNullOrWhiteSpace(value) ? string.Empty : value.Trim();
+                Globals.ini.IniWriteValue("Misc", "CustomSavesFolder", customSavesFolder);
             }
         }
 
@@ -281,6 +292,7 @@ namespace Nucleus.Gaming.App.Settings
             keepAccounts = bool.Parse(Globals.ini.IniReadValue("Misc", "KeepAccounts"));
             disableForcedNote = bool.Parse(Globals.ini.IniReadValue("Misc", "DisableForcedNote"));
             nucleusAccountPassword = Globals.ini.IniReadValue("Misc", "NucleusAccountPassword");
+            customSavesFolder = Globals.ini.IniReadValue("Misc", "CustomSavesFolder")?.Trim() ?? string.Empty;
             ignoreInputLockReminder = bool.Parse(Globals.ini.IniReadValue("Misc", "IgnoreInputLockReminder"));
             autoDesktopScaling = bool.Parse(Globals.ini.IniReadValue("Misc", "AutoDesktopScaling"));
             nucleusMultiInstances = bool.Parse(Globals.ini.IniReadValue("Misc", "NucleusMultiInstances"));

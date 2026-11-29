@@ -793,7 +793,7 @@ namespace Nucleus.Gaming
         {
             List<string> playersBackupPath = new List<string>();
 
-            string backupsPath = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\_Game Files Backup_\{GUID}";
+            string backupsPath = Path.Combine(Globals.NucleusSavesRoot, "_Game Files Backup_", GUID);
 
             if (Directory.Exists(backupsPath))
             {
@@ -826,7 +826,8 @@ namespace Nucleus.Gaming
 
             if (UseNucleusEnvironment)
             {
-                string targetDirectory = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\";
+                string targetDirectory = Globals.NucleusSavesRoot + "\\";
+                string docsTargetDirectory = Globals.NucleusDocumentsSavesRoot + "\\";
 
                 if (Directory.Exists(targetDirectory))
                 {
@@ -834,19 +835,18 @@ namespace Nucleus.Gaming
                     foreach (string subdirectory in subdirectoryEntries)
                     {
                         profilesPath.Add(subdirectory);
-                        if ($@"{Path.GetDirectoryName(Globals.UserDocumentsRoot)}\NucleusCoop\" == targetDirectory)
+                        if (string.Equals(docsTargetDirectory, targetDirectory, StringComparison.OrdinalIgnoreCase))
                         {
                             profilesPath.Add(subdirectory + "\\Documents");
                         }
                     }
                 }
 
-                if ($@"{Path.GetDirectoryName(Globals.UserDocumentsRoot)}\NucleusCoop\" != targetDirectory)
+                if (!string.Equals(docsTargetDirectory, targetDirectory, StringComparison.OrdinalIgnoreCase))
                 {
-                    targetDirectory = $@"{Path.GetDirectoryName(Globals.UserDocumentsRoot)}\NucleusCoop\";
-                    if (Directory.Exists(targetDirectory))
+                    if (Directory.Exists(docsTargetDirectory))
                     {
-                        string[] subdirectoryEntries = Directory.GetDirectories(targetDirectory, "*", SearchOption.TopDirectoryOnly);
+                        string[] subdirectoryEntries = Directory.GetDirectories(docsTargetDirectory, "*", SearchOption.TopDirectoryOnly);
                         foreach (string subdirectory in subdirectoryEntries)
                         {
                             profilesPath.Add(subdirectory + "\\Documents");

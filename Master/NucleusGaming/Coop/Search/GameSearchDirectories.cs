@@ -19,7 +19,7 @@ namespace Nucleus.Gaming.Coop.Search
         private List<string> paths;
 
         /// <summary>The 2.5 location of the file.</summary>
-        public static string DefaultFilePath => Path.Combine(Globals.UserEnvironmentRoot, "NucleusCoop", "userGameDirectories.json");
+        public static string DefaultFilePath => Path.Combine(Globals.NucleusSavesRoot, "userGameDirectories.json");
 
         public GameSearchDirectories() : this(DefaultFilePath)
         {
