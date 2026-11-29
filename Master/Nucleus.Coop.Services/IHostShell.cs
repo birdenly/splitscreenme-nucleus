@@ -18,6 +18,9 @@ namespace Nucleus.Coop.Services
         /// <summary>Restores and activates the main window (when a session ends).</summary>
         void RestoreWindow();
 
+        /// <summary>Keeps the main window always on top (unless minimized) or restores normal z-order.</summary>
+        void SetTopMost(bool topMost);
+
         /// <summary>Whether the web UI can show messages now. Any thread.</summary>
         UiPageState PageState { get; }
     }

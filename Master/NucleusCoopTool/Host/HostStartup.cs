@@ -124,6 +124,11 @@ namespace Nucleus.Coop.Host
             {
                 GameId = positional[0];
             }
+
+            if (IsCliLaunch)
+            {
+                Nucleus.Gaming.GenericGameHandler.CliLaunchCommand = string.Join(" ", ForwardedArgs);
+            }
         }
 
         private static bool IsLegacyUiSwitch(string arg) => string.Equals(arg, LegacyUiSwitch, StringComparison.OrdinalIgnoreCase);

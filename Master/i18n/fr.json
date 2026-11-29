@@ -589,7 +589,7 @@
       "title": "Trouvés sur ce PC",
       "selectNone": "Tout désélectionner",
       "selectAll": "Tout sélectionner",
-      "readingLibraries": "Lecture de vos bibliothèques Steam et Epic…",
+      "readingLibraries": "Lecture de vos bibliothèques de jeux…",
       "matching": "Recherche dans le catalogue du Hub…",
       "readError": "Impossible de lire vos bibliothèques de jeux",
       "running": "Installation des handlers et ajout des jeux. Laissez Nucleus ouvert.",
@@ -612,7 +612,7 @@
       "noneNewAnyStore_one": "Le jeu installé via vos boutiques n’a pas de nouveau handler à vous proposer.",
       "noneNewAnyStore_many": "Aucun des {count} jeux installés via vos boutiques n’a de nouveau handler à vous proposer.",
       "noneNewAnyStore_other": "Aucun des {count} jeux installés via vos boutiques n’a de nouveau handler à vous proposer.",
-      "noGames": "Nucleus recherche les jeux installés via Steam et Epic. Installez un jeu, puis relancez l’analyse.",
+      "noGames": "Nucleus recherche les jeux installés via Steam, Epic, GOG, Ubisoft, EA et dans vos dossiers de jeux. Installez un jeu ou ajoutez un dossier, puis analysez à nouveau.",
       "steps": {
         "waiting": "En attente",
         "installing": "Installation du handler",
@@ -1907,6 +1907,24 @@
       "exportingMessage": "Compression des paramètres, handlers, profils et sauvegardes. Veuillez patienter.",
       "importingTitle": "Importation de la sauvegarde…",
       "importingMessage": "Restauration des paramètres, handlers, profils et sauvegardes. Veuillez patienter."
+    },
+    "savesFolder": {
+      "title": "Dossier des sauvegardes Nucleus",
+      "description": "Emplacement des sauvegardes, AppData et Documents de chaque joueur (par défaut : %USERPROFILE%\\NucleusCoop).",
+      "change": "Changer de dossier",
+      "reset": "Rétablir par défaut",
+      "pickTitle": "Choisir le nouveau dossier de sauvegardes Nucleus",
+      "movingTitle": "Déplacement du dossier des sauvegardes…",
+      "phaseScanning": "Analyse des sauvegardes existantes…",
+      "phaseCopying": "Copie des sauvegardes vers le nouveau dossier…",
+      "phaseVerifying": "Vérification de l’intégrité des fichiers…",
+      "movedToast": "Dossier déplacé et vérifié ({count} fichiers) : {path}",
+      "deleteConfirmTitle": "Supprimer l’ancien dossier ?",
+      "deleteConfirmBody": "Les {count} fichiers ont été copiés et vérifiés avec une correspondance SHA-256 à 100 % dans {newPath}. Voulez-vous supprimer l’ancien dossier ({oldPath}) ?",
+      "keepOld": "Je le supprimerai plus tard",
+      "deleteOld": "Supprimer l’ancien dossier",
+      "deletedOldToast": "Ancien dossier supprimé.",
+      "deletedOldPartialToast": "Ancien dossier nettoyé ({skipped} fichiers en cours d’utilisation ignorés)."
     }
   },
   "host": {
@@ -2871,6 +2889,45 @@
         "noSelection": "Aucun processus n’a été sélectionné.",
         "alreadyAssigned": "(NE PAS UTILISER - Déjà attribué dans Nucleus) {process}"
       }
+    }
+  },
+  "splitCalculator": {
+    "launcher": {
+      "button": "SplitCalculator : Tester votre PC sur ce handler"
+    },
+    "setup": {
+      "title": "SplitCalculator — Test de capacité du PC",
+      "intro": "SplitCalculator est une simulation pour tester jusqu’où votre PC peut aller avec ce handler. Nucleus surveille l’utilisation moyenne CPU, RAM et GPU au repos et après chaque instance, puis résume le comportement de votre PC. Il est fortement recommandé d’entrer en jeu avant de lancer l’instance suivante pour un test plus réaliste.",
+      "description": "Choisissez une disposition cible pour {game}.",
+      "slots": "{count} emplacements",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical",
+      "custom": "Personnalisé",
+      "customCount": "Instances :",
+      "customHint": "{count} instances sur grille {grid} ({empty} vide(s))",
+      "monitor": "Écran",
+      "monitorItem": "Écran {number} ({width}×{height})",
+      "monitorPrimary": "Principal",
+      "devices": "Manette et/ou Clavier/Souris (contrôle toutes les instances) — Appuyez sur une touche pour éclairer l’appareil",
+      "noDevices": "Aucun périphérique connecté détecté ; une manette virtuelle sera utilisée.",
+      "start": "Démarrer le test"
+    },
+    "disclaimer": "Avertissement : Cette simulation n’est pas parfaite et ne fonctionne pas pour tous les jeux selon la façon dont le handler est conçu. Des problèmes peuvent survenir pour contrôler toutes les instances ou avec le focus.",
+    "live": {
+      "title": "SplitCalculator — {current} / {max} instances",
+      "launching": "Lancement de l’instance {number}…",
+      "warnLoadWarning": "Avertissement : L’utilisation moyenne du système a atteint 85 %+. Votre PC approche de sa limite.",
+      "highLoadWarning": "Danger : L’utilisation moyenne du système a atteint 95 %+. Ajouter d’autres instances risque de provoquer des crashs ou une forte instabilité, mais vous pouvez tout de même continuer.",
+      "noInstances": "Aucune instance en cours",
+      "instanceRow": "Instance {count}",
+      "finish": "Terminer et voir le résumé",
+      "nextInstance": "Lancer l’instance {number}",
+      "minimize": "Réduire Nucleus"
+    },
+    "summary": {
+      "safeResult": "Limite sûre estimée : {safe} instances ({unsafe}+ peut causer des problèmes).",
+      "avgIncrease": "Augmentation moyenne par instance : CPU {cpu} · RAM {ram} · GPU {gpu}",
+      "stopAndClose": "Arrêter et fermer les instances de test"
     }
   }
 }

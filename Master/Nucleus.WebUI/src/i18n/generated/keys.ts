@@ -1500,22 +1500,20 @@ export interface MessageParamsMap {
   'host.settings.fields.misc.autoSearchGame.description': undefined;
   /** Search these folders after a handler install */
   'host.settings.fields.misc.autoSearchGame.label': undefined;
-  /** Writes debug-log.txt in the Nucleus folder. Turned off automatically when the log grows past 150 KB. */
-  'host.settings.fields.misc.debugLog.description': undefined;
-  /** Enable debug log */
-  'host.settings.fields.misc.debugLog.label': undefined;
   /** Nucleus uses these global settings instead of per-game profiles. */
   'host.settings.fields.misc.disableGameProfiles.description': undefined;
   /** Disable game profiles */
   'host.settings.fields.misc.disableGameProfiles.label': undefined;
-  /** Language reported by the Epic and GOG emulators. */
-  'host.settings.fields.misc.epicLanguage.description': undefined;
-  /** Epic / GOG language */
-  'host.settings.fields.misc.epicLanguage.label': undefined;
   /** Starts each instance as soon as the previous one is ready instead of always waiting the handler's full paus... */
   'host.settings.fields.misc.fastLaunch.description': undefined;
   /** Fast launch */
   'host.settings.fields.misc.fastLaunch.label': undefined;
+  /** Automatic (Steam client language) */
+  'host.settings.fields.misc.gameLanguage.automatic': undefined;
+  /** Language reported to the game. If the game doesn't check your system language, this will be the one used. */
+  'host.settings.fields.misc.gameLanguage.description': undefined;
+  /** Game Language */
+  'host.settings.fields.misc.gameLanguage.label': undefined;
   /** When off, a message at launch explains how to lock keyboard and mouse input. */
   'host.settings.fields.misc.ignoreInputLockReminder.description': undefined;
   /** Don't remind me to lock inputs */
@@ -1538,12 +1536,6 @@ export interface MessageParamsMap {
   'host.settings.fields.misc.nucleusAccountPassword.description': undefined;
   /** Nucleus user accounts password */
   'host.settings.fields.misc.nucleusAccountPassword.label': undefined;
-  /** Automatic (Steam client language) */
-  'host.settings.fields.misc.steamLanguage.automatic': undefined;
-  /** Language reported by the Steam emulator. A game can override it from its menu. */
-  'host.settings.fields.misc.steamLanguage.description': undefined;
-  /** Steam language */
-  'host.settings.fields.misc.steamLanguage.label': undefined;
   /** Player nicknames are passed to the game when the handler supports it. */
   'host.settings.fields.misc.useNicknames.description': undefined;
   /** Use nicknames in game */
@@ -1982,6 +1974,38 @@ export interface MessageParamsMap {
   'library.card.updatingHandler': { percent: ParamValue };
   /** v{version} */
   'library.card.versionBadge': { version: ParamValue };
+  /** Browse */
+  'library.createHandler.browse': undefined;
+  /** Create handler */
+  'library.createHandler.button': undefined;
+  /** Create handler */
+  'library.createHandler.create': undefined;
+  /** Created starter handler for {game} */
+  'library.createHandler.created': { game: ParamValue };
+  /** Generates a starter Unity or Unreal Engine 4/5 handler with dynamic window titles and adds the game to your... */
+  'library.createHandler.description': undefined;
+  /** Game engine */
+  'library.createHandler.engine': undefined;
+  /** Unity */
+  'library.createHandler.engines.unity': undefined;
+  /** Unreal Engine 4 / 5 */
+  'library.createHandler.engines.unreal': undefined;
+  /** Executables (*.exe) */
+  'library.createHandler.exeFilter': undefined;
+  /** Game executable */
+  'library.createHandler.executable': undefined;
+  /** Select the game's .exe file... */
+  'library.createHandler.executablePlaceholder': undefined;
+  /** Game name */
+  'library.createHandler.gameName': undefined;
+  /** My Game */
+  'library.createHandler.gameNamePlaceholder': undefined;
+  /** Max players */
+  'library.createHandler.maxPlayers': undefined;
+  /** Select game executable */
+  'library.createHandler.pickExeTitle': undefined;
+  /** Create handler from template */
+  'library.createHandler.title': undefined;
   /** Architecture */
   'library.details.architecture': undefined;
   /** Game details */
@@ -2066,14 +2090,28 @@ export interface MessageParamsMap {
   'library.filters.multipleKeyboards': undefined;
   /** Add {count} games */
   'library.found.addCount': { count: number };
+  /** Add new folder for Scan */
+  'library.found.addFolder': undefined;
   /** Adding games… */
   'library.found.addingGames': undefined;
+  /** Incompatible: */
+  'library.found.dependenciesDialog.excluded': undefined;
+  /** Install the required dependencies manually, then add the game from Your games. */
+  'library.found.dependenciesDialog.hint': undefined;
+  /** These {count} games could not be added automatically because their handlers require extra files or prerequi... */
+  'library.found.dependenciesDialog.message': { count: number };
+  /** Missing: */
+  'library.found.dependenciesDialog.missing': undefined;
+  /** Dependencies required */
+  'library.found.dependenciesDialog.title': undefined;
   /** Nothing new on this PC */
   'library.found.emptyTitle': undefined;
   /** Done. Games that need you are listed with what to do. */
   'library.found.finished': undefined;
   /** Add {game} */
   'library.found.item.addLabel': { game: ParamValue };
+  /** Local */
+  'library.found.item.localSource': undefined;
   /** {store}, {players} */
   'library.found.item.meta': { players: ParamValue; store: ParamValue };
   /** {store}, {players}, verified */
@@ -2084,7 +2122,7 @@ export interface MessageParamsMap {
   'library.found.item.upToPlayers': { count: number };
   /** Matching with the Hub catalogue… */
   'library.found.matching': undefined;
-  /** Nucleus looks for games installed through Steam and Epic. Install a game, then scan again. */
+  /** Nucleus looks for games installed through Steam, Epic, GOG, Ubisoft, EA, and your game folders. Install a g... */
   'library.found.noGames': undefined;
   /** None of the {count} games installed through {stores} has a handler you don't already have. */
   'library.found.noneNew': { count: number; stores: ParamValue };
@@ -2094,7 +2132,7 @@ export interface MessageParamsMap {
   'library.found.offline': undefined;
   /** Your game libraries could not be read */
   'library.found.readError': undefined;
-  /** Reading your Steam and Epic libraries… */
+  /** Reading your game libraries… */
   'library.found.readingLibraries': undefined;
   /** Installing handlers and adding games. Keep Nucleus open. */
   'library.found.running': undefined;
@@ -2128,6 +2166,8 @@ export interface MessageParamsMap {
   'library.found.steps.installing': undefined;
   /** Installing the handler, {percent} */
   'library.found.steps.installingProgress': { percent: ParamValue };
+  /** Requires dependencies */
+  'library.found.steps.needsDependencies': undefined;
   /** Pick the executable */
   'library.found.steps.picking': undefined;
   /** Looking for the game */
@@ -3248,6 +3288,8 @@ export interface MessageParamsMap {
   'settings.about.links.faq': undefined;
   /** The Hub */
   'settings.about.links.hub': undefined;
+  /** Nucleus Co-op launches multiple isolated instances of the same game on a single PC so you can play in split... */
+  'settings.about.overview': undefined;
   /** Reload */
   'settings.about.reload.button': undefined;
   /** Reads every handler file again, for example after editing one. */
@@ -3280,15 +3322,23 @@ export interface MessageParamsMap {
   'settings.backup.export': undefined;
   /** Backup exported ({count} files): {path} */
   'settings.backup.exported': { count: ParamValue; path: ParamValue };
+  /** Packaging settings, handlers, profiles and saves. Please wait. */
+  'settings.backup.exportingMessage': undefined;
+  /** Creating backup… */
+  'settings.backup.exportingTitle': undefined;
   /** Import backup */
   'settings.backup.import': undefined;
   /** Backup restored ({count} files). */
   'settings.backup.imported': { count: ParamValue };
+  /** Restoring settings, handlers, profiles and saves. Please wait. */
+  'settings.backup.importingMessage': undefined;
+  /** Importing backup… */
+  'settings.backup.importingTitle': undefined;
   /** Use “Search my games” in the Library or Game Folders to remap them on this PC. */
   'settings.backup.missingExecutablesHint': undefined;
   /** Some games from this backup were not found at their old paths: */
   'settings.backup.missingExecutablesTitle': undefined;
-  /** Backup & PC transfer */
+  /** Backup & transfer */
   'settings.backup.title': undefined;
   /** Nucleus Co-op did not return its settings. Restart the app; if it keeps happening, check the app log. */
   'settings.error.message': undefined;
@@ -3344,6 +3394,10 @@ export interface MessageParamsMap {
   'settings.gameFolders.removed': { folder: ParamValue };
   /** Search now */
   'settings.gameFolders.searchNow': undefined;
+  /** Environment details, Nucleus folders and maintenance actions. */
+  'settings.infoTools.description': undefined;
+  /** Information & Tools */
+  'settings.infoTools.title': undefined;
   /** Loading settings */
   'settings.loading': undefined;
   /** Settings sections */
@@ -3380,6 +3434,38 @@ export interface MessageParamsMap {
   'settings.players.title': undefined;
   /** Undo changes */
   'settings.players.undo': undefined;
+  /** Change folder */
+  'settings.savesFolder.change': undefined;
+  /** All {count} files were copied and verified with 100% SHA-256 match in {newPath}. Do you want to delete the ... */
+  'settings.savesFolder.deleteConfirmBody': { count: ParamValue; newPath: ParamValue; oldPath: ParamValue };
+  /** Delete old saves folder? */
+  'settings.savesFolder.deleteConfirmTitle': undefined;
+  /** Delete old folder */
+  'settings.savesFolder.deleteOld': undefined;
+  /** Old saves folder cleaned up ({skipped} files in use were skipped). */
+  'settings.savesFolder.deletedOldPartialToast': { skipped: ParamValue };
+  /** Old saves folder deleted. */
+  'settings.savesFolder.deletedOldToast': undefined;
+  /** Where Nucleus stores per-player saves, AppData, and Documents (defaults to %USERPROFILE%\NucleusCoop). */
+  'settings.savesFolder.description': undefined;
+  /** I will delete it later */
+  'settings.savesFolder.keepOld': undefined;
+  /** Saves folder moved and verified ({count} files): {path} */
+  'settings.savesFolder.movedToast': { count: ParamValue; path: ParamValue };
+  /** Moving saves folder… */
+  'settings.savesFolder.movingTitle': undefined;
+  /** Copying saves to the new folder… */
+  'settings.savesFolder.phaseCopying': undefined;
+  /** Scanning existing saves… */
+  'settings.savesFolder.phaseScanning': undefined;
+  /** Verifying file integrity… */
+  'settings.savesFolder.phaseVerifying': undefined;
+  /** Select new Nucleus saves folder */
+  'settings.savesFolder.pickTitle': undefined;
+  /** Reset to default */
+  'settings.savesFolder.reset': undefined;
+  /** Nucleus saves folder */
+  'settings.savesFolder.title': undefined;
   /** {count} supporters */
   'settings.supporters.count': { count: number };
   /** Supporters */
@@ -3698,6 +3784,64 @@ export interface MessageParamsMap {
   'shell.window.minimize': undefined;
   /** Restore */
   'shell.window.restore': undefined;
+  /** Warning: This simulation is not perfect and does not work for every game due to how each handler is built. ... */
+  'splitCalculator.disclaimer': undefined;
+  /** SplitCalculator: Test your PC on this handler */
+  'splitCalculator.launcher.button': undefined;
+  /** Finish & see summary */
+  'splitCalculator.live.finish': undefined;
+  /** Danger: Average system usage reached 95%+. Adding more instances will likely cause instability, crashes, or... */
+  'splitCalculator.live.highLoadWarning': undefined;
+  /** Instance {count} */
+  'splitCalculator.live.instanceRow': { count: ParamValue };
+  /** Launching instance {number}… */
+  'splitCalculator.live.launching': { number: ParamValue };
+  /** Minimize Nucleus */
+  'splitCalculator.live.minimize': undefined;
+  /** Launch instance {number} */
+  'splitCalculator.live.nextInstance': { number: ParamValue };
+  /** No instances running */
+  'splitCalculator.live.noInstances': undefined;
+  /** SplitCalculator — {current} / {max} instances */
+  'splitCalculator.live.title': { current: ParamValue; max: ParamValue };
+  /** Warning: Average system usage reached 85%+. Your PC is getting close to its limit. */
+  'splitCalculator.live.warnLoadWarning': undefined;
+  /** Custom */
+  'splitCalculator.setup.custom': undefined;
+  /** Instances: */
+  'splitCalculator.setup.customCount': undefined;
+  /** {count} instances on {grid} grid ({empty} empty) */
+  'splitCalculator.setup.customHint': { count: ParamValue; empty: ParamValue; grid: ParamValue };
+  /** Choose a target split layout for {game}. */
+  'splitCalculator.setup.description': { game: ParamValue };
+  /** Controller and/or Keyboard/Mouse (controls all instances) — Press anything for the device to light up */
+  'splitCalculator.setup.devices': undefined;
+  /** Horizontal */
+  'splitCalculator.setup.horizontal': undefined;
+  /** SplitCalculator is a simulation to test how far your PC can go with this handler. Nucleus monitors average ... */
+  'splitCalculator.setup.intro': undefined;
+  /** Monitor */
+  'splitCalculator.setup.monitor': undefined;
+  /** Monitor {number} ({width}×{height}) */
+  'splitCalculator.setup.monitorItem': { height: ParamValue; number: ParamValue; width: ParamValue };
+  /** Primary */
+  'splitCalculator.setup.monitorPrimary': undefined;
+  /** No connected devices detected; a virtual controller will be used. */
+  'splitCalculator.setup.noDevices': undefined;
+  /** {count} slots */
+  'splitCalculator.setup.slots': { count: ParamValue };
+  /** Start test */
+  'splitCalculator.setup.start': undefined;
+  /** SplitCalculator — PC capacity test */
+  'splitCalculator.setup.title': undefined;
+  /** Vertical */
+  'splitCalculator.setup.vertical': undefined;
+  /** Average increase per instance: CPU {cpu} · RAM {ram} · GPU {gpu} */
+  'splitCalculator.summary.avgIncrease': { cpu: ParamValue; gpu: ParamValue; ram: ParamValue };
+  /** Estimated safe limit: {safe} instances ({unsafe}+ may cause problems). */
+  'splitCalculator.summary.safeResult': { safe: ParamValue; unsafe: ParamValue };
+  /** Stop & close test instances */
+  'splitCalculator.summary.stopAndClose': undefined;
   /** controllers */
   'ui.compat.inputsInList.controllers': undefined;
   /** keyboard and mouse */
@@ -3712,6 +3856,8 @@ export interface MessageParamsMap {
   'ui.compat.playersUnknown': undefined;
   /** Plays with: {inputs} */
   'ui.compat.playsWith': { inputs: ParamValue };
+  /** Not verified */
+  'ui.cover.notVerified': undefined;
   /** Cross button */
   'ui.glyph.playstation.a': undefined;
   /** Circle button */

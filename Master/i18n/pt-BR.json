@@ -106,17 +106,17 @@
       "vibrateLabel": "{label}. Vibrar",
       "freeDevicesHint": "Livres: {names}",
       "freeDevicesLabel_one": "{count} livre: {names}",
-      "freeDevicesLabel_many": "{count} livres: {names}",
       "freeDevicesLabel_other": "{count} livres: {names}",
       "freeDevices_one": "{count} livre",
-      "freeDevices_many": "{count} livres",
       "freeDevices_other": "{count} livres",
       "controllers": "Controles conectados",
       "controllerFallback": "Controle {number}",
       "controllerConnected": "{name}, conectado",
       "controllerShort": "Pad {number}",
       "noController": "Nenhum controle",
-      "noControllerHint": "Nenhum controle detectado ainda. Pressione um botão em um controle para exibi-lo aqui."
+      "noControllerHint": "Nenhum controle detectado ainda. Pressione um botão em um controle para exibi-lo aqui.",
+      "freeDevicesLabel_many": "{count} livres: {names}",
+      "freeDevices_many": "{count} livres"
     },
     "window": {
       "minimize": "Minimizar",
@@ -142,10 +142,11 @@
       "library": "Biblioteca",
       "games": "Obter jogos",
       "downloads": "Downloads",
+      "logs": "Logs",
       "settings": "Configurações",
       "inProgress_one": "{label}, {count} em andamento",
-      "inProgress_many": "{label}, {count} em andamento",
-      "inProgress_other": "{label}, {count} em andamento"
+      "inProgress_other": "{label}, {count} em andamento",
+      "inProgress_many": "{label}, {count} em andamento"
     },
     "palette": {
       "label": "Pesquisar",
@@ -169,7 +170,6 @@
         "sessionHint": "Em execução agora"
       },
       "gameHint_one": "Configure uma sessão, até {count} jogador",
-      "gameHint_many": "Configure uma sessão, até {count} jogadores",
       "gameHint_other": "Configure uma sessão, até {count} jogadores",
       "handlerHint": "Handler por {author}",
       "settings": {
@@ -182,7 +182,8 @@
         "layout": "Layout: grade personalizada, plano de fundo, mesclagem de janelas",
         "about": "Sobre, pasta de handlers, atualizações",
         "supporters": "Apoiadores do Patreon: os créditos"
-      }
+      },
+      "gameHint_many": "Configure uma sessão, até {count} jogadores"
     },
     "notFound": {
       "crumb": "Não encontrado",
@@ -206,15 +207,14 @@
       "position": "{index}/{count}",
       "learnMoreLabel": "Saiba mais: {message}",
       "dismiss_one": "Ocultar esta mensagem até que haja algo novo",
-      "dismiss_many": "Ocultar estas {count} mensagens até que haja algo novo",
-      "dismiss_other": "Ocultar estas {count} mensagens até que haja algo novo"
+      "dismiss_other": "Ocultar estas {count} mensagens até que haja algo novo",
+      "dismiss_many": "Ocultar estas {count} mensagens até que haja algo novo"
     }
   },
   "ui": {
     "compat": {
       "playersUnknown": "Nº de jogadores desconhecido",
       "maxPlayers_one": "Até {count} jogador",
-      "maxPlayers_many": "Até {count} jogadores",
       "maxPlayers_other": "Até {count} jogadores",
       "playsWith": "Funciona com: {inputs}",
       "inputsInList": {
@@ -222,7 +222,8 @@
         "keyboardMouse": "teclado e mouse",
         "multiKeyboardMouse": "vários teclados e mouses"
       },
-      "notSupported": "{input} (sem suporte)"
+      "notSupported": "{input} (sem suporte)",
+      "maxPlayers_many": "Até {count} jogadores"
     },
     "playerTag": "J{number}",
     "verified": "Verificado",
@@ -340,13 +341,13 @@
       "editFolders": "Editar pastas",
       "searching": {
         "title_one": "Procurando em {count} pasta de jogos…",
-        "title_many": "Procurando em {count} pastas de jogos…",
         "title_other": "Procurando em {count} pastas de jogos…",
         "progressLabel": "Progresso da busca",
         "found_one": "{percent} · {count} jogo encontrado",
-        "found_many": "{percent} · {count} jogos encontrados",
         "found_other": "{percent} · {count} jogos encontrados",
-        "stop": "Parar"
+        "stop": "Parar",
+        "title_many": "Procurando em {count} pastas de jogos…",
+        "found_many": "{percent} · {count} jogos encontrados"
       },
       "stopped": "Busca interrompida. Nada foi adicionado.",
       "searchAgain": "Procurar de novo",
@@ -354,23 +355,23 @@
         "title": "Nenhum jogo novo encontrado",
         "text": "Nenhum jogo das suas pastas de jogos corresponde a um handler instalado. Só é possível encontrar jogos cujo handler está instalado: obtenha handlers em Obter jogos e procure de novo.",
         "allInLibrary_one": "O jogo encontrado já está na sua biblioteca.",
-        "allInLibrary_many": "Os {count} jogos encontrados já estão na sua biblioteca.",
         "allInLibrary_other": "Os {count} jogos encontrados já estão na sua biblioteca.",
-        "getGames": "Obter jogos"
+        "getGames": "Obter jogos",
+        "allInLibrary_many": "Os {count} jogos encontrados já estão na sua biblioteca."
       },
       "results": {
         "found_one": "{count} jogo novo encontrado. Escolha o que adicionar à sua biblioteca.",
-        "found_many": "{count} jogos novos encontrados. Escolha o que adicionar à sua biblioteca.",
         "found_other": "{count} jogos novos encontrados. Escolha o que adicionar à sua biblioteca.",
         "finished": "Pronto. Os jogos adicionados estão na sua biblioteca.",
         "selectAll": "Selecionar todos",
         "selectNone": "Desmarcar todos",
         "addCount_one": "Adicionar {count} jogo",
-        "addCount_many": "Adicionar {count} jogos",
         "addCount_other": "Adicionar {count} jogos",
         "selectToAdd": "Selecione jogos para adicionar",
         "adding": "Adicionando jogos…",
-        "duplicates": "Alguns jogos foram encontrados em vários lugares. Sua biblioteca guarda uma única cópia de cada jogo: escolha a que você usa."
+        "duplicates": "Alguns jogos foram encontrados em vários lugares. Sua biblioteca guarda uma única cópia de cada jogo: escolha a que você usa.",
+        "found_many": "{count} jogos novos encontrados. Escolha o que adicionar à sua biblioteca.",
+        "addCount_many": "Adicionar {count} jogos"
       },
       "row": {
         "addLabel": "Adicionar {game} ({path})",
@@ -382,9 +383,9 @@
       },
       "toasts": {
         "added_one": "{count} jogo adicionado à sua biblioteca",
-        "added_many": "{count} jogos adicionados à sua biblioteca",
         "added_other": "{count} jogos adicionados à sua biblioteca",
-        "noneAdded": "Nenhum jogo foi adicionado"
+        "noneAdded": "Nenhum jogo foi adicionado",
+        "added_many": "{count} jogos adicionados à sua biblioteca"
       }
     },
     "handlerReload": {
@@ -392,10 +393,18 @@
       "updated": "Handler {game} recarregado",
       "fixed": "Handler {game} corrigido e recarregado",
       "removed": "Handler {game} excluído",
+      "several_other": "{count} handlers recarregados",
       "several_one": "{count} handler recarregado",
-      "several_many": "{count} handlers recarregados",
-      "several_other": "{count} handlers recarregados"
+      "several_many": "{count} handlers recarregados"
     }
+  },
+  "initialChecks": {
+    "title": "Verificação do sistema",
+    "description": "Verificando a configuração do seu PC antes de adicionar seu primeiro jogo.",
+    "running": "Verificando seu sistema...",
+    "recheck": "Verificar novamente",
+    "continue": "Continuar",
+    "learnMore": "Saiba mais"
   },
   "language": {
     "firstRun": {
@@ -425,13 +434,13 @@
     },
     "attention": {
       "gamesNotFound_one": "{count} jogo não encontrado",
-      "gamesNotFound_many": "{count} jogos não encontrados",
       "gamesNotFound_other": "{count} jogos não encontrados",
       "handlerUpdates_one": "{count} atualização de handler",
-      "handlerUpdates_many": "{count} atualizações de handlers",
       "handlerUpdates_other": "{count} atualizações de handlers",
       "one": "{item}.",
-      "both": "{missing}, {updates}."
+      "both": "{missing}, {updates}.",
+      "gamesNotFound_many": "{count} jogos não encontrados",
+      "handlerUpdates_many": "{count} atualizações de handlers"
     },
     "empty": {
       "title": "Sua biblioteca está vazia",
@@ -441,7 +450,6 @@
       "searchGames": "Procurar nas minhas pastas de jogos"
     },
     "upToPlayers_one": "Até {count} jogador",
-    "upToPlayers_many": "Até {count} jogadores",
     "upToPlayers_other": "Até {count} jogadores",
     "handlerLine": {
       "hub": "Handler do Hub",
@@ -474,7 +482,6 @@
       "title": "Opções de {game}",
       "defaultTitle": "Opções do jogo",
       "summary_one": "{handler}. Até {count} jogador.",
-      "summary_many": "{handler}. Até {count} jogadores.",
       "summary_other": "{handler}. Até {count} jogadores.",
       "executableMissing": "O executável do jogo está ausente.",
       "setUpSession": "Configurar sessão",
@@ -483,11 +490,44 @@
       "updateTo": "Atualizar handler para v{version}",
       "handlerPage": "Página do handler",
       "loading": "Carregando as opções de {game}",
-      "loadError": "Não foi possível ler as opções deste jogo."
+      "loadError": "Não foi possível ler as opções deste jogo.",
+      "summary_many": "{handler}. Até {count} jogadores."
     },
     "gameMenu": {
       "pickFileTitle": "{action}: {game}",
       "done": "{action}: concluído"
+    },
+    "lockedFolder": {
+      "title": "A pasta está bloqueada por processos em execução",
+      "description": "Um ou mais aplicativos ainda estão mantendo arquivos abertos nesta pasta. Feche ou encerre-os e tente novamente, ou agende a exclusão para a próxima reinicialização.",
+      "noneFound": "Nenhum processo bloqueando a pasta foi informado pelo Gerenciador de Reinicialização do Windows.",
+      "killProcess": "Encerrar processo",
+      "processDetail": "{name} (PID {pid})",
+      "terminated": "Encerrado",
+      "killed": "Processo {pid} encerrado.",
+      "retryDelete": "Tentar apagar novamente",
+      "deleteOnReboot": "Apagar ao reiniciar",
+      "scheduledReboot": "{count} item(ns) agendado(s) para exclusão na próxima reinicialização do Windows."
+    },
+    "createHandler": {
+      "button": "Criar handler",
+      "title": "Criar handler a partir de modelo",
+      "description": "Gera um handler inicial para Unity ou Unreal Engine 4/5 com títulos dinâmicos de janela e adiciona o jogo à sua biblioteca.",
+      "engine": "Motor do jogo",
+      "engines": {
+        "unity": "Unity",
+        "unreal": "Unreal Engine 4 / 5"
+      },
+      "executable": "Executável do jogo",
+      "executablePlaceholder": "Selecione o arquivo .exe do jogo...",
+      "pickExeTitle": "Selecionar executável do jogo",
+      "exeFilter": "Executáveis (*.exe)",
+      "browse": "Procurar",
+      "gameName": "Nome do jogo",
+      "gameNamePlaceholder": "Meu Jogo",
+      "maxPlayers": "Máximo de jogadores",
+      "create": "Criar handler",
+      "created": "Handler inicial criado para {game}"
     },
     "gameInfo": {
       "readError": "O Nucleus Co-op não conseguiu ler este jogo."
@@ -511,13 +551,10 @@
       "maintainer": "Mantenedor",
       "steamApp": "App Steam",
       "players": "Jogadores",
-      "playersValue_one": "Até {count}",
-      "playersValue_many": "Até {count}",
       "playersValue_other": "Até {count}",
       "inputs": "Entradas",
       "profiles": "Perfis",
       "profileCount_one": "{count} perfil salvo",
-      "profileCount_many": "{count} perfis salvos",
       "profileCount_other": "{count} perfis salvos",
       "noProfiles": "Nenhum salvo ainda",
       "profilesOff": "Desativados",
@@ -525,20 +562,22 @@
       "hasOptions": "O handler tem opções ou etapas de configuração",
       "instancesFolder": "Pasta das instâncias",
       "notSet": "Não definida",
-      "showInExplorer": "Mostrar no Explorador de Arquivos"
+      "showInExplorer": "Mostrar no Explorador de Arquivos",
+      "playersValue_one": "Até {count}",
+      "playersValue_many": "Até {count}",
+      "profileCount_many": "{count} perfis salvos"
     },
     "hubStrip": {
-      "title_one": "Populares para {count} jogador ou mais no Hub",
-      "title_many": "Populares para {count} jogadores ou mais no Hub",
       "title_other": "Populares para {count} jogadores ou mais no Hub",
       "openGetGames": "Abrir Obter jogos",
       "tileLabel": "{game} no Hub",
-      "tileMeta": "{players}, {downloads}"
+      "tileMeta": "{players}, {downloads}",
+      "title_one": "Populares para {count} jogador ou mais no Hub",
+      "title_many": "Populares para {count} jogadores ou mais no Hub"
     },
     "games": {
       "title": "Seus jogos",
       "count_one": "{count} jogo",
-      "count_many": "{count} jogos",
       "count_other": "{count} jogos",
       "countFiltered": "{shown} de {total}",
       "sort": "Ordenar",
@@ -550,7 +589,8 @@
       "needsAttention": "Requer atenção",
       "allReady": "Todos os jogos estão prontos para jogar. Nada requer sua atenção.",
       "noMatch": "Nenhum jogo da sua biblioteca corresponde a estes filtros.",
-      "showAll": "Mostrar todos os jogos"
+      "showAll": "Mostrar todos os jogos",
+      "count_many": "{count} jogos"
     },
     "sort": {
       "lastPlayed": "Jogados recentemente",
@@ -590,30 +630,26 @@
       "addFolder": "Adicionar nova pasta para verificação",
       "selectNone": "Desmarcar todos",
       "selectAll": "Selecionar todos",
-      "readingLibraries": "Lendo suas bibliotecas da Steam e da Epic…",
+      "readingLibraries": "Lendo suas bibliotecas de jogos…",
       "matching": "Comparando com o catálogo do Hub…",
       "readError": "Não foi possível ler suas bibliotecas de jogos",
       "running": "Instalando handlers e adicionando jogos. Mantenha o Nucleus aberto.",
       "finished": "Concluído. Os jogos que precisam de você aparecem com o que fazer.",
       "scannedStores_one": "Sua biblioteca {stores} foi verificada {ago}. Estes jogos têm um handler pronto no Hub.",
-      "scannedStores_many": "Suas bibliotecas {stores} foram verificadas {ago}. Estes jogos têm um handler pronto no Hub.",
       "scannedStores_other": "Suas bibliotecas {stores} foram verificadas {ago}. Estes jogos têm um handler pronto no Hub.",
       "scanned": "Verificação feita {ago}. Estes jogos têm um handler pronto no Hub.",
       "offline": "O Hub está offline: não é possível baixar handlers agora.",
       "addingGames": "Adicionando jogos…",
       "addCount_one": "Adicionar {count} jogo",
-      "addCount_many": "Adicionar {count} jogos",
       "addCount_other": "Adicionar {count} jogos",
       "selectToAdd": "Selecione os jogos a adicionar",
       "scanAgain": "Verificar novamente",
       "emptyTitle": "Nada de novo neste PC",
       "noneNew_one": "O jogo instalado via {stores} não tem um handler que você ainda não tenha.",
-      "noneNew_many": "Nenhum dos {count} jogos instalados via {stores} tem um handler que você ainda não tenha.",
       "noneNew_other": "Nenhum dos {count} jogos instalados via {stores} tem um handler que você ainda não tenha.",
       "noneNewAnyStore_one": "O jogo instalado pelas suas lojas não tem um handler que você ainda não tenha.",
-      "noneNewAnyStore_many": "Nenhum dos {count} jogos instalados pelas suas lojas tem um handler que você ainda não tenha.",
       "noneNewAnyStore_other": "Nenhum dos {count} jogos instalados pelas suas lojas tem um handler que você ainda não tenha.",
-      "noGames": "O Nucleus procura jogos instalados pela Steam e pela Epic. Instale um jogo e verifique novamente.",
+      "noGames": "O Nucleus procura jogos instalados pela Steam, Epic, GOG, Ubisoft, EA e nas suas pastas de jogos. Instale um jogo ou adicione uma pasta e verifique novamente.",
       "steps": {
         "waiting": "Aguardando",
         "installing": "Instalando o handler",
@@ -632,33 +668,38 @@
       "dependenciesDialog": {
         "title": "Dependências necessárias",
         "message_one": "Este jogo não pôde ser adicionado automaticamente porque o handler requer arquivos extras ou mods pré-requisitos:",
-        "message_many": "Estes {count} jogos não puderam ser adicionados automaticamente porque os handlers requerem arquivos extras ou mods pré-requisitos:",
         "message_other": "Estes {count} jogos não puderam ser adicionados automaticamente porque os handlers requerem arquivos extras ou mods pré-requisitos:",
         "missing": "Faltando:",
         "excluded": "Incompatível:",
-        "hint": "Instale as dependências necessárias manualmente e adicione o jogo novamente em Seus jogos."
+        "hint": "Instale as dependências necessárias manualmente e adicione o jogo novamente em Seus jogos.",
+        "message_many": "Estes {count} jogos não puderam ser adicionados automaticamente porque os handlers requerem arquivos extras ou mods pré-requisitos:"
       },
       "toasts": {
         "added_one": "{count} jogo adicionado à sua biblioteca",
-        "added_many": "{count} jogos adicionados à sua biblioteca",
         "added_other": "{count} jogos adicionados à sua biblioteca",
         "noneAdded": "Nenhum jogo foi adicionado",
         "found_one": "{count} jogo encontrado com handler no Hub",
-        "found_many": "{count} jogos encontrados com handler no Hub",
         "found_other": "{count} jogos encontrados com handler no Hub",
-        "nothingNew": "Nada de novo neste PC"
+        "nothingNew": "Nada de novo neste PC",
+        "added_many": "{count} jogos adicionados à sua biblioteca",
+        "found_many": "{count} jogos encontrados com handler no Hub"
       },
       "item": {
         "upToPlayers_one": "até {count} jogador",
-        "upToPlayers_many": "até {count} jogadores",
         "upToPlayers_other": "até {count} jogadores",
         "playersUnknown": "nº de jogadores desconhecido",
         "meta": "{store}, {players}",
         "metaVerified": "{store}, {players}, verificado",
         "addLabel": "Adicionar {game}",
-        "localSource": "Local"
-      }
-    }
+        "localSource": "Local",
+        "upToPlayers_many": "até {count} jogadores"
+      },
+      "scannedStores_many": "Suas bibliotecas {stores} foram verificadas {ago}. Estes jogos têm um handler pronto no Hub.",
+      "addCount_many": "Adicionar {count} jogos",
+      "noneNew_many": "Nenhum dos {count} jogos instalados via {stores} tem um handler que você ainda não tenha.",
+      "noneNewAnyStore_many": "Nenhum dos {count} jogos instalados pelas suas lojas tem um handler que você ainda não tenha."
+    },
+    "upToPlayers_many": "Até {count} jogadores"
   },
   "catalog": {
     "title": "Obter jogos",
@@ -672,15 +713,15 @@
       "placeholder": "Pesquisar por jogo ou autor do handler",
       "label": "Pesquisar jogos",
       "total_one": "{count} jogo",
-      "total_many": "{count} jogos",
       "total_other": "{count} jogos",
-      "filtered": "{shown} de {total}"
+      "filtered": "{shown} de {total}",
+      "total_many": "{count} jogos"
     },
     "genres": {
       "label": "Gêneros",
       "gameCount_one": "{count} jogo",
-      "gameCount_many": "{count} jogos",
-      "gameCount_other": "{count} jogos"
+      "gameCount_other": "{count} jogos",
+      "gameCount_many": "{count} jogos"
     },
     "filters": {
       "label": "Filtros",
@@ -700,19 +741,19 @@
     "offlineCopy": "O Hub está inacessível. Mostrando o catálogo salvo em <b>{date}</b>.",
     "results": {
       "loading": "Carregando o catálogo…",
-      "all_one": "{count} jogo",
-      "all_many": "Todos os {count} jogos",
       "all_other": "Todos os {count} jogos",
       "count_zero": "Nenhum jogo",
       "count_one": "{count} jogo",
-      "count_many": "{count} jogos",
       "count_other": "{count} jogos",
       "sortBy": "Ordenar por",
       "sortLabel": "Ordenar jogos",
-      "showMore_one": "Mostrar mais {count}",
-      "showMore_many": "Mostrar mais {count}",
       "showMore_other": "Mostrar mais {count}",
-      "showing": "Mostrando {shown} de {total}"
+      "showing": "Mostrando {shown} de {total}",
+      "all_one": "{count} jogo",
+      "all_many": "Todos os {count} jogos",
+      "count_many": "{count} jogos",
+      "showMore_one": "Mostrar mais {count}",
+      "showMore_many": "Mostrar mais {count}"
     },
     "noMatch": {
       "title": "Ainda não há handler correspondente",
@@ -755,29 +796,29 @@
       "summary": {
         "upTo": {
           "none_one": "Até {count} jogador em um único PC.",
-          "none_many": "Até {count} jogadores em um único PC.",
           "none_other": "Até {count} jogadores em um único PC.",
           "controllers_one": "Até {count} jogador em um único PC, com controles.",
-          "controllers_many": "Até {count} jogadores em um único PC, com controles.",
           "controllers_other": "Até {count} jogadores em um único PC, com controles.",
           "keyboardMouse_one": "Até {count} jogador em um único PC, com teclado e mouse.",
-          "keyboardMouse_many": "Até {count} jogadores em um único PC, com teclado e mouse.",
           "keyboardMouse_other": "Até {count} jogadores em um único PC, com teclado e mouse.",
           "multiKeyboardMouse_one": "Até {count} jogador em um único PC, com vários teclados e mouses.",
-          "multiKeyboardMouse_many": "Até {count} jogadores em um único PC, com vários teclados e mouses.",
           "multiKeyboardMouse_other": "Até {count} jogadores em um único PC, com vários teclados e mouses.",
           "controllersKeyboardMouse_one": "Até {count} jogador em um único PC, com controles ou teclado e mouse.",
-          "controllersKeyboardMouse_many": "Até {count} jogadores em um único PC, com controles ou teclado e mouse.",
           "controllersKeyboardMouse_other": "Até {count} jogadores em um único PC, com controles ou teclado e mouse.",
           "controllersMultiKeyboardMouse_one": "Até {count} jogador em um único PC, com controles ou vários teclados e mouses.",
-          "controllersMultiKeyboardMouse_many": "Até {count} jogadores em um único PC, com controles ou vários teclados e mouses.",
           "controllersMultiKeyboardMouse_other": "Até {count} jogadores em um único PC, com controles ou vários teclados e mouses.",
           "keyboardMouseMultiKeyboardMouse_one": "Até {count} jogador em um único PC, com teclado e mouse ou vários teclados e mouses.",
-          "keyboardMouseMultiKeyboardMouse_many": "Até {count} jogadores em um único PC, com teclado e mouse ou vários teclados e mouses.",
           "keyboardMouseMultiKeyboardMouse_other": "Até {count} jogadores em um único PC, com teclado e mouse ou vários teclados e mouses.",
           "all_one": "Até {count} jogador em um único PC, com controles, teclado e mouse ou vários teclados e mouses.",
-          "all_many": "Até {count} jogadores em um único PC, com controles, teclado e mouse ou vários teclados e mouses.",
-          "all_other": "Até {count} jogadores em um único PC, com controles, teclado e mouse ou vários teclados e mouses."
+          "all_other": "Até {count} jogadores em um único PC, com controles, teclado e mouse ou vários teclados e mouses.",
+          "none_many": "Até {count} jogadores em um único PC.",
+          "controllers_many": "Até {count} jogadores em um único PC, com controles.",
+          "keyboardMouse_many": "Até {count} jogadores em um único PC, com teclado e mouse.",
+          "multiKeyboardMouse_many": "Até {count} jogadores em um único PC, com vários teclados e mouses.",
+          "controllersKeyboardMouse_many": "Até {count} jogadores em um único PC, com controles ou teclado e mouse.",
+          "controllersMultiKeyboardMouse_many": "Até {count} jogadores em um único PC, com controles ou vários teclados e mouses.",
+          "keyboardMouseMultiKeyboardMouse_many": "Até {count} jogadores em um único PC, com teclado e mouse ou vários teclados e mouses.",
+          "all_many": "Até {count} jogadores em um único PC, com controles, teclado e mouse ou vários teclados e mouses."
         },
         "splitScreen": {
           "none": "Tela dividida em um único PC.",
@@ -793,11 +834,11 @@
       "verified": "Handler verificado",
       "byline": "Handler “{title}” por {author}, versão {version}",
       "previewLabel_one": "{game} dividido em {count} tela de jogador, como o Nucleus Co-op organiza as janelas",
-      "previewLabel_many": "{game} dividido em {count} telas de jogadores, como o Nucleus Co-op organiza as janelas",
       "previewLabel_other": "{game} dividido em {count} telas de jogadores, como o Nucleus Co-op organiza as janelas",
       "moreSeats_one": "Mais {count} lugar",
-      "moreSeats_many": "Mais {count} lugares",
-      "moreSeats_other": "Mais {count} lugares"
+      "moreSeats_other": "Mais {count} lugares",
+      "previewLabel_many": "{game} dividido em {count} telas de jogadores, como o Nucleus Co-op organiza as janelas",
+      "moreSeats_many": "Mais {count} lugares"
     },
     "compat": {
       "title": "Compatibilidade",
@@ -840,8 +881,8 @@
       "loadError": "Não foi possível carregar os comentários.",
       "none": "Nenhum comentário ainda. Já jogou? Compartilhe no Hub o que funcionou para o seu grupo.",
       "showMore_one": "Mostrar mais {count} conversa",
-      "showMore_many": "Mostrar mais {count} conversas",
-      "showMore_other": "Mostrar mais {count} conversas"
+      "showMore_other": "Mostrar mais {count} conversas",
+      "showMore_many": "Mostrar mais {count} conversas"
     },
     "action": {
       "toasts": {
@@ -875,10 +916,10 @@
       "installNote": "Baixa o handler do Hub e adiciona {game} à sua biblioteca. O Nucleus pergunta uma única vez onde o jogo está instalado.",
       "openOnHub": "Abrir no Hub",
       "authorHandlers_one": "{count} handler",
-      "authorHandlers_many": "{count} handlers",
       "authorHandlers_other": "{count} handlers",
       "authorStats": "{handlers}, {downloads}",
-      "reportProblem": "O handler parou de funcionar após uma atualização do jogo? <link>Avise o autor nos comentários</link>."
+      "reportProblem": "O handler parou de funcionar após uma atualização do jogo? <link>Avise o autor nos comentários</link>.",
+      "authorHandlers_many": "{count} handlers"
     }
   },
   "downloads": {
@@ -908,10 +949,10 @@
       "inProgress": "Em andamento",
       "recent": "Downloads recentes",
       "count_one": "{count} item",
-      "count_many": "{count} itens",
       "count_other": "{count} itens",
       "empty": "Nada foi baixado desde que o Nucleus Co-op foi iniciado. Os handlers que você instala em Obter jogos, ou solta na janela como arquivos .nc, aparecem aqui com o seu progresso.",
-      "getGames": "Obter jogos"
+      "getGames": "Obter jogos",
+      "count_many": "{count} itens"
     },
     "row": {
       "defaultName": "Handler",
@@ -949,10 +990,8 @@
   },
   "hub": {
     "upToPlayers_one": "Até {count} jogador",
-    "upToPlayers_many": "Até {count} jogadores",
     "upToPlayers_other": "Até {count} jogadores",
     "downloadCount_one": "{downloads} download",
-    "downloadCount_many": "{downloads} downloads",
     "downloadCount_other": "{downloads} downloads",
     "players": {
       "any": "Qualquer"
@@ -1001,7 +1040,9 @@
       "status": "O Hub respondeu {status}.",
       "unreadable": "O Hub enviou uma resposta ilegível.",
       "cspBlocked": "A Content-Security-Policy desta compilação da interface não permite {origin} (Settings.ini [Dev] HubUrl). Recompile a interface com NUCLEUS_HUB_ORIGINS={origin} ou carregue-a a partir do servidor de desenvolvimento do Vite."
-    }
+    },
+    "upToPlayers_many": "Até {count} jogadores",
+    "downloadCount_many": "{downloads} downloads"
   },
   "lobby": {
     "thisGame": "este jogo",
@@ -1035,12 +1076,12 @@
       "handlerFromFile": "Handler instalado de um arquivo",
       "maintainer": "por {name}",
       "maxPlayers_one": "Até {count} jogador",
-      "maxPlayers_many": "Até {count} jogadores",
       "maxPlayers_other": "Até {count} jogadores",
       "playersPerCopy_one": "{count} jogador por cópia",
-      "playersPerCopy_many": "{count} jogadores por cópia",
       "playersPerCopy_other": "{count} jogadores por cópia",
-      "notes": "Notas do handler"
+      "notes": "Notas do handler",
+      "maxPlayers_many": "Até {count} jogadores",
+      "playersPerCopy_many": "{count} jogadores por cópia"
     },
     "notes": {
       "title": "Notas do handler",
@@ -1123,8 +1164,8 @@
       "description": "Arraste um jogador para outro lugar para trocá-los de posição, ou para a área de espera para retirá-lo.",
       "descriptionGuests": "Arraste um jogador para outro lugar para trocá-los de posição, ou para a área de espera para retirá-lo. Solte um controle livre sobre um jogador para compartilhar a cópia dele.",
       "seats_one": "<b>{seats}</b> de {count} jogador",
-      "seats_many": "<b>{seats}</b> de {count} jogadores",
-      "seats_other": "<b>{seats}</b> de {count} jogadores"
+      "seats_other": "<b>{seats}</b> de {count} jogadores",
+      "seats_many": "<b>{seats}</b> de {count} jogadores"
     },
     "manual": {
       "hint": "Layout manual: solte um jogador em qualquer lugar desta tela, ou clique em um ponto e pressione um botão em um controle.",
@@ -1218,18 +1259,18 @@
       "title": "Jogadores",
       "count": "{seats} de {max}",
       "full_one": "Completo. {game} suporta até {count} jogador.",
-      "full_many": "Completo. {game} suporta até {count} jogadores.",
       "full_other": "Completo. {game} suporta até {count} jogadores.",
       "moreCanJoinFree_one": "Mais {count} pode entrar. Pressione Start em um controle livre, ou qualquer tecla em um teclado livre.",
-      "moreCanJoinFree_many": "Mais {count} podem entrar. Pressione Start em um controle livre, ou qualquer tecla em um teclado livre.",
       "moreCanJoinFree_other": "Mais {count} podem entrar. Pressione Start em um controle livre, ou qualquer tecla em um teclado livre.",
       "moreCanJoin_one": "Mais {count} pode entrar. Conecte um controle e pressione Start nele.",
-      "moreCanJoin_many": "Mais {count} podem entrar. Conecte um controle e pressione Start nele.",
       "moreCanJoin_other": "Mais {count} podem entrar. Conecte um controle e pressione Start nele.",
       "apiIndex": {
         "label": "Identificar controles pelo slot",
         "description": "Posiciona os controles pelo número do controle, sem pressionar um botão. Alguns handlers ignoram esta opção."
-      }
+      },
+      "full_many": "Completo. {game} suporta até {count} jogadores.",
+      "moreCanJoinFree_many": "Mais {count} podem entrar. Pressione Start em um controle livre, ou qualquer tecla em um teclado livre.",
+      "moreCanJoin_many": "Mais {count} podem entrar. Conecte um controle e pressione Start nele."
     },
     "player": {
       "name": "Jogador {number}",
@@ -1261,13 +1302,13 @@
     "announce": {
       "playerLeft": "{player} saiu. Seus dispositivos voltaram para a área de espera.",
       "playersLeft_one": "{names} saiu.",
-      "playersLeft_many": "{names} saíram.",
       "playersLeft_other": "{names} saíram.",
       "joined": "{device} entrou: {player}, jogador {number}.",
       "controllerJoined": "Um controle entrou: {player}, jogador {number}.",
       "guestJoined": "{device} entrou na cópia de {player}.",
       "controllerJoinedCopy": "Um controle entrou na cópia de {player}.",
-      "deviceLeft": "{device} voltou para a área de espera."
+      "deviceLeft": "{device} voltou para a área de espera.",
+      "playersLeft_many": "{names} saíram."
     },
     "deviceLost": {
       "namedPlayer": "{nickname} (jogador {number})",
@@ -1346,14 +1387,14 @@
       "finishStep": "Conclua esta etapa para iniciar.",
       "warning": "{check}. Você ainda pode iniciar.",
       "ready_one": "{count} cópia de {game}.",
-      "ready_many": "{count} cópias de {game}.",
       "ready_other": "{count} cópias de {game}.",
       "launching": "Iniciando…",
       "button_zero": "Iniciar",
       "button_one": "Iniciar com {count} jogador",
-      "button_many": "Iniciar com {count} jogadores",
       "button_other": "Iniciar com {count} jogadores",
-      "saveProfile": "Salvar um perfil quando a sessão começar"
+      "saveProfile": "Salvar um perfil quando a sessão começar",
+      "ready_many": "{count} cópias de {game}.",
+      "button_many": "Iniciar com {count} jogadores"
     }
   },
   "profiles": {
@@ -1371,16 +1412,16 @@
     },
     "summary": {
       "players_one": "{count} jogador",
-      "players_many": "{count} jogadores",
       "players_other": "{count} jogadores",
       "gamepads_one": "{count} controle",
-      "gamepads_many": "{count} controles",
       "gamepads_other": "{count} controles",
       "keyboardMice_one": "{count} teclado e mouse",
-      "keyboardMice_many": "{count} teclados e mouses",
       "keyboardMice_other": "{count} teclados e mouses",
       "autoPlay": "inicia automaticamente",
-      "withNotes": "{summary}. {notes}"
+      "withNotes": "{summary}. {notes}",
+      "players_many": "{count} jogadores",
+      "gamepads_many": "{count} controles",
+      "keyboardMice_many": "{count} teclados e mouses"
     },
     "status": {
       "assigned": "{assigned} de {total} presentes",
@@ -1405,6 +1446,9 @@
       "unload": "Descarregar",
       "settingsLabel": "Configurações de {profile}",
       "settingsHint": "Carregá-lo e abrir suas configurações",
+      "shortcutLabel": "Criar atalho na área de trabalho para {profile}",
+      "shortcutTitle": "Criar atalho na área de trabalho",
+      "shortcutCreated": "Atalho criado na área de trabalho: {name}",
       "deleteLabel": "Excluir {profile}"
     },
     "delete": {
@@ -1547,7 +1591,10 @@
         "priorityLabel": "Prioridade do processo do jogador {number}",
         "idealProcessorLabel": "Processador ideal do jogador {number}, * para qualquer um",
         "affinityLabel": "Afinidade de processador do jogador {number}, números separados por vírgulas",
-        "affinityPlaceholder": "Todos os processadores"
+        "affinityPlaceholder": "Todos os processadores",
+        "coresDetected": "{count} núcleos lógicos de CPU detectados",
+        "autoSplitCores": "Dividir núcleos automaticamente",
+        "clearAffinity": "Todos os núcleos"
       },
       "priority": {
         "normal": "Normal",
@@ -1589,11 +1636,11 @@
     },
     "ended": {
       "copiesClosed_one": "A cópia de {game} foi fechada. A configuração continua aberta: jogue novamente com os mesmos jogadores.",
-      "copiesClosed_many": "As {count} cópias de {game} foram fechadas. A configuração continua aberta: jogue novamente com os mesmos jogadores.",
       "copiesClosed_other": "As {count} cópias de {game} foram fechadas. A configuração continua aberta: jogue novamente com os mesmos jogadores.",
       "copiesClosedUnknownGame_one": "A cópia do jogo foi fechada. A configuração continua aberta: jogue novamente com os mesmos jogadores.",
-      "copiesClosedUnknownGame_many": "As {count} cópias do jogo foram fechadas. A configuração continua aberta: jogue novamente com os mesmos jogadores.",
-      "copiesClosedUnknownGame_other": "As {count} cópias do jogo foram fechadas. A configuração continua aberta: jogue novamente com os mesmos jogadores."
+      "copiesClosedUnknownGame_other": "As {count} cópias do jogo foram fechadas. A configuração continua aberta: jogue novamente com os mesmos jogadores.",
+      "copiesClosed_many": "As {count} cópias de {game} foram fechadas. A configuração continua aberta: jogue novamente com os mesmos jogadores.",
+      "copiesClosedUnknownGame_many": "As {count} cópias do jogo foram fechadas. A configuração continua aberta: jogue novamente com os mesmos jogadores."
     },
     "idle": {
       "title": "Nenhuma sessão em execução",
@@ -1610,13 +1657,13 @@
         "failed": "Falha na inicialização",
         "ended": "Sessão encerrada",
         "launching_one": "Iniciando {count} jogador",
-        "launching_many": "Iniciando {count} jogadores",
         "launching_other": "Iniciando {count} jogadores",
         "running_one": "{count} jogador em jogo",
-        "running_many": "{count} jogadores em jogo",
         "running_other": "{count} jogadores em jogo",
         "ending": "Encerrando a sessão",
-        "setup": "Configurando"
+        "setup": "Configurando",
+        "launching_many": "Iniciando {count} jogadores",
+        "running_many": "{count} jogadores em jogo"
       },
       "note": {
         "failed": "A inicialização parou antes de todas as cópias estarem prontas.",
@@ -1640,7 +1687,6 @@
     },
     "preview": {
       "screenCount_one": "{count} tela",
-      "screenCount_many": "{count} telas",
       "screenCount_other": "{count} telas",
       "display": "Tela {number}",
       "windowsTitle": "Janelas do jogo",
@@ -1652,12 +1698,13 @@
       "displayLabelPrimary": "Tela {number}, {resolution}, principal",
       "windowCount_zero": "Nenhuma janela ainda",
       "windowCount_one": "{count} janela",
-      "windowCount_many": "{count} janelas",
       "windowCount_other": "{count} janelas",
       "displayUnused": "Tela {number}: não usada",
       "unused": "Não usada",
       "noWindowOpened": "Nenhuma janela do jogo foi aberta.",
-      "preparing": "Preparando as instâncias…"
+      "preparing": "Preparando as instâncias…",
+      "screenCount_many": "{count} telas",
+      "windowCount_many": "{count} janelas"
     },
     "instance": {
       "label": "Jogador {number}, {name}: {stage}",
@@ -1689,7 +1736,6 @@
     "log": {
       "title": "Registro de eventos",
       "count_one": "{count} evento",
-      "count_many": "{count} eventos",
       "count_other": "{count} eventos",
       "copy": "Copiar registro",
       "listLabel": "Eventos da sessão",
@@ -1700,7 +1746,8 @@
         "success": "Concluído",
         "warning": "Aviso",
         "error": "Erro"
-      }
+      },
+      "count_many": "{count} eventos"
     },
     "summary": {
       "game": "Jogo",
@@ -1712,13 +1759,13 @@
       "noDevice": "Nenhum dispositivo registrado",
       "noErrors": "Nenhum erro no registro da sessão.",
       "logErrors_one": "{count} erro no registro da sessão",
-      "logErrors_many": "{count} erros no registro da sessão",
       "logErrors_other": "{count} erros no registro da sessão",
       "errors": "Erros",
       "moreErrors_one": "E mais {count}: o registro completo está abaixo.",
-      "moreErrors_many": "E mais {count}: o registro completo está abaixo.",
       "moreErrors_other": "E mais {count}: o registro completo está abaixo.",
-      "playerShort": "J{number}"
+      "playerShort": "J{number}",
+      "logErrors_many": "{count} erros no registro da sessão",
+      "moreErrors_many": "E mais {count}: o registro completo está abaixo."
     },
     "errorDetails": {
       "show": "Mostrar detalhes",
@@ -1746,6 +1793,13 @@
         "locked": "As entradas estão bloqueadas: pressione {key} primeiro.",
         "lockedNoKey": "As entradas estão bloqueadas: pressione a tecla de bloqueio primeiro."
       }
+    },
+    "capacity": {
+      "title": "SplitCalculator",
+      "maxPhysicalBadge": "Limite seguro: {count}",
+      "perInstance": "A instância 1 usa {instance} (margem de pico 1,7x: {headroom}).",
+      "idleRam": "RAM física livre antes de iniciar: {free} / {total}.",
+      "virtualWarning": "Até {count} instâncias podem rodar usando memória virtual (arquivo de paginação), o que é menos estável e pode causar travamentos."
     },
     "commands": {
       "locked": "As entradas estão bloqueadas nas janelas do jogo. Pressione {key} para desbloqueá-las primeiro.",
@@ -1793,17 +1847,17 @@
       "nicknameLabel": "Apelido do jogador {number}",
       "steamIdLabel": "Steam ID do jogador {number}",
       "showFirst_one": "Mostrar apenas {count}",
-      "showFirst_many": "Mostrar os primeiros {count}",
       "showFirst_other": "Mostrar os primeiros {count}",
       "showAll_one": "Mostrar {count}",
-      "showAll_many": "Mostrar todos os {count}",
       "showAll_other": "Mostrar todos os {count}",
       "hiddenErrors_one": "({count} com erros)",
-      "hiddenErrors_many": "({count} com erros)",
       "hiddenErrors_other": "({count} com erros)",
       "undo": "Desfazer alterações",
       "save": "Salvar jogadores",
-      "saved": "Jogadores salvos"
+      "saved": "Jogadores salvos",
+      "showFirst_many": "Mostrar os primeiros {count}",
+      "showAll_many": "Mostrar todos os {count}",
+      "hiddenErrors_many": "({count} com erros)"
     },
     "gameFolders": {
       "loading": "Carregando as pastas de jogos…",
@@ -1818,6 +1872,38 @@
       "removed": "{folder} removida das suas pastas de jogos",
       "add": "Adicionar uma pasta",
       "searchNow": "Procurar agora"
+    },
+    "backup": {
+      "title": "Backup e transferência",
+      "description": "Exporte suas configurações, handlers, perfis salvos, saves dos jogadores (pasta NucleusCoop) e lista de jogos para um arquivo .zip, ou restaure-os em um novo PC.",
+      "export": "Exportar backup",
+      "import": "Importar backup",
+      "exported": "Backup exportado ({count} arquivos): {path}",
+      "imported": "Backup restaurado ({count} arquivos).",
+      "missingExecutablesTitle": "Alguns jogos deste backup não foram encontrados nos caminhos antigos:",
+      "missingExecutablesHint": "Use “Procurar meus jogos” na Biblioteca ou em Pastas de Jogos para remapeá-los neste PC.",
+      "exportingTitle": "Fazendo backup…",
+      "exportingMessage": "Compactando configurações, handlers, perfis e saves. Aguarde.",
+      "importingTitle": "Importando backup…",
+      "importingMessage": "Restaurando configurações, handlers, perfis e saves. Aguarde."
+    },
+    "savesFolder": {
+      "title": "Pasta de saves do Nucleus",
+      "description": "Onde o Nucleus guarda saves, AppData e Documentos de cada jogador (padrão: %USERPROFILE%\\NucleusCoop).",
+      "change": "Trocar pasta",
+      "reset": "Restaurar padrão",
+      "pickTitle": "Escolha a nova pasta de saves do Nucleus",
+      "movingTitle": "Movendo pasta de saves…",
+      "phaseScanning": "Verificando arquivos de save existentes…",
+      "phaseCopying": "Copiando saves para a nova pasta…",
+      "phaseVerifying": "Verificando integridade dos arquivos…",
+      "movedToast": "Pasta de saves movida e verificada ({count} arquivos): {path}",
+      "deleteConfirmTitle": "Apagar pasta antiga de saves?",
+      "deleteConfirmBody": "Todos os {count} arquivos foram copiados e verificados com 100% de match (SHA-256) em {newPath}. Deseja apagar a pasta antiga ({oldPath})?",
+      "keepOld": "Vou apagar depois",
+      "deleteOld": "Apagar pasta antiga",
+      "deletedOldToast": "Pasta antiga de saves apagada.",
+      "deletedOldPartialToast": "Pasta antiga limpa ({skipped} arquivos em uso foram ignorados)."
     },
     "infoTools": {
       "title": "Informações e Ferramentas",
@@ -1858,9 +1944,9 @@
         "button": "Baixar para todos os jogos",
         "starting": "Iniciando…",
         "progress_one": "{done} de {count} jogo",
-        "progress_many": "{done} de {count} jogos",
         "progress_other": "{done} de {count} jogos",
-        "done": "Capas e capturas de tela baixadas"
+        "done": "Capas e capturas de tela baixadas",
+        "progress_many": "{done} de {count} jogos"
       },
       "admin": {
         "label": "Direitos de administrador",
@@ -1885,7 +1971,6 @@
       "title": "Apoiadores do Patreon",
       "intro": "O Nucleus Co-op é gratuito e de código aberto. Estas pessoas ajudam a mantê-lo assim.",
       "count_one": "{count} apoiador",
-      "count_many": "{count} apoiadores",
       "count_other": "{count} apoiadores",
       "thanks": "♥♥ OBRIGADO ♥♥",
       "patreon": "Apoie o Nucleus Co-op no Patreon",
@@ -1900,13 +1985,8 @@
       "loading": "Carregando os apoiadores…",
       "errorTitle": "A lista de apoiadores não está disponível",
       "keys": "Teclado: <b>{pause}</b> pausa, <b>{mute}</b> silencia, <b>{back}</b> volta",
-      "keysStill": "Teclado: <b>{mute}</b> silencia, <b>{back}</b> volta"
-    },
-    "backup": {
-      "exportingTitle": "Fazendo backup…",
-      "exportingMessage": "Compactando configurações, handlers, perfis e saves. Aguarde.",
-      "importingTitle": "Importando backup…",
-      "importingMessage": "Restaurando configurações, handlers, perfis e saves. Aguarde."
+      "keysStill": "Teclado: <b>{mute}</b> silencia, <b>{back}</b> volta",
+      "count_many": "{count} apoiadores"
     }
   },
   "host": {
@@ -1948,6 +2028,11 @@
             "label": "Idioma",
             "description": "Idioma das janelas e mensagens do Nucleus Co-op. As notas dos handlers e os nomes dos jogos permanecem como seus autores os escreveram."
           },
+          "gameLanguage": {
+            "label": "Idioma do jogo",
+            "description": "Idioma informado ao jogo. Se o jogo não verificar o idioma do sistema, este será o utilizado.",
+            "automatic": "Automático (idioma do cliente Steam)"
+          },
           "network": {
             "label": "Adaptador de rede",
             "description": "Adaptador usado pelos handlers que alteram o endereço IP de cada instância."
@@ -1988,11 +2073,6 @@
           "autoSearchGame": {
             "label": "Procurar nestas pastas após instalar um handler",
             "description": "Quando você instala um handler, o Nucleus procura o jogo dele nas pastas abaixo antes de perguntar onde está o executável."
-          },
-          "gameLanguage": {
-            "label": "Idioma do jogo",
-            "description": "Idioma informado ao jogo. Se o jogo não verificar o idioma do sistema, este será o utilizado.",
-            "automatic": "Automático (idioma do cliente Steam)"
           }
         },
         "players": {
@@ -2184,7 +2264,6 @@
         "numberRange": "Digite um número entre {min} e {max}.",
         "choice": "Escolha um dos valores da lista.",
         "maxLength_one": "Use no máximo {count} caractere.",
-        "maxLength_many": "Use no máximo {count} caracteres.",
         "maxLength_other": "Use no máximo {count} caracteres.",
         "lineBreaks": "Quebras de linha não são permitidas.",
         "codePage": "Alguns caracteres não podem ser salvos no Settings.ini neste PC (ele usa a página de código do sistema).",
@@ -2197,7 +2276,8 @@
         "differentButtons": "Use dois botões diferentes.",
         "bothTriggers": "Os dois gatilhos não podem ser combinados: use um gatilho com um botão.",
         "noGamepad": "Nenhum controle XInput está conectado.",
-        "noButtonPressed": "Nenhum botão do controle foi pressionado."
+        "noButtonPressed": "Nenhum botão do controle foi pressionado.",
+        "maxLength_many": "Use no máximo {count} caracteres."
       },
       "players": {
         "errors": {
@@ -2390,17 +2470,17 @@
         "unexpectedAnswer": "O Hub enviou uma resposta inesperada.",
         "busy": "O Hub está ocupado (pedidos demais deste endereço); tente novamente mais tarde.",
         "busyRetryIn_one": "O Hub está ocupado (pedidos demais deste endereço); tente novamente em {count} s.",
-        "busyRetryIn_many": "O Hub está ocupado (pedidos demais deste endereço); tente novamente em {count} s.",
         "busyRetryIn_other": "O Hub está ocupado (pedidos demais deste endereço); tente novamente em {count} s.",
         "httpStatus": "O servidor respondeu {status} {reason}.",
         "downloadBusy": "O download falhou: o Hub está ocupado (pedidos demais deste endereço); tente novamente mais tarde.",
         "downloadBusyRetryIn_one": "O download falhou: o Hub está ocupado (pedidos demais deste endereço); tente novamente em {count} s.",
-        "downloadBusyRetryIn_many": "O download falhou: o Hub está ocupado (pedidos demais deste endereço); tente novamente em {count} s.",
         "downloadBusyRetryIn_other": "O download falhou: o Hub está ocupado (pedidos demais deste endereço); tente novamente em {count} s.",
         "downloadHttpStatus": "O download falhou: o servidor respondeu {status} {reason}.",
         "timeout": "O servidor não respondeu a tempo.",
         "unreachable": "Não foi possível acessar o servidor: {error}",
-        "checksumMismatch": "O pacote baixado não corresponde ao publicado no Hub (SHA-256 {actual}, esperado {expected}). Ele não foi instalado."
+        "checksumMismatch": "O pacote baixado não corresponde ao publicado no Hub (SHA-256 {actual}, esperado {expected}). Ele não foi instalado.",
+        "busyRetryIn_many": "O Hub está ocupado (pedidos demais deste endereço); tente novamente em {count} s.",
+        "downloadBusyRetryIn_many": "O download falhou: o Hub está ocupado (pedidos demais deste endereço); tente novamente em {count} s."
       }
     },
     "setup": {
@@ -2443,17 +2523,17 @@
           "none": "Nenhum dispositivo de entrada",
           "noneDetail": "Conecte um controle.",
           "count_one": "{count} dispositivo de entrada",
-          "count_many": "{count} dispositivos de entrada",
-          "count_other": "{count} dispositivos de entrada"
+          "count_other": "{count} dispositivos de entrada",
+          "count_many": "{count} dispositivos de entrada"
         },
         "players": {
           "count_one": "{count} jogador",
-          "count_many": "{count} jogadores",
           "count_other": "{count} jogadores",
           "waitingForProfile": "Aguardando os jogadores do perfil",
           "profileMatched": "{matched} de {total} reconhecidos.",
           "none": "Nenhum jogador posicionado",
-          "noneDetail": "Posicione pelo menos um jogador em uma tela."
+          "noneDetail": "Posicione pelo menos um jogador em uma tela.",
+          "count_many": "{count} jogadores"
         },
         "inputLock": {
           "title": "Pressione {key} para bloquear as entradas",
@@ -2518,7 +2598,6 @@
         "steamIdFormat": "Um Steam ID deve ter 17 dígitos, por exemplo 76561199075562883.",
         "steamIdInUse": "Outro slot de jogador usa este Steam ID.",
         "noAudioSlot_one": "O áudio por jogador está disponível para o primeiro jogador.",
-        "noAudioSlot_many": "O áudio por jogador está disponível para os {count} primeiros jogadores.",
         "noAudioSlot_other": "O áudio por jogador está disponível para os {count} primeiros jogadores.",
         "audioOutputNotFound": "Saída de áudio não encontrada.",
         "checkNotFound": "Verificação não encontrada.",
@@ -2530,7 +2609,8 @@
         "cannotVibrate": "Este dispositivo não pode vibrar.",
         "deviceNotFound": "Dispositivo não encontrado.",
         "playerNotFound": "Jogador não encontrado.",
-        "optionNotFound": "Opção não encontrada."
+        "optionNotFound": "Opção não encontrada.",
+        "noAudioSlot_many": "O áudio por jogador está disponível para os {count} primeiros jogadores."
       }
     },
     "profiles": {
@@ -2595,6 +2675,44 @@
         "selectFile": "Selecionar um arquivo",
         "selectFolder": "Selecionar uma pasta",
         "allFiles": "Todos os arquivos"
+      },
+      "envChecks": {
+        "learnMore": "Saiba mais",
+        "download": "Baixar",
+        "installLocation": {
+          "title": "Pasta do Nucleus",
+          "problem": "Mova o Nucleus Co-op para uma pasta curta e não protegida, como C:\\NucleusCoop (atualmente em {path})."
+        },
+        "writeAccess": {
+          "title": "Permissões da pasta",
+          "ok": "O Nucleus Co-op consegue gravar na própria pasta.",
+          "problem": "O Nucleus Co-op não consegue gravar na própria pasta. Mova-o para fora de pastas protegidas ou verifique as permissões."
+        },
+        "oneDrive": {
+          "title": "Pasta Documentos",
+          "ok": "Sua pasta Documentos é local.",
+          "problem": "A pasta Documentos está dentro do OneDrive, o que pode quebrar saves de jogos e ambientes dos handlers."
+        },
+        "antivirus": {
+          "title": "Exclusão do antivírus",
+          "ok": "A pasta do Nucleus Co-op está na lista de exclusões do Windows Defender.",
+          "warning": "Adicione a pasta do Nucleus Co-op às exclusões do seu antivírus para evitar que arquivos de hook e emuladores sejam removidos."
+        },
+        "vcRedist": {
+          "title": "Visual C++ Runtimes",
+          "ok": "Visual C++ 2015-2022 (x86 e x64) instalado.",
+          "problem": "Instale os pacotes Visual C++ 2015-2022 Redistributable (x86 e x64)."
+        },
+        "directX": {
+          "title": "DirectX End-User Runtime",
+          "ok": "As DLLs legadas do DirectX estão presentes.",
+          "warning": "Jogos mais antigos podem precisar do DirectX End-User Runtime (Junho de 2010)."
+        },
+        "overlays": {
+          "title": "Overlays e hooks DirectX",
+          "ok": "Nenhum aplicativo de overlay ou hook conflitante detectado.",
+          "warning": "Softwares de overlay/hook em execução detectados ({apps}). Se os jogos travarem ou falharem ao dividir a tela, desative esses overlays (e o Discord Overlay) antes de iniciar."
+        }
       }
     },
     "supporters": {
@@ -2741,8 +2859,8 @@
       "pathTooLong": {
         "title": "O caminho do arquivo é longo demais!",
         "message_one": "O caminho do arquivo é longo demais.\n{path}\nO limite é de {limit} caracteres e o caminho tem {count} caractere.\nVocê pode tentar mover o jogo para a raiz da unidade para reduzir o tamanho do caminho.",
-        "message_many": "O caminho do arquivo é longo demais.\n{path}\nO limite é de {limit} caracteres e o caminho tem {count} caracteres.\nVocê pode tentar mover o jogo para a raiz da unidade para reduzir o tamanho do caminho.",
-        "message_other": "O caminho do arquivo é longo demais.\n{path}\nO limite é de {limit} caracteres e o caminho tem {count} caracteres.\nVocê pode tentar mover o jogo para a raiz da unidade para reduzir o tamanho do caminho."
+        "message_other": "O caminho do arquivo é longo demais.\n{path}\nO limite é de {limit} caracteres e o caminho tem {count} caracteres.\nVocê pode tentar mover o jogo para a raiz da unidade para reduzir o tamanho do caminho.",
+        "message_many": "O caminho do arquivo é longo demais.\n{path}\nO limite é de {limit} caracteres e o caminho tem {count} caracteres.\nVocê pode tentar mover o jogo para a raiz da unidade para reduzir o tamanho do caminho."
       }
     },
     "flawlessWidescreen": {
@@ -2802,10 +2920,8 @@
         "steamIdFormat": "Um Steam ID deve ter 17 dígitos, por exemplo {example}.",
         "steamIdDuplicate": "Cada jogador precisa de um Steam ID diferente.",
         "idealProcessor_one": "Este PC tem {count} núcleo: use * ou um número até {count}.",
-        "idealProcessor_many": "Este PC tem {count} núcleos: use * ou um número até {count}.",
         "idealProcessor_other": "Este PC tem {count} núcleos: use * ou um número até {count}.",
         "affinity_one": "Este PC tem {count} núcleo: use números até {count}, separados por vírgulas.",
-        "affinity_many": "Este PC tem {count} núcleos: use números até {count}, separados por vírgulas.",
         "affinity_other": "Este PC tem {count} núcleos: use números até {count}, separados por vírgulas.",
         "priorityClass": "A prioridade deve ser Normal, AboveNormal, High ou RealTime.",
         "horizontalLines": "Use de 0 a 5 linhas horizontais.",
@@ -2814,7 +2930,9 @@
         "delayNegative": "O atraso não pode ser negativo.",
         "pauseNegative": "A pausa não pode ser negativa.",
         "unknownColor": "Cor desconhecida.",
-        "mergerResolution": "A resolução deve ter o formato {example}."
+        "mergerResolution": "A resolução deve ter o formato {example}.",
+        "idealProcessor_many": "Este PC tem {count} núcleos: use * ou um número até {count}.",
+        "affinity_many": "Este PC tem {count} núcleos: use números até {count}, separados por vírgulas."
       }
     },
     "osd": {
@@ -2848,8 +2966,8 @@
         "mouse": "Mouse",
         "keyboardMouse": "Teclado e mouse",
         "withGuests_one": "{device} + mais {count}",
-        "withGuests_many": "{device} + mais {count}",
-        "withGuests_other": "{device} + mais {count}"
+        "withGuests_other": "{device} + mais {count}",
+        "withGuests_many": "{device} + mais {count}"
       },
       "playerFallback": "Jogador {number}",
       "badge": "J{number}",
@@ -2871,6 +2989,45 @@
         "noSelection": "Nenhum processo foi selecionado.",
         "alreadyAssigned": "(NÃO USE - Já atribuído no Nucleus) {process}"
       }
+    }
+  },
+  "splitCalculator": {
+    "launcher": {
+      "button": "SplitCalculator: Testar seu PC neste handler"
+    },
+    "setup": {
+      "title": "SplitCalculator — Teste de capacidade do PC",
+      "intro": "O SplitCalculator é uma simulação para testar até onde seu PC consegue ir com este handler. O Nucleus monitora o uso médio de CPU, RAM e GPU em repouso e após abrir cada instância e, ao finalizar, mostra como seu PC se comportou no layout escolhido. Recomenda-se entrar no jogo/partida antes de abrir a próxima instância para um teste mais realista.",
+      "description": "Escolha um layout alvo para {game}.",
+      "slots": "{count} espaços",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical",
+      "custom": "Customizado",
+      "customCount": "Instâncias:",
+      "customHint": "{count} instâncias na grade {grid} ({empty} vazio(s))",
+      "monitor": "Monitor",
+      "monitorItem": "Monitor {number} ({width}×{height})",
+      "monitorPrimary": "Principal",
+      "devices": "Controle e/ou Teclado/Mouse (controlará todas as instâncias) — Aperte qualquer tecla/botão para destacar o dispositivo",
+      "noDevices": "Nenhum dispositivo conectado detectado; será usado um controle virtual.",
+      "start": "Iniciar teste"
+    },
+    "disclaimer": "Aviso: Esta simulação não é perfeita e não funciona para todos os jogos pela maneira que o handler é feito. Pode haver problemas ao controlar todas as instâncias ou com foco.",
+    "live": {
+      "title": "SplitCalculator — {current} / {max} instâncias",
+      "launching": "Iniciando instância {number}…",
+      "warnLoadWarning": "Aviso: A média de uso do sistema atingiu 85%+. Seu PC está ficando próximo do limite.",
+      "highLoadWarning": "Perigo: A média de uso do sistema atingiu 95%+. Continuar abrindo instâncias pode causar instabilidade e problemas graves, mas você ainda pode prosseguir se quiser.",
+      "noInstances": "Nenhuma instância rodando",
+      "instanceRow": "Instância {count}",
+      "finish": "Finalizar e ver resumo",
+      "nextInstance": "Iniciar instância {number}",
+      "minimize": "Minimizar Nucleus"
+    },
+    "summary": {
+      "safeResult": "Limite seguro estimado: {safe} instâncias ({unsafe}+ pode causar problemas).",
+      "avgIncrease": "Aumento médio por instância: CPU {cpu} · RAM {ram} · GPU {gpu}",
+      "stopAndClose": "Encerrar e fechar instâncias de teste"
     }
   }
 }

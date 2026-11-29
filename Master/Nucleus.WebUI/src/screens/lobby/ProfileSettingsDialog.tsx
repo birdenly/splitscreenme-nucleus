@@ -74,8 +74,10 @@ export function ProfileSettingsDialog({ profileName, gameName, onClose }: Profil
     setErrors((old) => withoutError(old, field));
   };
   const setSlot = (index: number, field: SlotField, value: string) => {
-    if (!settings) return;
-    setDraft(withSlot(settings, index, { [field]: value }));
+    setDraft((prev) => {
+      const base = prev ?? settings;
+      return base ? withSlot(base, index, { [field]: value }) : prev;
+    });
     setErrors((old) => withoutError(old, slotKey(field, index)));
   };
 

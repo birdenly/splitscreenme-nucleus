@@ -589,7 +589,7 @@
       "title": "Encontrados en este PC",
       "selectNone": "Quitar selección",
       "selectAll": "Seleccionar todo",
-      "readingLibraries": "Leyendo tus bibliotecas de Steam y Epic…",
+      "readingLibraries": "Leyendo tus bibliotecas de juegos…",
       "matching": "Buscando coincidencias en el catálogo del Hub…",
       "readError": "No se pudieron leer tus bibliotecas de juegos",
       "running": "Instalando handlers y añadiendo juegos. Mantén Nucleus abierto.",
@@ -612,7 +612,7 @@
       "noneNewAnyStore_one": "El único juego instalado mediante tus tiendas no tiene ningún handler nuevo para ti.",
       "noneNewAnyStore_many": "Ninguno de los {count} juegos instalados mediante tus tiendas tiene un handler nuevo para ti.",
       "noneNewAnyStore_other": "Ninguno de los {count} juegos instalados mediante tus tiendas tiene un handler nuevo para ti.",
-      "noGames": "Nucleus busca juegos instalados mediante Steam y Epic. Instala un juego y vuelve a analizar.",
+      "noGames": "Nucleus busca juegos instalados desde Steam, Epic, GOG, Ubisoft, EA y tus carpetas de juegos. Instala un juego o añade una carpeta y vuelve a buscar.",
       "steps": {
         "waiting": "En espera",
         "installing": "Instalando el handler",
@@ -1907,6 +1907,24 @@
       "exportingMessage": "Empaquetando ajustes, handlers, perfiles y partidas guardadas. Espera un momento.",
       "importingTitle": "Importando copia de seguridad…",
       "importingMessage": "Restaurando ajustes, handlers, perfiles y partidas guardadas. Espera un momento."
+    },
+    "savesFolder": {
+      "title": "Carpeta de partidas de Nucleus",
+      "description": "Dónde Nucleus guarda las partidas, AppData y Documentos de cada jugador (por defecto: %USERPROFILE%\\NucleusCoop).",
+      "change": "Cambiar carpeta",
+      "reset": "Restaurar predeterminada",
+      "pickTitle": "Seleccionar nueva carpeta de partidas de Nucleus",
+      "movingTitle": "Moviendo carpeta de partidas…",
+      "phaseScanning": "Analizando partidas existentes…",
+      "phaseCopying": "Copiando partidas a la nueva carpeta…",
+      "phaseVerifying": "Verificando integridad de los archivos…",
+      "movedToast": "Carpeta de partidas movida y verificada ({count} archivos): {path}",
+      "deleteConfirmTitle": "¿Eliminar la carpeta anterior?",
+      "deleteConfirmBody": "Los {count} archivos se copiaron y verificaron con 100 % de coincidencia SHA-256 en {newPath}. ¿Quieres eliminar la carpeta anterior ({oldPath})?",
+      "keepOld": "La eliminaré después",
+      "deleteOld": "Eliminar carpeta anterior",
+      "deletedOldToast": "Carpeta anterior eliminada.",
+      "deletedOldPartialToast": "Carpeta anterior limpiada ({skipped} archivos en uso omitidos)."
     }
   },
   "host": {
@@ -2871,6 +2889,45 @@
         "noSelection": "No se seleccionó ningún proceso.",
         "alreadyAssigned": "(NO USAR - Ya asignado en Nucleus) {process}"
       }
+    }
+  },
+  "splitCalculator": {
+    "launcher": {
+      "button": "SplitCalculator: Probar tu PC en este handler"
+    },
+    "setup": {
+      "title": "SplitCalculator — Prueba de capacidad del PC",
+      "intro": "SplitCalculator es una simulación para probar hasta dónde llega tu PC con este handler. Nucleus mide el uso promedio de CPU, RAM y GPU en reposo y tras abrir cada instancia, y al finalizar muestra cómo respondió tu PC. Se recomienda entrar en partida antes de abrir la siguiente instancia para una prueba más precisa.",
+      "description": "Elige un diseño objetivo para {game}.",
+      "slots": "{count} espacios",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical",
+      "custom": "Personalizado",
+      "customCount": "Instancias:",
+      "customHint": "{count} instancias en cuadrícula {grid} ({empty} vacío(s))",
+      "monitor": "Monitor",
+      "monitorItem": "Monitor {number} ({width}×{height})",
+      "monitorPrimary": "Principal",
+      "devices": "Mando y/o Teclado/Ratón (controlará todas las instancias) — Pulsa algo para iluminar el dispositivo",
+      "noDevices": "No se detectaron dispositivos conectados; se usará un mando virtual.",
+      "start": "Iniciar prueba"
+    },
+    "disclaimer": "Aviso: Esta simulación no es perfecta y no funciona en todos los juegos debido a cómo está hecho cada handler. Puede haber problemas al controlar todas las instancias o con el foco.",
+    "live": {
+      "title": "SplitCalculator — {current} / {max} instancias",
+      "launching": "Iniciando instancia {number}…",
+      "warnLoadWarning": "Aviso: El uso promedio del sistema alcanzó el 85%+. Tu PC se está acercando a su límite.",
+      "highLoadWarning": "Peligro: El uso promedio del sistema alcanzó el 95%+. Añadir más instancias probablemente causará inestabilidad o cierres, aunque aún puedes continuar si lo deseas.",
+      "noInstances": "Ninguna instancia ejecutándose",
+      "instanceRow": "Instancia {count}",
+      "finish": "Finalizar y ver resumen",
+      "nextInstance": "Iniciar instancia {number}",
+      "minimize": "Minimizar Nucleus"
+    },
+    "summary": {
+      "safeResult": "Límite seguro estimado: {safe} instancias ({unsafe}+ puede causar problemas).",
+      "avgIncrease": "Aumento promedio por instancia: CPU {cpu} · RAM {ram} · GPU {gpu}",
+      "stopAndClose": "Detener y cerrar instancias de prueba"
     }
   }
 }

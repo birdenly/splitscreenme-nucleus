@@ -568,7 +568,7 @@
       "title": "Auf diesem PC gefunden",
       "selectNone": "Keine auswählen",
       "selectAll": "Alle auswählen",
-      "readingLibraries": "Deine Steam- und Epic-Bibliotheken werden gelesen…",
+      "readingLibraries": "Deine Spielebibliotheken werden gelesen…",
       "matching": "Abgleich mit dem Hub-Katalog…",
       "readError": "Deine Spielebibliotheken konnten nicht gelesen werden",
       "running": "Handler werden installiert und Spiele hinzugefügt. Lass Nucleus geöffnet.",
@@ -587,7 +587,7 @@
       "noneNew_other": "{count} Spiele über {stores} installiert, aber für keins davon gibt es einen Handler, den du noch nicht hast.",
       "noneNewAnyStore_one": "{count} Spiel über deine Stores installiert, aber dafür gibt es keinen Handler, den du noch nicht hast.",
       "noneNewAnyStore_other": "{count} Spiele über deine Stores installiert, aber für keins davon gibt es einen Handler, den du noch nicht hast.",
-      "noGames": "Nucleus sucht nach Spielen, die über Steam und Epic installiert wurden. Installiere ein Spiel und scanne dann erneut.",
+      "noGames": "Nucleus sucht nach Spielen, die über Steam, Epic, GOG, Ubisoft, EA oder in deinen Spieleordnern installiert sind. Installiere ein Spiel oder füge einen Ordner hinzu und scanne erneut.",
       "steps": {
         "waiting": "Wartet",
         "installing": "Handler wird installiert",
@@ -1832,6 +1832,24 @@
       "exportingMessage": "Einstellungen, Handler, Profile und Spielstände werden gepackt. Bitte warten.",
       "importingTitle": "Backup wird importiert…",
       "importingMessage": "Einstellungen, Handler, Profile und Spielstände werden wiederhergestellt. Bitte warten."
+    },
+    "savesFolder": {
+      "title": "Nucleus-Spielständeordner",
+      "description": "Speicherort für Spielstände, AppData und Dokumente pro Spieler (Standard: %USERPROFILE%\\NucleusCoop).",
+      "change": "Ordner ändern",
+      "reset": "Auf Standard zurücksetzen",
+      "pickTitle": "Neuen Nucleus-Spielständeordner wählen",
+      "movingTitle": "Spielständeordner wird verschoben…",
+      "phaseScanning": "Vorhandene Spielstände werden überprüft…",
+      "phaseCopying": "Spielstände werden in den neuen Ordner kopiert…",
+      "phaseVerifying": "Dateiintegrität wird geprüft…",
+      "movedToast": "Spielständeordner verschoben und geprüft ({count} Dateien): {path}",
+      "deleteConfirmTitle": "Alten Spielständeordner löschen?",
+      "deleteConfirmBody": "Alle {count} Dateien wurden kopiert und mit 100 % SHA-256-Übereinstimmung in {newPath} geprüft. Möchtest du den alten Ordner ({oldPath}) löschen?",
+      "keepOld": "Ich lösche ihn später",
+      "deleteOld": "Alten Ordner löschen",
+      "deletedOldToast": "Alter Spielständeordner gelöscht.",
+      "deletedOldPartialToast": "Alter Spielständeordner bereinigt ({skipped} verwendete Dateien übersprungen)."
     }
   },
   "host": {
@@ -2786,6 +2804,45 @@
         "noSelection": "Es wurde kein Prozess ausgewählt.",
         "alreadyAssigned": "(NICHT VERWENDEN – in Nucleus bereits zugewiesen) {process}"
       }
+    }
+  },
+  "splitCalculator": {
+    "launcher": {
+      "button": "SplitCalculator: PC mit diesem Handler testen"
+    },
+    "setup": {
+      "title": "SplitCalculator — PC-Kapazitätstest",
+      "intro": "SplitCalculator ist eine Simulation, um zu testen, wie weit dein PC mit diesem Handler kommt. Nucleus misst die durchschnittliche CPU-, RAM- und GPU-Auslastung im Leerlauf und nach jedem Start und zeigt am Ende, wie dein PC das gewählte Setup bewältigt hat. Für einen genaueren Test solltest du ins Spiel laden, bevor du die nächste Instanz startest.",
+      "description": "Wähle ein Ziel-Layout für {game}.",
+      "slots": "{count} Plätze",
+      "horizontal": "Horizontal",
+      "vertical": "Vertikal",
+      "custom": "Benutzerdefiniert",
+      "customCount": "Instanzen:",
+      "customHint": "{count} Instanzen im {grid}-Raster ({empty} leer)",
+      "monitor": "Monitor",
+      "monitorItem": "Monitor {number} ({width}×{height})",
+      "monitorPrimary": "Primär",
+      "devices": "Controller und/oder Tastatur/Maus (steuert alle Instanzen) — Drücke etwas, damit das Gerät aufleuchtet",
+      "noDevices": "Keine verbundenen Geräte erkannt; ein virtueller Controller wird verwendet.",
+      "start": "Test starten"
+    },
+    "disclaimer": "Hinweis: Diese Simulation ist nicht perfekt und funktioniert wegen der jeweiligen Handler-Logik nicht bei jedem Spiel. Es kann zu Problemen bei der Steuerung aller Instanzen oder beim Fokus kommen.",
+    "live": {
+      "title": "SplitCalculator — {current} / {max} Instanzen",
+      "launching": "Instanz {number} wird gestartet…",
+      "warnLoadWarning": "Warnung: Die durchschnittliche Systemauslastung hat 85 %+ erreicht. Dein PC nähert sich seiner Grenze.",
+      "highLoadWarning": "Gefahr: Die durchschnittliche Systemauslastung hat 95 %+ erreicht. Weitere Instanzen führen wahrscheinlich zu Instabilität und Abstürzen – du kannst aber trotzdem fortfahren.",
+      "noInstances": "Keine Instanzen aktiv",
+      "instanceRow": "Instanz {count}",
+      "finish": "Beenden & Zusammenfassung",
+      "nextInstance": "Instanz {number} starten",
+      "minimize": "Nucleus minimieren"
+    },
+    "summary": {
+      "safeResult": "Geschätztes sicheres Limit: {safe} Instanzen ({unsafe}+ kann Probleme verursachen).",
+      "avgIncrease": "Durchschnittlicher Anstieg pro Instanz: CPU {cpu} · RAM {ram} · GPU {gpu}",
+      "stopAndClose": "Testinstanzen stoppen & schließen"
     }
   }
 }

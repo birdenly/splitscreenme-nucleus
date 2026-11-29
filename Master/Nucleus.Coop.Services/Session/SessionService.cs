@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Drawing;
+using System.IO;
 using System.Linq;
+using System.Security.Principal;
 using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
@@ -51,7 +54,11 @@ namespace Nucleus.Coop.Services.Session
         private List<SessionSummaryPlayer> sessionPlayers = new List<SessionSummaryPlayer>();
         private bool reachedRunning;
         private SessionSummary? lastSession;
-        private SplitCalculator.IdleBaseline idleBaseline;
+        private readonly SplitCalculatorCoordinator splitTest = new SplitCalculatorCoordinator();
+        private readonly SessionMetricsTracker sessionMetrics = new SessionMetricsTracker();
+        private bool wasSplitTest;
+        private bool stopRequestedByUser;
+        private DateTime lastSplitTopMostUtc = DateTime.MinValue;
 
         public SessionService(SetupSession setup, IBridgeEvents events, IHostShell shell, NoticeBoard? notices = null)
         {
@@ -101,7 +108,7 @@ namespace Nucleus.Coop.Services.Session
                 lastError = null;
                 lastErrorDetails = null;
                 lastSession = null;
-                idleBaseline = SplitCalculator.CaptureIdleBaseline();
+                stopRequestedByUser = false;
                 sessionGameId = snapshot.GameId;
                 sessionGameName = snapshot.GameName;
                 sessionPlayers = SessionSummaryBuilder.Players(snapshot);
@@ -109,10 +116,13 @@ namespace Nucleus.Coop.Services.Session
                 notices?.TakeLaunchFailure();//a stale report of an earlier launch
                 log.Clear();
                 log.Start();
+                sessionMetrics.Start();
                 setup.SessionActive = true;
                 active = SessionState.Launching;
                 startedAt = DateTime.UtcNow;
                 Interlocked.Exchange(ref endedOnce, 0);
+
+                GenericGameHandler.LaunchMetadataLines = BuildLaunchMetadataLines(isSplitTest: false);
 
                 try
                 {
@@ -139,6 +149,386 @@ namespace Nucleus.Coop.Services.Session
             {
                 starting = false;
             }
+        }
+
+        public SessionSnapshot StartSplitTest(StartSplitTestRequest request)
+        {
+            if (active != null || starting)
+            {
+                throw SetupSession.Conflict("alreadyRunning", I18n.T("host.session.errors.alreadyRunning"));
+            }
+
+            if (request == null || string.IsNullOrWhiteSpace(request.GameId))
+            {
+                throw new BridgeException(BridgeErrorKind.InvalidRequest, "GameId is required.");
+            }
+
+            setup.EnsureOpen();
+            starting = true;
+            try
+            {
+                UserGameInfo? game = setup.Game;
+                if (game == null || game.GameGuid != request.GameId || !File.Exists(game.ExePath ?? ""))
+                {
+                    throw SetupSession.Conflict("cannotPlay", I18n.T("host.session.errors.notReady"));
+                }
+
+                List<UserScreen>? screens = GameProfile.Instance?.Screens;
+                if (screens == null || screens.Count == 0)
+                {
+                    throw SetupSession.Conflict("cannotPlay", I18n.T("host.session.errors.notReady"));
+                }
+
+                int screenIndex = request.ScreenIndex >= 0 && request.ScreenIndex < screens.Count ? request.ScreenIndex : 0;
+
+                string? layoutRefusal = BoundsFunctions.SetLayout(screenIndex, SnapshotMath.ToScreenType(request.Layout));
+                if (layoutRefusal != null)
+                {
+                    throw SetupSession.Conflict("cannotPlay", I18n.T("host.session.errors.notReady"));
+                }
+
+                UserScreen targetScreen = screens[screenIndex];
+                List<KeyValuePair<Rectangle, RectangleF>> slots = targetScreen.SubScreensBounds.ToList();
+                if (slots.Count == 0)
+                {
+                    throw SetupSession.Conflict("cannotPlay", I18n.T("host.session.errors.notReady"));
+                }
+
+                int targetCount = request.InstanceCount.HasValue && request.InstanceCount.Value > 0
+                    ? Math.Min(request.InstanceCount.Value, slots.Count)
+                    : slots.Count;
+
+                List<PlayerInfo> selectedDevices = new List<PlayerInfo>();
+                if (request.DeviceIds != null)
+                {
+                    foreach (string devId in request.DeviceIds)
+                    {
+                        PlayerInfo? found = SetupSnapshotBuilder.FindDevice(devId);
+                        if (found != null && !selectedDevices.Contains(found))
+                        {
+                            selectedDevices.Add(found);
+                        }
+                    }
+                }
+
+                if (selectedDevices.Count == 0)
+                {
+                    PlayerInfo? fallback = GameProfile.AssignedDevices.FirstOrDefault()
+                        ?? GameProfile.Instance.DevicesList.FirstOrDefault(d => !DeviceIds.IsVirtual(d.HIDDeviceID?.FirstOrDefault()))
+                        ?? GameProfile.Instance.DevicesList.FirstOrDefault();
+                    if (fallback != null)
+                    {
+                        selectedDevices.Add(fallback);
+                    }
+                }
+
+                GameProfile.AssignedDevices.Clear();
+                GameProfile.DevicesToMerge.Clear();
+                GameProfile.Instance.DevicesList.Clear();
+
+                for (int i = 0; i < targetCount; i++)
+                {
+                    KeyValuePair<Rectangle, RectangleF> slot = slots[i];
+                    if (selectedDevices.Count == 0)
+                    {
+                        PlayerInfo fallbackClone = new PlayerInfo
+                        {
+                            PlayerID = i,
+                            Nickname = $"SplitTest {i + 1}",
+                            IsInputUsed = true,
+                            ScreenIndex = screenIndex,
+                            Owner = targetScreen,
+                            MonitorBounds = slot.Key,
+                            DefaultMonitorBounds = slot.Key,
+                            EditBounds = slot.Value,
+                            InputType = InputType.XInput,
+                            IsController = true,
+                            IsXInput = true,
+                            GamepadId = 0,
+                            HIDDeviceID = new[] { $"SplitTest_Pad_{i}" },
+                        };
+                        GameProfile.Instance.DevicesList.Add(fallbackClone);
+                        GameProfile.AssignedDevices.Add(fallbackClone);
+                        continue;
+                    }
+
+                    bool hasController = selectedDevices.Any(d => !d.IsRawKeyboard && !d.IsRawMouse && !d.IsKeyboardPlayer);
+                    if (hasController)
+                    {
+                        PlayerInfo primarySrc = selectedDevices.First(d => !d.IsRawKeyboard && !d.IsRawMouse && !d.IsKeyboardPlayer);
+                        PlayerInfo primary = CloneDeviceForSlot(primarySrc, i, screenIndex, targetScreen, slot);
+                        foreach (PlayerInfo extra in selectedDevices.Where(d => d != primarySrc))
+                        {
+                            primary.InstanceGuests.Add(CloneDeviceForSlot(extra, i, screenIndex, targetScreen, slot));
+                        }
+                        GameProfile.Instance.DevicesList.Add(primary);
+                        GameProfile.AssignedDevices.Add(primary);
+                    }
+                    else
+                    {
+                        // Only keyboard/mouse selected: add each so CleanClone merges raw keyboard + mouse on the same MonitorBounds.
+                        foreach (PlayerInfo src in selectedDevices)
+                        {
+                            PlayerInfo clone = CloneDeviceForSlot(src, i, screenIndex, targetScreen, slot);
+                            GameProfile.Instance.DevicesList.Add(clone);
+                            GameProfile.AssignedDevices.Add(clone);
+                        }
+                    }
+                }
+
+                lastError = null;
+                lastErrorDetails = null;
+                lastSession = null;
+                stopRequestedByUser = false;
+                sessionGameId = game.GameGuid;
+                sessionGameName = game.Game?.GameName ?? "";
+                sessionPlayers = new List<SessionSummaryPlayer>();
+                reachedRunning = false;
+                notices?.TakeLaunchFailure();
+                log.Clear();
+                log.Start();
+                sessionMetrics.Start();
+                setup.SessionActive = true;
+                active = SessionState.Launching;
+                startedAt = DateTime.UtcNow;
+                Interlocked.Exchange(ref endedOnce, 0);
+
+                wasSplitTest = true;
+                splitTest.Begin(request.Layout, targetCount);
+                GenericGameHandler.SplitTestActive = true;
+                GenericGameHandler.SplitTestGate = splitTest.WaitForNextOrFinish;
+                GenericGameHandler.SplitTestCompleted = splitTest.OnAllLaunched;
+                GenericGameHandler.LaunchMetadataLines = BuildLaunchMetadataLines(isSplitTest: true, splitLayout: request.Layout, splitTargetSlots: targetCount);
+
+                try
+                {
+                    GameProfile.InitializeHandlerStartup(OnHandlerEnded);
+                    handler = GameProfile.I_GameHandler;
+                }
+                catch (Exception e)
+                {
+                    ServiceLog.Error($"session: split test launch failed\n{e.StackTrace}", e);
+                    lastError = e.Message;
+                    Finish();
+                    throw new BridgeException(BridgeErrorKind.Unavailable, I18n.T("host.session.errors.startFailed", new { error = e.Message }), new { reason = "launchFailed" });
+                }
+
+                lastSplitTopMostUtc = DateTime.UtcNow;
+                shell.SetTopMost(true);
+                pollTimer.Change(500, 500);
+                EmitIfChanged(force: true);
+                return Build();
+            }
+            finally
+            {
+                starting = false;
+            }
+        }
+
+        private static PlayerInfo CloneDeviceForSlot(
+            PlayerInfo src,
+            int playerIndex,
+            int screenIndex,
+            UserScreen targetScreen,
+            KeyValuePair<Rectangle, RectangleF> slot)
+        {
+            return new PlayerInfo
+            {
+                PlayerID = playerIndex,
+                Nickname = $"SplitTest {playerIndex + 1}",
+                IsInputUsed = true,
+                ScreenIndex = screenIndex,
+                Owner = targetScreen,
+                Display = src.Display,
+                MonitorBounds = slot.Key,
+                DefaultMonitorBounds = slot.Key,
+                EditBounds = slot.Value,
+                InputType = src.InputType,
+                IsController = src.IsController,
+                IsXInput = src.IsXInput,
+                IsSDL2 = src.IsSDL2,
+                IsSDL3 = src.IsSDL3,
+                IsDInput = src.IsDInput,
+                IsKeyboardPlayer = src.IsKeyboardPlayer,
+                IsRawKeyboard = src.IsRawKeyboard,
+                IsRawMouse = src.IsRawMouse,
+                RawKeyboardDeviceHandle = src.RawKeyboardDeviceHandle,
+                RawMouseDeviceHandle = src.RawMouseDeviceHandle,
+                GamepadId = src.GamepadId,
+                GamepadGuid = src.GamepadGuid,
+                GamepadProductGuid = src.GamepadProductGuid,
+                GamepadMask = src.GamepadMask,
+                GamepadName = src.GamepadName,
+                HIDDeviceID = src.HIDDeviceID,
+                RawHID = src.RawHID,
+                InstanceId = src.InstanceId,
+                DeviceKey = src.DeviceKey,
+            };
+        }
+
+        private static List<string> BuildLaunchMetadataLines(bool isSplitTest, ScreenLayout? splitLayout = null, int splitTargetSlots = 0)
+        {
+            List<string> lines = new List<string>();
+
+            if (isSplitTest)
+            {
+                lines.Add($"-Launch mode: SplitCalculator (Layout: {splitLayout}, Target slots: {splitTargetSlots})");
+            }
+            else if (!string.IsNullOrWhiteSpace(GenericGameHandler.CliLaunchCommand))
+            {
+                lines.Add($"-Launch mode: CLI ({GenericGameHandler.CliLaunchCommand})");
+                GenericGameHandler.CliLaunchCommand = null;
+            }
+            else
+            {
+                lines.Add("-Launch mode: Normal UI");
+            }
+
+            try
+            {
+                List<string> overlays = EnvironmentChecker.DetectRunningOverlays();
+                lines.Add("-Active overlays: " + (overlays.Count == 0 ? "None" : string.Join(", ", overlays)));
+            }
+            catch
+            {
+            }
+
+            bool customSaves = !string.IsNullOrWhiteSpace(App_Misc.CustomSavesFolder);
+            lines.Add($"-Nucleus saves folder: {Globals.NucleusSavesRoot} ({(customSaves ? "custom" : "default")})");
+
+            try
+            {
+                bool isAdmin = new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator);
+                lines.Add($"-Running as Administrator: {isAdmin}");
+            }
+            catch
+            {
+            }
+
+            if (!isSplitTest)
+            {
+                string profileInfo = GameProfile.Loaded
+                    ? $"{(string.IsNullOrWhiteSpace(GameProfile.Title) ? $"#{GameProfile.CurrentProfileId}" : GameProfile.Title)} (saved profile)"
+                    : "Manual setup";
+                lines.Add($"-Profile: {profileInfo}");
+            }
+
+            // Log any unresolved initial environment checks (excluding antivirus).
+            try
+            {
+                foreach (EnvironmentCheck check in EnvironmentChecker.RunNonAntivirusChecks(Globals.NucleusInstallRoot))
+                {
+                    if (check.Status != EnvironmentCheckStatus.Ok)
+                    {
+                        lines.Add($"-Environment check [{check.Status.ToString().ToUpperInvariant()}]: {check.Id} ({check.Title}) - {check.Detail}");
+                    }
+                }
+            }
+            catch
+            {
+            }
+
+            return lines;
+        }
+
+        private static void LogShutdownSummary(GenericGameHandler? generic, bool userStopped, DateTime startedUtc)
+        {
+            TimeSpan duration = DateTime.UtcNow - startedUtc;
+            string reason = userStopped ? "User stopped (Stop / Hotkey)" : "Handler or game instances exited";
+            string header = $"[SHUTDOWN] Reason: {reason} | Duration: {duration:hh\\:mm\\:ss}";
+            DebugLogFile.Write("HANDLER", header);
+            GenericGameHandler.LogHook?.Invoke(header);
+
+            List<PlayerInfo>? players = generic?.profile?.DevicesList;
+            if (players == null || players.Count == 0)
+            {
+                return;
+            }
+
+            for (int i = 0; i < players.Count; i++)
+            {
+                try
+                {
+                    PlayerInfo p = players[i];
+                    Process? proc = p.ProcessData?.Process;
+                    int pid = proc?.Id ?? p.ProcessID;
+                    if (proc != null && proc.HasExited)
+                    {
+                        int code = proc.ExitCode;
+                        string codeStr = code < 0 || code > 0xFFFF ? $"{code} (0x{unchecked((uint)code):X8})" : code.ToString();
+                        string line = $"[SHUTDOWN] Instance {i + 1} (PID {pid}): Exited with code {codeStr}";
+                        DebugLogFile.Write("HANDLER", line);
+                        GenericGameHandler.LogHook?.Invoke(line);
+                    }
+                    else if (pid > 0)
+                    {
+                        string line = $"[SHUTDOWN] Instance {i + 1} (PID {pid}): Active at shutdown";
+                        DebugLogFile.Write("HANDLER", line);
+                        GenericGameHandler.LogHook?.Invoke(line);
+                    }
+                }
+                catch
+                {
+                }
+            }
+        }
+
+        private static void CleanupSplitTestProfiles()
+        {
+            HashSet<string> roots = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string? root in new[] { Globals.NucleusSavesRoot, Globals.NucleusDocumentsSavesRoot, Globals.DefaultSavesRoot })
+            {
+                if (!string.IsNullOrWhiteSpace(root) && Directory.Exists(root))
+                {
+                    roots.Add(root!);
+                }
+            }
+
+            foreach (string root in roots)
+            {
+                try
+                {
+                    foreach (string dir in Directory.GetDirectories(root, "SplitTest *"))
+                    {
+                        try
+                        {
+                            Directory.Delete(dir, recursive: true);
+                        }
+                        catch (Exception ex)
+                        {
+                            ServiceLog.Warn($"session: failed to delete SplitTest profile folder {dir}", ex);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    ServiceLog.Warn($"session: failed to enumerate SplitTest profile folders in {root}", ex);
+                }
+            }
+        }
+
+        public SessionSnapshot ContinueSplitTest()
+        {
+            if (active == null || !splitTest.IsActive)
+            {
+                throw SetupSession.Conflict("noSession", I18n.T("host.session.errors.notRunning"));
+            }
+
+            splitTest.Continue();
+            EmitIfChanged(force: true);
+            return Build();
+        }
+
+        public SessionSnapshot FinishSplitTest()
+        {
+            if (active == null || !splitTest.IsActive)
+            {
+                throw SetupSession.Conflict("noSession", I18n.T("host.session.errors.notRunning"));
+            }
+
+            splitTest.Finish();
+            EmitIfChanged(force: true);
+            return Build();
         }
 
         private void AutoPlay()
@@ -180,6 +570,7 @@ namespace Nucleus.Coop.Services.Session
 
             IGameHandler stopping = handler;
             SessionState previous = active.Value;
+            stopRequestedByUser = true;
             active = SessionState.Ending;
             EmitIfChanged(force: true);
 
@@ -247,10 +638,30 @@ namespace Nucleus.Coop.Services.Session
                 log.Entries());
 
             GameProfile.I_GameHandler = null;
+            LogShutdownSummary(handler as GenericGameHandler, stopRequestedByUser, startedAt ?? DateTime.UtcNow);
             handler = null;
             active = null;
             setup.SessionActive = false;
+            bool cleanupSplitProfiles = wasSplitTest;
+            wasSplitTest = false;
+            stopRequestedByUser = false;
+            splitTest.Abort();
+            GenericGameHandler.SplitTestActive = false;
+            GenericGameHandler.SplitTestGate = null;
+            GenericGameHandler.SplitTestCompleted = null;
+            GenericGameHandler.LaunchMetadataLines = null;
+            foreach (string metricLine in sessionMetrics.StopAndFormatLines())
+            {
+                DebugLogFile.Write("HANDLER", metricLine);
+                GenericGameHandler.LogHook?.Invoke(metricLine);
+            }
+
             log.Stop();
+
+            if (cleanupSplitProfiles)
+            {
+                CleanupSplitTestProfiles();
+            }
 
             try
             {
@@ -261,6 +672,7 @@ namespace Nucleus.Coop.Services.Session
                 ServiceLog.Error("session: setup reset failed", e);
             }
 
+            shell.SetTopMost(false);
             shell.RestoreWindow();
             setup.ProfilesChanged();//the launch may have saved a profile
             EmitIfChanged(force: true);
@@ -279,8 +691,10 @@ namespace Nucleus.Coop.Services.Session
                         return;
                     }
 
+                    try { sessionMetrics.Tick(); } catch { }
+
                     //All windows set up (SaveGameProfile ran at the end of Play): the session runs.
-                    if (active == SessionState.Launching && GameProfile.Saved)
+                    if (active == SessionState.Launching && (GameProfile.Saved || splitTest.IsFinished))
                     {
                         active = SessionState.Running;
                         reachedRunning = true;
@@ -292,7 +706,13 @@ namespace Nucleus.Coop.Services.Session
                         OnHandlerEnded();
                     }
 
-                    EmitIfChanged(force: false);
+                    if (splitTest.IsActive && (DateTime.UtcNow - lastSplitTopMostUtc).TotalSeconds >= 10)
+                    {
+                        lastSplitTopMostUtc = DateTime.UtcNow;
+                        shell.SetTopMost(true);
+                    }
+
+                    EmitIfChanged(force: splitTest.IsActive);
                 });
             }
         }
@@ -487,8 +907,11 @@ namespace Nucleus.Coop.Services.Session
             {
                 snapshot.Instances = Instances(generic);
                 snapshot.RestartRefusal = RestartRefusal(active, generic);
-                List<int> pids = snapshot.Instances.Where(i => i.ProcessId.HasValue).Select(i => i.ProcessId!.Value).ToList();
-                snapshot.Capacity = SplitCalculator.Evaluate(idleBaseline, pids, snapshot.Instances.Count);
+            }
+
+            if (splitTest.IsActive)
+            {
+                snapshot.SplitTest = splitTest.BuildSnapshot();
             }
 
             return snapshot;

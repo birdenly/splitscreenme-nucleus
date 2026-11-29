@@ -468,5 +468,8 @@ export function createSessionMock(context: MockContext, state: MockState): Bridg
     runAction: ({ action }) => runAction(context, state, action),
     getLog: () => state.session.log,
     restartInstance: ({ playerNumber }) => restartInstance(context, state, playerNumber),
+    startSplitTest: () => sessionSnapshot(state),
+    continueSplitTest: () => sessionSnapshot(state),
+    finishSplitTest: () => sessionSnapshot(state),
   };
 }

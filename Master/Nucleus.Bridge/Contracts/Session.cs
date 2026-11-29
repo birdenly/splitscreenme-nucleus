@@ -31,6 +31,34 @@ namespace Nucleus.Bridge.Contracts
         /// <c>unknownPlayer</c>) when the player has no copy. See <see cref="SessionSnapshot.RestartRefusal"/>.
         /// </summary>
         Task<SessionSnapshot> RestartInstance(RestartInstanceRequest request);
+
+        /// <summary>Starts a SplitCalculator capacity simulation on the given game and grid layout.</summary>
+        SessionSnapshot StartSplitTest(StartSplitTestRequest request);
+
+        /// <summary>Records the current instance metrics and launches the next instance in the SplitCalculator test.</summary>
+        SessionSnapshot ContinueSplitTest();
+
+        /// <summary>Finishes the SplitCalculator test, computes the summary, and stops launching more instances.</summary>
+        SessionSnapshot FinishSplitTest();
+    }
+
+    /// <summary>Parameters of <see cref="ISessionService.StartSplitTest"/>.</summary>
+    public sealed class StartSplitTestRequest
+    {
+        /// <summary>Game id to test.</summary>
+        public string GameId { get; set; } = "";
+
+        /// <summary>Monitor index (<see cref="SetupScreen.Index"/>).</summary>
+        public int ScreenIndex { get; set; }
+
+        /// <summary>Target split layout (e.g. FourPlayers for 2x2, SixteenPlayers for 4x4).</summary>
+        public ScreenLayout Layout { get; set; }
+
+        /// <summary>Optional custom instance count (e.g. 5 on a 2x3 grid leaves 1 slot empty).</summary>
+        public int? InstanceCount { get; set; }
+
+        /// <summary>Selected device ids (controller and/or K/M) cloned to control all test instances.</summary>
+        public List<string> DeviceIds { get; set; } = new List<string>();
     }
 
     /// <summary>Parameters of <see cref="ISessionService.RestartInstance"/>.</summary>
@@ -137,35 +165,118 @@ namespace Nucleus.Bridge.Contracts
         Ending,
     }
 
-    /// <summary>Live SplitCalculator memory and instance capacity projection.</summary>
-    public sealed class SplitCapacity
+    /// <summary>Load severity derived from average CPU/RAM/GPU usage.</summary>
+    public enum SplitLoadLevel
     {
-        /// <summary>Total physical RAM on this PC (MB).</summary>
-        public long TotalRamMb { get; set; }
+        /// <summary>Average usage below 85%.</summary>
+        Normal,
+        /// <summary>Average usage at or above 85% and below 95%.</summary>
+        Warning,
+        /// <summary>Average usage at or above 95%.</summary>
+        Danger,
+    }
 
-        /// <summary>Physical RAM available before the session started (MB).</summary>
-        public long IdleAvailableRamMb { get; set; }
+    /// <summary>Lifecycle phase of an interactive SplitCalculator capacity simulation.</summary>
+    public enum SplitTestPhase
+    {
+        /// <summary>No test running.</summary>
+        Idle,
+        /// <summary>Launching the next instance.</summary>
+        Launching,
+        /// <summary>Waiting for the user to inspect metrics and launch the next instance or finish.</summary>
+        WaitingForNext,
+        /// <summary>Test finished; summary available.</summary>
+        Finished,
+    }
 
-        /// <summary>Available virtual/commit memory (RAM + pagefile) before the session started (MB).</summary>
-        public long IdleAvailableVirtualMb { get; set; }
+    /// <summary>Metrics recorded for one instance count during a SplitCalculator test.</summary>
+    public sealed class SplitTestSample
+    {
+        /// <summary>Number of running instances when this sample was taken.</summary>
+        public int InstanceCount { get; set; }
 
-        /// <summary>Measured RAM of the first running instance (MB).</summary>
-        public long InstanceRamMb { get; set; }
+        /// <summary>System CPU usage (%).</summary>
+        public double CpuPercent { get; set; }
 
-        /// <summary>Projected RAM per instance with 1.7x spike headroom (MB).</summary>
-        public long ProjectedHeadroomMb { get; set; }
+        /// <summary>System RAM usage (%).</summary>
+        public double RamPercent { get; set; }
 
-        /// <summary>Maximum instances that fit in physical RAM.</summary>
-        public int MaxPhysicalInstances { get; set; }
+        /// <summary>System GPU usage (%), if available.</summary>
+        public double? GpuPercent { get; set; }
 
-        /// <summary>Maximum instances including virtual memory / pagefile (less reliable).</summary>
-        public int MaxVirtualInstances { get; set; }
+        /// <summary>CPU percentage point change compared to the previous instance.</summary>
+        public double? CpuDelta { get; set; }
 
-        /// <summary>Number of instances requested in this session.</summary>
-        public int PlannedInstances { get; set; }
+        /// <summary>RAM percentage point change compared to the previous instance.</summary>
+        public double? RamDelta { get; set; }
 
-        /// <summary>True when the planned instance count exceeds physical RAM.</summary>
-        public bool ExceedsPhysicalRam { get; set; }
+        /// <summary>GPU percentage point change compared to the previous instance.</summary>
+        public double? GpuDelta { get; set; }
+    }
+
+    /// <summary>Summary computed at the end of a SplitCalculator test.</summary>
+    public sealed class SplitTestSummary
+    {
+        /// <summary>Estimated safe instance count (instances staying below 95% load).</summary>
+        public int SafeInstances { get; set; }
+
+        /// <summary>Total instances tested.</summary>
+        public int TestedInstances { get; set; }
+
+        /// <summary>Average CPU % increase per added instance.</summary>
+        public double AvgCpuDelta { get; set; }
+
+        /// <summary>Average RAM % increase per added instance.</summary>
+        public double AvgRamDelta { get; set; }
+
+        /// <summary>Average GPU % increase per added instance, if available.</summary>
+        public double? AvgGpuDelta { get; set; }
+    }
+
+    /// <summary>Live SplitCalculator interactive simulation state.</summary>
+    public sealed class SplitTestSnapshot
+    {
+        /// <summary>Current phase of the simulation.</summary>
+        public SplitTestPhase Phase { get; set; }
+
+        /// <summary>Target layout grid.</summary>
+        public ScreenLayout Layout { get; set; }
+
+        /// <summary>Maximum slots in the selected layout.</summary>
+        public int MaxSlots { get; set; }
+
+        /// <summary>Number of instances launched so far.</summary>
+        public int CurrentInstance { get; set; }
+
+        /// <summary>Live system CPU usage (%).</summary>
+        public double LiveCpuPercent { get; set; }
+
+        /// <summary>Live system RAM usage (%).</summary>
+        public double LiveRamPercent { get; set; }
+
+        /// <summary>Live system GPU usage (%), if available.</summary>
+        public double? LiveGpuPercent { get; set; }
+
+        /// <summary>Live CPU delta vs previous instance.</summary>
+        public double? LiveCpuDelta { get; set; }
+
+        /// <summary>Live RAM delta vs previous instance.</summary>
+        public double? LiveRamDelta { get; set; }
+
+        /// <summary>Live GPU delta vs previous instance.</summary>
+        public double? LiveGpuDelta { get; set; }
+
+        /// <summary>True when average CPU, RAM, or GPU is at or above 95%.</summary>
+        public bool HighLoadWarning { get; set; }
+
+        /// <summary>Average load severity: Normal (&lt;85%), Warning (85%-94.9%), or Danger (&gt;=95%).</summary>
+        public SplitLoadLevel LoadLevel { get; set; }
+
+        /// <summary>Recorded samples per instance count.</summary>
+        public List<SplitTestSample> History { get; set; } = new List<SplitTestSample>();
+
+        /// <summary>Final summary once <see cref="Phase"/> is <see cref="SplitTestPhase.Finished"/>.</summary>
+        public SplitTestSummary? Summary { get; set; }
     }
 
     /// <summary>Progress of one game instance.</summary>
@@ -261,8 +372,8 @@ namespace Nucleus.Bridge.Contracts
         /// <summary>Hotkey that stops the session, for example "Ctrl+E".</summary>
         public string? StopHotkey { get; set; }
 
-        /// <summary>Live SplitCalculator hardware capacity projection once an instance is running.</summary>
-        public SplitCapacity? Capacity { get; set; }
+        /// <summary>Live SplitCalculator simulation state while a capacity test is active.</summary>
+        public SplitTestSnapshot? SplitTest { get; set; }
 
         /// <summary>Key that locks and unlocks inputs, for example "End".</summary>
         public string? LockInputsKey { get; set; }

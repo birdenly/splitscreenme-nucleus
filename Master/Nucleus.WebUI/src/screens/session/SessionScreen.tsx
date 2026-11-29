@@ -12,7 +12,8 @@ import type { SessionView } from './model';
 import { ScreenPreview } from './ScreenPreview';
 import { ErrorDetails, SessionSummaryCard } from './SessionSummary';
 import { SessionHeader } from './SessionHeader';
-import { ActionsPane, NotesPane, SplitCapacityPane } from './SidePanes';
+import { SplitTestLiveDialog } from '@/features/split-calculator';
+import { ActionsPane, NotesPane } from './SidePanes';
 import { useSessionCommands } from './useSessionCommands';
 import { useSessionLog } from './useSessionLog';
 
@@ -113,9 +114,9 @@ function SessionView({ view, log }: { view: SessionView; log: ReturnType<typeof 
       </div>
       <div className="flex min-h-0 min-w-0 flex-col gap-gutter">
         <NotesPane gameId={s.gameId} />
-        <SplitCapacityPane capacity={s.capacity} />
         <ActionsPane view={view} commands={commands} />
       </div>
+      <SplitTestLiveDialog splitTest={view.ended ? undefined : s.splitTest} onStopSession={() => void commands.stop()} />
     </div>
   );
 }

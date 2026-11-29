@@ -57,6 +57,48 @@ namespace Nucleus.Coop.Host
             });
         }
 
+        public void SetTopMost(bool topMost)
+        {
+            Post(() =>
+            {
+                if (HostApplication.IsExiting || form.IsHeadlessHidden || !form.Visible || !form.IsHandleCreated)
+                {
+                    return;
+                }
+
+                // Stay out of the way when the user minimizes Nucleus.
+                if (topMost && (HostNative.IsIconic(form.Handle) || form.WindowState == FormWindowState.Minimized))
+                {
+                    if (form.TopMost)
+                    {
+                        form.TopMost = false;
+                    }
+                    return;
+                }
+
+                if (topMost)
+                {
+                    // Game windows are often HWND_TOPMOST too; stay in the topmost band so Nucleus can sit above them,
+                    // while re-asserting only every 10s (and respecting minimize) so clicking a game still works.
+                    form.TopMost = true;
+                    HostNative.SetWindowPos(
+                        form.Handle,
+                        new IntPtr(-1), // HWND_TOPMOST
+                        0, 0, 0, 0,
+                        HostNative.SWP_NOMOVE | HostNative.SWP_NOSIZE | HostNative.SWP_NOACTIVATE);
+                }
+                else if (form.TopMost)
+                {
+                    form.TopMost = false;
+                    HostNative.SetWindowPos(
+                        form.Handle,
+                        new IntPtr(-2), // HWND_NOTOPMOST
+                        0, 0, 0, 0,
+                        HostNative.SWP_NOMOVE | HostNative.SWP_NOSIZE | HostNative.SWP_NOACTIVATE);
+                }
+            });
+        }
+
         private void Post(Action action)
         {
             UiContext.Post(_ =>
