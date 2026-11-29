@@ -192,7 +192,7 @@ namespace Nucleus.Gaming.Tools.Steam
                 {
                     if (handlerInstance.CurrentGameInfo.UseNucleusEnvironment)
                     {
-                        settingsFolder = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Roaming\Goldberg SteamEmu Saves\settings\";
+                        settingsFolder = $@"{Globals.NucleusSavesRoot}\{player.Nickname}\AppData\Roaming\Goldberg SteamEmu Saves\settings\";
                     }
                     else
                     {
@@ -233,7 +233,7 @@ namespace Nucleus.Gaming.Tools.Steam
 
                         if (handlerInstance.CurrentGameInfo.UseNucleusEnvironment && handlerInstance.CurrentGameInfo.GoldbergNoLocalSave)
                         {
-                            instanceSteamSettingsFolder = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Roaming\Goldberg SteamEmu Saves\settings\";
+                            instanceSteamSettingsFolder = $@"{Globals.NucleusSavesRoot}\{player.Nickname}\AppData\Roaming\Goldberg SteamEmu Saves\settings\";
                         }
                         else
                         {
@@ -483,7 +483,7 @@ namespace Nucleus.Gaming.Tools.Steam
                 {
                     if (handlerInstance.CurrentGameInfo.UseNucleusEnvironment)
                     {
-                        settingsFolder = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Roaming\Goldberg SteamEmu Saves\settings\";
+                        settingsFolder = $@"{Globals.NucleusSavesRoot}\{player.Nickname}\AppData\Roaming\Goldberg SteamEmu Saves\settings\";
                     }
                     else
                     {
@@ -533,7 +533,12 @@ namespace Nucleus.Gaming.Tools.Steam
 
                     if (handlerInstance.CurrentGameInfo.UseNucleusEnvironment && handlerInstance.CurrentGameInfo.GoldbergNoLocalSave)
                     {
-                        instanceSteamSettingsFolder = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Roaming\Goldberg SteamEmu Saves\settings\";
+                        instanceSteamSettingsFolder = Path.Combine(
+                            NucleusUsers.NucleusEnvironmentPaths.ActivePlayerProfile(player.Nickname),
+                            "AppData",
+                            "Roaming",
+                            "Goldberg SteamEmu Saves",
+                            "settings") + "\\";
                     }
                     else
                     {
@@ -780,7 +785,7 @@ namespace Nucleus.Gaming.Tools.Steam
 
             if (handlerInstance.CurrentGameInfo.UseNucleusEnvironment)
             {
-                goldbergNoLocal = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Roaming\Goldberg SteamEmu Saves\settings\account_name.txt";
+                goldbergNoLocal = $@"{Globals.NucleusSavesRoot}\{player.Nickname}\AppData\Roaming\Goldberg SteamEmu Saves\settings\account_name.txt";
                 if (File.Exists(goldbergNoLocal))
                 {
                     files.Add(goldbergNoLocal);
@@ -820,7 +825,7 @@ namespace Nucleus.Gaming.Tools.Steam
 
             if (handlerInstance.CurrentGameInfo.UseNucleusEnvironment)
             {
-                goldbergNoLocal = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Roaming\Goldberg SteamEmu Saves\settings\user_steam_id.txt";
+                goldbergNoLocal = $@"{Globals.NucleusSavesRoot}\{player.Nickname}\AppData\Roaming\Goldberg SteamEmu Saves\settings\user_steam_id.txt";
 
                 if (File.Exists(goldbergNoLocal))
                 {
@@ -1010,21 +1015,22 @@ namespace Nucleus.Gaming.Tools.Steam
                     handlerInstance.Log("Setting up Nucleus environment");
                     var sb = new StringBuilder();
                     System.Collections.IDictionary envVars = Environment.GetEnvironmentVariables();
-                    string username = WindowsIdentity.GetCurrent().Name.Split('\\')[1];
-                    envVars["USERPROFILE"] = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}";
-                    envVars["HOMEPATH"] = $@"\Users\{username}\NucleusCoop\{player.Nickname}";
-                    envVars["APPDATA"] = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Roaming";
-                    envVars["LOCALAPPDATA"] = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Local";
-                    NucleusEnvironmentPaths.SetTemp(envVars, NucleusEnvironmentPaths.PlayerTemp(Globals.UserEnvironmentRoot, player.Nickname));
+                    string playerProfile = NucleusEnvironmentPaths.ActivePlayerProfile(player.Nickname);
+                    string playerDocs = NucleusEnvironmentPaths.ActivePlayerDocuments(player.Nickname);
+                    envVars["USERPROFILE"] = playerProfile;
+                    NucleusEnvironmentPaths.SetHomeDriveAndPath(envVars, playerProfile);
+                    envVars["APPDATA"] = Path.Combine(playerProfile, "AppData", "Roaming");
+                    envVars["LOCALAPPDATA"] = Path.Combine(playerProfile, "AppData", "Local");
+                    NucleusEnvironmentPaths.SetTemp(envVars, NucleusEnvironmentPaths.ActivePlayerTemp(player.Nickname));
 
                     //Some games will crash if the directories don't exist
-                    Directory.CreateDirectory($@"{Globals.UserEnvironmentRoot}\NucleusCoop");
-                    Directory.CreateDirectory(envVars["USERPROFILE"].ToString());
-                    Directory.CreateDirectory(Path.Combine(envVars["USERPROFILE"].ToString(), "Documents"));
+                    Directory.CreateDirectory(Globals.NucleusSavesRoot);
+                    Directory.CreateDirectory(playerProfile);
+                    Directory.CreateDirectory(Path.Combine(playerProfile, "Documents"));
                     Directory.CreateDirectory(envVars["APPDATA"].ToString());
                     Directory.CreateDirectory(envVars["LOCALAPPDATA"].ToString());
                     Directory.CreateDirectory(envVars["TEMP"].ToString());
-                    Directory.CreateDirectory(Path.GetDirectoryName(Globals.UserDocumentsRoot) + $@"\NucleusCoop\{player.Nickname}\Documents");
+                    Directory.CreateDirectory(playerDocs);
 
                     if (handlerInstance.CurrentGameInfo.DocumentsConfigPath?.Length > 0 || handlerInstance.CurrentGameInfo.DocumentsSavePath?.Length > 0)
                     {
@@ -1034,7 +1040,7 @@ namespace Nucleus.Gaming.Tools.Steam
                         }
 
                         RegistryKey dkey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders", true);
-                        dkey.SetValue("Personal", Path.GetDirectoryName(Globals.UserDocumentsRoot) + $@"\NucleusCoop\{player.Nickname}\Documents", (RegistryValueKind)(int)RegType.ExpandString);
+                        dkey.SetValue("Personal", playerDocs, (RegistryValueKind)(int)RegType.ExpandString);
                     }
 
                     foreach (object envVarKey in envVars.Keys)
@@ -1084,21 +1090,22 @@ namespace Nucleus.Gaming.Tools.Steam
                         handlerInstance.Log("Setting up Nucleus environment");
                         var sb = new StringBuilder();
                         System.Collections.IDictionary envVars = Environment.GetEnvironmentVariables();
-                        string username = WindowsIdentity.GetCurrent().Name.Split('\\')[1];
-                        envVars["USERPROFILE"] = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}";
-                        envVars["HOMEPATH"] = $@"\Users\{username}\NucleusCoop\{player.Nickname}";
-                        envVars["APPDATA"] = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Roaming";
-                        envVars["LOCALAPPDATA"] = $@"{Globals.UserEnvironmentRoot}\NucleusCoop\{player.Nickname}\AppData\Local";
-                        NucleusEnvironmentPaths.SetTemp(envVars, NucleusEnvironmentPaths.PlayerTemp(Globals.UserEnvironmentRoot, player.Nickname));
+                        string playerProfile = NucleusEnvironmentPaths.ActivePlayerProfile(player.Nickname);
+                        string playerDocs = NucleusEnvironmentPaths.ActivePlayerDocuments(player.Nickname);
+                        envVars["USERPROFILE"] = playerProfile;
+                        NucleusEnvironmentPaths.SetHomeDriveAndPath(envVars, playerProfile);
+                        envVars["APPDATA"] = Path.Combine(playerProfile, "AppData", "Roaming");
+                        envVars["LOCALAPPDATA"] = Path.Combine(playerProfile, "AppData", "Local");
+                        NucleusEnvironmentPaths.SetTemp(envVars, NucleusEnvironmentPaths.ActivePlayerTemp(player.Nickname));
 
                         //Some games will crash if the directories don't exist
-                        Directory.CreateDirectory($@"{Globals.UserEnvironmentRoot}\NucleusCoop");
-                        Directory.CreateDirectory(envVars["USERPROFILE"].ToString());
-                        Directory.CreateDirectory(Path.Combine(envVars["USERPROFILE"].ToString(), "Documents"));
+                        Directory.CreateDirectory(Globals.NucleusSavesRoot);
+                        Directory.CreateDirectory(playerProfile);
+                        Directory.CreateDirectory(Path.Combine(playerProfile, "Documents"));
                         Directory.CreateDirectory(envVars["APPDATA"].ToString());
                         Directory.CreateDirectory(envVars["LOCALAPPDATA"].ToString());
                         Directory.CreateDirectory(envVars["TEMP"].ToString());
-                        Directory.CreateDirectory(Path.GetDirectoryName(Globals.UserDocumentsRoot) + $@"\NucleusCoop\{player.Nickname}\Documents");
+                        Directory.CreateDirectory(playerDocs);
 
                         if (handlerInstance.CurrentGameInfo.DocumentsConfigPath?.Length > 0 || handlerInstance.CurrentGameInfo.DocumentsSavePath?.Length > 0)
                         {
@@ -1108,7 +1115,7 @@ namespace Nucleus.Gaming.Tools.Steam
                             }
 
                             RegistryKey dkey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders", true);
-                            dkey.SetValue("Personal", Path.GetDirectoryName(Globals.UserDocumentsRoot) + $@"\NucleusCoop\{player.Nickname}\Documents", (RegistryValueKind)(int)RegType.ExpandString);
+                            dkey.SetValue("Personal", playerDocs, (RegistryValueKind)(int)RegType.ExpandString);
                         }
 
                         foreach (object envVarKey in envVars.Keys)
