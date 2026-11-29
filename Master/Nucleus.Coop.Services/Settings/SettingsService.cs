@@ -487,9 +487,9 @@ public sealed class SettingsService : ISettingsService
         }
     }
 
-    public BackupResult ExportBackup() => BackupTransfer.Export(core);
+    public Task<BackupResult> ExportBackup(CancellationToken cancellationToken) => BackupTransfer.ExportAsync(core, cancellationToken);
 
-    public BackupResult ImportBackup() => BackupTransfer.Import(core);
+    public Task<BackupResult> ImportBackup(CancellationToken cancellationToken) => BackupTransfer.ImportAsync(core, cancellationToken);
 
     private void RenderRemindersInBackground(bool keyboard, bool gamepad) =>
         Task.Run(() => RenderReminders(keyboard, gamepad));

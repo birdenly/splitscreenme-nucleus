@@ -42,10 +42,24 @@ namespace Nucleus.Bridge.Contracts
         GameFolders RemoveGameFolder(GameFolderRequest request);
 
         /// <summary>Exports settings, handlers, profiles and custom covers to a backup zip archive.</summary>
-        BackupResult ExportBackup();
+        Task<BackupResult> ExportBackup(CancellationToken cancellationToken);
 
         /// <summary>Imports a backup zip archive and reports any game executables missing on this PC.</summary>
-        BackupResult ImportBackup();
+        Task<BackupResult> ImportBackup(CancellationToken cancellationToken);
+    }
+
+    /// <summary>Progress of <see cref="ISettingsService.ExportBackup"/> or <see cref="ISettingsService.ImportBackup"/>.</summary>
+    [BridgeEvent("settings.backupProgress")]
+    public sealed class BackupProgress
+    {
+        /// <summary>"export" or "import".</summary>
+        public string Operation { get; set; } = "";
+
+        /// <summary>Files processed so far.</summary>
+        public int Done { get; set; }
+
+        /// <summary>Total files to process (0 while scanning).</summary>
+        public int Total { get; set; }
     }
 
     /// <summary>Result of <see cref="ISettingsService.ExportBackup"/> or <see cref="ISettingsService.ImportBackup"/>.</summary>
