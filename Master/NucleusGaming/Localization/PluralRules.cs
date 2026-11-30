@@ -83,6 +83,8 @@ namespace Nucleus.Gaming.Localization
                 Register(language, o => o.N == 1 ? "one" : "other");
             }
 
+            Register("hi", o => o.I == 0 || o.N == 1 ? "one" : "other");
+
             // No plural forms.
             foreach (string language in new[] { "ja", "zh", "ko", "th", "vi", "id", "ms", "lo", "my", "km", "yue" })
             {

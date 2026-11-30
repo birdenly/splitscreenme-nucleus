@@ -409,7 +409,7 @@
   "language": {
     "firstRun": {
       "title": "Escolha seu idioma",
-      "description": "O Nucleus Co-op exibe suas janelas e mensagens neste idioma. Você pode alterá-lo a qualquer momento em Configurações.",
+      "description": "O Nucleus Co-op exibe suas janelas e mensagens neste idioma. Você pode alterá-lo a qualquer momento em Configurações. Se quiser corrigir alguma tradução ou adicionar um novo idioma, fale com a equipe do Nucleus Co-op.",
       "listLabel": "Idiomas",
       "detected": "O idioma do seu Windows",
       "completion": "{percent} traduzido",
@@ -2712,6 +2712,13 @@
           "title": "Overlays e hooks DirectX",
           "ok": "Nenhum aplicativo de overlay ou hook conflitante detectado.",
           "warning": "Softwares de overlay/hook em execução detectados ({apps}). Se os jogos travarem ou falharem ao dividir a tela, desative esses overlays (e o Discord Overlay) antes de iniciar."
+        },
+        "devMode": {
+          "title": "Modo de Desenvolvedor do Windows",
+          "ok": "Ativado — o Nucleus pode criar symlinks sem pedir permissão de Admin.",
+          "warning": "Desativado. Ative uma vez para que a maioria dos handlers e o CLI rodem sem prompts UAC de Admin.",
+          "info": "Por que ativar: Permite que o Windows 10/11 crie symlinks dos arquivos do jogo sem privilégios de Administrador (deixando o CLI e os lançamentos normais automáticos). Consequências: O Windows passa a permitir instalar pacotes UWP/MSIX sem assinatura da Store e libera recursos locais de depuração.",
+          "enable": "Ativar"
         }
       }
     },

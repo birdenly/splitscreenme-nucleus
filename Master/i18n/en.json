@@ -401,7 +401,7 @@
   "language": {
     "firstRun": {
       "title": "Choose your language",
-      "description": "Nucleus Co-op shows its windows and messages in this language. You can change it at any time in Settings.",
+      "description": "Nucleus Co-op shows its windows and messages in this language. You can change it at any time in Settings. If you would like to fix a translation or add a new language, please contact the Nucleus Co-op team.",
       "listLabel": "Languages",
       "detected": "Your Windows language",
       "completion": "{percent} translated",
@@ -2639,6 +2639,13 @@
           "title": "Overlays & DirectX hooks",
           "ok": "No conflicting overlay or hook applications detected.",
           "warning": "Running overlay/hook software detected ({apps}). If games crash or fail to split, disable these overlays (and Discord Overlay) before launching."
+        },
+        "devMode": {
+          "title": "Windows Developer Mode",
+          "ok": "Enabled — Nucleus can create symlinks without requiring Admin prompts.",
+          "warning": "Disabled. Enable it once so most handlers and CLI launches run without Admin UAC prompts.",
+          "info": "Why enable it: Allows Windows 10/11 to create game file symlinks without administrator rights (keeping CLI and normal launches seamless). Consequences: Windows allows sideloading unsigned UWP/MSIX packages and relaxes local developer debugging policies.",
+          "enable": "Enable"
         }
       }
     },

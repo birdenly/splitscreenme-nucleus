@@ -1,0 +1,2967 @@
+{
+  "_meta": {
+    "locale": "tr",
+    "englishName": "Turkish",
+    "nativeName": "Türkçe",
+    "direction": "ltr"
+  },
+  "common": {
+    "ok": "tamam",
+    "cancel": "İptal",
+    "close": "Kapat",
+    "back": "Geri",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "retry": "Yeniden dene",
+    "tryAgain": "Tekrar dene",
+    "loading": "Yükleniyor",
+    "edit": "Düzenle",
+    "add": "Ekle",
+    "remove": "Kaldır",
+    "rename": "Yeniden adlandır",
+    "search": "Ara",
+    "select": "Seç",
+    "change": "Değiştir",
+    "browse": "Göz at",
+    "open": "Açık",
+    "openMenu": "Menüyü aç",
+    "more": "Daha Fazla",
+    "showMore": "Daha fazlasını göster",
+    "showLess": "Daha az göster",
+    "yes": "Evet",
+    "no": "Hayır",
+    "continue": "Devam et",
+    "done": "Bitti",
+    "apply": "Uygula",
+    "reset": "Sıfırla",
+    "restart": "Yeniden başlat",
+    "discard": "At",
+    "skip": "Atla",
+    "install": "Yükle",
+    "update": "Güncelleme",
+    "download": "İndir",
+    "launch": "Başlat",
+    "stop": "Durdur",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "details": "Ayrıntılar",
+    "settings": "Ayarlar",
+    "learnMore": "Daha fazla bilgi edinin",
+    "on": "Açık",
+    "off": "Kapalı",
+    "none": "Yok",
+    "unknown": "Bilinmiyor",
+    "default": "Varsayılan",
+    "automatic": "Otomatik",
+    "notAvailable": "{value} (mevcut değil)",
+    "time": {
+      "justNow": "şimdi",
+      "inMonth": "{month}'da"
+    },
+    "errors": {
+      "timeout": "Nucleus Co-op zamanında yanıt vermedi. Tekrar deneyin.",
+      "internal": "Nucleus Co-op'ta bir şeyler ters gitti. Ayrıntılar uygulama günlüğündedir.",
+      "methodNotFound": "Nucleus Co-op'un bu sürümü henüz bunu yapamıyor.",
+      "serviceFailed": "Nucleus Co-op'un bu kısmı başlamadı. Uygulamayı yeniden başlatın. Ayrıntılar uygulama günlüğündedir.",
+      "unreachable": "Arayüz Nucleus Co-op'a ulaşamadı. Tekrar deneyin.",
+      "cancelled": "İptal edildi.",
+      "failed": "Bu işe yaramadı. Tekrar deneyin.",
+      "unknown": "Bir şeyler ters gitti. Tekrar deneyin."
+    },
+    "inputs": {
+      "_note": "Bir işleyicinin etiketler (filtreler, simgeler, tablolar) olarak desteklediği girişler.",
+      "controllers": "Kontrolörler",
+      "keyboardMouse": "Klavye ve fare",
+      "multiKeyboardMouse": "Birkaç klavye ve fare",
+      "unknown": "Giriş desteği bilinmiyor"
+    },
+    "devices": {
+      "_note": "Bir cümle içinde okunan giriş cihazı türleri (İngilizce'de küçük harf).",
+      "gamepad": "oyun kumandası",
+      "keyboard": "klavye",
+      "mouse": "fare",
+      "keyboardMouse": "klavye ve fare"
+    }
+  },
+  "shell": {
+    "startup": {
+      "starting": "Nucleus Co-op'u başlatma",
+      "mismatchTitle": "Kullanıcı arayüzü ve uygulama sürümleri eşleşmiyor",
+      "mismatchMessage": "Bu kurulumun arayüz dosyaları Nucleus Co-op {version} için oluşturulmadı. Eşleşen dosyaları almak için Nucleus Co-op'u yeniden yükleyin.",
+      "mismatchDetails": "Kullanıcı arayüzü sözleşmesi {uiContract} (protokol {uiProtocol}), uygulama sözleşmesi {appContract} (protokol {appProtocol})",
+      "hostDownTitle": "Nucleus İşbirliği yanıt vermedi",
+      "hostDownMessage": "Arayüz uygulamaya erişemedi. Nucleus Co-op'u kapatın ve yeniden başlatın.",
+      "hostDownTimeout": "Uygulama arayüze zamanında yanıt vermedi. Nucleus Co-op'u kapatın ve yeniden başlatın.",
+      "hostDownDetails": "Ayrıntılar: {error}",
+      "_noteHostDownDetails": "{error} bir hata raporu için İngilizce teknik bir mesajdır."
+    },
+    "titleBar": {
+      "home": "Nucleus Co-op, kütüphaneye git",
+      "breadcrumb": "Ekmek kırıntısı",
+      "documentTitle": "{screen} - Çekirdek İşbirliği",
+      "search": "Oyunları, işleyicileri ve ayarları arayın",
+      "setupDevices": "Bu kurulumdaki oynatıcılar ve cihazlar",
+      "player": "Oyuncu {number}: {devices}",
+      "playerNamed": "Oyuncu {number} ({nickname}): {devices}",
+      "playerShort": "P{number}",
+      "noDevice": "cihaz yok",
+      "vibrateHint": "{label}. Gamepad'in titreşmesini sağlamak için tıklayın.",
+      "vibrateLabel": "{label}. Titreşim",
+      "freeDevicesHint": "Ücretsiz: {names}",
+      "freeDevicesLabel_one": "{count} serbest: {names}",
+      "freeDevicesLabel_other": "{count} serbest: {names}",
+      "freeDevices_one": "{count} ücretsiz",
+      "freeDevices_other": "{count} ücretsiz",
+      "controllers": "Bağlı kontrolörler",
+      "controllerFallback": "Denetleyici {number}",
+      "controllerConnected": "{name}, bağlı",
+      "controllerShort": "Ped {number}",
+      "noController": "Denetleyici yok",
+      "noControllerHint": "Henüz kontrolör görülmedi. Burada göstermek için kumandadaki bir düğmeye basın."
+    },
+    "window": {
+      "minimize": "Küçült",
+      "maximize": "Büyüt",
+      "restore": "Geri yükle"
+    },
+    "skipToContent": "İçeriğe atla",
+    "offlineBanner": {
+      "title": "Merkez çevrimdışı.",
+      "message": "Oyunlarınız hâlâ çalışıyor; işleyicilerin yüklenmesi ve güncellenmesi geri dönene kadar bekler.",
+      "retry": "Şimdi yeniden dene",
+      "checking": "Kontrol ediliyor…",
+      "stillOffline": "Hâlâ çevrimdışı. Nucleus her 30 saniyede bir kendi kendine yeniden dener.",
+      "backOnline": "Hub tekrar çevrimiçi oldu."
+    },
+    "hintBar": {
+      "label": "Kontroller",
+      "hintsLabel": "Düğme ipuçları",
+      "version": "Nucleus İşbirliği {version}"
+    },
+    "rail": {
+      "label": "Ana Sayfa",
+      "library": "Kütüphane",
+      "games": "Oyunları al",
+      "downloads": "İndirilenler",
+      "logs": "Günlükler",
+      "settings": "Ayarlar",
+      "inProgress_one": "{label}, {count} devam ediyor",
+      "inProgress_other": "{label}, {count} devam ediyor"
+    },
+    "palette": {
+      "label": "Ara",
+      "search": "Oyunları, işleyicileri ve ayarları arayın",
+      "results": "Sonuçlar",
+      "noMatch": "Hiçbir şey “{query}” ile eşleşmiyor.",
+      "groups": {
+        "goTo": "Git",
+        "yourGames": "Oyunlarınız",
+        "getGames": "Oyunları al",
+        "settings": "Ayarlar"
+      },
+      "screens": {
+        "library": "Kütüphane",
+        "games": "Oyunları al",
+        "gamesHint": "Hub'daki her işleyiciye göz atın",
+        "downloads": "İndirilenler",
+        "settings": "Ayarlar",
+        "session": "{game} oturum",
+        "sessionUnnamed": "Oyun oturumu",
+        "sessionHint": "Şimdi koşuyorum"
+      },
+      "gameHint_one": "{count} oyuncuya kadar bir oturum ayarlayın",
+      "gameHint_other": "{count} oyuncuya kadar bir oturum ayarlayın",
+      "handlerHint": "İşleyici: {author}",
+      "settings": {
+        "general": "Genel: diller, ağ, takma adlar, hata ayıklama günlüğü",
+        "players": "Oyuncular: takma adlar ve Steam Kimlikleri",
+        "gameFolders": "Oyun klasörleri",
+        "hotkeys": "Klavye kısayolları ve giriş kilitleme tuşu",
+        "gamepad": "Gamepad kısayolları ve denetleyici türü",
+        "audio": "Ses: her örneğin oynatma cihazı",
+        "layout": "Düzen: özel ızgara, arka plan, Windows birleşimi",
+        "about": "Hakkında, işleyiciler klasörü, güncellemeler",
+        "supporters": "Patreon destekçileri: krediler"
+      }
+    },
+    "notFound": {
+      "crumb": "Bulunamadı",
+      "title": "Bu ekran mevcut değil",
+      "message": "Bağlantı, Nucleus Co-op'un eski bir sürümünden olabilir.",
+      "backToLibrary": "Kütüphaneye geri dön"
+    },
+    "crashed": {
+      "title": "Bu ekranda bir şey kırıldı",
+      "message": "Nucleus Co-op hâlâ çalışıyor. Kütüphaneye geri dönün ve tekrar deneyin; tekrar olursa aşağıdaki ayrıntıları bir hata raporuna kopyalayın.",
+      "unknownError": "Bilinmeyen hata",
+      "backToLibrary": "Kütüphaneye geri dön"
+    },
+    "news": {
+      "label": "SplitScreen.Me'den Haberler",
+      "announcement": "SplitScreen.Me'den Haberler: {messages}",
+      "severity": {
+        "warning": "Uyarı",
+        "critical": "Önemli"
+      },
+      "position": "{index}/{count}",
+      "learnMoreLabel": "Daha fazla bilgi edinin: {message}",
+      "dismiss_one": "Yeni bir şey yayınlanana kadar bu mesajı gizle",
+      "dismiss_other": "Yeni bir şey yayınlanana kadar bu {count} mesajlarını gizle"
+    }
+  },
+  "ui": {
+    "compat": {
+      "playersUnknown": "Bilinmeyen oyuncular",
+      "maxPlayers_one": "{count} oyuncuya kadar",
+      "maxPlayers_other": "{count} oyuncuya kadar",
+      "playsWith": "Şununla oynuyor: {inputs}",
+      "_note": "playWith: {inputs} inputInList metinlerinin bir listesidir.",
+      "inputsInList": {
+        "_note": "PlayWith listesinde okudukları girdiler (İngilizce'de küçük harf).",
+        "controllers": "kontrolörler",
+        "keyboardMouse": "klavye ve fare",
+        "multiKeyboardMouse": "birkaç klavye ve fare"
+      },
+      "notSupported": "{input} (desteklenmiyor)"
+    },
+    "playerTag": "P{number}",
+    "verified": "Doğrulandı",
+    "markdown": {
+      "image": "Resim"
+    },
+    "glyph": {
+      "_note": "Ekran okuyucular tarafından okunan gamepad düğmelerinin adları. Düğme harfleri ve L1/R1 tuş harfleridir.",
+      "xbox": {
+        "a": "Bir düğme",
+        "b": "B düğmesi",
+        "x": "X düğmesi",
+        "y": "Y düğmesi",
+        "lb": "Sol tampon",
+        "rb": "Sağ tampon",
+        "menu": "Menü düğmesi",
+        "view": "Görüntüle düğmesi"
+      },
+      "playstation": {
+        "a": "Çapraz düğme",
+        "b": "Daire düğmesi",
+        "x": "Kare düğme",
+        "y": "Üçgen düğmesi",
+        "menu": "Seçenekler düğmesi",
+        "view": "Oluştur düğmesi"
+      }
+    },
+    "cover": {
+      "notVerified": "Doğrulanmadı"
+    }
+  },
+  "features": {
+    "addGame": {
+      "picker": {
+        "title": "Oyunun yürütülebilir dosyasını seçin",
+        "titleNamed": "{game} nerede? Yürütülebilir dosyasını seçin",
+        "titleWithFile": "{game} nerede? {file}'yi seçin",
+        "filter": "Yürütülebilir oyun",
+        "filterFiles": "Oyun çalıştırılabilir ({files})",
+        "filterNamed": "{game} çalıştırılabilir ({files})"
+      },
+      "added": "{game} kitaplığınızda",
+      "located": "{game} bulundu. Oynamaya hazır.",
+      "chooser": {
+        "title": "Hangi oyun bu?",
+        "message": "Yüklü birkaç işleyici <b>{file}</b> komutunu çalıştırır. Bu yürütülebilir dosyanın ait olduğu oyunu seçin."
+      },
+      "context": {
+        "title": "Bu yürütülebilir dosya eklenemiyor",
+        "introOne": "{game} işleyicisi <b>{file}</b> komutunu çalıştırır ancak bu kopyanın bulunduğu klasörü kabul etmez:",
+        "introMany": "Birkaç işleyici <b>{file}</b> komutunu çalıştırıyor ancak hiçbiri bu kopyanın bulunduğu klasörü kabul etmiyor:",
+        "handlerFile": "İşleyici: {file}",
+        "missing": "Yürütülebilir dosyanın yanında eksik",
+        "excluded": "Yürütülebilir dosyanın yanında ancak bu işleyici tarafından reddedildi",
+        "excludedHint": "Genellikle oyunun başka bir basımının veya versiyonunun işaretidir.",
+        "hintMissing": "Oyunun ana klasöründeki yürütülebilir dosyayı seçin: bu dosyaların yanında bulunan dosya.",
+        "hintExcluded": "Bu işleyicinin oluşturulduğu sürümün yürütülebilir dosyasını seçin.",
+        "pickAgain": "Başka bir dosya seç"
+      },
+      "autoSearch": {
+        "ask": {
+          "title": "Oyunlarınızı otomatik olarak mı arıyorsunuz?",
+          "text": "Nucleus, yürütülebilir dosyanın nerede olduğunu sormak yerine, oyunları yüklediğiniz klasörlerde {game}'yi arayabilir. Her işleyici kurulumundan sonra aynısını yapar ve çevrimdışı çalışır.",
+          "hint": "Bunu istediğiniz zaman Ayarlar, Oyun klasörlerinden değiştirebilirsiniz.",
+          "noThanks": "Hayır teşekkürler",
+          "turnOnSearch": "Açın ve arayın",
+          "turnOnFolders": "Açın ve bir klasör seçin"
+        },
+        "find": {
+          "title": "{game} aranıyor",
+          "text": "Oyun klasörleriniz aranıyor…",
+          "skip": "Kendim seç"
+        },
+        "found": {
+          "title": "{game} bulundu",
+          "text": "{game}'nin bu kopyası oyun klasörlerinizde:",
+          "add": "Bu oyunu ekle",
+          "other": "Başka bir dosya seç"
+        },
+        "notFound": "{game} oyun klasörlerinizde değil: çalıştırılabilir dosyasını seçin."
+      }
+    },
+    "fileDrop": {
+      "replace": {
+        "title": "Kurulu işleyici değiştirilsin mi?",
+        "message": "{game} zaten bir işleyiciye sahip. {file} ile değiştirilsin mi? Profilleriniz ve ayarlarınız kalır.",
+        "messageUnknownGame": "Bu oyun için bir işleyici zaten yüklü. {file} ile değiştirilsin mi? Profilleriniz ve ayarlarınız kalır.",
+        "oldToRecycleBin": "Yüklenen sürüm Geri Dönüşüm Kutusu'na gider.",
+        "confirm": "Değiştir"
+      },
+      "installed": "{game} işleyicisi yüklendi",
+      "wrongType": "Bir işleyici dosyası bırakın: .nc, .zip veya .js.",
+      "noPath": "Nucleus Co-op bu dosyanın nerede olduğunu okuyamadı. Bunu bir klasöre kaydedin ve ardından Dosya Gezgini'nden bırakın.",
+      "overlay": {
+        "title": "İşleyiciyi yüklemek için bırakın",
+        "hint": ".nc, .zip veya .js dosyaları. Nucleus daha sonra oyunun nerede olduğunu sorar."
+      }
+    },
+    "notices": {
+      "position": "{current} / {total}"
+    },
+    "gameFolders": {
+      "pickTitle": "Oyunları yükleyeceğiniz klasörü seçin",
+      "added": "{folder} oyun klasörlerinize eklendi",
+      "already": "{folder} zaten oyun klasörlerinizden biri"
+    },
+    "gameSearch": {
+      "title": "Oyun klasörlerimde ara",
+      "loading": "Oyun klasörleriniz okunuyor…",
+      "noFolders": {
+        "title": "Oyunlarınız nerede?",
+        "text": "Oyunları yüklediğiniz klasörleri ekleyin; örneğin D:\\Games veya Steam kütüphanesi. Nucleus, kurulu işleyicilerinizin oyunları için bunlara bakar.",
+        "allMissing": "Oyun klasörlerinizin hiçbiri şu anda bulunamıyor: sürücüyü tekrar takın veya başka bir klasör ekleyin.",
+        "add": "Klasör ekle"
+      },
+      "editFolders": "Klasörleri düzenle",
+      "searching": {
+        "title_one": "{count} oyun klasörü aranıyor…",
+        "title_other": "{count} oyun klasörleri aranıyor…",
+        "progressLabel": "Arama ilerlemesi",
+        "found_one": "{percent} · {count} oyunu bulundu",
+        "found_other": "{percent} · {count} oyun bulundu",
+        "stop": "Durdur"
+      },
+      "stopped": "Arama durduruldu. Hiçbir şey eklenmedi.",
+      "searchAgain": "Tekrar ara",
+      "nothing": {
+        "title": "Yeni oyun bulunamadı",
+        "text": "Oyun klasörlerinizdeki hiçbir oyun, yüklediğiniz bir işleyiciyle eşleşmiyor. Yalnızca işleyicisi yüklü olan oyunlar bulunabilir: Oyunları al'dan işleyicileri alın, ardından tekrar arayın.",
+        "allInLibrary_one": "Bulunan oyun zaten kütüphanenizde.",
+        "allInLibrary_other": "Bulunan {count} oyunları zaten kitaplığınızda.",
+        "getGames": "Oyunları al"
+      },
+      "results": {
+        "found_one": "{count} yeni oyun bulundu. Kitaplığınıza ne ekleyeceğinizi seçin.",
+        "found_other": "{count} yeni oyunlar bulundu. Kitaplığınıza ne ekleyeceğinizi seçin.",
+        "finished": "Tamamlamak. Eklenen oyunlar kütüphanenizde.",
+        "selectAll": "Tümünü seç",
+        "selectNone": "Hiçbirini seçme",
+        "addCount_one": "{count} oyunu ekle",
+        "addCount_other": "{count} oyun ekle",
+        "selectToAdd": "Eklenecek oyunları seçin",
+        "adding": "Oyunlar ekleniyor…",
+        "duplicates": "Bazı oyunlar çeşitli yerlerde bulundu. Kitaplığınızda her oyunun bir kopyası bulunur: oynadığınızı seçin."
+      },
+      "row": {
+        "addLabel": "{game} ({path}) ekle",
+        "inLibrary": "Kitaplığınızda",
+        "adding": "Ekleniyor…",
+        "added": "Eklendi",
+        "failed": "Eklenmedi",
+        "anotherCopy": "Birkaç kopya"
+      },
+      "toasts": {
+        "added_one": "{count} oyunu kitaplığınıza eklendi",
+        "added_other": "{count} oyunlar kitaplığınıza eklendi",
+        "noneAdded": "Oyun eklenmedi"
+      }
+    },
+    "handlerReload": {
+      "added": "İşleyici {game} eklendi",
+      "updated": "İşleyici {game} yeniden yüklendi",
+      "fixed": "İşleyici {game} düzeltildi ve yeniden yüklendi",
+      "removed": "İşleyici {game} silindi",
+      "several_one": "{count} işleyiciler yeniden yüklendi",
+      "several_other": "{count} işleyiciler yeniden yüklendi"
+    }
+  },
+  "initialChecks": {
+    "title": "Sistem kontrolü",
+    "description": "İlk oyununuzu eklemeden önce PC kurulumunuzu kontrol etme.",
+    "running": "Sisteminiz kontrol ediliyor...",
+    "recheck": "Tekrar kontrol et",
+    "continue": "Devam et",
+    "learnMore": "Daha fazla bilgi edinin"
+  },
+  "language": {
+    "firstRun": {
+      "title": "Dilinizi seçin",
+      "description": "Nucleus Co-op, pencerelerini ve mesajlarını bu dilde gösterir. Bunu istediğiniz zaman Ayarlar'dan değiştirebilirsiniz. Bir çeviriyi düzeltmek veya yeni bir dil eklemek istiyorsanız lütfen Nucleus Co-op ekibiyle iletişime geçin.",
+      "listLabel": "Diller",
+      "detected": "Windows diliniz",
+      "completion": "{percent} çevrildi",
+      "confirm": "{language}'da devam et"
+    }
+  },
+  "library": {
+    "title": "Kütüphane",
+    "hints": {
+      "gameOptions": "Oyun seçenekleri",
+      "favourite": "Favori",
+      "updateHandler": "İşleyiciyi güncelle"
+    },
+    "loading": "Kitaplığınız yükleniyor",
+    "loadError": "Kitaplığınız okunamadı",
+    "toasts": {
+      "handlerUpdated": "{game} işleyici güncellendi",
+      "handlerUpdatedTo": "{game} işleyicisi v{version} olarak güncellendi",
+      "favouriteAdded": "{game} favorilere eklendi",
+      "favouriteRemoved": "{game} favorilerden kaldırıldı",
+      "gameRemoved": "{game} kitaplığınızdan kaldırıldı"
+    },
+    "attention": {
+      "_note": "Yalnızca ekran okuyucular tarafından okunur. {item}, {missing} ve {updates} gamesNotFound ve handlerUpdates metinleridir.",
+      "gamesNotFound_one": "{count} oyun bulunamadı",
+      "gamesNotFound_other": "{count} oyunlar bulunamadı",
+      "handlerUpdates_one": "{count} işleyici güncellemesi",
+      "handlerUpdates_other": "{count} işleyici güncellemeleri",
+      "one": "{item}.",
+      "both": "{missing}, {updates}."
+    },
+    "empty": {
+      "title": "Kitaplığınız boş",
+      "text": "Nucleus'un bu bilgisayarda bulduğu oyunları ekleyin, Hub'da bir işleyici seçin veya Nucleus'u sahip olduğunuz bir oyuna yönlendirin. Her oyun hazır bir bölünmüş ekran kurulumuna sahiptir.",
+      "getGames": "Oyunları al",
+      "addGame": "Oyun ekle",
+      "searchGames": "Oyun klasörlerimde ara"
+    },
+    "upToPlayers_one": "{count} oyuncuya kadar",
+    "upToPlayers_other": "{count} oyuncuya kadar",
+    "handlerLine": {
+      "hub": "Hub işleyicisi",
+      "fromFile": "Bir dosyadan yüklenen işleyici",
+      "version": "İşleyici sürümü {version}",
+      "versionWithLatest": "Hub'daki işleyici sürümü {version}, sürüm {latest}"
+    },
+    "inputs": {
+      "controllersKeyboardsMice": "Denetleyiciler, klavyeler ve fareler",
+      "controllersKeyboardMouse": "Denetleyiciler, klavye ve fare",
+      "controllers": "Kontrolörler",
+      "keyboardsMice": "Klavyeler ve fareler",
+      "keyboardMouse": "Klavye ve fare"
+    },
+    "featured": {
+      "setUpSession": "Oturumu ayarla",
+      "gameOptions": "Oyun seçenekleri",
+      "locateGame": "Oyunu bul",
+      "updating": "{percent} güncelleniyor",
+      "updateTo": "v{version}'a güncelleme",
+      "missing": "Nucleus bu oyunun çalıştırılabilir dosyasını bulamıyor. Hareket etmiş olabilir: Tekrar oynamak için yerini tespit edin.",
+      "yourPlay": "Senin oyunun",
+      "lastPlayed": "Son oynanma",
+      "notRecorded": "Kaydedilmedi",
+      "playTime": "Oyun zamanı",
+      "underAMinute": "Bir dakikadan az",
+      "notPlayed": "Henüz oynanmadı. Denetleyicileri dağıtın: Herkes katılmak için Başlat'a basar."
+    },
+    "options": {
+      "title": "{game} seçenekleri",
+      "defaultTitle": "Oyun seçenekleri",
+      "summary_one": "{handler}. {count} oyuncuya kadar.",
+      "summary_other": "{handler}. {count} oyuncuya kadar.",
+      "executableMissing": "Oyunun yürütülebilir dosyası eksik.",
+      "setUpSession": "Oturumu ayarla",
+      "locateGame": "Oyunu bul",
+      "updating": "{percent} güncelleniyor",
+      "updateTo": "İşleyiciyi v{version} olarak güncelleyin",
+      "handlerPage": "İşleyici sayfası",
+      "loading": "{game} seçenekleri yükleniyor",
+      "loadError": "Bu oyunun seçenekleri okunamadı."
+    },
+    "gameMenu": {
+      "pickFileTitle": "{action}: {game}",
+      "done": "{action}: bitti"
+    },
+    "lockedFolder": {
+      "title": "Klasör çalışan işlemler tarafından kilitlendi",
+      "description": "Bir veya daha fazla uygulama, dosyaları hâlâ bu klasörün içinde açık tutuyor. Bunları kapatın veya sonlandırın ve yeniden deneyin veya bir sonraki yeniden başlatmada silme işlemini planlayın.",
+      "noneFound": "Windows Yeniden Başlatma Yöneticisi tarafından herhangi bir kilitleme işlemi bildirilmedi.",
+      "killProcess": "Süreci sonlandır",
+      "processDetail": "{name} (PID {pid})",
+      "terminated": "Feshedildi",
+      "killed": "{pid} işlemi sonlandırıldı.",
+      "retryDelete": "Silmeyi yeniden dene",
+      "deleteOnReboot": "Yeniden başlatıldığında sil",
+      "scheduledReboot": "Bir sonraki Windows yeniden başlatmasında silinmek üzere {count} öğe(ler)i planlandı."
+    },
+    "createHandler": {
+      "button": "İşleyici oluştur",
+      "title": "Şablondan işleyici oluştur",
+      "description": "Dinamik pencere başlıklarına sahip bir başlangıç Unity veya Unreal Engine 4/5 işleyicisi oluşturur ve oyunu kitaplığınıza ekler.",
+      "engine": "Oyun motoru",
+      "engines": {
+        "unity": "Birlik",
+        "unreal": "Gerçekdışı Motor 4 / 5"
+      },
+      "executable": "Yürütülebilir oyun",
+      "executablePlaceholder": "Oyunun .exe dosyasını seçin...",
+      "pickExeTitle": "Yürütülebilir oyun dosyasını seçin",
+      "exeFilter": "Yürütülebilir dosyalar (*.exe)",
+      "browse": "Göz at",
+      "gameName": "Oyun adı",
+      "gameNamePlaceholder": "Benim Oyunum",
+      "maxPlayers": "Maksimum oyuncu",
+      "create": "İşleyici oluştur",
+      "created": "{game} için başlangıç işleyicisi oluşturuldu"
+    },
+    "gameInfo": {
+      "readError": "Nucleus Co-op bu oyunu okuyamadı."
+    },
+    "notes": {
+      "title": "{game}: işleyici notları",
+      "defaultTitle": "İşleyici notları",
+      "metaBy": "{file}, {maintainer} tarafından",
+      "metaVersion": "{file}, sürüm {version}",
+      "metaByVersion": "{file}, {maintainer}'ye göre, sürüm {version}",
+      "none": "Bu işleyicinin notu yok."
+    },
+    "details": {
+      "title": "{game}: ayrıntılar",
+      "defaultTitle": "Oyun ayrıntıları",
+      "executable": "Yürütülebilir",
+      "architecture": "Mimarlık",
+      "handlerFile": "İşleyici dosyası",
+      "handlerVersion": "İşleyici sürümü",
+      "versionWithLatest": "{version} (Hub'taki sürüm {latest})",
+      "maintainer": "Bakımcı",
+      "steamApp": "Steam uygulaması",
+      "players": "Oyuncular",
+      "playersValue_one": "{count}'a kadar",
+      "playersValue_other": "{count}'a kadar",
+      "inputs": "Girişler",
+      "profiles": "Profiller",
+      "profileCount_one": "{count} kayıtlı profil",
+      "profileCount_other": "{count} kayıtlı profiller",
+      "noProfiles": "Henüz hiçbiri kaydedilmedi",
+      "profilesOff": "Kapatıldı",
+      "options": "Seçenekler",
+      "hasOptions": "İşleyicinin seçenekleri veya kurulum adımları var",
+      "instancesFolder": "Örnekler klasörü",
+      "notSet": "Ayarlanmadı",
+      "showInExplorer": "Dosya Gezgini'nde Göster"
+    },
+    "hubStrip": {
+      "title_one": "Hub'da {count} veya daha fazla oyuncu için popüler",
+      "title_other": "Hub'da {count} veya daha fazla oyuncu için popüler",
+      "openGetGames": "Oyunları al'ı açın",
+      "tileLabel": "Hub'da {game}",
+      "tileMeta": "{players}, {downloads}"
+    },
+    "games": {
+      "title": "Oyunlarınız",
+      "count_one": "{count} oyunu",
+      "count_other": "{count} oyunlar",
+      "countFiltered": "{shown} / {total}",
+      "sort": "Sırala",
+      "sortLabel": "Oyunları sırala",
+      "addGame": "Oyun ekle",
+      "searchGames": "Oyunlarımı ara",
+      "filtersLabel": "Oyunları filtrele",
+      "favourites": "Favoriler",
+      "needsAttention": "Dikkat edilmesi gerekiyor",
+      "allReady": "Her oyun oynamaya hazır. Hiçbir şeyin sizin dikkatinize ihtiyacı yok.",
+      "noMatch": "Kitaplığınızdaki hiçbir oyun bu filtrelerle eşleşmiyor.",
+      "showAll": "Her oyunu göster"
+    },
+    "sort": {
+      "lastPlayed": "Son oynanma",
+      "name": "İsim, A'dan Z'ye",
+      "nameDescending": "İsim, Z'den A'ya",
+      "maxPlayers": "Çoğu oyuncu",
+      "playtime": "En çok oynanan"
+    },
+    "filters": {
+      "controllers": "Kontrolörler",
+      "keyboard": "Klavye ve fare",
+      "multipleKeyboards": "Birkaç klavye"
+    },
+    "card": {
+      "addFavourite": "{game}'yi favorilere ekle",
+      "removeFavourite": "{game} favorilerden kaldır",
+      "favouriteTitle": "Favori",
+      "addFavouriteTitle": "Favorilere ekle",
+      "missingLabel": "{game}: yürütülebilir oyun bulunamadı. Bulun",
+      "notFound": "Oyun bulunamadı",
+      "locate": "Bul",
+      "executableMissing": "Yürütülebilir dosya eksik",
+      "labelFavourite": "{game}, favori",
+      "labelUpdate": "{game}, işleyici güncellemesi mevcut",
+      "labelNew": "{game}, yeni",
+      "labelFavouriteUpdate": "{game}, favori, işleyici güncellemesi mevcut",
+      "labelFavouriteNew": "{game}, favori, yeni",
+      "versionBadge": "v{version}",
+      "new": "Yeni",
+      "updatingHandler": "İşleyici güncelleniyor, {percent}",
+      "handlerUpdate": "İşleyici v{from} - v{to} arası",
+      "updateLabel": "{game} işleyicisini {version} sürümüne güncelleyin",
+      "updateTo": "v{version}'a güncelleme"
+    },
+    "found": {
+      "title": "Bu bilgisayarda bulundu",
+      "addFolder": "Tarama için yeni klasör ekle",
+      "selectNone": "Hiçbirini seçme",
+      "selectAll": "Tümünü seç",
+      "readingLibraries": "Oyun kitaplıklarınız okunuyor…",
+      "matching": "Hub kataloğuyla eşleşiyor…",
+      "readError": "Oyun kitaplıklarınız okunamadı",
+      "running": "İşleyicileri yükleme ve oyunlar ekleme. Nucleus'u açık tutun.",
+      "finished": "Tamamlamak. Size ihtiyaç duyan oyunlar, yapmanız gerekenlerle birlikte listelenir.",
+      "_noteScanned": "{stores} mağazaların bir listesidir (\"Steam ve Epic\"), {count} kaç tane; {ago} göreceli bir zamandır (\"3 gün önce\").",
+      "scannedStores_one": "{stores} kitaplığınızı {ago} taradı. Bu oyunların Hub'da hazır bir işleyicisi var.",
+      "scannedStores_other": "{stores} kitaplıklarınızı {ago} taradı. Bu oyunların Hub'da hazır bir işleyicisi var.",
+      "scanned": "Tarandı {ago}. Bu oyunların Hub'da hazır bir işleyicisi var.",
+      "offline": "Hub çevrimdışı: işleyiciler şu anda indirilemiyor.",
+      "addingGames": "Oyunlar ekleniyor…",
+      "addCount_one": "{count} oyunu ekle",
+      "addCount_other": "{count} oyun ekle",
+      "selectToAdd": "Eklenecek oyunları seçin",
+      "scanAgain": "Tekrar tarayın",
+      "emptyTitle": "Bu bilgisayarda yeni bir şey yok",
+      "noneNew_one": "{stores} aracılığıyla yüklenen {count} oyunlarının hiçbirinde halihazırda sahip olmadığınız bir işleyici yok.",
+      "noneNew_other": "{stores} aracılığıyla yüklenen {count} oyunlarının hiçbirinde halihazırda sahip olmadığınız bir işleyici yok.",
+      "noneNewAnyStore_one": "Mağazalarınız aracılığıyla yüklenen {count} oyunlarının hiçbirinde halihazırda sahip olmadığınız bir işleyici yok.",
+      "noneNewAnyStore_other": "Mağazalarınız aracılığıyla yüklenen {count} oyunlarının hiçbirinde halihazırda sahip olmadığınız bir işleyici yok.",
+      "noGames": "Nucleus, Steam, Epic, GOG, Ubisoft, EA ve oyun klasörleriniz aracılığıyla yüklenen oyunları arar. Bir oyun yükleyin veya bir klasör ekleyin, ardından tekrar tarayın.",
+      "steps": {
+        "waiting": "Bekliyor",
+        "installing": "İşleyiciyi yükleme",
+        "installingProgress": "İşleyiciyi yükleme, {percent}",
+        "searching": "Oyunu arıyorum",
+        "picking": "Yürütülebilir dosyayı seçin",
+        "adding": "Ekleme",
+        "added": "Kitaplığınıza eklendi",
+        "installed": "İşleyici yüklü, oyun eklenmedi",
+        "failed": "Başarısız",
+        "cancelled": "İptal edildi",
+        "addLater": "Oyunu daha sonra Oyunlarınız'dan ekleyin",
+        "addFailed": "Oyun eklenemedi",
+        "needsDependencies": "Bağımlılıklar gerektirir"
+      },
+      "dependenciesDialog": {
+        "title": "Gerekli bağımlılıklar",
+        "message_one": "Bu oyun, işleyicisi ekstra dosyalar veya ön koşul modları gerektirdiğinden otomatik olarak eklenemedi:",
+        "message_other": "Bu {count} oyunları, işleyicileri ekstra dosyalara veya önkoşul modlara ihtiyaç duyduğundan otomatik olarak eklenemedi:",
+        "missing": "Eksik:",
+        "excluded": "Uyumsuz:",
+        "hint": "Gerekli bağımlılıkları manuel olarak yükleyin, ardından oyunu Oyunlarınız'dan ekleyin."
+      },
+      "toasts": {
+        "added_one": "{count} oyunu kitaplığınıza eklendi",
+        "added_other": "{count} oyunlar kitaplığınıza eklendi",
+        "noneAdded": "Oyun eklenmedi",
+        "found_one": "{count} oyunu Hub'da bir işleyiciyle bulundu",
+        "found_other": "Hub'da bir işleyiciyle birlikte bulunan {count} oyunlar",
+        "nothingNew": "Bu bilgisayarda yeni bir şey yok"
+      },
+      "item": {
+        "upToPlayers_one": "{count} oyuncuya kadar",
+        "upToPlayers_other": "{count} oyuncuya kadar",
+        "playersUnknown": "bilinmeyen oyuncular",
+        "meta": "{store}, {players}",
+        "metaVerified": "{store}, {players}, doğrulandı",
+        "addLabel": "{game} ekle",
+        "localSource": "Yerel"
+      }
+    }
+  },
+  "catalog": {
+    "title": "Oyunları al",
+    "hints": {
+      "previousSection": "Önceki bölüm",
+      "nextSection": "Sonraki bölüm"
+    },
+    "heading": "Birlikte oynayabileceğiniz bir oyun bulun",
+    "intro": "Buradaki her oyunun bir topluluk yöneticisi vardır. Bir tanesini seçin, tek tıklamayla kurun ve kontrol cihazlarını dağıtın.",
+    "search": {
+      "placeholder": "Oyuna veya işleyici yazarına göre arayın",
+      "label": "Oyun ara",
+      "total_one": "{count} oyunu",
+      "total_other": "{count} oyunlar",
+      "filtered": "{shown} / {total}"
+    },
+    "genres": {
+      "label": "Türler",
+      "gameCount_one": "{count} oyunu",
+      "gameCount_other": "{count} oyunlar"
+    },
+    "filters": {
+      "label": "Filtreler",
+      "maxPlayers": "Maksimum oyuncu",
+      "playersRange": "{range} oyuncular",
+      "anyPlayers": "Herhangi bir sayıda oyuncu",
+      "maxPlayersHint": "İşleyicinin aynı anda desteklediği en fazla oyuncu.",
+      "worksWith": "İle çalışır",
+      "verifiedOnly": "Yalnızca doğrulandı",
+      "verifiedHint": "Hub moderatörleri tarafından kontrol edildi",
+      "genres": "Türler",
+      "clearAll": "Tüm filtreleri temizle",
+      "queryToken": "“{query}”",
+      "verifiedToken": "Doğrulandı",
+      "remove": "{filter} filtresini kaldır"
+    },
+    "offlineCopy": "Hub'a ulaşılamıyor. <b>{date}</b> tarihinde kayıtlı katalog gösteriliyor.",
+    "results": {
+      "loading": "Katalog yükleniyor…",
+      "all_one": "Tüm {count} oyunları",
+      "all_other": "Tüm {count} oyunları",
+      "count_one": "{count} oyunu",
+      "count_other": "{count} oyunlar",
+      "sortBy": "Sırala",
+      "sortLabel": "Oyunları sırala",
+      "showMore_one": "{count} daha fazlasını göster",
+      "showMore_other": "{count} daha fazlasını göster",
+      "showing": "{total} / {shown} gösteriliyor"
+    },
+    "noMatch": {
+      "title": "Henüz işleyici eşleşmesi yok",
+      "withQuery": "Bu filtrelerde “{query}” için hiçbir şey yok. Yazımı kontrol edin, daha az filtre deneyin veya topluluğa sorun: İşleyici yazarları istekleri Discord'dan seçer.",
+      "text": "Daha az filtre deneyin veya topluluğa istediğiniz oyunu sorun: İşleyici yazarlar istekleri Discord'dan seçer.",
+      "clear": "Filtreleri temizle",
+      "request": "Discord'dan talep et"
+    },
+    "unreachable": {
+      "title": "Hub ulaşılamıyor",
+      "withMessage": "{message} Kitaplığınız hâlâ çevrimdışı çalışıyor. Nucleus Co-op, Merkez'e ulaştığında katalog burada görünür.",
+      "text": "Katalog yüklenemedi. Kitaplığınız hâlâ çevrimdışı çalışıyor. Nucleus Co-op, Merkez'e ulaştığında katalog burada görünür."
+    },
+    "card": {
+      "verified": "Doğrulanmış işleyici",
+      "inLibrary": "Kütüphanede",
+      "inLibraryTitle": "Yüklendi, oyun kütüphanenizde",
+      "installed": "Yüklendi",
+      "installedTitle": "İşleyici yüklü, oyun henüz kütüphanenizde değil",
+      "updateTitle": "Bu işleyicinin daha yeni bir sürümü Hub'da"
+    }
+  },
+  "handler": {
+    "defaultTitle": "İşleyici",
+    "hints": {
+      "install": "İşleyiciyi yükle",
+      "update": "İşleyiciyi güncelle",
+      "addGame": "Oyunu ekle"
+    },
+    "loading": "İşleyici yükleniyor",
+    "unavailable": {
+      "offlineTitle": "Hub ulaşılamıyor",
+      "offlineText": "Nucleus Co-op bu işleyiciyi yükleyemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+      "goneTitle": "Bu işleyici artık Hub'da değil",
+      "goneText": "Yazarı onu kaldırmış veya özel hale getirmiş olabilir. Aynı oyun için başka işleyiciler mevcut olabilir.",
+      "back": "Oyunları Al'a geri dön"
+    },
+    "hero": {
+      "allGames": "Tüm oyunlar",
+      "summary": {
+        "_note": "Oyun adının altındaki cümle: kaç oyuncu ve işleyicinin desteklediği girdiler. upTo maksimum oyuncu sayısını verir ({count}); İşleyici söylemediğinde splitScreen kullanılır.",
+        "upTo": {
+          "none_one": "Bir PC'de en fazla {count} oynatıcı.",
+          "none_other": "Bir PC'de en fazla {count} oyuncu.",
+          "controllers_one": "Denetleyicilerle birlikte bir PC'de en fazla {count} oynatıcı.",
+          "controllers_other": "Denetleyicilerle birlikte bir PC'de en fazla {count} oynatıcı.",
+          "keyboardMouse_one": "Klavye ve fare ile tek bir bilgisayarda en fazla {count} oynatıcı.",
+          "keyboardMouse_other": "Klavye ve fare ile tek bir PC'de en fazla {count} oyuncu.",
+          "multiKeyboardMouse_one": "Birden fazla klavye ve fare ile tek bir bilgisayarda en fazla {count} oynatıcı.",
+          "multiKeyboardMouse_other": "Birden fazla klavye ve fareyle tek bir bilgisayarda {count}'ye kadar oyuncu.",
+          "controllersKeyboardMouse_one": "Denetleyiciler veya klavye ve fare ile tek bir bilgisayarda en fazla {count} oynatıcı.",
+          "controllersKeyboardMouse_other": "Denetleyiciler veya klavye ve fare ile tek bir bilgisayarda en fazla {count} oynatıcı.",
+          "controllersMultiKeyboardMouse_one": "Denetleyiciler veya birkaç klavye ve fare ile tek bir bilgisayarda en fazla {count} oynatıcı.",
+          "controllersMultiKeyboardMouse_other": "Denetleyiciler veya birkaç klavye ve fareyle tek bir bilgisayarda {count}'ye kadar oynatıcı.",
+          "keyboardMouseMultiKeyboardMouse_one": "Klavye ve fare veya birkaç klavye ve fare ile tek bir bilgisayarda en fazla {count} oynatıcı.",
+          "keyboardMouseMultiKeyboardMouse_other": "Klavye ve fare veya birkaç klavye ve fare ile tek bir bilgisayarda en fazla {count} oyuncu.",
+          "all_one": "Denetleyiciler, klavye ve fare veya birkaç klavye ve fare ile tek bir bilgisayarda en fazla {count} oynatıcı.",
+          "all_other": "Denetleyiciler, klavye ve fare veya birkaç klavye ve fare ile tek bir bilgisayarda en fazla {count} oynatıcı."
+        },
+        "splitScreen": {
+          "none": "Tek bilgisayarda bölünmüş ekran.",
+          "controllers": "Denetleyicilerle birlikte tek bilgisayarda bölünmüş ekran.",
+          "keyboardMouse": "Klavye ve fare ile tek bilgisayarda bölünmüş ekran.",
+          "multiKeyboardMouse": "Birden fazla klavye ve fare içeren tek bir bilgisayarda bölünmüş ekran.",
+          "controllersKeyboardMouse": "Denetleyiciler veya klavye ve fareyle tek bilgisayarda bölünmüş ekran.",
+          "controllersMultiKeyboardMouse": "Denetleyiciler veya birkaç klavye ve fare ile tek bir bilgisayarda bölünmüş ekran.",
+          "keyboardMouseMultiKeyboardMouse": "Klavye ve fare veya birden fazla klavye ve fare içeren tek bir bilgisayarda bölünmüş ekran.",
+          "all": "Denetleyiciler, klavye ve fare veya birkaç klavye ve fare içeren tek bir bilgisayarda bölünmüş ekran."
+        }
+      },
+      "verified": "Doğrulanmış işleyici",
+      "byline": "İşleyici “{title}”, {author}, sürüm {version}",
+      "previewLabel_one": "{game}, Nucleus Co-op'un pencereleri düzenleme şekli olan {count} oynatıcı görünümüne bölünmüştür",
+      "previewLabel_other": "{game}, Nucleus Co-op'un pencereleri düzenleme şekliyle {count} oyuncu görünümlerine bölünmüştür",
+      "moreSeats_one": "{count} daha fazla koltuk",
+      "moreSeats_other": "{count} daha fazla koltuk"
+    },
+    "compat": {
+      "title": "Uyumluluk",
+      "players": "Oyuncular",
+      "moderators": "Merkez moderatörleri",
+      "supported": "Destekleniyor",
+      "notSupported": "Desteklenmiyor",
+      "onePerPlayer": "Oyuncu başına bir",
+      "verified": "Doğrulandı",
+      "notVerified": "Henüz doğrulanmadı",
+      "notStated": "Belirtilmedi"
+    },
+    "notes": {
+      "title": "İşleyici notları",
+      "loading": "Notlar yükleniyor…",
+      "none": "{author} henüz bu işleyici için not yazmadı. Nucleus, oyunu başlatmadan önce yazarın notlarını gösterir ve aşağıdaki yorumlarda genellikle diğer oyunculardan ipuçları bulunur.",
+      "about": "{game} Hakkında"
+    },
+    "steps": {
+      "title": "Birlikte {game} oynayın",
+      "installTitle": "İşleyiciyi yükleyin",
+      "installBody": "Tek tıklama. Nucleus bunu Hub'dan indirir ve kitaplığınıza {game} ekler.",
+      "locateTitle": "Oyunu işaret et",
+      "locateBody": "Nucleus ilk kez bu bilgisayarda {game} bulur veya nereye kurulduğunu sorar.",
+      "seatTitle": "Oturun",
+      "seatBody": "Her oyuncu katılmak için kumandasındaki Başlat tuşuna basar. Nucleus oyuncu başına bir pencere açar ve bunları döşer.",
+      "seatTip": "Klavye ve fare mi kullanıyorsunuz? Her pencereye kendi imlecini vermek için her şey yerine oturduğunda <kbd>{key}</kbd> tuşuna basın.",
+      "connectTitle": "Oyunda bağlanın",
+      "connectBody": "Pencereleri bağlamak için işleyici notlarını izleyin: genellikle bir oyuncu ev sahipliği yapar ve diğerleri katılır."
+    },
+    "installPane": "Bu işleyiciyi yükle",
+    "related": {
+      "title": "Sonraki bunları çal",
+      "browseAll": "Tüm oyunlara göz atın"
+    },
+    "comments": {
+      "title": "Yorumlar <count>{number}</count>",
+      "commentOnHub": "Merkez hakkında yorum yapın",
+      "loading": "Yorumlar yükleniyor…",
+      "loadError": "Yorumlar yüklenemedi.",
+      "none": "Henüz yorum yok. Oynadın mı? Grubunuz için neyin işe yaradığını Hub'da paylaşın.",
+      "showMore_one": "{count} daha fazla konu göster",
+      "showMore_other": "{count} daha fazla konu göster"
+    },
+    "action": {
+      "toasts": {
+        "updated": "{game} işleyicisi {version} sürümüne güncellendi",
+        "installed": "{game} işleyicisi yüklendi",
+        "showGame": "İşleyici kuruldu. Nucleus'a {game}'ın nerede olduğunu gösterin."
+      },
+      "facts": {
+        "version": "Sürüm",
+        "updated": "Güncellendi",
+        "downloads": "İndirilenler",
+        "stars": "Yıldızlar",
+        "comments": "Yorumlar"
+      },
+      "cancelLabel": "{game} indirmeyi iptal et",
+      "updatingNote": "İşleyici güncelleniyor. Bu arada oyun oynanabilir durumda kalır.",
+      "installingNote": "{game} işleyicisini Hub'dan yükleme.",
+      "waitingForFile": "Oyun dosyasını bekliyorum…",
+      "pickNote": "Nucleus'un açtığı pencerede {game} yürütülebilir dosyasını seçin.",
+      "locate": "Oyunun yerini bulun",
+      "missingNote": "Yüklendi, sürüm {version}. Nucleus artık {game}'yi bulamıyor: ona oyunun nerede olduğunu gösterin.",
+      "setUpSession": "Oturumu ayarla",
+      "inLibraryNote": "Yüklendi, sürüm {version}. {game} kitaplığınızda.",
+      "addGame": "Oyunu ekle",
+      "notInLibraryNote": "İşleyici yüklü ancak {game} henüz kitaplığınızda değil. Nucleus'a oyunun nerede olduğunu göster.",
+      "notInLibraryNoteVersion": "İşleyici yüklü (sürüm {version}), ancak {game} henüz kitaplığınızda değil. Nucleus'a oyunun nerede olduğunu göster.",
+      "updateTo": "{version} sürümüne güncelleme",
+      "install": "İşleyiciyi yükle",
+      "offline": "Merkez çevrimdışı. Nucleus ona ulaşır ulaşmaz kurulum tekrar çalışır.",
+      "updateNote": "Sürüm {version} yüklü. Güncelleme, profillerinizi ve ayarlarınızı korur.",
+      "installNote": "İşleyiciyi Hub'dan indirir ve kitaplığınıza {game} ekler. Nucleus bir kez oyunun nereye kurulduğunu soruyor.",
+      "openOnHub": "Hub'da aç",
+      "authorHandlers_one": "{count} işleyici",
+      "authorHandlers_other": "{count} işleyiciler",
+      "authorStats": "{handlers}, {downloads}",
+      "reportProblem": "İşleyici bir oyun güncellemesinden sonra çalışmıyor mu? <link>Yorumlarda yazara bildirin</link>."
+    }
+  },
+  "downloads": {
+    "title": "İndirilenler",
+    "intro": "Hub'dan yüklediğiniz veya güncellediğiniz işleyiciler. İşleyicileri güncellenirken oyunlar oynanabilir durumda kalır.",
+    "hints": {
+      "updateAll": "Tümünü güncelle"
+    },
+    "toasts": {
+      "handlerUpdated": "{game} işleyici güncellendi",
+      "handlerUpdatedTo": "{game} işleyicisi {version} sürümüne güncellendi",
+      "checked": "İşleyici güncellemeleri için Hub'ı kontrol ettim"
+    },
+    "hubOffline": "Merkez çevrimdışı",
+    "checkUpdates": "Güncellemeleri kontrol edin",
+    "clearFinished": "Temizle tamamlandı",
+    "updates": {
+      "title": "Güncellemeler mevcut",
+      "updating": "Güncelleniyor…",
+      "updateAll": "Tümünü güncelle",
+      "offline": "Merkez çevrimdışı. Nucleus ona ulaşır ulaşmaz güncellemeler tekrar çalışır.",
+      "fromTo": "İşleyicinin v{from} ile v{to} arasında güncellenmesi",
+      "to": "v{to} için işleyici güncellemesi",
+      "updateLabel": "{game} işleyicisini güncelleyin"
+    },
+    "list": {
+      "inProgress": "Devam ediyor",
+      "recent": "Son indirilenler",
+      "count_one": "{count} öğesi",
+      "count_other": "{count} öğeler",
+      "empty": "Nucleus Co-op başladığından beri hiçbir şey indirilmedi. Get games'ten yüklediğiniz veya pencereye .nc dosyaları olarak bıraktığınız işleyiciler, ilerlemeleriyle birlikte burada gösterilir.",
+      "getGames": "Oyunları al"
+    },
+    "row": {
+      "defaultName": "İşleyici",
+      "update": "İşleyici güncellemesi",
+      "updateTo": "{version} sürümüne işleyici güncellemesi",
+      "file": "Bir dosyadan",
+      "install": "İşleyici",
+      "installVersion": "İşleyici, sürüm {version}",
+      "cancelLabel": "{game} indirmeyi iptal et",
+      "addGame": "Oyunu ekle",
+      "setUpSession": "Oturumu ayarla",
+      "retryLabel": "{game} indirmeyi tekrar deneyin",
+      "progressLabel": "{game}: {stage}",
+      "failed": "Başarısız: {error}",
+      "failedUnknown": "Başarısız: yükleme tamamlanmadı.",
+      "notInLibrary": "Yüklendi. Oyun henüz kütüphanenizde değil.",
+      "statusWhen": "{status} <when>{ago}</when>"
+    },
+    "stage": {
+      "queued": "Bekleniyor…",
+      "downloading": "İndiriliyor…",
+      "downloadingPercent": "İndiriliyor… {percent}",
+      "extracting": "Yükleniyor…",
+      "done": "Yüklendi",
+      "failed": "Başarısız",
+      "cancelled": "İptal edildi"
+    },
+    "errors": {
+      "title": "Hatalı işleyiciler",
+      "intro": "Bu işleyici dosyaları oldukları gibi kullanılamaz. Bunları işleyiciler klasöründe düzeltin veya silin: Nucleus, değişikliği kendisi alır.",
+      "openFolder": "İşleyiciler klasörünü açın",
+      "previousInUse": "{game}'ın önceki sürümü hala kullanılıyor",
+      "notLoaded": "Yüklenmedi"
+    }
+  },
+  "hub": {
+    "upToPlayers_one": "{count} oyuncuya kadar",
+    "upToPlayers_other": "{count} oyuncuya kadar",
+    "downloadCount_one": "{downloads} indir",
+    "downloadCount_other": "{downloads} indirmeler",
+    "players": {
+      "any": "Herhangi biri"
+    },
+    "sort": {
+      "trending": "Trend olan",
+      "downloads": "En çok indirilenler",
+      "updated": "Yakın zamanda güncellendi",
+      "az": "A'dan Z'ye"
+    },
+    "genres": {
+      "_note": "IGDB türleri, çipler ve listeler için kısaltılmıştır.",
+      "adventure": "Macera",
+      "arcade": "Atari salonu",
+      "cardAndBoardGame": "Kart ve Masa Oyunu",
+      "fighting": "Dövüş",
+      "hackAndSlash": "Hack ve eğik çizgi",
+      "indie": "Bağımsız",
+      "moba": "MOBA",
+      "music": "Müzik",
+      "pinball": "Langırt",
+      "platform": "Platform oyunu",
+      "pointAndClick": "İşaretle ve tıkla",
+      "puzzle": "Bulmaca",
+      "quizTrivia": "Sınav/bilgiler",
+      "racing": "Yarış",
+      "realTimeStrategy": "Gerçek zamanlı strateji",
+      "rolePlaying": "Rol yapma",
+      "shooter": "Atıcı",
+      "simulator": "Simülasyon",
+      "sport": "Spor",
+      "strategy": "Strateji",
+      "tactical": "Taktik",
+      "turnBasedStrategy": "Sıra tabanlı strateji",
+      "visualNovel": "Görsel Roman"
+    },
+    "fallbacks": {
+      "_note": "Hub'ın bu alanlar olmadan bir işleyici veya yorum göndermesi durumundaki stand-in'ler.",
+      "untitledHandler": "Adsız işleyici",
+      "unknownAuthor": "Bilinmeyen yazar",
+      "unknownGame": "Bilinmeyen oyun",
+      "someone": "Birisi"
+    },
+    "errors": {
+      "unreachable": "Hub'a ulaşılamıyor. Bağlantınızı kontrol edin.",
+      "busyRetryIn": "Hub şu anda meşgul. {seconds} s içinde tekrar deneyin.",
+      "busy": "Hub şu anda meşgul. Birazdan tekrar deneyin.",
+      "status": "Merkez {status} yanıtını verdi.",
+      "_note": "durum: 503 gibi bir HTTP durum kodu.",
+      "unreadable": "Hub okunamayan bir yanıt gönderdi.",
+      "cspBlocked": "Bu arayüz yapısının İçerik Güvenliği Politikası {origin} (Settings.ini [Dev] HubUrl) izin vermiyor. Arayüzü NUCLEUS_HUB_ORIGINS={origin} ile yeniden oluşturun veya Vite dev sunucusundan yükleyin."
+    }
+  },
+  "lobby": {
+    "thisGame": "bu oyun",
+    "backToLibrary": "Kütüphaneye geri dön",
+    "breadcrumbs": {
+      "library": "Kütüphane",
+      "settingUp": "Kurulum"
+    },
+    "opening": "{game} kurulumunu açma",
+    "openingUnnamed": "Oyunun kurulumunu açma",
+    "openError": {
+      "title": "Bu oyun ayarlanamıyor"
+    },
+    "asideLabel": "Oturum",
+    "keys": {
+      "waiting": "Bir denetleyici bekleniyor: <b>{cancel}</b> iptal eder",
+      "help": "Klavye: <b>{pickUp}</b> bir oyuncuyu alır, <b>{resize}</b> yeniden boyutlandırır, <b>{remove}</b> onu çıkarır",
+      "helpGuests": "Klavye: <b>{pickUp}</b> bir oyuncuyu alır, <b>{guest}</b> kopyasına bir denetleyici ekler, <b>{resize}</b> yeniden boyutlandırır, <b>{remove}</b> onları çıkarır"
+    },
+    "hints": {
+      "join": "Katıl",
+      "resize": "Yeniden boyutlandır",
+      "arrowsKey": "Oklar",
+      "moveCorner": "Köşeyi hareket ettir",
+      "otherCorner": "Diğer köşe",
+      "addController": "Bir denetleyici ekleyin"
+    },
+    "header": {
+      "label": "Oyun",
+      "handlerVersion": "İşleyici sürümü {version}",
+      "handlerFromFile": "Bir dosyadan yüklenen işleyici",
+      "maintainer": "yazan {name}",
+      "maxPlayers_one": "{count} oyuncuya kadar",
+      "maxPlayers_other": "{count} oyuncuya kadar",
+      "playersPerCopy_one": "Kopya başına {count} oynatıcı",
+      "playersPerCopy_other": "Kopya başına {count} oyuncu",
+      "notes": "İşleyici notları"
+    },
+    "notes": {
+      "title": "İşleyici notları",
+      "withVersion": "{game}, işleyici sürümü {version}",
+      "withMaintainer": "{game} yazan {maintainer}",
+      "withVersionAndMaintainer": "{game}, işleyici sürümü {version}, {maintainer} tarafından",
+      "empty": "Bu işleyicinin notu yok."
+    },
+    "screen": {
+      "name": "Görüntüle {number}"
+    },
+    "where": {
+      "screenAndSlot": "{screen}, {slot}",
+      "unknownScreen": "bir ekran"
+    },
+    "slots": {
+      "fullScreen": "tam ekran",
+      "left": "sol",
+      "right": "doğru",
+      "top": "üst",
+      "bottom": "alt",
+      "topLeft": "sol üst",
+      "topRight": "sağ üst",
+      "bottomLeft": "sol alt",
+      "bottomRight": "sağ alt",
+      "grid": "satır {row}, sütun {column}"
+    },
+    "layouts": {
+      "fullScreen": {
+        "label": "Tek oyunculu, tam ekran"
+      },
+      "dualHorizontal": {
+        "label": "Üst ve alt olmak üzere iki oyuncu"
+      },
+      "dualVertical": {
+        "label": "İki oyuncu yan yana"
+      },
+      "fourPlayers": {
+        "label": "Dört oyuncu, 2 × 2"
+      },
+      "sixPlayers": {
+        "label": "Altı oyuncu",
+        "short": "6 oyuncu",
+        "description": "2 satır, 3 sütun"
+      },
+      "eightPlayers": {
+        "label": "Sekiz oyuncu",
+        "short": "8 oyuncu",
+        "description": "2 satır, 4 sütun"
+      },
+      "sixteenPlayers": {
+        "label": "On altı oyuncu",
+        "short": "16 oyuncu",
+        "description": "4 satır, 4 sütun"
+      },
+      "custom": {
+        "label": "Özel ızgara",
+        "short": "Özel",
+        "description": "Ayarlar, Düzen'deki satırlar ve sütunlar"
+      },
+      "manual": {
+        "label": "Manuel",
+        "short": "Manuel",
+        "description": "Oyuncuları ekranın herhangi bir yerine bırakın"
+      },
+      "groupLabel": "{screen} düzeni",
+      "moreMenu": "{screen} için daha fazla düzen",
+      "setByProfile": "Profil tarafından ayarlandı",
+      "lockedIcon": "Profil tarafından belirlenen düzen",
+      "lockedNote": "Yüklenen profil bu düzeni ayarlar. Değiştirmek için profili kaldırın.",
+      "changed": "{screen}, {layout} olarak ayarlandı."
+    },
+    "monitor": {
+      "label": "{screen}, {width} by {height}",
+      "labelPrimary": "{screen}, {width} by {height}, birincil",
+      "primary": "Birincil"
+    },
+    "canvas": {
+      "title": "Ekranlar",
+      "description": "Bir oynatıcıyı değiştirmek için başka bir yere veya çıkarmak için tepsiye sürükleyin.",
+      "descriptionGuests": "Bir oynatıcıyı değiştirmek için başka bir yere veya çıkarmak için tepsiye sürükleyin. Kopyasını paylaşmak için oynatıcıya ücretsiz bir denetleyici bırakın.",
+      "seats_one": "<b>{seats}</b> / {count} oyuncusu",
+      "seats_other": "<b>{seats}</b> / {count} oyuncu"
+    },
+    "manual": {
+      "hint": "Manuel düzen: Bir oynatıcıyı bu ekranda herhangi bir yere bırakın veya bir noktaya tıklayın ve kumandadaki bir düğmeye basın.",
+      "label": "{screen}, manuel düzen: Bir oyuncuyu herhangi bir yere bırakın veya etkinleştirin ve boş bir kumandadaki bir düğmeye basın.",
+      "labelMoving": "{screen}, manuel düzen: Oyuncuyu herhangi bir yere bırakın, Enter, oyuncuyu ortaya yerleştirir."
+    },
+    "slot": {
+      "label": "{place}: boş. Katılmak için ücretsiz bir kumandada Başlat'a basın veya burada bir kumandayı beklemek için etkinleştirin.",
+      "labelMoving": "{place}: boş. Enter, oynatıcıyı buraya taşır.",
+      "labelExpected": "{place}: profil burada bir oyuncu bekliyor. Katılmak için ücretsiz bir kumandada Başlat'a basın veya burada bir kumandayı beklemek için etkinleştirin.",
+      "labelExpectedMoving": "{place}: profil burada bir oyuncu bekliyor. Enter, oynatıcıyı buraya taşır.",
+      "moveHere": "Buraya taşın",
+      "expected": "Oyuncu bekliyorum",
+      "expectedNote": "Profil tarafından ayarlandı",
+      "join": "Katılmak için Başlat'a basın",
+      "joinNote": "Veya onu seçip herhangi bir düğmeye basın"
+    },
+    "spot": {
+      "pressButton": "Denetleyicideki bir düğmeye basın",
+      "cancelHint": "B veya Esc iptal eder",
+      "label": "{place}: bir denetleyici bekleniyor. Buraya yerleştirmek için boş kumandadaki bir düğmeye basın. Kaçış iptal olur.",
+      "waiting": "{place} üzerinde bir denetleyici bekleniyor: üzerindeki bir düğmeye basın. Kaçış iptal edilir.",
+      "waitingHere": "Bu yerde bir denetleyici bekliyorum: Üzerindeki bir düğmeye basın. Kaçış iptal edilir.",
+      "cancelled": "Artık kontrolör beklemek yok."
+    },
+    "guestWait": {
+      "pressButton": "Ücretsiz kumandadaki bir düğmeye basın",
+      "note": "Bu kopyada oynuyor. B veya Esc iptal eder",
+      "label": "Oyuncu {number}, {name}: bu kopyada bir kontrol cihazının oynamasını bekliyor. Ücretsiz kumandadaki bir düğmeye basın. Kaçış iptal edilir.",
+      "waiting": "{player}'nin kopyasında bir kontrol cihazının oynaması bekleniyor: üzerindeki bir düğmeye basın. Kaçış iptal edilir."
+    },
+    "move": {
+      "pickedUp": "{player} alındı. Başka bir yere gidin ve Enter'a basın. Kaçış iptal olur.",
+      "putBack": "Geri koy.",
+      "cancelled": "Taşıma iptal edildi.",
+      "swapped": "{first} ve {second} yer değiştirdi.",
+      "moved": "{player}, {place}'ye taşındı."
+    },
+    "resize": {
+      "size": "{player}: {width}, {height} tarafından.",
+      "started": "{player}, {width} öğesinin {height} ile yeniden boyutlandırılması. Oklar sağ alt köşeyi hareket ettirir, X köşeleri değiştirir, işiniz bittiğinde Enter tuşuna basın.",
+      "cornerBottomRight": "Oklar sağ alt köşeyi hareket ettirir.",
+      "cornerTopLeft": "Oklar sol üst köşeyi hareket ettirir.",
+      "done": "{player} yeniden boyutlandırma tamamlandı."
+    },
+    "region": {
+      "label": "Oyuncu {number}, {name}, {devices}, {place}. Taşımak için Enter, çıkarmak için Sil.",
+      "labelResizable": "Oyuncu {number}, {name}, {devices}, {place}. Taşımak için Enter, yeniden boyutlandırmak için R, çıkarmak için Sil.",
+      "labelGuests": "Oyuncu {number}, {name}, {devices}, {place}. Taşımak için Enter, bu kopyaya bir denetleyici eklemek için G, çıkarmak için Sil.",
+      "labelResizableGuests": "Oyuncu {number}, {name}, {devices}, {place}. Taşımak için Enter, yeniden boyutlandırmak için R, bu kopyaya bir denetleyici eklemek için G, çıkarmak için Sil.",
+      "resizingBottomRight": "{number}, {name} oynatıcısını yeniden boyutlandırma: {width} by {height}. Oklar sağ alt köşeyi hareket ettirir, X köşeleri değiştirir, işiniz bittiğinde Enter tuşuna basın.",
+      "resizingTopLeft": "{number}, {name} oynatıcısını yeniden boyutlandırma: {width} by {height}. Oklar sol üst köşeyi hareket ettirir, X köşeleri değiştirir, işiniz bittiğinde Enter tuşuna basın.",
+      "dropGuest": "Bu kopyada oyna",
+      "dropGuestNote": "Bu oynatıcının kopyasını paylaşmak için kumandayı bırakın",
+      "deviceChip": "{device}: kendi başına taşımak için sürükleyin"
+    },
+    "tray": {
+      "title": "Katılmayı bekliyorum",
+      "dropToRemove": "Bu oyuncuyu dışarı çıkarmak için buraya bırakın",
+      "joinPadsAndKeyboards": "Katılmak için kumandadaki Başlat'a veya klavyedeki herhangi bir tuşa basın. Veya bir cihazı ekrana sürükleyin.",
+      "joinPads": "Katılmak için bunlardan birinde Başlat'a basın veya onu bir ekrana sürükleyin.",
+      "joinKeyboards": "Katılmak için bunlardan herhangi birinde herhangi bir tuşa basın veya onu bir ekrana sürükleyin.",
+      "joinDrag": "Bunlardan birini ekrana sürükleyin.",
+      "hiddenInputs": "Klavyeler ve fareler, onları kullandığınızda burada görünür.",
+      "hiddenInputsShort": "Klavyeler ve fareler, onları kullandığınızda görünür.",
+      "allJoined": "Her cihaz katıldı. Bir oynatıcı eklemek için başka bir denetleyici takın.",
+      "rescan": "Yeniden tara",
+      "rescanned": "Cihazlar tekrar tarandı",
+      "placeEveryone": "Herkesi yerleştir",
+      "clear": "Temizle",
+      "clearConfirm": {
+        "title": "Herkesi dışarı mı çıkaracaksınız?",
+        "message": "Her oyuncu tepsiye geri döner.",
+        "messageProfile": "Her oyuncu tepsiye geri döner ve profil boşaltılır.",
+        "confirm": "Herkesi dışarı çıkar"
+      },
+      "cleared": "Her oyuncu gitti.",
+      "device": {
+        "identifyLabel": "{device}: tanımlamak için üzerindeki bir düğmeye basın.",
+        "joinLabel": "{device}: bekliyor. Katılmak için etkinleştirin veya bir ekrana sürükleyin.",
+        "identify": "Tanımlamak için bir düğmeye basın",
+        "pressKey": "Katılmak için herhangi bir tuşa basın",
+        "dragMouse": "Bir klavye oynatıcısına sürükleyin",
+        "pressStart": "Katılmak için Başlat'a basın",
+        "vibrateLabel": "{device}'in titreşmesini sağlayın",
+        "vibrateHint": "Hangisi olduğunu bulmak için titretin"
+      },
+      "dropDeviceToRemove": "{device}'ı dışarı çıkarmak için buraya bırakın"
+    },
+    "players": {
+      "title": "Oyuncular",
+      "count": "{seats} / {max}",
+      "full_one": "Dolu. {game} en fazla {count} oynatıcıyı destekler.",
+      "full_other": "Tam dolu. {game} en fazla {count} oynatıcıyı destekler.",
+      "moreCanJoinFree_one": "{count} daha fazlası katılabilir. Ücretsiz bir denetleyicide Başlat'a veya ücretsiz bir klavyede herhangi bir tuşa basın.",
+      "moreCanJoinFree_other": "{count} daha fazlası katılabilir. Ücretsiz bir denetleyicide Başlat'a veya ücretsiz bir klavyede herhangi bir tuşa basın.",
+      "moreCanJoin_one": "{count} daha fazlası katılabilir. Bir denetleyici takın ve ardından Başlat'a basın.",
+      "moreCanJoin_other": "{count} daha fazlası katılabilir. Bir denetleyici takın ve ardından Başlat'a basın.",
+      "apiIndex": {
+        "label": "Gamepad'leri yuvaya göre tanımlayın",
+        "description": "Gamepad'leri bir düğmeye basmadan denetleyici numaralarına göre yerleştirir. Bazı idareciler bunu görmezden geliyor."
+      }
+    },
+    "player": {
+      "name": "Oyuncu {number}",
+      "short": "P{number}",
+      "noDevice": "Cihaz yok",
+      "dragHint": "Bu oynatıcıyı taşımak için ekrana sürükleyin",
+      "nicknameLabel": "Oyuncu {number} takma adı",
+      "expandLabel": "Oyuncuyu büyüt veya küçült {number}",
+      "expandHint": "Özgür komşu yerlerde büyüyün veya küçülün",
+      "removeLabel": "Oyuncuyu çıkar {number}",
+      "remove": "Çıkar",
+      "removeDeviceLabel": "{device} öğesini {number} oynatıcısından kaldırın",
+      "removeDevice": "Bu cihazı kaldır",
+      "guest": "Misafir: {device}",
+      "removeGuestLabel": "{device} konuğunu kaldır",
+      "removeGuest": "Misafiri kaldır",
+      "audioLabel": "Oynatıcı {number} ses çıkışı",
+      "audioHint": "Bu oynatıcının ses çıkışı",
+      "audioHintOff": "Ses çıkışı (birinin seçilmesi oynatıcı başına sesi açar)",
+      "defaultAudio": "Varsayılan çıkış",
+      "steamIdLabel": "Oyuncu {number} Steam Kimliği",
+      "steamIdHint": "Oyunda kullanılan Steam ID (17 haneli)",
+      "addGuestHint": "Bu oyuncunun oyunun kopyasında bir konuk oynuyor",
+      "addController": "Bir denetleyici ekleyin",
+      "addControllerLabel": "{number} oyuncusunun kopyasına bir denetleyici ekleyin",
+      "waitingController": "Bir kontrolör bekleniyor…",
+      "waitingControllerLabel": "{number} oyuncusu için kontrol cihazı beklemeyi bırakın"
+    },
+    "announce": {
+      "playerLeft": "{player} kaldı. Cihazları tepsiye geri döndü.",
+      "playersLeft_one": "{names} kaldı.",
+      "playersLeft_other": "{names} kaldı.",
+      "joined": "{device} katıldı: {player}, oyuncu {number}.",
+      "controllerJoined": "Bir denetleyici katıldı: {player}, oyuncu {number}.",
+      "guestJoined": "{device}, {player}'nin kopyasına katıldı.",
+      "controllerJoinedCopy": "Bir denetleyici {player}'nin kopyasına katıldı.",
+      "deviceLeft": "{device} tepsiye geri döndü."
+    },
+    "deviceLost": {
+      "namedPlayer": "{nickname} (oyuncu {number})",
+      "gamepad": "{player} oyun kumandasını kaybetti. Tekrar takın veya başka bir tanesinde Başlat'a basın.",
+      "keyboard": "{player} klavyesini kaybetti. Tekrar takın veya başka bir tane kullanın.",
+      "mouse": "{player} faresini kaybetti. Tekrar takın veya başka bir tane kullanın.",
+      "keyboardMouse": "{player} klavyesini ve faresini kaybetti. Tekrar takın veya başka bir tane kullanın.",
+      "unknownPlayer": {
+        "gamepad": "Bir oyuncu gamepad'ini kaybetti. Tekrar takın veya başka bir tanesinde Başlat'a basın.",
+        "keyboard": "Bir oyuncu klavyesini kaybetti. Tekrar takın veya başka bir tane kullanın.",
+        "mouse": "Bir oyuncu faresini kaybetti. Tekrar takın veya başka bir tane kullanın.",
+        "keyboardMouse": "Bir oyuncu klavyesini ve faresini kaybetti. Tekrar takın veya başka bir tane kullanın."
+      }
+    }
+  },
+  "setup": {
+    "hints": {
+      "pressButtonToIdentify": "Nucleus'un bunları ayırt edebilmesi için her oyun kumandasındaki bir düğmeye basın.",
+      "dragPlayersToScreens": "Katılmak için denetleyicide Başlat'a basın veya bir cihazı ekrana sürükleyin.",
+      "profileWaitingForPlayer": {
+        "gamepad": "Profildeki {number} Oyuncusu: Gamepad'deki bir düğmeye basın.",
+        "keyboard": "Profildeki {number} oyuncusu: klavyedeki bir düğmeye basın.",
+        "mouse": "Profildeki {number} oyuncusu: faredeki bir düğmeye basın.",
+        "keyboardMouse": "Profildeki {number} oyuncusu: klavye ve faredeki bir düğmeye basın."
+      },
+      "profileReady": "Profildeki her oyuncu burada. Hazır olduğunuzda başlatın.",
+      "readyToPlay": "Herkes içeride. Hazır olduğunuzda fırlatın."
+    },
+    "options": {
+      "title": "İşleyici seçenekleri",
+      "intro": "İşleyici yazarı bu seçenekleri sunar. {game}'nin her kopyası için geçerlidirler.",
+      "introFromProfile": "İşleyici yazarı bu seçenekleri sunar. Bunlar {game}'nin her kopyasına uygulanır ve yüklenen profilden gelir.",
+      "empty": "Bu işleyicinin burada değiştirebileceğiniz bir seçeneği yok.",
+      "choose": "Seç…",
+      "unsupported": "İşleyicinin varsayılan değerini kullanır",
+      "outdated": "Bu profil diğer işleyici seçenekleriyle birlikte kaydedildi. Yeni seçenekler varsayılan değerlerine kavuştu; Oynamadan önce bunları kontrol edin."
+    },
+    "customStep": {
+      "required": "Devam etmek için birini seçin.",
+      "requiredFromProfile": "Devam etmek için birini seçin. Yüklenen profil zaten sizin için seçti.",
+      "optional": "İsteğe bağlı: birini seçin veya onsuz devam edin.",
+      "optionalFromProfile": "İsteğe bağlı: birini seçin veya onsuz devam edin. Yüklenen profil zaten sizin için seçti.",
+      "chosenByProfile": "Profil tarafından seçildi"
+    },
+    "checks": {
+      "title": "Lansmandan önce",
+      "state": {
+        "ok": "Bitti",
+        "warning": "Uyarı",
+        "blocking": "Engelleme",
+        "info": "Not",
+        "busy": "Devam ediyor"
+      },
+      "howToFix": "Nasıl düzeltilir?",
+      "howToFixLabel": "Nasıl düzeltilir? {check}. Tarayıcınızda açılır."
+    },
+    "flow": {
+      "stepsLabel": "Adımlar",
+      "step": "{number}. {title}",
+      "backTo": "{step}'e geri dön",
+      "backToPlayers": "Oyunculara geri dön",
+      "backToOptions": "Seçeneklere geri dön",
+      "backToPrevious": "Önceki adıma dön",
+      "next": "Sonraki",
+      "currentStep": "Geçerli adım: {step}"
+    },
+    "launch": {
+      "label": "Başlat",
+      "starting": "Kopyalamalar başlatılıyor…",
+      "blocking": "{check}. \"{section}\" ile düzeltin.",
+      "busy": "{check}: üzerinde çalışıyorum…",
+      "nextStep": "Sonraki: {step}. Ardından başlatın.",
+      "nextPlayers": "Sonraki: oyuncular. Ardından başlatın.",
+      "nextOptions": "Sonraki: seçenekler. Ardından başlatın.",
+      "noPlayers": "Katılmak için denetleyicide Başlat'a basın.",
+      "finishStep": "Başlatmak için bu adımı tamamlayın.",
+      "warning": "{check}. Hala başlatabilirsiniz.",
+      "ready_one": "{count} {game} kopyası.",
+      "ready_other": "{count} {game} kopyaları.",
+      "launching": "Başlatılıyor…",
+      "button_one": "{count} oynatıcısını başlat",
+      "button_other": "{count} oyuncularını başlat",
+      "saveProfile": "Oturum başladığında profili kaydetme"
+    }
+  },
+  "profiles": {
+    "defaultTitle": "Profil {number}",
+    "picker": {
+      "label": "Profil",
+      "menuLabel": "Profiller",
+      "unknown": "Profil",
+      "none": "Profil yok",
+      "noneSaved": "Kayıtlı profil yok",
+      "noneDescription": "Oyuncuları serbestçe yerleştirin",
+      "manage": "Profilleri yönet",
+      "manageHint": "Profil ayarları, profili silme",
+      "disabled": "Bu oyun için profiller kapalı"
+    },
+    "summary": {
+      "players_one": "{count} oyuncu",
+      "players_other": "{count} oyuncular",
+      "gamepads_one": "{count} oyun kumandası",
+      "gamepads_other": "{count} oyun kumandaları",
+      "keyboardMice_one": "{count} klavye ve fare",
+      "keyboardMice_other": "{count} klavyeler ve fareler",
+      "autoPlay": "kendi kendine başlar",
+      "withNotes": "{summary}. {notes}"
+    },
+    "status": {
+      "assigned": "{assigned} / {total}",
+      "assignedAutoPlay": "{assigned} / {total} in, kendi kendine başlar"
+    },
+    "toasts": {
+      "loaded": "{profile} yüklendi. Oyuncular bir düğmeye bastıklarında katılırlar.",
+      "loadedUnnamed": "Profili yükledim. Oyuncular bir düğmeye bastıklarında katılırlar.",
+      "unloaded": "Profil kaldırıldı. Oyuncuları serbestçe yerleştirin."
+    },
+    "manager": {
+      "title": "{game} Profilleri",
+      "intro": "Bir profil; düzenleri, seçenekleri ve kimin nerede oynadığını tutar. Birini yüklemek onları geri yükler; oyuncuları bir düğmeye bastıklarında katılırlar.",
+      "empty": "Henüz kayıtlı profil yok.",
+      "listLabel": "Kayıtlı profiller",
+      "nextProfileSaveOn": "<b>Sonraki profil.</b> Sonraki oturum bu kurulumu bu ayarlarla yeni bir profil olarak kaydeder.",
+      "nextProfileSaveOff": "<b>Sonraki profil.</b> Bu kurulumu yeni bir profil olarak kaydetmek için “{setting}”yi açın.",
+      "loaded": "Yüklendi",
+      "autoPlay": "Kendiliğinden başlar",
+      "playersLabel": "{profile} oyuncuları",
+      "load": "Yük",
+      "unload": "Boşalt",
+      "settingsLabel": "{profile} ayarları",
+      "settingsHint": "Yükleyin ve ayarlarını açın",
+      "shortcutLabel": "{profile} için masaüstü kısayolu oluştur",
+      "shortcutTitle": "Masaüstü kısayolu oluştur",
+      "shortcutCreated": "Masaüstü kısayolu oluşturuldu: {name}",
+      "deleteLabel": "{profile} sil"
+    },
+    "delete": {
+      "title": "{profile} silinsin mi?",
+      "toRecycleBin": "{profile} Geri Dönüşüm Kutusu'na gider.",
+      "permanent": "{profile} tamamen silindi: sürücüsünde Geri Dönüşüm Kutusu yok.",
+      "renumbered": "Ondan sonraki profiller yeniden numaralandırılır.",
+      "reset": "Kurulum baştan başlar: her oyuncu tepsiye geri döner.",
+      "done": "{profile} silindi"
+    },
+    "settings": {
+      "title": "{profile} ayarları",
+      "titleUnnamed": "Profil ayarları",
+      "titleNext": "Sonraki profilin ayarları",
+      "intro": "{game}: bu ayarlar profile kaydedilir.",
+      "introNext": "{game}: oturumun kaydettiği sonraki profil bu ayarları alır. Oyuncu başına ayarlar, şu anda yerleştirilen oyuncuları takip eder.",
+      "loading": "Profil ayarları okunuyor…",
+      "loadError": "Profil ayarları okunamadı.",
+      "fixErrors": "Kırmızı alanları düzeltip tekrar kaydedin.",
+      "footer": "Kaydetmek profili yeniden yükler.",
+      "footerNext": "Bir oturum bu kurulumu yeni bir profil olarak kaydettiğinde kullanılır.",
+      "saved": "{profile} kaydedildi. Oyuncuları bir düğmeye bastıklarında tekrar katılırlar.",
+      "savedUnnamed": "Profil kaydedildi. Oyuncuları bir düğmeye bastıklarında tekrar katılırlar.",
+      "savedNext": "Ayarlar bir sonraki profil için tutuldu",
+      "discard": {
+        "title": "Değişiklikleriniz silinsin mi?",
+        "message": "Profil kayıtlı ayarlarını korur.",
+        "messageNext": "Bir sonraki profil, sahip olduğu ayarları korur."
+      },
+      "notSet": "Ayarlanmadı",
+      "range": "{min} ile {max} arası.",
+      "units": {
+        "milliseconds": "Bayan",
+        "seconds": "s"
+      },
+      "sections": {
+        "profile": "Profil",
+        "players": "Oyuncular",
+        "windows": "Windows",
+        "customLayout": "Özel düzen",
+        "customLayoutNote": "Bir ekranın özel düzeni olduğunda kullanılır.",
+        "mergedWindow": "Birleştirilmiş pencere",
+        "cutscenes": "Ara sahne modu",
+        "network": "Ağ"
+      },
+      "fields": {
+        "title": {
+          "label": "Başlık",
+          "help": "Profil listesinde gösterilir. Boş, “Profil” ve numarası anlamına gelir.",
+          "placeholder": "Profil"
+        },
+        "notes": {
+          "label": "Notlar",
+          "placeholder": "Kim nerede oynuyor, hangi kontrolör kime gidiyor…"
+        },
+        "autoPlay": {
+          "label": "Kendi kendine başla",
+          "help": "Profildeki her oyuncu katıldığında başlar."
+        },
+        "useNicknames": {
+          "label": "Oyundaki takma adları kullanın"
+        },
+        "customAudio": {
+          "label": "Oyuncu başına ses",
+          "help": "Oyunun her kopyası, oynatıcısı için seçilen çıktıda oynatılır."
+        },
+        "windowSetupDelay": {
+          "label": "Pencere kurulum gecikmesi",
+          "help": "Bir sonraki kurulmadan önce her pencerenin yerleşme zamanı."
+        },
+        "pauseBetweenCopies": {
+          "label": "Kopyalar arasında duraklat",
+          "help": "Oyunun iki kopyasının başlatılması arasında bekleyin."
+        },
+        "autoDesktopScaling": {
+          "label": "Windows ölçeklendirmesini ayarlayın",
+          "help": "Oturum sırasında oyun pencerelerinin ihtiyaç duyduğu ekran ölçeklendirmesini ayarlar."
+        },
+        "splitDivider": {
+          "label": "Pencerelerin arkasındaki arka plan",
+          "help": "Oyun pencerelerinin etrafındaki boşluğu doldurur."
+        },
+        "splitDividerHideDesktopOnly": {
+          "label": "Yalnızca masaüstünü gizle",
+          "help": "Arka plan rengini çizmek yerine masaüstünü gizler."
+        },
+        "splitDividerColor": {
+          "label": "Arka plan rengi"
+        },
+        "customLayoutHorizontalLines": {
+          "label": "Yatay çizgiler"
+        },
+        "customLayoutVerticalLines": {
+          "label": "Dikey çizgiler"
+        },
+        "customLayoutMaxPlayers": {
+          "label": "Oyuncular",
+          "help": "Çoğu oyuncu özel düzende bulunur."
+        },
+        "windowsMerger": {
+          "label": "Oyun pencerelerini birleştirme",
+          "help": "Oyunun her kopyasını tek bir pencerede gösterir."
+        },
+        "losslessHook": {
+          "label": "Kayıpsız kanca",
+          "help": "Birleştirilmiş pencereyle kayıpsız kancayı kullanır."
+        },
+        "mergerResolution": {
+          "label": "Çözünürlük",
+          "help": "Birleştirilmiş pencerenin boyutu."
+        },
+        "cutscenesKeepAspectRatio": {
+          "label": "En boy oranını koru"
+        },
+        "cutscenesMuteAudioOnly": {
+          "label": "Yalnızca sesi kapat",
+          "help": "Diğer pencereler boyutlarını korur ve yalnızca sessize alınır."
+        },
+        "cutscenesUnfocus": {
+          "label": "Diğer pencerelerin odağını kaldır"
+        },
+        "network": {
+          "label": "Ağ arayüzü",
+          "help": "Oyunun kopyalarının kullandığı bağlantı."
+        }
+      },
+      "slots": {
+        "empty": "Takma adlarını, Steam ID'lerini ve ses çıkışlarını ayarlamak için oyuncuları lobiye yerleştirin.",
+        "nickname": "Takma ad",
+        "steamId": "Steam Kimliği",
+        "audio": "Ses çıkışı",
+        "steamIdLocked": "İşleyici bu oyunun Steam kimliklerini ayarlar.",
+        "steamIdLockedLabel": "Oyuncu {number} Steam Kimliği, işleyici tarafından ayarlandı",
+        "advanced": "İşlemci ve öncelik",
+        "priority": "Öncelik",
+        "idealProcessor": "İdeal işlemci",
+        "idealProcessorHint": "* Windows'un seçmesine izin verir",
+        "affinity": "Yakınlık",
+        "affinityHint": "Virgülle ayrılmış işlemci numaraları, tümü için boş",
+        "priorityLabel": "Oyuncu {number} işlem önceliği",
+        "idealProcessorLabel": "Player {number} ideal işlemci, * herhangi biri için",
+        "affinityLabel": "Oyuncu {number} işlemci benzeşimi, virgülle ayrılmış sayılar",
+        "affinityPlaceholder": "Tüm işlemciler",
+        "coresDetected": "{count} mantıksal CPU çekirdeği algılandı",
+        "autoSplitCores": "Otomatik bölünmüş çekirdekler",
+        "clearAffinity": "Tüm çekirdekler"
+      },
+      "priority": {
+        "normal": "normal",
+        "aboveNormal": "Normalin üstünde",
+        "high": "Yüksek",
+        "realTime": "Gerçek zamanlı"
+      }
+    }
+  },
+  "session": {
+    "loading": "Oturum yükleniyor",
+    "player": "Oyuncu {number}",
+    "chrome": {
+      "library": "Kütüphane",
+      "gameSession": "{game} oturum",
+      "unknownGameSession": "Oyun oturumu",
+      "session": "Oturum"
+    },
+    "hints": {
+      "backToLibrary": "Kütüphaneye geri dön",
+      "lockInputs": "Girişleri kilitle",
+      "unlockInputs": "Girişlerin kilidini açın",
+      "stop": "Oturumu durdur",
+      "restartInstance": "Bu kopyayı yeniden başlat"
+    },
+    "links": {
+      "lobby": "Lobiye geri dön",
+      "gameLobby": "{game} lobisine geri dön",
+      "setUpGame": "{game} kurulumu",
+      "openLobby": "Lobiyi aç",
+      "playAgain": "Tekrar oyna",
+      "library": "Kütüphane",
+      "goToLibrary": "Kütüphaneye git"
+    },
+    "outcome": {
+      "failed": "Oturum başlatılamadı",
+      "stoppedEarly": "Oturum başlatma sırasında durduruldu",
+      "ended": "Oturum sona erdi"
+    },
+    "ended": {
+      "copiesClosed_one": "{game} kopyası kapatıldı. Kurulum hala açık: aynı oyuncularla tekrar oynayın.",
+      "copiesClosed_other": "{game}'nin tüm {count} kopyaları kapalı. Kurulum hala açık: aynı oyuncularla tekrar oynayın.",
+      "copiesClosedUnknownGame_one": "Oyunun kopyası kapalı. Kurulum hala açık: aynı oyuncularla tekrar oynayın.",
+      "copiesClosedUnknownGame_other": "Oyunun tüm {count} kopyaları kapalı. Kurulum hala açık: aynı oyuncularla tekrar oynayın."
+    },
+    "idle": {
+      "title": "Çalışan oturum yok",
+      "lastLaunchFailed": "<b>Son başlatma başarısız oldu.</b> {error}",
+      "hint": "Kitaplığınızdan bir oyun seçin, herkesin katılmak için kumandasındaki Başlat tuşuna basmasına izin verin ve ardından başlatın. Oyunun her kopyası ve ilerlemesi burada gösterilir."
+    },
+    "header": {
+      "untitled": "Oturum",
+      "elapsed": "Geçen süre {time}",
+      "inputsLocked": "Girişler kilitli",
+      "inputsUnlocked": "Girişlerin kilidi açıldı",
+      "stopKeys": "Dur: {keys}",
+      "status": {
+        "failed": "Başlatma başarısız oldu",
+        "ended": "Oturum sona erdi",
+        "launching_one": "{count} oynatıcı başlatılıyor",
+        "launching_other": "{count} oynatıcılar başlatılıyor",
+        "running_one": "{count} oyuncu koşuyor",
+        "running_other": "{count} koşan oyuncular",
+        "ending": "Oturumun durdurulması",
+        "setup": "Kurulum"
+      },
+      "note": {
+        "failed": "Her kopya hazır olmadan fırlatma durduruldu.",
+        "ended": "Her kopya kapalıdır.",
+        "locked": "Girişler oyun pencerelerine kilitlendi. Kilidini açmak için {key} tuşuna basın.",
+        "lockedNoKey": "Girişler oyun pencerelerine kilitlendi. Bunların kilidini açmak için kilit tuşuna basın.",
+        "lockHint": "Her klavyeyi ve fareyi oynatıcısına vermek için her pencere yerine oturduğunda {key} tuşuna basın.",
+        "lockHintNoKey": "Her klavyeyi ve fareyi oynatıcısına vermek için her pencere yerine yerleştirildiğinde kilit tuşuna basın.",
+        "pads": "Oyun pencereleri denetleyicileri korur.",
+        "padsStopKey": "Oyun pencereleri denetleyicileri korur. {key} ayrıca oturumu durdurur."
+      }
+    },
+    "stop": {
+      "hold": "Durdurmak için basılı tutun",
+      "holding": "Tutmaya devam et",
+      "blocked": "Durdurmak için kilidi açın",
+      "stopping": "Durduruluyor...",
+      "stopped": "Durduruldu",
+      "hint": "Oyunun her kopyasını kapatmak için bir saniye basılı tutun.",
+      "blockedHint": "Girişler kilitlidir: önce kilit anahtarıyla bunların kilidini açın."
+    },
+    "preview": {
+      "screenCount_one": "{count} ekranı",
+      "screenCount_other": "{count} ekranlar",
+      "display": "Görüntüle {number}",
+      "windowsTitle": "Oyun pencereleri",
+      "resolution": "{width} × {height}",
+      "resolutionPrimary": "{resolution}, birincil",
+      "caption": "<b>Ekran {number}</b> {resolution}",
+      "captionPrimary": "<b>Ekran {number}</b> {resolution}, birincil",
+      "displayLabel": "Görüntüle {number}, {resolution}",
+      "displayLabelPrimary": "Ekran {number}, {resolution}, birincil",
+      "windowCount_one": "{count} penceresi",
+      "windowCount_other": "{count} pencereler",
+      "displayUnused": "Ekran {number}: kullanılmıyor",
+      "unused": "Kullanılmıyor",
+      "noWindowOpened": "Hiçbir oyun penceresi açılmadı.",
+      "preparing": "Örnekler hazırlanıyor…"
+    },
+    "instance": {
+      "label": "Oyuncu {number}, {name}: {stage}",
+      "pid": "PID {pid}",
+      "noDevice": "Cihaz yok",
+      "progress": "Başlatma ilerlemesi",
+      "_noteSteps": "stepDone ve stepPending: <sr> kısmı, görünür adım adından sonra yalnızca ekran okuyucular tarafından okunur.",
+      "stepDone": "{step}<sr>, bitti</sr>",
+      "stepPending": "{step}<sr>, beklemede</sr>",
+      "steps": {
+        "waiting": "Bekliyor",
+        "starting": "Başlangıç",
+        "ready": "Hazır"
+      },
+      "stage": {
+        "closed": "Kapalı",
+        "waiting": "Başlamayı bekliyorum…",
+        "starting": "Pencereyi başlatmak, yerleştirmek…",
+        "ready": "Hazır",
+        "crashed": "Çöktü",
+        "restarting": "Yeniden başlatılıyor…",
+        "restartFailed": "Yeniden başlatılamadı"
+      },
+      "restart": "Yeniden başlat",
+      "restartLabel": "{number}, {name} oynatıcısının kopyasını yeniden başlatın",
+      "restartHint": "Oyunun bu kopyasını yeniden başlatın",
+      "restartBusy": "Başka bir kopya yeniden başlatılıyor.",
+      "restartUnsupported": "Bu işleyici oyunun bir kopyasını yeniden başlatamaz."
+    },
+    "log": {
+      "title": "Olay günlüğü",
+      "count_one": "{count} olayı",
+      "count_other": "{count} olayları",
+      "copy": "Günlüğü kopyala",
+      "listLabel": "Oturum etkinlikleri",
+      "empty": "Henüz hiçbir şey kaydedilmedi. Her kopyanın her adımı burada görünür.",
+      "playerPrefix": "Oyuncu {number}:",
+      "levels": {
+        "info": "Bilgi",
+        "success": "Bitti",
+        "warning": "Uyarı",
+        "error": "Hata"
+      }
+    },
+    "summary": {
+      "game": "Oyun",
+      "duration": "Süre",
+      "played": "Oynandı",
+      "timeRange": "{start} ila {end}",
+      "players": "Oyuncular",
+      "guest": "Misafir: {device}",
+      "noDevice": "Kayıtlı cihaz yok",
+      "noErrors": "Oturum günlüğünde hata yok.",
+      "logErrors_one": "Oturum günlüğünde {count} hatası",
+      "logErrors_other": "Oturum günlüğündeki {count} hataları",
+      "errors": "Hatalar",
+      "moreErrors_one": "Ve {count} daha fazlası: günlüğün tamamı aşağıdadır.",
+      "moreErrors_other": "Ve {count} daha fazlası: günlüğün tamamı aşağıdadır.",
+      "playerShort": "P{number}"
+    },
+    "errorDetails": {
+      "show": "Ayrıntıları göster",
+      "hide": "Ayrıntıları gizle"
+    },
+    "notes": {
+      "title": "İşleyici notları",
+      "byMaintainer": "Kopyalar nasıl bağlanır, {name} ile",
+      "byAuthor": "İşleyici yazarından kopyalar nasıl bağlanır?",
+      "textLabel": "İşleyici notları metni",
+      "loading": "Notları okuyorum…",
+      "error": "Notlar okunamadı.",
+      "empty": "İşleyici yazarı hiçbir not bırakmadı. Genellikle bir oyuncu bir kooperatif oyununa ev sahipliği yapar ve diğerleri oyun içi menüden katılır."
+    },
+    "controls": {
+      "title": "Kontroller",
+      "lockKey": "Klavyeleri ve fareleri kilitleme veya kilidini açma",
+      "stopKey": "Oturumu durdur",
+      "empty": "Bu oturum için kontrol yok.",
+      "keysHint": "Tuşlar aynı zamanda oyun penceresi odaktayken de çalışır.",
+      "unavailable": {
+        "ended": "Oturum sona erdi.",
+        "notRunning": "Her kopya çalıştırıldığında kullanılabilir.",
+        "notApplicable": "Bu oturum için geçerli değildir.",
+        "locked": "Girişler kilitlidir: önce {key} tuşuna basın.",
+        "lockedNoKey": "Girişler kilitlidir: önce kilitleme tuşuna basın."
+      }
+    },
+    "capacity": {
+      "title": "Bölünmüş Hesap Makinesi",
+      "maxPhysicalBadge": "Güvenli sınır: {count}",
+      "perInstance": "Örnek 1, {instance} (1,7x artış payı: {headroom}) kullanıyor.",
+      "idleRam": "Lansmandan önce boş fiziksel RAM: {free} / {total}.",
+      "virtualWarning": "En fazla {count} örneği, daha az güvenilir olan ve takılmalara yol açabilecek sanal bellek (sayfa dosyası) kullanılarak çalıştırılabilir."
+    },
+    "commands": {
+      "locked": "Girişler oyun pencerelerine kilitlendi. Önce bunların kilidini açmak için {key} tuşuna basın.",
+      "lockedNoKey": "Girişler oyun pencerelerine kilitlendi. Önce bunların kilidini açmak için kilit tuşuna basın."
+    }
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "loading": "Ayarlar yükleniyor",
+    "nav": "Ayarlar bölümleri",
+    "error": {
+      "title": "Ayarlar okunamadı",
+      "message": "Nucleus Co-op ayarlarına geri dönmedi. Uygulamayı yeniden başlatın; sürekli oluyorsa uygulama günlüğünü kontrol edin."
+    },
+    "fields": {
+      "notSet": "Ayarlanmadı",
+      "restartBadge": "Yeniden başlatmanın ardından geçerlidir",
+      "showPassword": "Şifreyi göster",
+      "hidePassword": "Şifreyi gizle",
+      "hotkey": {
+        "label": "{label}: {value}. Değiştir",
+        "labelNotSet": "{label}: ayarlanmadı. Değiştir",
+        "listeningLabel": "{label}: kısayola basın, Kaçış iptal edilir",
+        "listening": "Kısayol tuşuna basın…",
+        "cancelHint": "{key} iptal eder"
+      },
+      "combo": {
+        "pressOne": "Kumandadaki bir düğmeye basın…",
+        "pressTwo": "Bir denetleyicideki iki düğmeye birlikte basın…"
+      },
+      "path": {
+        "pickFile": "{label}: bir dosya seç",
+        "pickFolder": "{label}: bir klasör seç"
+      }
+    },
+    "players": {
+      "title": "Oyuncular",
+      "description": "Her oyuncu numarasının oyunda kullandığı takma ad ve Steam Kimliği.",
+      "loading": "Oyuncu yuvaları okunuyor…",
+      "error": "Oynatıcı yuvaları okunamadı.",
+      "editorTitle": "Takma Adlar ve Steam Kimlikleri",
+      "editorHint": "Oyuncu 1 her zaman ilk slotu, Oyuncu 2 ikinci slotu alır ve bu şekilde devam eder. Boş, varsayılan anlamına gelir.",
+      "nickname": "Takma ad",
+      "steamId": "Steam Kimliği",
+      "nicknameLabel": "Oyuncu {number} takma adı",
+      "steamIdLabel": "Oyuncu {number} Steam Kimliği",
+      "showFirst_one": "İlk {count}'yi göster",
+      "showFirst_other": "İlk {count}'yi göster",
+      "showAll_one": "Tümünü göster {count}",
+      "showAll_other": "Tümünü göster {count}",
+      "hiddenErrors_one": "({count} hatalarla birlikte)",
+      "hiddenErrors_other": "({count} hatalarla birlikte)",
+      "undo": "Değişiklikleri geri al",
+      "save": "Oyuncuları kaydet",
+      "saved": "Oyuncular kaydedildi"
+    },
+    "gameFolders": {
+      "loading": "Oyun klasörleri yükleniyor…",
+      "error": "Oyun klasörleri okunamıyor.",
+      "editorTitle": "Oyun klasörleriniz",
+      "editorHint": "Alt klasörleri de aranır.",
+      "empty": "Henüz oyun klasörü yok. Oyunları yüklediğiniz klasörleri ekleyin; örneğin D:\\Games veya Steam kütüphanesi.",
+      "missing": "Bulunamadı",
+      "missingHint": "Bu klasör şu anda bulunamıyor (fişi takılı olmayan bir sürücü mü?). Listede kalır ve geri döndüğünde tekrar aranır.",
+      "remove": "Kaldır",
+      "removeLabel": "{folder} öğesini oyun klasörlerinizden kaldırın",
+      "removed": "{folder} oyun klasörlerinizden kaldırıldı",
+      "add": "Klasör ekle",
+      "searchNow": "Şimdi ara"
+    },
+    "backup": {
+      "title": "Yedekleme ve aktarma",
+      "description": "Ayarlarınızı, işleyicilerinizi, kayıtlı profillerinizi, oynatıcı kayıtlarınızı (NucleusCoop klasörü) ve oyun listenizi bir zip arşivine aktarın veya bunları yeni bir bilgisayara geri yükleyin.",
+      "export": "Yedeği dışa aktar",
+      "import": "Yedeği içe aktar",
+      "exported": "Yedekleme dışa aktarıldı ({count} dosyalar): {path}",
+      "imported": "Yedekleme geri yüklendi ({count} dosyaları).",
+      "missingExecutablesTitle": "Bu yedeklemedeki bazı oyunlar eski yollarında bulunamadı:",
+      "missingExecutablesHint": "Bunları bu bilgisayarda yeniden eşlemek için Kitaplık veya Oyun Klasörlerindeki \"Oyunlarımı ara\" seçeneğini kullanın.",
+      "exportingTitle": "Yedek oluşturuluyor…",
+      "exportingMessage": "Paketleme ayarları, işleyiciler, profiller ve kayıtlar. Lütfen bekleyin.",
+      "importingTitle": "Yedekleme içe aktarılıyor…",
+      "importingMessage": "Ayarları, işleyicileri, profilleri ve kayıtları geri yükleme. Lütfen bekleyin."
+    },
+    "savesFolder": {
+      "title": "Nucleus klasörü kaydeder",
+      "description": "Nucleus'un oyuncu başına kayıtları, AppData'yı ve Belgeleri depoladığı yer (varsayılan olarak %USERPROFILE%\\NucleusCoop şeklindedir).",
+      "change": "Klasörü değiştir",
+      "reset": "Varsayılana sıfırla",
+      "pickTitle": "Yeni Nucleus kaydetme klasörünü seçin",
+      "movingTitle": "Kayıtlar klasörü taşınıyor…",
+      "phaseScanning": "Mevcut kayıtlar taranıyor…",
+      "phaseCopying": "Kopyalama, yeni klasöre kaydediliyor…",
+      "phaseVerifying": "Dosya bütünlüğü doğrulanıyor…",
+      "movedToast": "Taşınan ve doğrulanan klasörü kaydeder ({count} dosyaları): {path}",
+      "deleteConfirmTitle": "Eski kaydetme klasörü silinsin mi?",
+      "deleteConfirmBody": "Tüm {count} dosyaları kopyalandı ve {newPath}'de %100 SHA-256 eşleşmesiyle doğrulandı. Eski klasörü ({oldPath}) silmek istiyor musunuz?",
+      "keepOld": "Daha sonra sileceğim",
+      "deleteOld": "Eski klasörü sil",
+      "deletedOldToast": "Eski kaydetme klasörü silindi.",
+      "deletedOldPartialToast": "Eski kaydetme klasörü temizlendi (kullanılan {skipped} dosyalar atlandı)."
+    },
+    "infoTools": {
+      "title": "Bilgi ve Araçlar",
+      "description": "Ortam ayrıntıları, Nucleus klasörleri ve bakım eylemleri."
+    },
+    "about": {
+      "title": "Hakkında",
+      "tagline": "PC oyunları için ücretsiz, açık kaynaklı bölünmüş ekran. Oyuncular tarafından her yerdeki kanepeler için tasarlandı.",
+      "overview": "Nucleus Co-op, aynı oyunun birden fazla izole örneğini tek bir bilgisayarda başlatır; böylece bölünmüş ekranda, bölünmüş ekran + LAN'da veya birden fazla monitörde oynayabilirsiniz. Topluluk yapımı işleyicileri kullanarak, her oyuncu için pencere yerleştirmeyi, yama uygulamayı, yapılandırma değişikliklerini, oyun kaydetmeyi, ses yönlendirmeyi ve bağımsız denetleyicileri, klavyeleri ve fareleri yönetir.",
+      "facts": {
+        "version": "Sürüm",
+        "hub": "Merkez",
+        "admin": "Yönetici"
+      },
+      "hubOnline": "Çevrimiçi",
+      "hubOffline": "Çevrimdışı",
+      "folders": {
+        "install": "Kurulu",
+        "openInstall": "Kurulum klasörünü Dosya Gezgini'nde açın",
+        "handlers": "İşleyiciler klasörü",
+        "openHandlers": "İşleyiciler klasörünü Dosya Gezgini'nde açın"
+      },
+      "updates": {
+        "label": "İşleyici güncellemeleri",
+        "description": "Hub'dan oyunlarınızın işleyicilerinin daha yeni sürümlerini ister. Güncellemeler daha sonra kitaplıkta ve İndirilenler'de gösterilir.",
+        "button": "Şimdi kontrol et",
+        "done": "Güncelleme kontrolü tamamlandı"
+      },
+      "reload": {
+        "label": "İşleyicileri yeniden yükle",
+        "description": "Örneğin bir dosyayı düzenledikten sonra her işleyici dosyasını yeniden okur.",
+        "button": "Yeniden yükle",
+        "done": "İşleyiciler yeniden yüklendi"
+      },
+      "artwork": {
+        "label": "Kapaklar ve ekran görüntüleri",
+        "description": "Kitaplığınızdaki her oyunun eksik görsellerini Hub'dan indirir. Zaten sahip olduğunuz dosyalar tutulur.",
+        "button": "Her oyun için indirin",
+        "starting": "Başlıyor…",
+        "progress_one": "{count} oyununun {done}'si",
+        "progress_other": "{done} / {count} oyunları",
+        "done": "Kapaklar ve ekran görüntüleri indirildi"
+      },
+      "admin": {
+        "label": "Yönetici hakları",
+        "description": "Bazı işleyiciler yalnızca Nucleus Co-op yönetici olarak çalıştırıldığında çalışır.",
+        "button": "Yönetici olarak yeniden başlat",
+        "confirmTitle": "Yönetici olarak yeniden başlatılsın mı?",
+        "confirmMessage": "Nucleus Co-op kapanır ve yönetici haklarıyla yeniden açılır. Bazı işleyicilerin bunlara ihtiyacı var. Windows buna izin vermenizi ister."
+      },
+      "links": {
+        "docs": "Dokümantasyon",
+        "faq": "SSS",
+        "hub": "Merkez"
+      },
+      "supporters": {
+        "label": "Patreon destekçileri",
+        "description": "Nucleus Co-op, Patreon'da destekleyenler sayesinde ücretsiz kalıyor.",
+        "button": "Kredileri yuvarlayın"
+      }
+    },
+    "supporters": {
+      "crumb": "Destekçiler",
+      "title": "Patreon Destekçileri",
+      "intro": "Nucleus Co-op ücretsiz ve açık kaynaktır. Bu insanlar bunun böyle kalmasına yardımcı oluyor.",
+      "count_one": "{count} destekçisi",
+      "count_other": "{count} destekçileri",
+      "thanks": "♥♥ TEŞEKKÜR EDERİM ♥♥",
+      "patreon": "Patreon'da Nucleus Co-op'u destekleyin",
+      "musicCredit": "Müzik: {link}",
+      "replay": "Tekrar yuvarlan",
+      "mute": "Müziğin sesini kapat",
+      "unmute": "Müziği çal",
+      "muteShort": "Sessiz",
+      "unmuteShort": "Müzik",
+      "paused": "Duraklatıldı",
+      "savedCopy": "Çevrimdışı: liste {date} tarihinde kaydedildi",
+      "loading": "Destekçiler yükleniyor…",
+      "errorTitle": "Destekçi listesi mevcut değil",
+      "keys": "Klavye: <b>{pause}</b> duraklar, <b>{mute}</b> sesi kapatır, <b>{back}</b> geri döner",
+      "keysStill": "Klavye: <b>{mute}</b> sesi kapatır, <b>{back}</b> geri döner"
+    }
+  },
+  "host": {
+    "settings": {
+      "sections": {
+        "general": {
+          "title": "Genel",
+          "description": "Oyun örnekleri tarafından kullanılan dil, ağ ve Windows kullanıcı hesapları."
+        },
+        "players": {
+          "title": "Oyuncular",
+          "description": "Gamepad'lerin oyunculara nasıl atandığı. Takma adlar ve Steam ID'leri oyuncu listesiyle düzenlenir."
+        },
+        "gameFolders": {
+          "title": "Oyun klasörleri",
+          "description": "Oyunları yüklediğiniz klasörler. Nucleus, yüklü işleyicilerinizin oyunları için bunlara bakar, böylece her yürütülebilir dosyayı seçmeniz gerekmez. Çevrimdışı çalışıyor."
+        },
+        "hotkeys": {
+          "title": "Klavye kısayolları",
+          "description": "Bir oyun oturumu sırasında kullanılabilen kısayollar. Değişiklikler bir sonraki oturumdan itibaren geçerli olur."
+        },
+        "gamepad": {
+          "title": "Oyun kumandası kısayolları",
+          "description": "Bir oyun oturumu sırasında kullanılabilen düğme kombinasyonları (XInput oyun kumandaları). Steam Girdisi bunlara müdahale edebilir. Nucleus penceresinin kendisi herhangi bir gamepad ile çalışır: Hareket etmek için D-pad veya sol çubuk, seçmek için A, geri dönmek için B, kaydırma için sağ çubuk."
+        },
+        "audio": {
+          "title": "Ses",
+          "description": "Her oyun örneğinin oynatma cihazı. Bu her oyunda işe yaramayabilir.",
+          "descriptionWithDefault": "Her oyun örneğinin oynatma cihazı. Bu her oyunda işe yaramayabilir. Varsayılan oynatma cihazı: {device}."
+        },
+        "layout": {
+          "title": "Düzen",
+          "description": "Özel ekran düzeninin, bölünmüş ekran arka planının, ara sahne modunun ve Windows birleştirmenin varsayılanları. Profiller kendi kopyalarını saklar."
+        }
+      },
+      "fields": {
+        "misc": {
+          "appLanguage": {
+            "label": "Dil",
+            "description": "Nucleus Co-op pencerelerinin ve mesajlarının dili. İşleyici notları ve oyun adları, yazarlarının yazdığı gibi kalır."
+          },
+          "gameLanguage": {
+            "label": "Oyun Dili",
+            "description": "Dil oyuna bildirildi. Oyun sistem dilinizi kontrol etmezse bu dil kullanılacaktır.",
+            "automatic": "Otomatik (Steam istemci dili)"
+          },
+          "network": {
+            "label": "Ağ bağdaştırıcısı",
+            "description": "Her örneğin IP adresini değiştiren işleyiciler tarafından kullanılan bağdaştırıcı."
+          },
+          "useNicknames": {
+            "label": "Oyunda takma ad kullanın",
+            "description": "İşleyici desteklediğinde oyuncu takma adları oyuna aktarılır."
+          },
+          "keepAccounts": {
+            "label": "Nucleus kullanıcı hesaplarını koruyun",
+            "description": "Nucleus'un bazı oyunlar için oluşturduğu Windows kullanıcı hesaplarını tutar. Kapatıldığında, bunları kullanan bir sonraki oyun bunları dosyalarıyla birlikte siler ve kaydeder.",
+            "confirm": {
+              "title": "Keep Nucleus kullanıcı hesapları kapatılsın mı?",
+              "message": "Bir dahaki sefere ayrı Windows kullanıcı hesapları kullanan bir oyun çalıştırdığınızda, Nucleus oluşturduğu her hesabı, dosyaları ve kayıtlarıyla birlikte siler.",
+              "confirmLabel": "Kapat"
+            }
+          },
+          "nucleusAccountPassword": {
+            "label": "Nucleus kullanıcı hesaplarının şifresi",
+            "description": "Nucleus'un oluşturduğu Windows hesaplarının şifresi. Settings.ini'de düz metin olarak saklanır. 12345 veya boş yerleşik şifreyi kullanır."
+          },
+          "autoDesktopScaling": {
+            "label": "Oturumlar sırasında masaüstü ölçeğini %100'e ayarlayın",
+            "description": "Bazı oyunların pencerelerini doğru şekilde yerleştirebilmesi için %100 ekran ölçeklendirmesi gerekir."
+          },
+          "fastLaunch": {
+            "label": "Hızlı başlatma",
+            "description": "Her zaman işleyicinin tam duraklamalarını beklemek yerine, her örneği bir önceki hazır olur olmaz başlatır. Bir oyunun düzgün şekilde başlatılması durursa kapatın."
+          },
+          "ignoreInputLockReminder": {
+            "label": "Girişleri kilitlememi bana hatırlatma",
+            "description": "Kapalıyken, başlatma sırasında bir mesaj klavye ve fare girişinin nasıl kilitleneceğini açıklar."
+          },
+          "disableGameProfiles": {
+            "label": "Oyun profillerini devre dışı bırak",
+            "description": "Nucleus, oyun başına profiller yerine bu genel ayarları kullanır."
+          },
+          "autoSearchGame": {
+            "label": "Bir işleyici kurulumundan sonra bu klasörleri arayın",
+            "description": "Bir işleyici yüklediğinizde Nucleus, yürütülebilir dosyanın nerede olduğunu sormadan önce aşağıdaki klasörlerde oyununu arar."
+          }
+        },
+        "players": {
+          "assignGamepadsByIndex": {
+            "label": "Gamepad'leri dizine göre atayın",
+            "description": "Yeni oyunlar için varsayılan: profiller, donanım kimlikleri yerine oyun kumandası API dizinlerini saklar (bazı işleyiciler bunu kapatır). Modları değiştirmek eski profillerin yüklenmesini engelleyebilir."
+          },
+          "assignGamepadsOnButtonPress": {
+            "label": "Düğmeye basıldığında oyun kumandalarını atayın",
+            "description": "Yeni oyunlar için varsayılan: Profiller, oyuncular kayıtlı olanları yeniden kullanmak yerine bir düğmeye bastığında oyun kumandalarını atar. Özel takma adlarla iyi çalışır."
+          }
+        },
+        "hotkeys": {
+          "closeApp": {
+            "label": "Nucleus'u kapat"
+          },
+          "stopSession": {
+            "label": "Oturumu durdur"
+          },
+          "topMost": {
+            "label": "En üstte geçiş yap"
+          },
+          "setFocus": {
+            "label": "Odaklanmayı kaldır"
+          },
+          "resetWindows": {
+            "label": "Pencereleri sıfırla"
+          },
+          "cutscenesMode": {
+            "label": "Ara sahneler modu"
+          },
+          "switchLayout": {
+            "label": "Düzeni değiştir"
+          },
+          "shortcutsReminder": {
+            "label": "Kısayol hatırlatıcısını göster"
+          },
+          "switchMergerWindow": {
+            "label": "Birleştirilmiş pencereyi değiştir",
+            "description": "Windows birleşmesi ile: her basışta başka bir oyun penceresi öne çıkar (Alt+Tab gibi)."
+          },
+          "lockInputs": {
+            "label": "Girişleri kilitleme tuşu",
+            "description": "Oturum sırasında klavye ve fare girişini kilitler ve kilidini açar (değiştirici yok)."
+          }
+        },
+        "gamepad": {
+          "setFocus": {
+            "label": "Odaklanmayı kaldır"
+          },
+          "close": {
+            "label": "Nucleus'u kapat"
+          },
+          "stopSession": {
+            "label": "Oturumu durdur"
+          },
+          "topMost": {
+            "label": "En üstte geçiş yap"
+          },
+          "resetWindows": {
+            "label": "Pencereleri sıfırla"
+          },
+          "cutscenesMode": {
+            "label": "Ara sahneler modu"
+          },
+          "switchLayout": {
+            "label": "Düzeni değiştir"
+          },
+          "lockInputs": {
+            "label": "Girişleri kilitleme / kilidini açma"
+          },
+          "releaseCursor": {
+            "description": "İmleci oyun penceresinden çıkarmak için Alt+Tab'i gönderir."
+          },
+          "type": {
+            "label": "Oyun kumandası türü",
+            "description": "Kısayollar için gösterilen düğme adları ve resimler."
+          }
+        },
+        "audio": {
+          "mode": {
+            "label": "Oynatma cihazları",
+            "choices": {
+              "sameDevice": "Her örnek için varsayılan oynatma cihazını kullanın",
+              "perInstance": "Her örnek için bir cihaz seçin"
+            }
+          },
+          "instance": {
+            "label": "Örnek {number}",
+            "description": "\"Her örnek için bir cihaz seçin\" seçildiğinde kullanılır."
+          }
+        },
+        "layout": {
+          "verticalLines": {
+            "label": "Dikey bölümler",
+            "description": "Özel düzen ızgarasının sütunları, eksi bir."
+          },
+          "horizontalLines": {
+            "label": "Yatay bölümler",
+            "description": "Özel düzen ızgarasının satırları, eksi bir. Maksimum oyuncu = (yatay + 1) × (dikey + 1)."
+          },
+          "splitDiv": {
+            "label": "Bölünmüş ekran bölümü",
+            "description": "Oyun pencerelerinin arkasındaki ekranı bir renkle doldurur. Tüm oyunlarda çalışmayabilir."
+          },
+          "splitDivColor": {
+            "label": "Arka plan rengi"
+          },
+          "hideDesktopOnly": {
+            "label": "Yalnızca masaüstünü gizle",
+            "description": "Oyun pencerelerini yeniden boyutlandırmadan veya taşımadan yalnızca arka plan penceresini gösterir."
+          },
+          "cutscenesMuteAudioOnly": {
+            "label": "Ara sahneler modu: yalnızca sesi kapat",
+            "description": "Aşağıdaki iki seçenekle birleştirilemez."
+          },
+          "cutscenesKeepAspectRatio": {
+            "label": "Ara sahneler modu: orijinal pencere boyutunu koruyun"
+          },
+          "cutscenesUnfocus": {
+            "label": "Ara sahneler modu: pencerelerin odağını kaldırma"
+          },
+          "windowsMerger": {
+            "label": "Windows birleşmesi",
+            "description": "Oyun pencerelerini tek bir pencerede birleştirir, böylece Kayıpsız Ölçeklendirme kullanılabilir. Birden fazla monitör henüz desteklenmiyor."
+          },
+          "losslessHook": {
+            "label": "Kayıpsız kanca",
+            "description": "Kayıpsız Ölçeklendirme, başka bir pencere odaklandığında (girdi almak için gerçek odaklanmaya ihtiyaç duyan oyunlar için) yükseltmeyi sürdürür."
+          },
+          "mergerResolution": {
+            "label": "Windows birleştirme çözünürlüğü",
+            "description": "Birleştirilmiş pencerenin boyutu. Varsayılan olarak birincil ekrana ayarlanır.",
+            "choice": "{width} × {height} ({screens})"
+          }
+        }
+      },
+      "colors": {
+        "black": "Siyah",
+        "gray": "Gri",
+        "white": "Beyaz",
+        "darkBlue": "Koyu Mavi",
+        "blue": "Mavi",
+        "purple": "Mor",
+        "pink": "Pembe",
+        "red": "Kırmızı",
+        "orange": "Turuncu",
+        "yellow": "Sarı",
+        "green": "Yeşil"
+      },
+      "gamepadButtons": {
+        "dpadUp": "D-pad Yukarı",
+        "dpadDown": "D-pad Aşağı",
+        "dpadLeft": "D-pad Sol",
+        "dpadRight": "D-pad Sağ",
+        "leftStick": "Sol Çubuk",
+        "rightStick": "Sağ Çubuk",
+        "cross": "Çapraz",
+        "circle": "Çember",
+        "square": "Kare",
+        "triangle": "Üçgen"
+      },
+      "rules": {
+        "gamepadAssignment": "\"Oyun kumandalarını dizine göre ata\" ve \"Düğmeye basıldığında oyun kumandalarını ata\" seçeneklerinin her ikisi de açık olamaz.",
+        "cutscenesMuteAudioOnly": "\"Yalnızca sesi kapat\" diğer ara sahne modu seçenekleriyle birleştirilemez."
+      },
+      "reminderImage": {
+        "keyboardTitle": "Klavye kısayolları",
+        "gamepadTitle": "Oyun kumandası kısayolları",
+        "rows": {
+          "closeApp": "Nucleus'u kapat",
+          "stopSession": "Oturumu durdur",
+          "topMost": "En üstte geçiş yap",
+          "setFocus": "Odaklanmayı kaldır",
+          "resetWindows": "Pencereleri sıfırla",
+          "cutscenesMode": "Ara sahneler modu",
+          "switchLayout": "Düzeni değiştir",
+          "shortcutsReminder": "Kısayol hatırlatıcısı",
+          "switchMergerWindow": "Birleştirilmiş pencereyi değiştir",
+          "lockInputs": "Girişleri kilitleme / kilidini açma"
+        }
+      },
+      "errors": {
+        "unknownSetting": "Bilinmeyen ayar.",
+        "invalidValue": "Geçersiz değer.",
+        "alreadyUsed": "Zaten \"{label}\" tarafından kullanılıyor.",
+        "toggle": "Doğru veya yanlış kullanın.",
+        "wholeNumber": "Bir tam sayı girin.",
+        "numberRange": "{min} ile {max} arasında bir sayı girin.",
+        "choice": "Listelenen değerlerden birini seçin.",
+        "maxLength_one": "En fazla {count} karakteri kullanın.",
+        "maxLength_other": "En fazla {count} karakter kullanın.",
+        "lineBreaks": "Satır aralarına izin verilmez.",
+        "codePage": "Bazı karakterler bu bilgisayardaki Settings.ini dosyasına kaydedilemez (sistem kod sayfasını kullanır).",
+        "hotkeyFormat": "Bir değiştirici ve bir tuş kullanın, örneğin Ctrl+Q.",
+        "hotkeyModifier": "Değiştirici Ctrl, Alt veya Shift olmalıdır.",
+        "hotkeyKey": "Anahtar tek bir harf veya rakam olmalıdır.",
+        "singleButton": "Tek bir düğme kullanın.",
+        "twoButtons": "İki düğmenin birleşimini kullanın, örneğin Kılavuz + Y.",
+        "unknownButton": "'{code}' bir oyun kumandası düğme kodu değildir.",
+        "differentButtons": "İki farklı düğme kullanın.",
+        "bothTriggers": "Her iki tetikleyici birleştirilemez: düğmeli bir tetikleyici kullanın.",
+        "noGamepad": "Hiçbir XInput gamepad bağlı değil.",
+        "noButtonPressed": "Hiçbir gamepad düğmesine basılmadı."
+      },
+      "players": {
+        "errors": {
+          "numberRange": "Oyuncu numaraları 1'den {max}'a kadar gider.",
+          "listedTwice": "Oyuncu {number} iki kez listeleniyor.",
+          "steamIdFormat": "Steam ID'si 17 haneden oluşur; örneğin 76561199075562883.",
+          "nicknameInUse": "Bu takma ad zaten {number} oyuncusu tarafından kullanılıyor.",
+          "steamIdInUse": "Bu Steam Kimliği zaten {number} oyuncusu tarafından kullanılıyor.",
+          "nicknameCharacters": "Takma adlar klasör adı olarak kullanılır: kaçının \\ / : * ? \" < > |."
+        }
+      }
+    },
+    "errors": {
+      "gameNotFound": "Oyun bulunamadı.",
+      "fileNotFound": "Dosya mevcut değil.",
+      "folderNotFound": "Klasör mevcut değil."
+    },
+    "library": {
+      "gameMenu": {
+        "notes": {
+          "label": "İşleyici Yazarın Notları",
+          "description": "İşleyicinin yazarı tarafından yazılan notları gösterir."
+        },
+        "details": {
+          "label": "Nucleus Oyun Detayları",
+          "description": "Yürütülebilir dosya, mimari, işleyici dosyası, içerik klasörü ve desteklenen girişler."
+        },
+        "openHandler": {
+          "label": "Oyun İşleyicisini Aç",
+          "description": "İşleyici komut dosyasını metin düzenleyicinizde açar."
+        },
+        "openExeFolder": {
+          "label": "Orijinal Exe Yolunu Aç",
+          "description": "Oyunun yürütülebilir dosyasının klasörünü açar."
+        },
+        "openContentFolder": {
+          "label": "Nucleus İçerik Klasörünü Aç",
+          "description": "Oyun örneklerini içeren klasörü açar."
+        },
+        "deleteContentFolder": {
+          "label": "Oyun İçeriği Klasörünü Sil",
+          "description": "Kalan oyun işlemlerini kapatır ve oyun örneklerini siler.",
+          "confirmRecycle": "'{folder}' ve tüm içeriği silinsin mi? Klasör Geri Dönüşüm Kutusu'na gider. Çalıştırılan {game} işlemleri ilk önce kapatılır.",
+          "confirmPermanent": "'{folder}' ve tüm içeriği tamamen silinsin mi? Bu sürücüde Geri Dönüşüm Kutusu yok. Çalıştırılan {game} işlemleri ilk önce kapatılır."
+        },
+        "openUserConfig": {
+          "label": "Kullanıcı Profili Yapılandırma Yolunu Aç"
+        },
+        "deleteUserConfig": {
+          "label": "Kullanıcı Profili Yapılandırma Yolunu Sil"
+        },
+        "openUserSave": {
+          "label": "Kullanıcı Profili Kaydetme Yolunu Aç"
+        },
+        "deleteUserSave": {
+          "label": "Kullanıcı Profili Kaydetme Yolunu Sil"
+        },
+        "openDocumentsConfig": {
+          "label": "Belge Yapılandırma Yolunu Aç"
+        },
+        "deleteDocumentsConfig": {
+          "label": "Belge Yapılandırma Yolunu Sil"
+        },
+        "openDocumentsSave": {
+          "label": "Belge Kaydetme Yolunu Aç"
+        },
+        "deleteDocumentsSave": {
+          "label": "Belge Kaydetme Yolunu Sil"
+        },
+        "deleteFolder": {
+          "confirmRecycle": "'{folder}' ve tüm içeriği silinsin mi? Klasör Geri Dönüşüm Kutusu'na gider.",
+          "confirmPermanent": "'{folder}' ve tüm içeriği tamamen silinsin mi? Bu sürücüde Geri Dönüşüm Kutusu yok."
+        },
+        "nucleusFolder": "Çekirdek: {name}",
+        "openBackup": {
+          "label": "Yedekleme Klasörünü Aç",
+          "description": "Oturumlar arasında her oyuncu için işleyicinin yedeklediği dosyalar."
+        },
+        "deleteBackup": {
+          "label": "Yedekleme Klasörünü Sil",
+          "confirmRecycle": "{nickname}'nin {game} yedek klasörü silinsin mi? Geri Dönüşüm Kutusu'na gider.",
+          "confirmPermanent": "{nickname}'nin {game} yedek klasörü tamamen silinsin mi? Bu sürücüde Geri Dönüşüm Kutusu yok."
+        },
+        "useApiIndex": {
+          "label": "Oyun Kumandalarını Dizine Göre Ata",
+          "description": "Profiller, donanım kimlikleri yerine gamepad API dizinlerini saklar. Düğmeye basıldığında atamayı kapatır."
+        },
+        "useGamepadButtonPress": {
+          "label": "Düğmeye Basıldığında Gamepad'leri Atayın (profil)",
+          "description": "Profiller, kaydedilenleri yeniden kullanmak yerine düğmeye basılarak gamepad'leri atar. Dizine göre atamayı kapatır."
+        },
+        "useApiIndexForGuests": {
+          "label": "Yalnızca Misafirler İçin Oyun Kumandalarını Dizine Göre Atayın",
+          "description": "Yalnızca konuk oyuncular (örnek başına birkaç oyuncu) API dizinine göre atanır."
+        },
+        "keepInstancesFolder": {
+          "label": "Örnek İçerik Klasörünü Sakla",
+          "description": "Oyun tekrar seçildiğinde veya oturum sona erdiğinde oyun örneklerini yeniden oluşturmak yerine saklar."
+        },
+        "disableProfiles": {
+          "label": "Profili Devre Dışı Bırak",
+          "description": "Bu oyun için profilleri kapatır: bunun yerine genel ayarlar kullanılır."
+        },
+        "disableHandlerUpdate": {
+          "label": "İşleyici Güncellemesini Devre Dışı Bırak",
+          "description": "Bu işleyicinin daha yeni sürümleri için hub'ı kontrol etmeyi durdurur."
+        },
+        "changeIcon": {
+          "label": "Oyun Simgesini Değiştir",
+          "description": "Oyun simgesi olarak kullanılacak bir resim veya yürütülebilir dosya seçin.",
+          "filters": {
+            "imagesAndExecutables": "Görüntüler ve yürütülebilir dosyalar",
+            "images": "Görseller",
+            "executables": "Yürütülebilir dosyalar"
+          }
+        },
+        "gameAssets": {
+          "label": "Oyun Varlıkları",
+          "description": "İndirilen kapak ve ekran görüntüleri."
+        },
+        "openCoverFolder": {
+          "label": "Kapak Klasörünü Aç"
+        },
+        "openScreenshotsFolder": {
+          "label": "Ekran Görüntüleri Klasörünü Aç"
+        },
+        "steamLanguage": {
+          "label": "Steam Dili",
+          "description": "Bu oyun için Steam emülatörü tarafından bildirilen dil. \"{appSetting}\" genel ayarı kullanır.",
+          "appSetting": "Uygulama Ayarı"
+        },
+        "remove": {
+          "label": "Oyunu Listeden Kaldır",
+          "description": "Oyunu kütüphaneden kaldırır. İşleyici yüklü kalır.",
+          "confirm": "{game} öğesini kitaplığınızdan kaldırmak istediğinizden emin misiniz? İşleyici yüklü kalır."
+        }
+      },
+      "errors": {
+        "itemUnavailable": "Bu menü öğesi bu oyun için mevcut değil.",
+        "exeFolderMissing": "Bu oyun için orijinal yürütülebilir yol açılamıyor: klasör mevcut değil.",
+        "contentFilesLocked": "İçerik klasöründeki bazı dosyalar başka bir program tarafından kilitlendi ve Nucleus bunları silemedi. Bu programı kapatın veya bilgisayarınızı yeniden başlatıp tekrar deneyin.",
+        "invalidSteamLanguage": "Listelenen Steam dillerinden birini seçin.",
+        "handlerFileMissing": "İşleyici dosyası mevcut değil.",
+        "folderGone": "Klasör artık mevcut değil.",
+        "fileGone": "Dosya artık mevcut değil.",
+        "sessionRunning": "Önce çalışan oyun oturumunu durdurun.",
+        "sessionRunningReload": "İşleyicileri yeniden yüklemeden önce çalışan oyun oturumunu durdurun.",
+        "deleteFailed": "'{folder}' silinemedi: {error}",
+        "unsupportedIcon": "Bir resim (png, jpg, gif, bmp, tif, ico) veya yürütülebilir bir dosya kullanın.",
+        "contextMissing": "{game} işleyicisi, {executable}'nin yanında {files} bekliyor. Oyunun kurulum klasöründeki yürütülebilir dosyayı seçin.",
+        "noHandler": "Yüklü hiçbir işleyici {executable}'yi desteklemiyor. İlk önce oyunun işleyicisini yükleyin.",
+        "alreadyInLibrary": "Bu yürütülebilir dosya zaten kitaplığınızda {game} tarafından kullanılıyor.",
+        "noHubHandler": "Bu oyunun işleyicisi merkezden gelmiyor: indirilecek çizim yok.",
+        "executableNotFound": "Yürütülebilir dosya mevcut değil.",
+        "exFat": "\"exFAT\" desteklenen bir sürücü formatı değildir: sembolik bağlantıları desteklemez. Oyunu bir NTFS sürücüsüne taşıyın veya sürücüyü NTFS olarak biçimlendirin.",
+        "handlerNotFound": "İşleyici bulunamadı.",
+        "handlerMismatch": "{executable}, {game} işleyicisiyle eşleşmiyor (işleyicinin yanında kontrol ettiği dosyalar ile birlikte {expected} bekliyor).",
+        "artworkFailed": "Sanat eseri indirilemedi: {error}",
+        "contextExcluded": "{game} işleyicisi, yanında {files} olduğunda (oyunun başka bir sürümü veya sürümü) {executable}'yi kabul etmez. Bu işleyicinin ait olduğu sürümün yürütülebilir dosyasını seçin."
+      }
+    },
+    "handlers": {
+      "errors": {
+        "unsupportedFile": "Desteklenmeyen dosya: Bir işleyici arşivi (.nc, .zip) veya bir işleyici komut dosyası (.js) kullanın.",
+        "notAHandler": "Bu dosya bir Nucleus işleyicisi değil (Game.GameName veya Game.ExecutableName yok).",
+        "notFromHub": "Bu işleyici hub'dan gelmediğinden oradan güncelleştirilemez.",
+        "unknownToHub": "Hub bu işleyiciyi tanımıyor.",
+        "noPackage": "Bu işleyicinin hub'da yayınlanmış bir paketi yok.",
+        "noChecksum": "Hub bu işleyici paketinin sağlama toplamını vermedi, dolayısıyla doğrulanamıyor. Daha sonra tekrar deneyin.",
+        "installFailed": "İşleyici yüklenemedi: {error}",
+        "alreadyInstalled": "{game} için bir işleyici zaten kurulu.",
+        "invalidHandler": "İşleyici kuruldu ancak yüklenemedi: hatalar içeriyor.",
+        "sessionRunning": "İşleyicileri yüklemeden önce çalışan oyun oturumunu durdurun."
+      },
+      "package": {
+        "unsafePath": "Arşiv güvenli olmayan bir yol içeriyor: {path}",
+        "invalidArchive": "Dosya geçerli bir işleyici arşivi değil (.nc veya .zip).",
+        "noScript": "Arşivde handler.js yok: bunun bir Nucleus işleyici paketi olduğundan emin olun.",
+        "notAHandler": "Arşivin komut dosyası Game.GameName veya Game.ExecutableName'i bildirmiyor: bir Nucleus işleyicisi değil.",
+        "noGameName": "İşleyicinin kullanılabilir bir oyun adı yok."
+      },
+      "reload": {
+        "keptPrevious": "{file} yeniden yüklenmedi: son değişikliklerinde hata var. Dosya düzeltilene kadar önceki sürüm kullanımda kalır.\n\n{details}"
+      }
+    },
+    "hub": {
+      "errors": {
+        "offline": "{hub} ulaşılamıyor.",
+        "offlineBecause": "{hub} ulaşılamıyor: {error}",
+        "unexpectedAnswer": "Merkez beklenmedik bir yanıt gönderdi.",
+        "busy": "Hub meşgul (bu adresten çok fazla istek geliyor), daha sonra tekrar deneyin.",
+        "busyRetryIn_one": "Hub meşgul (bu adresten çok fazla istek var), {count} s içinde tekrar deneyin.",
+        "busyRetryIn_other": "Hub meşgul (bu adresten çok fazla istek var), {count} s içinde tekrar deneyin.",
+        "httpStatus": "Sunucu {status} {reason} yanıtını verdi.",
+        "downloadBusy": "İndirme başarısız oldu: Hub meşgul (bu adresten çok fazla istek var), daha sonra tekrar deneyin.",
+        "downloadBusyRetryIn_one": "İndirme başarısız oldu: hub meşgul (bu adresten çok fazla istek var), {count} s içinde tekrar deneyin.",
+        "downloadBusyRetryIn_other": "İndirme başarısız oldu: hub meşgul (bu adresten çok fazla istek var), {count} s içinde tekrar deneyin.",
+        "downloadHttpStatus": "İndirme başarısız oldu: sunucu {status} {reason} yanıtını verdi.",
+        "timeout": "Sunucu zamanında yanıt vermedi.",
+        "unreachable": "Sunucuya ulaşılamadı: {error}",
+        "checksumMismatch": "İndirilen paket, hub'da yayınlanan paketle eşleşmiyor (SHA-256 {actual}, beklenen {expected}). Kurulu değildi."
+      }
+    },
+    "setup": {
+      "steps": {
+        "players": "Oyuncuları konumlandırın",
+        "options": "Seçenekler"
+      },
+      "checks": {
+        "gameFound": {
+          "ok": "Oyun bulundu",
+          "missing": "Oyun bulunamadı",
+          "action": "Bul"
+        },
+        "handler": {
+          "updating": "İşleyici güncelleniyor",
+          "updateAvailable": "İşleyici güncellemesi mevcut",
+          "version": "Sürüm {version}",
+          "action": "Güncelleme",
+          "upToDate": "İşleyici güncel"
+        },
+        "oneDrive": {
+          "title": "OneDrive'daki Belgeler klasörü",
+          "detail": "Bu işleyici, Belgeler klasörü OneDrive'da ({folder}) olduğunda çalıştırılamaz."
+        },
+        "gameLocation": {
+          "title": "Desteklenmeyen oyun konumu",
+          "detail": "Bu işleyici, C:\\Kullanıcılar (Belgeler, Masaüstü, İndirilenler…) veya C:\\Windows'ta yüklü oyunları desteklemez."
+        },
+        "admin": {
+          "ok": "Yönetici hakları",
+          "needed": "Yönetici hakları gerekli",
+          "detail": "Bu işleyici, Nucleus Co-op'un yönetici olarak çalışmasını gerektirir.",
+          "action": "Yönetici olarak yeniden başlat"
+        },
+        "nucleusLocation": {
+          "title": "Desteklenmeyen Nucleus İşbirliği konumu",
+          "detail": "Nucleus Co-op'u oyun klasörlerinin, C:\\Users'ın ve korumalı klasörlerin (örneğin C:\\Nucleus) dışına yükleyin."
+        },
+        "devices": {
+          "none": "Giriş cihazı yok",
+          "noneDetail": "Bir denetleyici takın.",
+          "count_one": "{count} giriş cihazı",
+          "count_other": "{count} giriş cihazları"
+        },
+        "players": {
+          "count_one": "{count} oyuncu",
+          "count_other": "{count} oyuncular",
+          "waitingForProfile": "Profilin oyuncularını bekliyorum",
+          "profileMatched": "{matched} / {total} eşleşti.",
+          "none": "Oyuncu yerleştirilmedi",
+          "noneDetail": "Ekrana en az bir oyuncu yerleştirin."
+        },
+        "inputLock": {
+          "title": "Girişleri kilitlemek için {key} tuşuna basın",
+          "detail": "Bazı işleyicilerin klavye ve farenin oyun pencerelerine kilitlenmesi gerekir. Oynamayı bitirdiğinizde tekrar {key} tuşuna basın.",
+          "action": "Bir daha gösterme"
+        }
+      },
+      "hints": {
+        "pickStepItem": "Birini seçin: {step}",
+        "profileWaitingForPlayer": "Oyuncu {number}: kullanılacak cihazdaki bir düğmeye veya tuşa basın.",
+        "noDevices": "Bir denetleyici takın.",
+        "padNotIdentified": "Bir oyun kumandasına basıldı ancak Nucleus bunun hangi cihaz olduğunu anlayamadı. Yalnızca oyun kumandasında Başlat'a basın. Başarısız olmaya devam ederse oyun kumandalarını kopyalayan araçları kapatın (HidHide'sız DS4Windows, Steam Girişi).",
+        "padNotIdentifiedSlotMode": "Bir oyun kumandasına basıldı ancak Nucleus bunun hangi cihaz olduğunu anlayamadı. Yalnızca oyun kumandasında Başlat'a basın. Başarısız olmaya devam ederse, oyun kumandalarını kopyalayan araçları kapatın (HidHide olmayan DS4Windows, Steam Girişi) veya \"Oyun kumandalarını yuvaya göre tanımla\" seçeneğini açın.",
+        "dragPlayersToScreens": "Oyuncu eklemek için cihazı ekrana sürükleyin.",
+        "pressButtonToIdentify": "Göstermek için denetleyicideki bir düğmeye basın (veya klavyeyi kullanın)."
+      },
+      "devices": {
+        "xinput": "XGiriş denetleyicisi {number}",
+        "controllerNumber": "Denetleyici {number}",
+        "controller": "Denetleyici",
+        "dinput": "DirectInput denetleyicisi {number}",
+        "keyboardMouse": "Klavye ve fare",
+        "virtualMouse": "Sanal fare",
+        "mouse": "Fare",
+        "keyboard": "Klavye",
+        "virtualKeyboard": "Sanal klavye",
+        "withIds": "{device} ({vid}:{pid})"
+      },
+      "refusals": {
+        "invalidScreen": "Bu indekse sahip monitör yok.",
+        "invalidSlot": "Bu dizine sahip bir slot yok.",
+        "manualLayout": "Manuel düzende yuva yoktur: oynatıcıyı bir noktaya yerleştirin.",
+        "profileLocked": "Yüklenen profil oyuncuların nereye gideceğine karar verir.",
+        "deviceNotRevealed": "Önce bu cihazdaki bir düğmeye basın.",
+        "slotOccupied": "Burası alındı.",
+        "notAssigned": "Bu cihaz yerleştirilmemiş.",
+        "notAGamepad": "Konukların oyun kumandası olması gerekir, ev sahiplerinin de öyle olması gerekir.",
+        "guestsNotSupported": "Bu oyun örnek başına birden fazla oyuncuyu desteklemiyor.",
+        "guestLimitReached": "Bu örnek daha fazla misafir alamaz.",
+        "alreadyGuest": "Bu gamepad zaten misafir.",
+        "notAGuest": "Bu gamepad misafir değil.",
+        "cannotExpand": "Bu oyuncu burada büyüyemez veya küçülemez.",
+        "cannotResize": "Bu oynatıcı bu şekilde yeniden boyutlandırılamaz.",
+        "noFreeSlot": "Ücretsiz slot yok.",
+        "nothingToPlace": "Yerleştirilmeyi bekleyen hiçbir cihaz ortaya çıkmadı.",
+        "full": "Her yuva alınır ve hiçbir monitör daha fazla bölünemez."
+      },
+      "errors": {
+        "noSetup": "Hiçbir oyun kurulumu açık değil.",
+        "sessionRunning": "Bir oturum yürütülüyor.",
+        "libraryNotLoaded": "Oyun kütüphanesi henüz yüklenmedi.",
+        "cannotGoNext": "Bu adım tamamlanmadı veya son adımdır.",
+        "firstStep": "Bu ilk adımdır.",
+        "notAChoice": "Bu seçenek bir değerler listesi değildir.",
+        "noValue": "Bu endekste değer yok.",
+        "notAText": "Bu seçenek bir metin değildir.",
+        "customStepNotFound": "Özel adım bulunamadı.",
+        "noItem": "Bu indekste öğe yok.",
+        "noIdentitySlot": "Bu oyuncunun kimlik yuvası yoktur.",
+        "emptyNickname": "Takma adlar boş olamaz.",
+        "steamIdLocked": "Bu işleyici Steam ID'lerini ayarlar.",
+        "steamIdFormat": "Steam ID'si 17 haneli olmalıdır; örneğin 76561199075562883.",
+        "steamIdInUse": "Başka bir oyuncu yuvası bu Steam ID'yi kullanıyor.",
+        "noAudioSlot_one": "İlk oyuncu için oyuncu başına ses mevcuttur.",
+        "noAudioSlot_other": "Oyuncu başına ses ilk {count} oynatıcılar için mevcuttur.",
+        "audioOutputNotFound": "Ses çıkışı bulunamadı.",
+        "checkNotFound": "Kontrol bulunamadı.",
+        "noFix": "Bu kontrolün düzeltmesi yok.",
+        "needsPicker": "Oyunun yürütülebilir dosyasını seçin.",
+        "adminCancelled": "Yönetici olarak yeniden başlatma iptal edildi.",
+        "updatesUnavailable": "İşleyici güncellemeleri mevcut değil.",
+        "updateBusy": "İşleyici zaten güncelleniyor.",
+        "cannotVibrate": "Bu cihaz titreşemez.",
+        "deviceNotFound": "Cihaz bulunamadı.",
+        "playerNotFound": "Oyuncu bulunamadı.",
+        "optionNotFound": "Seçenek bulunamadı."
+      }
+    },
+    "profiles": {
+      "unreadable": "Bu profil okunamıyor.",
+      "errors": {
+        "disabled": "Bu oyun için profiller devre dışı bırakıldı.",
+        "notFound": "Profil bulunamadı.",
+        "cannotLoad": "Profil yüklenemiyor.",
+        "audioUnavailable": "Bu ses çıkışı mevcut değil."
+      }
+    },
+    "session": {
+      "actions": {
+        "toggleTopmost": "Her zaman üstte aç/kapat",
+        "setFocus": "Oyun pencerelerinin odağını kaldırma",
+        "resetWindows": "Pencereleri sıfırla",
+        "cutscenesMode": "Ara sahneler modu",
+        "switchLayout": "Düzeni değiştir",
+        "shortcutsReminder": "Kısayol hatırlatıcısı",
+        "switchMergerForeground": "Sonraki birleştirilmiş pencere"
+      },
+      "errors": {
+        "alreadyRunning": "Bir oturum zaten çalışıyor.",
+        "notReady": "Kurulum oynamaya hazır değil.",
+        "startFailed": "Oturum başlatılamadı: {error}",
+        "notRunning": "Hiçbir oturum çalışmıyor.",
+        "inputsLocked": "Önce girişlerin kilidini açın ({key} tuşuna basın).",
+        "stopLocked": "Oturum durdurulamadı: girişler kilitlendi.",
+        "launchFailed": "Başlatma başarısız oldu.",
+        "actionUnavailable": "{action} şu anda kullanılamıyor."
+      },
+      "restart": {
+        "noSession": "Hiçbir oturum çalışmıyor: yeniden başlatılacak kopya yok.",
+        "notReady": "Kopyalamalar hâlâ başlıyor. Tüm pencereler yerine oturana kadar bekleyin, ardından tekrar deneyin.",
+        "busy": "Başka bir kopya yeniden başlatılıyor. Bitmesini bekleyin, ardından tekrar deneyin.",
+        "notSupported": "Bu işleyici oyunun bir kopyasını yeniden başlatamaz. Oturumu durdurun ve tekrar oynayın.",
+        "unknownPlayer": "Bu oyuncunun yeniden başlatılacak oyunun kopyası yok.",
+        "failed": "Kopyalama yeniden başlatılamadı."
+      }
+    },
+    "notices": {
+      "handlerError": "İşleyici hatası",
+      "setupError": "Kurulum hatası"
+    },
+    "i18n": {
+      "errors": {
+        "notAvailable": "Bu dil mevcut değil."
+      }
+    },
+    "app": {
+      "errors": {
+        "sessionRunning": "Nucleus Co-op'u yeniden başlatmadan önce çalışan oturumu durdurun.",
+        "adminDeclined": "Yönetici hakları verilmedi.",
+        "adminFailed": "Nucleus Co-op yönetici olarak yeniden başlatılamadı.",
+        "invalidUrl": "Yalnızca mutlak http ve https URL'leri açılabilir.",
+        "browserFailed": "Varsayılan tarayıcı başlatılamadı.",
+        "invalidPath": "Yol mutlak bir yerel yol olmalıdır.",
+        "pathNotFound": "Bu dosya veya klasör mevcut değil.",
+        "explorerFailed": "Dosya Gezgini başlatılamadı."
+      },
+      "dialogs": {
+        "selectFile": "Bir dosya seçin",
+        "selectFolder": "Bir klasör seçin",
+        "allFiles": "Tüm dosyalar"
+      },
+      "envChecks": {
+        "learnMore": "Daha fazla bilgi edinin",
+        "download": "İndir",
+        "installLocation": {
+          "title": "Çekirdek klasörü",
+          "problem": "Nucleus Co-op'u C:\\NucleusCoop (şu anda {path}) gibi kısa, korumasız bir klasöre taşıyın."
+        },
+        "writeAccess": {
+          "title": "Klasör izinleri",
+          "ok": "Nucleus Co-op kendi klasörüne yazabilir.",
+          "problem": "Nucleus Co-op kendi klasörüne yazılamıyor. Korumalı klasörlerin dışına taşıyın veya izinleri kontrol edin."
+        },
+        "oneDrive": {
+          "title": "Belgeler klasörü",
+          "ok": "Belgeler klasörünüz yereldir.",
+          "problem": "Belgeler OneDrive'ın içindedir ve bu, oyun kayıtlarını ve işleyici ortamlarını bozabilir."
+        },
+        "antivirus": {
+          "title": "Antivirüs hariç tutma",
+          "ok": "Nucleus Co-op klasörü Windows Defender'da hariç tutulmuştur.",
+          "warning": "Hook ve emülatör dosyalarının kaldırılmaması için Nucleus Co-op klasörünü antivirüs hariç tutmalarınıza ekleyin."
+        },
+        "vcRedist": {
+          "title": "Visual C++ Çalışma Zamanları",
+          "ok": "Visual C++ 2015-2022 (x86 ve x64) yüklü.",
+          "problem": "Hem x86 hem de x64 Visual C++ 2015-2022 Yeniden Dağıtılabilir Öğelerini yükleyin."
+        },
+        "directX": {
+          "title": "DirectX Son Kullanıcı Çalışma Zamanı",
+          "ok": "Eski DirectX çalışma zamanı DLL'leri mevcut.",
+          "warning": "Daha eski oyunlar DirectX Son Kullanıcı Çalışma Zamanına (Haziran 2010) ihtiyaç duyabilir."
+        },
+        "overlays": {
+          "title": "Kaplamalar ve DirectX kancaları",
+          "ok": "Çakışan kaplama veya kanca uygulaması algılanmadı.",
+          "warning": "Çalışan kaplama/kanca yazılımı algılandı ({apps}). Oyunlar çökerse veya bölünmezse, başlatmadan önce bu katmanları (ve Discord Arayüzünü) devre dışı bırakın."
+        },
+        "devMode": {
+          "title": "Windows Geliştirici Modu",
+          "ok": "Etkin — Nucleus, Yönetici istemlerine gerek kalmadan sembolik bağlantılar oluşturabilir.",
+          "warning": "Engelli. Çoğu işleyicinin ve CLI başlatma işleminin Yönetici UAC istemleri olmadan çalışması için bunu bir kez etkinleştirin.",
+          "info": "Neden etkinleştirmelisiniz: Windows 10/11'in yönetici hakları olmadan oyun dosyası sembolik bağlantıları oluşturmasına izin verir (CLI'yi ve normal başlatmaları sorunsuz tutar). Sonuçlar: Windows, imzasız UWP/MSIX paketlerinin dışarıdan yüklenmesine izin verir ve yerel geliştiricinin hata ayıklama ilkelerini gevşetir.",
+          "enable": "Etkinleştir"
+        }
+      }
+    },
+    "supporters": {
+      "errors": {
+        "unavailable": "Destekçi listesi şu anda indirilemiyor. İnternet bağlantınızı kontrol edip tekrar deneyin."
+      }
+    }
+  },
+  "engine": {
+    "titles": {
+      "error": "Hata",
+      "warning": "Uyarı",
+      "info": "Bilgi"
+    },
+    "startChecks": {
+      "alreadyRunning": {
+        "title": "Nucleus İşbirliği zaten çalışıyor",
+        "message": "Nucleus Co-op zaten çalışıyor. Penceresini görmüyorsanız arka planda çalışıyor olabilir: Görev Yöneticisi ile işlemi kapatın."
+      },
+      "missingFile": {
+        "title": "Eksik dosya",
+        "message": "Nucleus Co-op klasörünüzde {file} eksik. Antivirüs programınızın Nucleus Co-op dosyalarını silmediğini veya engellemediğini kontrol edin: Nucleus Co-op klasörünü istisnalara ekleyin ve Nucleus Co-op'u tekrar çıkarın. Daha fazla bilgi için Tamam'ı tıklayın."
+      },
+      "environmentError": {
+        "title": "Kullanıcı ortamı kontrol edilirken hata oluştu."
+      },
+      "installPathUnknown": {
+        "message": "Nucleus kurulum yolu kontrol edilemiyor."
+      },
+      "oneDrive": {
+        "title": "OneDrive devre dışı bırakılmalıdır",
+        "messageHelp": "OneDrive'ı varsayılan belge yolu olarak kullanmak, Nucleus'un depolama alanına erişememesi nedeniyle birçok işleyicinin bozulmasına neden olur. Belgelerinizin yolunu değiştirmek için OneDrive uygulamasında oturumu kapatın ve dosya gezgininde Belgeler klasörünüze sağ tıklayın, özelliklere gidin, yolu veya konumu seçin ve bunu varsayılan Windows'a ayarlayın.\n\nAyrıntılar için tarayıcınızda yardım sayfasını açmak ister misiniz?"
+      },
+      "installFolder": {
+        "message": "Nucleus Co-op'un buraya kurulmaması gerekiyor.\n\nBu klasörlerden hiçbirine YÜKLEMEYİN:\n- Herhangi bir oyun dosyasını içeren bir klasör\n- {programFiles} veya {programFilesX86}\n- {users} (Belgeler, Masaüstü veya İndirilenler dahil)\n- {windows} gibi güvenlik ayarlarına sahip herhangi bir klasör\n\nİyi bir yer {example}"
+      },
+      "vcRedist": {
+        "message": "Lütfen Microsoft Visual C++ 2015 - 2022 Yeniden Dağıtılabilir {architecture} sürümünü yükleyin\n\nMicrosoft Visual C++ 2015 - 2022 Yeniden Dağıtılabilir {architecture} sürümünü şimdi indirip yüklemek istiyor musunuz?",
+        "downloading": "Microsoft Visual C++ 2015 - 2022 Yeniden Dağıtılabilir {architecture} sürümünü indirme"
+      },
+      "webView2": {
+        "title": "Microsoft WebView2 Çalışma Zamanı yüklü değil.",
+        "message": "Microsoft WebView2 Runtime'ı şimdi indirip yüklemek istiyor musunuz?\n\nBu olmadan uygulamadan işleyicileri indiremezsiniz.",
+        "downloading": "Microsoft WebView2 Çalışma Zamanını İndirme"
+      }
+    },
+    "downloader": {
+      "windowTitle": "{file} indiriliyor."
+    },
+    "startGame": {
+      "launchFailed": "Nucleus bu örnek için uygun işlemi başlatamadı ve/veya bulamadı. Lütfen Nucleus'u kapatıp tekrar deneyin."
+    },
+    "host": {
+      "fatalError": {
+        "title": "Önemli Hata",
+        "message": "Önemli bir hata oluştu:\n{message} {stackTrace}"
+      },
+      "interface": {
+        "startFailed": "Nucleus Co-op arayüzü başlatılamadı.\n\n{error}\n\nDiğer herhangi bir Nucleus Co-op penceresini kapatın ve Yeniden Dene'ye tıklayın.",
+        "keepsCrashing": "Nucleus Co-op arayüzü beklenmedik şekilde durmaya devam ediyor ve kapanacak.\n\nAyrıntılar {logFile}'dadır. Bu durum devam ederse Microsoft Edge WebView2 Çalışma Zamanı'nı onarın veya yeniden yükleyin.",
+        "crashed": "Nucleus Co-op arayüzü beklenmedik bir şekilde durdu. Yeniden yüklenecek.",
+        "notResponding": "Nucleus Co-op arayüzü yanıt vermiyor.\n\nŞimdi yeniden yüklensin mi? Beklemeye devam etmek için Hayır'ı tıklayın.",
+        "runtimeMissing": "Nucleus Co-op'un arayüzünü göstermesi için Microsoft Edge WebView2 Runtime'a ihtiyacı var ve yüklü değil.\n\nİndirme sayfası şimdi açılsın mı?"
+      }
+    },
+    "settingsLoad": {
+      "title": "Nucleus ayarları yüklenirken hata oluştu! Hata: {error}\nYığın İzlemesi:\n{stackTrace}",
+      "message": "Nucleus ayarlarını yükleyemiyor.\nSettings.ini dosyasını manuel olarak düzenlemeyin.\nNucleus'u 7-Zip ile yeniden çıkarmayı deneyin.\nSorun devam ederse Discord sunucumuzdan destek isteyin."
+    },
+    "handlers": {
+      "errorTitle": "{file} işleyicisinde hata",
+      "reloadFailed": "{file} hatalar içeriyor ve yeniden yüklenemedi.",
+      "scriptError": {
+        "title": "İşleyicide hata",
+        "atLine": "{line} {message} satırında hata",
+        "messageReload": "{file} oyun işleyicisinde bir hata var.\n\nBu işleyicinin ait olduğu oyun, hata düzeltilene kadar listede görünmeyecek. Nucleus, dosya kaydedilir kaydedilmez işleyiciyi yeniden yükler: Oyun daha sonra kendi kendine geri gelir, yeniden başlatmaya gerek yoktur. İşleyici hub'dan yeni güncellendiyse lütfen sorunu yazarına bildirin.\n\nYaygın hatalar şunları içerir:\n- Bir sözdizimi hatası (',' ';' veya ']' eksik gibi)\n- Başka bir işleyici bu GUID'e sahip (benzersiz olmalı!)\n- Kod doğru yerde veya formatta değil\n(örneğin: Bağlam kullanan yöntemler Game.Play işlevi içinde olmalıdır)\n\n{details}"
+      },
+      "invalid": {
+        "unreadable": "İşleyici dosyası okunamadı.",
+        "noGameName": "İşleyici \"Game.GameName\" ayarını yapmıyor.",
+        "noGuid": "İşleyici \"Game.GUID\" ayarını yapmıyor."
+      }
+    },
+    "launch": {
+      "inputLockReminder": "Bazı işleyiciler girişi kilitlemek için {key} tuşuna basmanızı gerektirir. Oynamayı bitirdiğinizde {key} tuşuna tekrar basarak girişin kilidini açmayı unutmayın. Bu mesajı Ayarlar'dan devre dışı bırakabilirsiniz.",
+      "pickLauncher": {
+        "messageNamed": "Yürütülebilir oyun başlatıcısını ({file}) seçtikten sonra Tamam'a basın, artık devam etmeye hazırsınız.",
+        "message": "Yürütülebilir oyun başlatıcısını seçtikten sonra Tamam'a basın; devam etmeye hazırsınız.",
+        "dialogTitleNamed": "Başlatıcı olarak yürütülebilir dosyayı ({file}) seçin",
+        "dialogTitle": "Başlatıcı olacak yürütülebilir dosyayı seçin",
+        "fileType": "Game Launcher Yürütülebilir Dosyaları"
+      },
+      "waitForOk": {
+        "gameLaunched": "Oyun başlatıldığında Tamam'a basın.",
+        "processChanges": "Oyun süreçlerinde değişiklik yapmaya hazır olduğunuzda Tamam'a basın.",
+        "launchRest": "Örneklerin geri kalanını başlatmaya hazır olduğunuzda Tamam'a basın.",
+        "launchInstance": "{number} örneğini başlatmaya hazır olduğunuzda Tamam'a basın.",
+        "searchProcess": "Nucleus'un oyun sürecini araması için hazır olduğunuzda Tamam'a basın.",
+        "installHooks": "Kancaları kurmaya ve/veya sahte mesajlar göndermeye hazır olduğunuzda Tamam'a basın.",
+        "instanceLaunched": "{number} oyun örneği başlatıldığında ve/veya devam etmek istediğinizde Tamam'a basın.",
+        "launchFile": "{file} başlatmaya hazır olduğunuzda Tamam'a basın",
+        "launchGameAfterFile": "{file} oyun örneğini başlatmaya hazır olduğunuzda Tamam'a basın",
+        "handlerTextWithPath": "{text} Dosya yolu: {path}"
+      },
+      "windowNotFound": {
+        "idInWindowTitle": "IdInWindowTitle: {process} (pid:{pid}) için ana pencere tanıtıcısı bulunamadı",
+        "changeWindowTitle": "ChangeWindowTitle: {process} (pid:{pid}) için ana pencere tanıtıcısı bulunamadı"
+      },
+      "invalidZip": "Zip dosyası mevcut değil, bozuk veya desteklenmeyen bir biçimde.",
+      "errorReportFailed": "O kadar çok başarısız olduk ki, başlangıçta başarısız olmamızın nedenini kaydetmeye çalışırken başarısız olduk. Üzgünüm.",
+      "processNotFound": "Oyun süreci bulunamadı."
+    },
+    "crashReport": {
+      "title": "Bir şeyler ters gitti :(",
+      "release": "-Çekirdek sürümü: {version}\n-Yükleme konumu: {installPath}\n-OneDrive: {oneDrive}\n\nNucleus işleyiciyi ayarlamada başarısız oldu. Temizlenmeye çalışılacak.\n\n[Tip]\n\n{type}\n\n[Mesaj]\n\n{message}\n\n{help}",
+      "debug": "Çekirdek sürümü: {version}\n\nNucleus işleyiciyi ayarlamada başarısız oldu. Temizlenmeye çalışılacak.\n\n[Tip]\n\n{type}\n\n[Mesaj]\n\n{message}\n{help}\n\n[Yığın izi]\n\n{stackTrace}",
+      "help": {
+        "fileNotFound": "Nucleus Co-op, oyunun yapılandırma dosyasını bulamıyor; ana oyununuzu en az bir kez Nucleus olmadan çalıştırdığınızdan ve bazı grafik ayarlarını değiştirip bunları uyguladığınızdan emin olun, böylece doğru yapılandırma dosyalarının oluşturulduğundan emin olun.\nBunu yaptıktan sonra hala bu hatayı alıyorsanız, Nucleus Co-op kullanıcı arayüzünde oyunu seçin, Oyun Seçenekleri'ne tıklayın ve Tüm oyuncular için Kullanıcı Profili Yapılandırma Yolunu Sil'i seçin. Ayrıca Nucleus Co-op içerik klasörünü silip oyunu tekrar eklemeyi deneyebilirsiniz.",
+        "access": "Nucleus Co-op gerekli izinlere sahip değil veya halihazırda kullanımda olan bir dosyaya erişmeye çalışıyor,\nbir dosya eksik olabilir (Yardımcılar için: \"IOException\" durumunda \"Game.Play = function()\"dan gerekli tüm dosyaların mevcut olup olmadığını kontrol edin.)\nlütfen Nucleus Co-op'un herhangi bir oyun dosyasının veya korumalı klasörün dışında olduğundan emin olun,\nİzin sorunlarını önlemek için Nucleus Co-op uygulama klasörünü ana sürücünüzün köküne yerleştirmeniz önerilir: {suggestedFolder}.\nDiğer uygulamaların Nucleus'un erişmeye çalıştığı dosyalardan herhangi birini kullanmadığından emin olun. Her şey başarısız olursa Nucleus Co-op'u yönetici haklarıyla çalıştırın."
+      }
+    },
+    "debugLog": {
+      "enable": {
+        "title": "Hata ayıklama günlüğünü etkinleştir",
+        "message": "Hata ayıklama günlüğünü etkinleştirmek istiyorsanız \"Evet\"i tıklayın. Bir hata ayıklama günlüğü oluşturmak için oyunu bir kez daha başlatın.\nBu istemi devre dışı bırakmak için \"Hayır\"ı tıklayın."
+      }
+    },
+    "hotkeys": {
+      "registerFailed": "Kısayol tuşları kaydedilirken hata oluştu {error}",
+      "unregisterFailed": "Kısayol tuşlarının kaydı silinirken hata oluştu {error}"
+    },
+    "protoInput": {
+      "startupInjectFailed": "ProtoInput enjeksiyonu başlatamadı",
+      "runtimeInjectFailed": "ProtoInput çalışma zamanı ekleme işleminde başarısız oldu"
+    },
+    "gameContent": {
+      "lockedFiles": {
+        "title": "Kaza riski!",
+        "message": "{path} dosyasındaki bir veya daha fazla dosya sistem tarafından kilitlendi veya başka bir program tarafından kullanıldı ve Nucleus bunların kilidini açamadı. Bu, oyunun başlangıçta çökmesine neden olabilir.\n\nBunları kullanan programı kapatın, dosyaları manuel olarak silin veya kilidini açın veya bilgisayarınızı yeniden başlatın. Ayrıca bu mesajı göz ardı edebilir ve kilitlenme veya beklenmeyen davranışlar riskiyle karşı karşıya kalabilirsiniz."
+      }
+    },
+    "gameFiles": {
+      "directoryNotFound": "Dizin bulunamadı:\n{path}",
+      "pathTooLong": {
+        "_note": "{limit} her zaman 256'dır.",
+        "title": "Dosya yolu çok uzun!",
+        "message_one": "Dosya yolu çok uzun.\n{path}\nSınır {limit} karakterdir ve dosya yolu {count} karakter uzunluğundadır.\nUzunluğunu azaltmak için oyununuzu sürücünüzün köküne taşımayı deneyebilirsiniz.",
+        "message_other": "Dosya yolu çok uzun.\n{path}\nSınır {limit} karakterdir ve dosya yolu {count} karakter uzunluğundadır.\nUzunluğunu azaltmak için oyununuzu sürücünüzün köküne taşımayı deneyebilirsiniz."
+      }
+    },
+    "flawlessWidescreen": {
+      "pluginMissing": {
+        "title": "Nucleus - Kusursuz Geniş Ekran Kullanın",
+        "message": "Nucleus, FlawlessWidescreen'de \"{plugin}\" için yüklü bir eklenti bulamadı. FlawlessWidescreen şimdi açılacak. Lütfen eklentiyi yüklediğinizden ve gerekli değişiklikleri yaptığınızdan emin olun. FlawlessWidescreen'i kapattığınızda Nucleus devam edecektir. FlawlessWidescreen'i açmak için Tamam'a basın"
+      }
+    },
+    "network": {
+      "interfaceNotFound": "Ağ arayüzü çözülemiyor",
+      "defaultSettingsError": "Varsayılan IP ayarları hatası alınıyor. {error}",
+      "changeIp": {
+        "title": "Nucleus - Örnek Başına IP'yi Değiştir",
+        "message": "UYARI: Bu özellik oldukça deneyseldir!\n\nBilgisayarınızın IP'si değişmek üzere. Bu eylemi tamamlamanızın hemen ardından bir istem alabilirsiniz. Nucleus'tan normal şekilde çıktığınızda IP ayarlarınız normale döndürülecektir. Ancak Nucleus'un çökmesi durumunda ayarlarınızın geri döneceği garanti edilmez.\n\nIP'nizi değiştirmeye hazır olduğunuzda Tamam'a basın.\n\nOrijinal Ayarlar:\nAğ Arayüzü: {networkInterface}\nIP: {ip}\nAlt Ağ Maskesi: {subnetMask}\nVarsayılan Ağ Geçidi: {gateway}\nDHCP: {dhcp}\nDinamik DNS: {dynamicDns}\nDNS: {dns}"
+      },
+      "reverting": "IP ayarları normale döndürülüyor. Bunu gerçekleştirmek için başka bir istem alabilirsiniz."
+    },
+    "deleteFiles": {
+      "configPathTitle": "Nucleus - Yapılandırma Yolundaki Dosyaları Sil",
+      "savePathTitle": "Nucleus - Kaydetme Yolundaki Dosyaları Sil",
+      "confirm": "'{file}' silmek istediğinizden emin misiniz?"
+    },
+    "goldberg": {
+      "interfacesMissing": "Goldberg steam_interfaces.txt dosyasını bulamadı veya bir tane oluşturamadı. Bu dosya kullanılmadan işlem devam edecektir.",
+      "customDllPathMissing": "\"{option}\" dosyasına hiçbir dosya yolu eklenmedi",
+      "steamApiMissing": "Goldberg steam_api(64).dll dosyasını bulamadı.\nYerleşik Goldberg kullanılmayacaktır.",
+      "lobbyConnect": {
+        "waitForHost": "Goldberg Lobby Connect: Bir oyuna ev sahipliği yaptıktan sonra Tamam'a basın.",
+        "lobbyNotFound": "Goldberg Lobi Bağlantısı: Lobi kimliği bulunamadı.",
+        "outputError": "Goldberg Lobby Connect çıkış verileri hatası. {error}"
+      }
+    },
+    "drives": {
+      "exFat": {
+        "title": "Uyumsuz sürücü formatı!",
+        "message": "\"exFat\" desteklenen bir sürücü formatı değildir.\n\nNucleus yükleme klasörünüzü NTFS formatlı bir sürücüye taşıyın veya sürücüyü NTFS formatında formatlayın.\n\nSebepler:\n\nexFat sembolik bağlantı işlevlerini desteklemez."
+      },
+      "checkFailed": "Hata: {error}\nSürücü uyumluluk kontrolü sırasında bir şeyler ters gitti!"
+    },
+    "profiles": {
+      "loaded": "İşleyici Profili \"{title}\" Yüklendi",
+      "loadedNumber": "İşleyici Profili N°{number} Yüklendi",
+      "updated": "İşleyici Profili \"{title}\" Güncellendi",
+      "updatedNumber": "İşleyici Profili N°{number} Güncellendi",
+      "setupFinished": "Kurulum Tamamlandı",
+      "savedSetupFinished": "İşleyici Profili Kaydedildi. Kurulum Tamamlandı",
+      "notEnoughScreens": "Yeterli Aktif Ekran Yok",
+      "loadFailed": "Profil yüklenemiyor.\n\nHata devam ederse profili silin ve yeni bir tane oluşturun.\n\n[Hata]\n\n{error}",
+      "unloaded": {
+        "title": "Profil kaldırıldı",
+        "message": "Hata!\nBir şeyler ters gitti, profil kaldırıldı."
+      }
+    },
+    "profileSettings": {
+      "errors": {
+        "_note": "İşlemci alanlarının Normal, Normalin Üstünde, Yüksek, Gerçek Zamanlı ve * alanları yazılacak değerlerdir: onları oldukları gibi koruyun.",
+        "nicknameEmpty": "Takma adlar boş olamaz.",
+        "steamIdFormat": "Steam Kimliği 17 haneli olmalıdır, örneğin {example}.",
+        "steamIdDuplicate": "Her oyuncunun farklı bir Steam ID'sine ihtiyacı vardır.",
+        "idealProcessor_one": "Bu bilgisayarda {count} çekirdeği var: * veya {count}'ye kadar bir sayı kullanın.",
+        "idealProcessor_other": "Bu bilgisayarda {count} çekirdek var: * veya {count}'ye kadar bir sayı kullanın.",
+        "affinity_one": "Bu bilgisayarda {count} çekirdeği var: {count}'ye kadar sayıları virgülle ayırarak kullanın.",
+        "affinity_other": "Bu bilgisayarda {count} çekirdek var: {count}'ye kadar sayıları virgülle ayırarak kullanın.",
+        "priorityClass": "Öncelik Normal, Normalin Üstünde, Yüksek veya Gerçek Zamanlı olmalıdır.",
+        "horizontalLines": "0 ila 5 yatay çizgi kullanın.",
+        "verticalLines": "0 ila 5 dikey çizgi kullanın.",
+        "maxPlayers": "Özel düzende en az 1 oyuncuya ihtiyaç vardır.",
+        "delayNegative": "Gecikme negatif olamaz.",
+        "pauseNegative": "Duraklama olumsuz olamaz.",
+        "unknownColor": "Bilinmeyen renk.",
+        "mergerResolution": "Çözünürlük {example} gibi görünmelidir."
+      }
+    },
+    "osd": {
+      "playerStarting": "{nickname} için {game} örneği Oyuncu #{number} olarak başlatılıyor",
+      "inputsLocked": "Girişler Kilitlendi",
+      "inputsUnlocked": "Girişlerin Kilidi Açık",
+      "unlockInputsFirst": "Önce Girişlerin Kilidini Aç",
+      "unlockInputsFirstKey": "Önce Girişlerin Kilidini Açın ({key} Tuşuna Basın)",
+      "windowsUnfocused": "Oyun Windows Odaklanmamış",
+      "sessionEnded": "Oturum Sona Erdi",
+      "customHotkey": "Özel Kısayol Tuşu {number}",
+      "windowFocused": "{nickname} Pencere Odaklı",
+      "cantBeUsedNow": "Şimdi Kullanılamıyor",
+      "switchingLayouts": "Düzenleri Değiştirme",
+      "cutscenesModeOn": "Ara Sahne Modu Açık",
+      "cutscenesModeOff": "Ara Sahne Modu Kapalı",
+      "resettingWindows": "Oyun pencerelerini sıfırlama. Lütfen bekleyin...",
+      "windowsReset": "Oyun Windows Sıfırlama",
+      "waitForReset": "Oyun Pencerelerinin Sıfırlanmasını Bekleyin",
+      "windowsMinimized": "Oyun Pencereleri Küçültülmüş",
+      "windowsRestored": "Oyun Windows'u Geri Yüklendi",
+      "lostProcessSearching": "Örnek kapandı: oyunun yeniden başlaması bekleniyor…",
+      "instanceHookedAgain": "Örnek tekrar bağlandı",
+      "lostProcessRestarting": "Örnek yeniden başlatılıyor…",
+      "instanceRestartFailed": "Örnek yeniden başlatılamadı"
+    },
+    "overlay": {
+      "device": {
+        "controller": "Denetleyici",
+        "keyboard": "Klavye",
+        "mouse": "Fare",
+        "keyboardMouse": "Klavye ve fare",
+        "withGuests_one": "{device} + {count} daha fazla",
+        "withGuests_other": "{device} + {count} daha fazla"
+      },
+      "playerFallback": "Oyuncu {number}",
+      "badge": "P{number}",
+      "starting": "Başlıyor…",
+      "ready": "Hazır",
+      "windowTitle": "Nucleus İşbirliği oyuncusu {number}"
+    },
+    "dialogs": {
+      "prompt": {
+        "windowTitle": "NucleusCoop - Bilgi İstemi"
+      },
+      "customPrompt": {
+        "windowTitle": "NucleusCoop - Özel İstem"
+      },
+      "processPicker": {
+        "windowTitle": "Süreç Seçici",
+        "description": "Nucleus'un süreç manipülasyonu için kullanacağı bir süreç seçin.",
+        "refresh": "Yenile",
+        "noSelection": "Hiçbir işlem seçilmedi.",
+        "alreadyAssigned": "(KULLANMAYIN - Zaten Nucleus'ta atanmış) {process}"
+      }
+    }
+  },
+  "splitCalculator": {
+    "launcher": {
+      "button": "SplitCalculator: Bilgisayarınızı bu işleyicide test edin"
+    },
+    "setup": {
+      "title": "SplitCalculator — PC kapasite testi",
+      "intro": "SplitCalculator, bilgisayarınızın bu işleyiciyle ne kadar ileri gidebileceğini test eden bir simülasyondur. Nucleus, boştayken ve her bulut sunucusu açıldıktan sonra ortalama CPU, RAM ve GPU kullanımını izler ve ardından bilgisayarınızın seçtiğiniz kurulumu nasıl işlediğini özetler. Bir sonraki örneği başlatmadan önce, daha doğru bir test için oyuna girmeniz önemle tavsiye edilir.",
+      "description": "{game} için bir hedef bölme düzeni seçin.",
+      "slots": "{count} yuvaları",
+      "horizontal": "Yatay",
+      "vertical": "Dikey",
+      "custom": "Özel",
+      "customCount": "Örnekler:",
+      "customHint": "{grid} ızgarasındaki {count} örnekleri ({empty} boş)",
+      "monitor": "Monitör",
+      "monitorItem": "Monitör {number} ({width}×{height})",
+      "monitorPrimary": "Birincil",
+      "devices": "Denetleyici ve/veya Klavye/Fare (tüm örnekleri kontrol eder) — Cihazın yanması için herhangi bir şeye basın",
+      "noDevices": "Bağlı cihaz algılanmadı; sanal denetleyici kullanılacaktır.",
+      "start": "Testi başlat"
+    },
+    "disclaimer": "Uyarı: Bu simülasyon mükemmel değildir ve her işleyicinin yapısı nedeniyle her oyunda çalışmaz. Tüm örnekleri kontrol etmede veya pencere odağında sorunlar olabilir.",
+    "live": {
+      "title": "SplitCalculator — {current} / {max} örnekleri",
+      "launching": "{number} örneği başlatılıyor…",
+      "warnLoadWarning": "Uyarı: Ortalama sistem kullanımı %85+'e ulaştı. Bilgisayarınız sınırına yaklaşıyor.",
+      "highLoadWarning": "Tehlike: Ortalama sistem kullanımı %95'in üzerine çıktı. Daha fazla örnek eklemek muhtemelen kararsızlığa, çökmelere veya ciddi kekemeliğe neden olacaktır; isterseniz devam edebilirsiniz.",
+      "noInstances": "Çalışan örnek yok",
+      "instanceRow": "Örnek {count}",
+      "finish": "Bitir ve özeti gör",
+      "nextInstance": "{number} örneğini başlat",
+      "minimize": "Nucleus'u simge durumuna küçült"
+    },
+    "summary": {
+      "safeResult": "Tahmini güvenli sınır: {safe} örnekleri ({unsafe}+ sorunlara neden olabilir).",
+      "avgIncrease": "Örnek başına ortalama artış: CPU {cpu} · RAM {ram} · GPU {gpu}",
+      "stopAndClose": "Test örneklerini durdurun ve kapatın"
+    }
+  }
+}

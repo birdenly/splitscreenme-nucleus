@@ -1000,6 +1000,16 @@ export interface MessageParamsMap {
   'host.app.envChecks.antivirus.title': undefined;
   /** Add the Nucleus Co-op folder to your antivirus exclusions so hook and emulator files are not removed. */
   'host.app.envChecks.antivirus.warning': undefined;
+  /** Enable */
+  'host.app.envChecks.devMode.enable': undefined;
+  /** Why enable it: Allows Windows 10/11 to create game file symlinks without administrator rights (keeping CLI ... */
+  'host.app.envChecks.devMode.info': undefined;
+  /** Enabled — Nucleus can create symlinks without requiring Admin prompts. */
+  'host.app.envChecks.devMode.ok': undefined;
+  /** Windows Developer Mode */
+  'host.app.envChecks.devMode.title': undefined;
+  /** Disabled. Enable it once so most handlers and CLI launches run without Admin UAC prompts. */
+  'host.app.envChecks.devMode.warning': undefined;
   /** Legacy DirectX runtime DLLs are present. */
   'host.app.envChecks.directX.ok': undefined;
   /** DirectX End-User Runtime */
@@ -1920,7 +1930,7 @@ export interface MessageParamsMap {
   'language.firstRun.completion': { percent: ParamValue };
   /** Continue in {language} */
   'language.firstRun.confirm': { language: ParamValue };
-  /** Nucleus Co-op shows its windows and messages in this language. You can change it at any time in Settings. */
+  /** Nucleus Co-op shows its windows and messages in this language. You can change it at any time in Settings. I... */
   'language.firstRun.description': undefined;
   /** Your Windows language */
   'language.firstRun.detected': undefined;
