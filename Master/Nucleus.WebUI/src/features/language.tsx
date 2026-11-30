@@ -46,11 +46,11 @@ export function FirstRunLanguageDialog() {
       onClose={() => open && void confirm(selected)}
       title={t('language.firstRun.title')}
       icon="globe"
-      className="w-[min(560px,90vw)]"
+      className="w-[min(680px,92vw)]"
     >
       <div className="grid gap-5">
         <p className="text-15 leading-[1.55] text-ink-2">{t('language.firstRun.description')}</p>
-        <ul ref={list} role="radiogroup" aria-label={t('language.firstRun.listLabel')} className="m-0 grid list-none gap-2 p-0">
+        <ul ref={list} role="radiogroup" aria-label={t('language.firstRun.listLabel')} className="m-0 grid max-h-[52vh] list-none grid-cols-1 gap-2 overflow-y-auto p-0 pr-1 sm:grid-cols-2">
           {languages.map((language) => (
             <li key={language.locale}>
               <LanguageOption
@@ -104,14 +104,15 @@ function LanguageOption({ language, selected, detected, completion, detectedLabe
         <b lang={language.locale} className="truncate text-16 font-[680]">
           {language.nativeName}
         </b>
-        {(language.englishName !== language.nativeName || completion) && (
-          <span className="truncate text-13 text-ink-3">{[language.englishName !== language.nativeName && language.englishName, completion].filter(Boolean).join(' · ')}</span>
-        )}
+        <span className="truncate text-13 text-ink-3">{[language.englishName, completion].filter(Boolean).join(' · ')}</span>
       </span>
       {detected && (
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-tag bg-pane-3 px-2.5 py-1 text-12 font-[650] text-ink-2">
-          <Icon name="monitor" className="size-3.5" />
-          {detectedLabel}
+        <span
+          title={detectedLabel}
+          aria-label={detectedLabel}
+          className="inline-flex shrink-0 items-center justify-center rounded-tag bg-pane-3 p-1.5 text-ink-2"
+        >
+          <Icon name="monitor" className="size-4" />
         </span>
       )}
       <span

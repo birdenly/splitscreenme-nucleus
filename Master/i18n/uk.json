@@ -1,0 +1,3137 @@
+{
+  "_meta": {
+    "locale": "uk",
+    "englishName": "Ukrainian",
+    "nativeName": "Українська",
+    "direction": "ltr"
+  },
+  "common": {
+    "ok": "добре",
+    "cancel": "Скасувати",
+    "close": "Закрити",
+    "back": "Назад",
+    "save": "зберегти",
+    "delete": "Видалити",
+    "retry": "Повторіть спробу",
+    "tryAgain": "Спробуйте знову",
+    "loading": "Завантаження",
+    "edit": "Редагувати",
+    "add": "додати",
+    "remove": "видалити",
+    "rename": "Перейменувати",
+    "search": "Пошук",
+    "select": "Виберіть",
+    "change": "Зміна",
+    "browse": "переглядати",
+    "open": "відкритий",
+    "openMenu": "Відкрити меню",
+    "more": "більше",
+    "showMore": "Показати більше",
+    "showLess": "Показувати менше",
+    "yes": "так",
+    "no": "немає",
+    "continue": "Продовжити",
+    "done": "Готово",
+    "apply": "Застосувати",
+    "reset": "Скинути",
+    "restart": "Перезапустіть",
+    "discard": "Відкинути",
+    "skip": "Пропустити",
+    "install": "встановити",
+    "update": "оновлення",
+    "download": "Завантажити",
+    "launch": "Запуск",
+    "stop": "Стоп",
+    "copy": "Копія",
+    "copied": "Скопійовано",
+    "details": "Подробиці",
+    "settings": "Налаштування",
+    "learnMore": "Дізнайтесь більше",
+    "on": "Увімкнено",
+    "off": "Вимкнено",
+    "none": "Жодного",
+    "unknown": "Невідомий",
+    "default": "За замовчуванням",
+    "automatic": "Автоматичний",
+    "notAvailable": "{value} (не доступний)",
+    "time": {
+      "justNow": "тільки зараз",
+      "inMonth": "в {month}"
+    },
+    "errors": {
+      "timeout": "Nucleus Co-op не відповів вчасно. Спробуйте знову.",
+      "internal": "Щось пішло не так у Nucleus Co-op. Деталі в журналі програми.",
+      "methodNotFound": "Ця версія Nucleus Co-op ще не може цього зробити.",
+      "serviceFailed": "Ця частина Nucleus Co-op не розпочалася. Перезапустіть програму. Деталі в журналі програми.",
+      "unreachable": "Інтерфейс не може досягти Nucleus Co-op. Спробуйте знову.",
+      "cancelled": "Скасовано.",
+      "failed": "Це не спрацювало. Спробуйте знову.",
+      "unknown": "Щось пішло не так. Спробуйте знову."
+    },
+    "inputs": {
+      "_note": "Вхідні дані, які підтримує обробник, як мітки (фільтри, значки, таблиці).",
+      "controllers": "Контролери",
+      "keyboardMouse": "Клавіатура і миша",
+      "multiKeyboardMouse": "Кілька клавіатур і мишок",
+      "unknown": "Підтримка введення невідома"
+    },
+    "devices": {
+      "_note": "Типи пристроїв введення під час читання всередині речення (маленький регістр англійською).",
+      "gamepad": "геймпад",
+      "keyboard": "клавіатура",
+      "mouse": "миша",
+      "keyboardMouse": "клавіатура і миша"
+    }
+  },
+  "shell": {
+    "startup": {
+      "starting": "Запуск Nucleus Co-op",
+      "mismatchTitle": "Версії інтерфейсу користувача та програми не збігаються",
+      "mismatchMessage": "Файли інтерфейсу цієї інсталяції не створено для Nucleus Co-op {version}. Перевстановіть Nucleus Co-op, щоб отримати відповідні файли.",
+      "mismatchDetails": "Контракт інтерфейсу користувача {uiContract} (протокол {uiProtocol}), контракт програми {appContract} (протокол {appProtocol})",
+      "hostDownTitle": "Nucleus Co-op не відповів",
+      "hostDownMessage": "Інтерфейс не може отримати доступ до програми. Закрийте Nucleus Co-op і запустіть його знову.",
+      "hostDownTimeout": "Програма не відповіла на інтерфейс вчасно. Закрийте Nucleus Co-op і запустіть його знову.",
+      "hostDownDetails": "Подробиці: {error}",
+      "_noteHostDownDetails": "{error} — це технічне повідомлення англійською мовою для звіту про помилку."
+    },
+    "titleBar": {
+      "home": "Nucleus Co-op, іди до бібліотеки",
+      "breadcrumb": "Хлібний сухарь",
+      "documentTitle": "{screen} - Кооператив Nucleus",
+      "search": "Пошук ігор, обробників, налаштувань",
+      "setupDevices": "Програвачі та пристрої в цьому налаштуванні",
+      "player": "Гравець {number}: {devices}",
+      "playerNamed": "Гравець {number} ({nickname}): {devices}",
+      "playerShort": "P{number}",
+      "noDevice": "немає пристрою",
+      "vibrateHint": "{label}. Натисніть, щоб геймпад завібрував.",
+      "vibrateLabel": "{label}. Вібрувати",
+      "freeDevicesHint": "Безкоштовно: {names}",
+      "freeDevicesLabel_one": "{count} безкоштовно: {names}",
+      "freeDevicesLabel_few": "{count} безкоштовно: {names}",
+      "freeDevicesLabel_many": "{count} безкоштовно: {names}",
+      "freeDevicesLabel_other": "{count} безкоштовно: {names}",
+      "freeDevices_one": "{count} безкоштовно",
+      "freeDevices_few": "{count} безкоштовно",
+      "freeDevices_many": "{count} безкоштовно",
+      "freeDevices_other": "{count} безкоштовно",
+      "controllers": "Підключені контролери",
+      "controllerFallback": "Контролер {number}",
+      "controllerConnected": "{name}, підключено",
+      "controllerShort": "Pad {number}",
+      "noController": "Немає контролера",
+      "noControllerHint": "Контролера ще не видно. Натисніть кнопку на контролері, щоб показати його тут."
+    },
+    "window": {
+      "minimize": "Згорнути",
+      "maximize": "Максимізувати",
+      "restore": "Відновити"
+    },
+    "skipToContent": "Перейти до вмісту",
+    "offlineBanner": {
+      "title": "Хаб офлайн.",
+      "message": "Ваші ігри все ще працюють; встановлення та оновлення обробників чекає, поки він не повернеться.",
+      "retry": "Повторити зараз",
+      "checking": "Перевірка…",
+      "stillOffline": "Все ще офлайн. Nucleus повторює спробу самостійно кожні 30 секунд.",
+      "backOnline": "Хаб знову в мережі."
+    },
+    "hintBar": {
+      "label": "Елементи керування",
+      "hintsLabel": "Підказки кнопок",
+      "version": "Кооператив Nucleus {version}"
+    },
+    "rail": {
+      "label": "Головна",
+      "library": "Бібліотека",
+      "games": "Отримати ігри",
+      "downloads": "Завантаження",
+      "logs": "Журнали",
+      "settings": "Налаштування",
+      "inProgress_one": "{label}, {count} в процесі",
+      "inProgress_few": "{label}, {count} в процесі",
+      "inProgress_many": "{label}, {count} в процесі",
+      "inProgress_other": "{label}, {count} в процесі"
+    },
+    "palette": {
+      "label": "Пошук",
+      "search": "Пошук ігор, обробників, налаштувань",
+      "results": "Результати",
+      "noMatch": "Нічого не відповідає «{query}».",
+      "groups": {
+        "goTo": "Перейти до",
+        "yourGames": "Ваші ігри",
+        "getGames": "Отримати ігри",
+        "settings": "Налаштування"
+      },
+      "screens": {
+        "library": "Бібліотека",
+        "games": "Отримати ігри",
+        "gamesHint": "Перегляньте кожен обробник на Hub",
+        "downloads": "Завантаження",
+        "settings": "Налаштування",
+        "session": "{game} сесія",
+        "sessionUnnamed": "Ігровий сеанс",
+        "sessionHint": "Зараз працює"
+      },
+      "gameHint_one": "Налаштуйте сеанс до {count} гравців",
+      "gameHint_few": "Налаштуйте сеанс до {count} гравців",
+      "gameHint_many": "Налаштуйте сеанс до {count} гравців",
+      "gameHint_other": "Налаштуйте сеанс до {count} гравців",
+      "handlerHint": "Обробник від {author}",
+      "settings": {
+        "general": "Загальне: мови, мережа, псевдоніми, журнал налагодження",
+        "players": "Гравці: ніки та ідентифікатори Steam",
+        "gameFolders": "Папки з іграми",
+        "hotkeys": "Комбінації клавіш і клавіша блокування введення",
+        "gamepad": "Ярлики геймпада та тип контролера",
+        "audio": "Аудіо: пристрій відтворення кожного екземпляра",
+        "layout": "Макет: спеціальна сітка, фон, злиття вікон",
+        "about": "Про, папка обробників, оновлення",
+        "supporters": "Прихильники Patreon: титри"
+      }
+    },
+    "notFound": {
+      "crumb": "Не знайдено",
+      "title": "Цей екран не існує",
+      "message": "Посилання може бути зі старішої версії Nucleus Co-op.",
+      "backToLibrary": "Назад до бібліотеки"
+    },
+    "crashed": {
+      "title": "Щось зламалося на цьому екрані",
+      "message": "Nucleus Co-op все ще працює. Поверніться до бібліотеки та спробуйте ще раз; якщо це станеться знову, скопіюйте деталі нижче у звіт про помилку.",
+      "unknownError": "Невідома помилка",
+      "backToLibrary": "Назад до бібліотеки"
+    },
+    "news": {
+      "label": "Новини від SplitScreen.Me",
+      "announcement": "Новини від SplitScreen.Me: {messages}",
+      "severity": {
+        "warning": "Попередження",
+        "critical": "важливо"
+      },
+      "position": "{index}/{count}",
+      "learnMoreLabel": "Докладніше: {message}",
+      "dismiss_one": "Приховуйте це повідомлення, доки не буде опубліковано щось нове",
+      "dismiss_few": "Приховати ці {count} повідомлення, доки не буде опубліковано щось нове",
+      "dismiss_many": "Приховати ці {count} повідомлення, доки не буде опубліковано щось нове",
+      "dismiss_other": "Приховати ці {count} повідомлення, доки не буде опубліковано щось нове"
+    }
+  },
+  "ui": {
+    "compat": {
+      "playersUnknown": "Гравці невідомі",
+      "maxPlayers_one": "До {count} гравця",
+      "maxPlayers_few": "До {count} гравців",
+      "maxPlayers_many": "До {count} гравців",
+      "maxPlayers_other": "До {count} гравців",
+      "playsWith": "Грає з: {inputs}",
+      "_note": "playsWith: {inputs} це список текстів inputsInList.",
+      "inputsInList": {
+        "_note": "Вхідні дані під час читання всередині списку playsWith (нижній регістр англійською).",
+        "controllers": "контролери",
+        "keyboardMouse": "клавіатура і миша",
+        "multiKeyboardMouse": "кілька клавіатур і мишок"
+      },
+      "notSupported": "{input} (не підтримується)"
+    },
+    "playerTag": "P{number}",
+    "verified": "Перевірено",
+    "markdown": {
+      "image": "Зображення"
+    },
+    "glyph": {
+      "_note": "Назви кнопок геймпада, які зчитуються програмами зчитування з екрана. Букви кнопок і L1 / R1 - це шапки клавіш.",
+      "xbox": {
+        "a": "Кнопка",
+        "b": "кнопка B",
+        "x": "кнопка X",
+        "y": "Кнопка Y",
+        "lb": "Лівий бампер",
+        "rb": "Правий бампер",
+        "menu": "Кнопка меню",
+        "view": "Кнопка перегляду"
+      },
+      "playstation": {
+        "a": "Хрестик кнопка",
+        "b": "Кругова кнопка",
+        "x": "Квадратна кнопка",
+        "y": "Кнопка трикутник",
+        "menu": "Кнопка параметрів",
+        "view": "Створити кнопку"
+      }
+    },
+    "cover": {
+      "notVerified": "Не перевірено"
+    }
+  },
+  "features": {
+    "addGame": {
+      "picker": {
+        "title": "Виберіть виконуваний файл гри",
+        "titleNamed": "Де {game}? Виберіть його виконуваний файл",
+        "titleWithFile": "Де {game}? Виберіть {file}",
+        "filter": "Виконуваний файл гри",
+        "filterFiles": "Виконуваний файл гри ({files})",
+        "filterNamed": "{game} виконуваний файл ({files})"
+      },
+      "added": "{game} у вашій бібліотеці",
+      "located": "{game} знайдено. Готовий грати.",
+      "chooser": {
+        "title": "Яка це гра?",
+        "message": "Кілька встановлених обробників запускають <b>{file}</b>. Виберіть гру, до якої належить цей виконуваний файл."
+      },
+      "context": {
+        "title": "Цей виконуваний файл не можна додати",
+        "introOne": "Обробник {game} запускає <b>{file}</b>, але не приймає папку, у якій знаходиться ця копія:",
+        "introMany": "Кілька обробників запускають <b>{file}</b>, але жоден не приймає теку, у якій знаходиться ця копія:",
+        "handlerFile": "Обробник: {file}",
+        "missing": "Відсутній поруч із виконуваним файлом",
+        "excluded": "Поруч із виконуваним файлом, але цей обробник відхилив його",
+        "excludedHint": "Зазвичай це знак іншого видання чи версії гри.",
+        "hintMissing": "Виберіть виконуваний файл у головній папці гри: поруч із цими файлами.",
+        "hintExcluded": "Виберіть виконуваний файл видання, для якого створено цей обробник.",
+        "pickAgain": "Виберіть інший файл"
+      },
+      "autoSearch": {
+        "ask": {
+          "title": "Автоматично шукати свої ігри?",
+          "text": "Nucleus може шукати {game} у папках, де ви встановлюєте ігри, замість того, щоб запитувати вас, де його виконуваний файл. Він робить те саме після кожного встановлення обробника та працює в автономному режимі.",
+          "hint": "Ви можете будь-коли змінити це в налаштуваннях, папках ігор.",
+          "noThanks": "Ні, дякую",
+          "turnOnSearch": "Вмикайте і шукайте",
+          "turnOnFolders": "Увімкніть і виберіть папку"
+        },
+        "find": {
+          "title": "Шукаю {game}",
+          "text": "Пошук у папках з грою…",
+          "skip": "Виберу сам"
+        },
+        "found": {
+          "title": "{game} знайдено",
+          "text": "Ця копія {game} знаходиться у ваших папках гри:",
+          "add": "Додайте цю гру",
+          "other": "Виберіть інший файл"
+        },
+        "notFound": "{game} немає у папках вашої гри: виберіть його виконуваний файл."
+      }
+    },
+    "fileDrop": {
+      "replace": {
+        "title": "Замінити встановлений обробник?",
+        "message": "{game} вже має обробник. Замінити на {file}? Ваші профілі та налаштування залишаються.",
+        "messageUnknownGame": "Обробник для цієї гри вже встановлено. Замінити на {file}? Ваші профілі та налаштування залишаються.",
+        "oldToRecycleBin": "Встановлена версія потрапляє в кошик.",
+        "confirm": "Замінити"
+      },
+      "installed": "Встановлено обробник {game}",
+      "wrongType": "Витягніть файл обробки: .nc, .zip або .js.",
+      "noPath": "Nucleus Co-op не зміг прочитати, де знаходиться цей файл. Збережіть його в папку, а потім видаліть із Провідника файлів.",
+      "overlay": {
+        "title": "Опустіть, щоб установити обробник",
+        "hint": "файли .nc, .zip або .js. Nucleus запитує, де гра буде потім."
+      }
+    },
+    "notices": {
+      "position": "{current} з {total}"
+    },
+    "gameFolders": {
+      "pickTitle": "Виберіть папку, куди ви встановлюєте ігри",
+      "added": "{folder} додано до ваших папок гри",
+      "already": "{folder} вже є однією з папок вашої гри"
+    },
+    "gameSearch": {
+      "title": "Пошук у моїх папках з іграми",
+      "loading": "Читання ваших папок гри…",
+      "noFolders": {
+        "title": "Де твої ігри?",
+        "text": "Додайте папки, у які ви встановлюєте ігри, наприклад D:\\Games або бібліотеку Steam. Nucleus шукає в них ігри ваших встановлених обробників.",
+        "allMissing": "Зараз неможливо знайти жодну папку з іграми: підключіть диск або додайте іншу папку.",
+        "add": "Додайте папку"
+      },
+      "editFolders": "Редагувати папки",
+      "searching": {
+        "title_one": "Пошук папки гри {count}…",
+        "title_few": "Пошук у папках гри {count}…",
+        "title_many": "Пошук у папках гри {count}…",
+        "title_other": "Пошук у папках гри {count}…",
+        "progressLabel": "Хід пошуку",
+        "found_one": "{percent} · Гра {count} знайдена",
+        "found_few": "{percent} · {count} ігор знайдено",
+        "found_many": "{percent} · {count} ігор знайдено",
+        "found_other": "{percent} · {count} ігор знайдено",
+        "stop": "Стоп"
+      },
+      "stopped": "Пошук зупинено. Нічого не додали.",
+      "searchAgain": "Пошук знову",
+      "nothing": {
+        "title": "Нових ігор не знайдено",
+        "text": "Жодна гра у ваших папках не відповідає встановленому вами обробнику. Можна знайти лише ігри, для яких встановлено обробник: отримайте обробники з Get games, а потім здійсніть пошук знову.",
+        "allInLibrary_one": "Знайдена гра вже у вашій бібліотеці.",
+        "allInLibrary_few": "Знайдені ігри {count} вже у вашій бібліотеці.",
+        "allInLibrary_many": "Знайдені ігри {count} вже у вашій бібліотеці.",
+        "allInLibrary_other": "Знайдені ігри {count} вже у вашій бібліотеці.",
+        "getGames": "Отримати ігри"
+      },
+      "results": {
+        "found_one": "{count} знайдено нову гру. Виберіть, що додати до своєї бібліотеки.",
+        "found_few": "Знайдено {count} нових ігор. Виберіть, що додати до своєї бібліотеки.",
+        "found_many": "Знайдено {count} нових ігор. Виберіть, що додати до своєї бібліотеки.",
+        "found_other": "Знайдено {count} нових ігор. Виберіть, що додати до своєї бібліотеки.",
+        "finished": "Готово. Додані ігри знаходяться у вашій бібліотеці.",
+        "selectAll": "Вибрати все",
+        "selectNone": "Не вибирати",
+        "addCount_one": "Додати гру {count}",
+        "addCount_few": "Додайте {count} ігор",
+        "addCount_many": "Додайте {count} ігор",
+        "addCount_other": "Додайте {count} ігор",
+        "selectToAdd": "Виберіть ігри для додавання",
+        "adding": "Додавання ігор…",
+        "duplicates": "Деякі ігри були знайдені в кількох місцях. У вашій бібліотеці зберігається одна копія кожної гри: виберіть ту, у яку граєте."
+      },
+      "row": {
+        "addLabel": "Додати {game} ({path})",
+        "inLibrary": "У вашій бібліотеці",
+        "adding": "Додавання…",
+        "added": "Додано",
+        "failed": "Не додано",
+        "anotherCopy": "Кілька примірників"
+      },
+      "toasts": {
+        "added_one": "Гру {count} додано до вашої бібліотеки",
+        "added_few": "{count} ігор додано до вашої бібліотеки",
+        "added_many": "{count} ігор додано до вашої бібліотеки",
+        "added_other": "{count} ігор додано до вашої бібліотеки",
+        "noneAdded": "Жодної гри не додано"
+      }
+    },
+    "handlerReload": {
+      "added": "Додано обробник {game}",
+      "updated": "Обробник {game} перезавантажено",
+      "fixed": "Обробник {game} виправлено та завантажено знову",
+      "removed": "Обробник {game} видалено",
+      "several_one": "Обробники {count} перезавантажено",
+      "several_few": "Обробники {count} перезавантажено",
+      "several_many": "Обробники {count} перезавантажено",
+      "several_other": "Обробники {count} перезавантажено"
+    }
+  },
+  "initialChecks": {
+    "title": "Перевірка системи",
+    "description": "Перевірка налаштувань ПК перед додаванням першої гри.",
+    "running": "Перевірка системи...",
+    "recheck": "Повторна перевірка",
+    "continue": "Продовжити",
+    "learnMore": "Дізнайтесь більше"
+  },
+  "language": {
+    "firstRun": {
+      "title": "Виберіть свою мову",
+      "description": "Nucleus Co-op показує свої вікна та повідомлення цією мовою. Ви можете будь-коли змінити це в налаштуваннях. Якщо ви хочете виправити переклад або додати нову мову, зв’яжіться з командою Nucleus Co-op.",
+      "listLabel": "Мови",
+      "detected": "Ваша мова Windows",
+      "completion": "{percent} перекладено",
+      "confirm": "Продовжити в {language}"
+    }
+  },
+  "library": {
+    "title": "Бібліотека",
+    "hints": {
+      "gameOptions": "Варіанти гри",
+      "favourite": "улюблений",
+      "updateHandler": "Обробник оновлення"
+    },
+    "loading": "Завантаження бібліотеки",
+    "loadError": "Не вдалося прочитати вашу бібліотеку",
+    "toasts": {
+      "handlerUpdated": "Оновлено обробник {game}",
+      "handlerUpdatedTo": "Обробник {game} оновлено до v{version}",
+      "favouriteAdded": "{game} додано до вибраного",
+      "favouriteRemoved": "{game} видалено з вибраного",
+      "gameRemoved": "{game} видалено з вашої бібліотеки"
+    },
+    "attention": {
+      "_note": "Читати лише програмами зчитування з екрана. {item}, {missing} і {updates} — це тексти gamesNotFound і handlerUpdates.",
+      "gamesNotFound_one": "{count} гру не знайдено",
+      "gamesNotFound_few": "Ігор {count} не знайдено",
+      "gamesNotFound_many": "Ігор {count} не знайдено",
+      "gamesNotFound_other": "Ігор {count} не знайдено",
+      "handlerUpdates_one": "Оновлення обробника {count}",
+      "handlerUpdates_few": "Оновлення обробника {count}",
+      "handlerUpdates_many": "Оновлення обробника {count}",
+      "handlerUpdates_other": "Оновлення обробника {count}",
+      "one": "{item}.",
+      "both": "{missing}, {updates}."
+    },
+    "empty": {
+      "title": "Ваша бібліотека порожня",
+      "text": "Додайте ігри Nucleus, знайдені на цьому ПК, виберіть обробник на Hub або наведіть Nucleus на гру, яку ви маєте. Кожна гра отримує готове налаштування розділеного екрана.",
+      "getGames": "Отримати ігри",
+      "addGame": "Додайте гру",
+      "searchGames": "Пошук у моїх папках з іграми"
+    },
+    "upToPlayers_one": "До {count} гравця",
+    "upToPlayers_few": "До {count} гравців",
+    "upToPlayers_many": "До {count} гравців",
+    "upToPlayers_other": "До {count} гравців",
+    "handlerLine": {
+      "hub": "Обробник концентратора",
+      "fromFile": "Обробник, встановлений з файлу",
+      "version": "Версія обробника {version}",
+      "versionWithLatest": "Версія обробника {version}, версія {latest} на концентраторі"
+    },
+    "inputs": {
+      "controllersKeyboardsMice": "Контролери, клавіатури та миші",
+      "controllersKeyboardMouse": "Контролери, клавіатура та миша",
+      "controllers": "Контролери",
+      "keyboardsMice": "Клавіатури та мишки",
+      "keyboardMouse": "Клавіатура і миша"
+    },
+    "featured": {
+      "setUpSession": "Налаштувати сеанс",
+      "gameOptions": "Варіанти гри",
+      "locateGame": "Локація гри",
+      "updating": "Оновлення {percent}",
+      "updateTo": "Оновити до v{version}",
+      "missing": "Nucleus не може знайти виконуваний файл цієї гри. Можливо, він перемістився: знайдіть його, щоб відтворити знову.",
+      "yourPlay": "Ваша гра",
+      "lastPlayed": "Востаннє грали",
+      "notRecorded": "Не записано",
+      "playTime": "Час гри",
+      "underAMinute": "Менше хвилини",
+      "notPlayed": "Ще не грав. Роздайте контролери: кожен натискає «Пуск», щоб приєднатися."
+    },
+    "options": {
+      "title": "{game} варіанти",
+      "defaultTitle": "Варіанти гри",
+      "summary_one": "{handler}. До {count} гравця.",
+      "summary_few": "{handler}. До {count} гравців.",
+      "summary_many": "{handler}. До {count} гравців.",
+      "summary_other": "{handler}. До {count} гравців.",
+      "executableMissing": "Виконуваний файл гри відсутній.",
+      "setUpSession": "Налаштувати сеанс",
+      "locateGame": "Локація гри",
+      "updating": "Оновлення {percent}",
+      "updateTo": "Оновити обробник до v{version}",
+      "handlerPage": "Сторінка обробника",
+      "loading": "Завантаження параметрів {game}",
+      "loadError": "Параметри цієї гри не вдалося прочитати."
+    },
+    "gameMenu": {
+      "pickFileTitle": "{action}: {game}",
+      "done": "{action}: зроблено"
+    },
+    "lockedFolder": {
+      "title": "Папка заблокована запущеними процесами",
+      "description": "Одна або кілька програм все ще зберігають відкриті файли в цій папці. Закрийте або завершіть їх і повторіть спробу або заплануйте видалення під час наступного перезавантаження.",
+      "noneFound": "Диспетчер перезавантаження Windows не повідомив про процес блокування.",
+      "killProcess": "Знищити процес",
+      "processDetail": "{name} (PID {pid})",
+      "terminated": "Припинено",
+      "killed": "Процес {pid} припинено.",
+      "retryDelete": "Повторіть спробу видалити",
+      "deleteOnReboot": "Видалити при перезавантаженні",
+      "scheduledReboot": "Заплановано {count} елемент(ів) для видалення під час наступного перезавантаження Windows."
+    },
+    "createHandler": {
+      "button": "Створити обробник",
+      "title": "Створити обробник із шаблону",
+      "description": "Створює початковий обробник Unity або Unreal Engine 4/5 із динамічними заголовками вікон і додає гру до вашої бібліотеки.",
+      "engine": "Ігровий двигун",
+      "engines": {
+        "unity": "Єдність",
+        "unreal": "Двигун Unreal Engine 4/5"
+      },
+      "executable": "Виконуваний файл гри",
+      "executablePlaceholder": "Виберіть файл .exe гри...",
+      "pickExeTitle": "Виберіть виконуваний файл гри",
+      "exeFilter": "Виконувані файли (*.exe)",
+      "browse": "переглядати",
+      "gameName": "Назва гри",
+      "gameNamePlaceholder": "Моя гра",
+      "maxPlayers": "Макс гравців",
+      "create": "Створити обробник",
+      "created": "Створено початковий обробник для {game}"
+    },
+    "gameInfo": {
+      "readError": "Nucleus Co-op не зміг прочитати цю гру."
+    },
+    "notes": {
+      "title": "{game}: примітки обробника",
+      "defaultTitle": "Примітки обробника",
+      "metaBy": "{file}, автор {maintainer}",
+      "metaVersion": "{file}, версія {version}",
+      "metaByVersion": "{file}, автор {maintainer}, версія {version}",
+      "none": "Цей обробник не має приміток."
+    },
+    "details": {
+      "title": "{game}: деталі",
+      "defaultTitle": "Деталі гри",
+      "executable": "Виконуваний файл",
+      "architecture": "Архітектура",
+      "handlerFile": "Файл обробника",
+      "handlerVersion": "Версія обробника",
+      "versionWithLatest": "{version} (версія {latest} на Hub)",
+      "maintainer": "Супроводжувач",
+      "steamApp": "Додаток Steam",
+      "players": "Гравці",
+      "playersValue_one": "До {count}",
+      "playersValue_few": "До {count}",
+      "playersValue_many": "До {count}",
+      "playersValue_other": "До {count}",
+      "inputs": "Вхідні дані",
+      "profiles": "Профілі",
+      "profileCount_one": "{count} збережений профіль",
+      "profileCount_few": "{count} збережених профілів",
+      "profileCount_many": "{count} збережених профілів",
+      "profileCount_other": "{count} збережених профілів",
+      "noProfiles": "Ще нічого не збережено",
+      "profilesOff": "Вимкнено",
+      "options": "Опції",
+      "hasOptions": "Обробник має параметри або кроки налаштування",
+      "instancesFolder": "Папка екземплярів",
+      "notSet": "Не встановлено",
+      "showInExplorer": "Показати у Провіднику файлів"
+    },
+    "hubStrip": {
+      "title_one": "Популярно для гравців {count} або більше на Hub",
+      "title_few": "Популярно для гравців {count} або більше на Hub",
+      "title_many": "Популярно для гравців {count} або більше на Hub",
+      "title_other": "Популярно для гравців {count} або більше на Hub",
+      "openGetGames": "Відкрийте Отримати ігри",
+      "tileLabel": "{game} на хабі",
+      "tileMeta": "{players}, {downloads}"
+    },
+    "games": {
+      "title": "Ваші ігри",
+      "count_one": "{count} гра",
+      "count_few": "{count} ігор",
+      "count_many": "{count} ігор",
+      "count_other": "{count} ігор",
+      "countFiltered": "{shown} з {total}",
+      "sort": "Сортувати",
+      "sortLabel": "Сортування ігор",
+      "addGame": "Додайте гру",
+      "searchGames": "Пошук у моїх іграх",
+      "filtersLabel": "Ігри фільтрів",
+      "favourites": "Вибране",
+      "needsAttention": "Потребує уваги",
+      "allReady": "Кожна гра готова до гри. Ніщо не потребує вашої уваги.",
+      "noMatch": "Жодна гра у вашій бібліотеці не відповідає цим фільтрам.",
+      "showAll": "Показувати кожну гру"
+    },
+    "sort": {
+      "lastPlayed": "Востаннє грали",
+      "name": "Ім'я від А до Я",
+      "nameDescending": "Ім'я від Я до А",
+      "maxPlayers": "Більшість гравців",
+      "playtime": "Найчастіше грали"
+    },
+    "filters": {
+      "controllers": "Контролери",
+      "keyboard": "Клавіатура і миша",
+      "multipleKeyboards": "Кілька клавіатур"
+    },
+    "card": {
+      "addFavourite": "Додати {game} до вибраного",
+      "removeFavourite": "Видалити {game} з вибраного",
+      "favouriteTitle": "улюблений",
+      "addFavouriteTitle": "Додати в обране",
+      "missingLabel": "{game}: виконуваний файл гри не знайдено. Знайдіть його",
+      "notFound": "Гра не знайдена",
+      "locate": "Знайдіть",
+      "executableMissing": "Відсутній виконуваний файл",
+      "labelFavourite": "{game}, улюблений",
+      "labelUpdate": "{game}, доступне оновлення обробника",
+      "labelNew": "{game}, новий",
+      "labelFavouriteUpdate": "{game}, вибране, доступне оновлення обробника",
+      "labelFavouriteNew": "{game}, улюблений, новий",
+      "versionBadge": "v{version}",
+      "new": "новий",
+      "updatingHandler": "Обробник оновлення, {percent}",
+      "handlerUpdate": "Обробник v{from} до v{to}",
+      "updateLabel": "Оновіть обробник {game} до версії {version}",
+      "updateTo": "Оновити до v{version}"
+    },
+    "found": {
+      "title": "Знайдено на цьому ПК",
+      "addFolder": "Додайте нову папку для сканування",
+      "selectNone": "Не вибирати",
+      "selectAll": "Вибрати все",
+      "readingLibraries": "Читання ваших бібліотек ігор…",
+      "matching": "Збігається з каталогом Hub…",
+      "readError": "Ваші бібліотеки ігор не вдалося прочитати",
+      "running": "Установка обробників і додавання ігор. Тримайте Nucleus відкритим.",
+      "finished": "Готово. Ігри, які потребують вас, перераховані з тим, що робити.",
+      "_noteScanned": "{stores} — список магазинів («Steam і Epic»), {count} скільки; {ago} — відносний час («3 дні тому»).",
+      "scannedStores_one": "Просканувало вашу {stores} бібліотеку {ago}. Ці ігри мають готовий обробник на Hub.",
+      "scannedStores_few": "Просканувало ваші {stores} бібліотеки {ago}. Ці ігри мають готовий обробник на Hub.",
+      "scannedStores_many": "Просканувало ваші {stores} бібліотеки {ago}. Ці ігри мають готовий обробник на Hub.",
+      "scannedStores_other": "Просканувало ваші {stores} бібліотеки {ago}. Ці ігри мають готовий обробник на Hub.",
+      "scanned": "Відскановано {ago}. Ці ігри мають готовий обробник на Hub.",
+      "offline": "Хаб офлайн: обробники зараз неможливо завантажити.",
+      "addingGames": "Додавання ігор…",
+      "addCount_one": "Додати гру {count}",
+      "addCount_few": "Додайте {count} ігор",
+      "addCount_many": "Додайте {count} ігор",
+      "addCount_other": "Додайте {count} ігор",
+      "selectToAdd": "Виберіть ігри для додавання",
+      "scanAgain": "Повторне сканування",
+      "emptyTitle": "Нічого нового на цьому ПК",
+      "noneNew_one": "Жодна з ігор {count}, встановлених через {stores}, не має обробника, якого у вас ще немає.",
+      "noneNew_few": "Жодна з ігор {count}, встановлених через {stores}, не має обробника, якого у вас ще немає.",
+      "noneNew_many": "Жодна з ігор {count}, встановлених через {stores}, не має обробника, якого у вас ще немає.",
+      "noneNew_other": "Жодна з ігор {count}, встановлених через {stores}, не має обробника, якого у вас ще немає.",
+      "noneNewAnyStore_one": "Жодна з ігор {count}, встановлених у ваших магазинах, не має обробника, якого ви ще не маєте.",
+      "noneNewAnyStore_few": "Жодна з ігор {count}, встановлених у ваших магазинах, не має обробника, якого ви ще не маєте.",
+      "noneNewAnyStore_many": "Жодна з ігор {count}, встановлених у ваших магазинах, не має обробника, якого ви ще не маєте.",
+      "noneNewAnyStore_other": "Жодна з ігор {count}, встановлених у ваших магазинах, не має обробника, якого ви ще не маєте.",
+      "noGames": "Nucleus шукає ігри, встановлені через Steam, Epic, GOG, Ubisoft, EA та ваші папки з іграми. Встановіть гру або додайте папку, а потім повторіть сканування.",
+      "steps": {
+        "waiting": "Очікування",
+        "installing": "Установка обробника",
+        "installingProgress": "Встановлення обробника, {percent}",
+        "searching": "Шукаю гру",
+        "picking": "Виберіть виконуваний файл",
+        "adding": "Додавання",
+        "added": "Додано до вашої бібліотеки",
+        "installed": "Обробник встановлений, гра не додана",
+        "failed": "Не вдалося",
+        "cancelled": "Скасовано",
+        "addLater": "Додайте гру пізніше з Ваших ігор",
+        "addFailed": "Не вдалося додати гру",
+        "needsDependencies": "Потрібні залежності"
+      },
+      "dependenciesDialog": {
+        "title": "Потрібні залежності",
+        "message_one": "Цю гру не вдалося додати автоматично, оскільки для її обробки потрібні додаткові файли або необхідні модифікації:",
+        "message_few": "Ці ігри {count} не можна додати автоматично, оскільки їхні обробники потребують додаткових файлів або необхідних модифікацій:",
+        "message_many": "Ці ігри {count} не можна додати автоматично, оскільки їхні обробники потребують додаткових файлів або необхідних модифікацій:",
+        "message_other": "Ці ігри {count} не можна додати автоматично, оскільки їхні обробники потребують додаткових файлів або необхідних модифікацій:",
+        "missing": "Відсутні:",
+        "excluded": "Несумісні:",
+        "hint": "Встановіть необхідні залежності вручну, а потім додайте гру зі списку Ваші ігри."
+      },
+      "toasts": {
+        "added_one": "Гру {count} додано до вашої бібліотеки",
+        "added_few": "{count} ігор додано до вашої бібліотеки",
+        "added_many": "{count} ігор додано до вашої бібліотеки",
+        "added_other": "{count} ігор додано до вашої бібліотеки",
+        "noneAdded": "Жодної гри не додано",
+        "found_one": "Знайдено гру {count} з обробником на Hub",
+        "found_few": "Знайдено {count} ігор із обробником на Hub",
+        "found_many": "Знайдено {count} ігор із обробником на Hub",
+        "found_other": "Знайдено {count} ігор із обробником на Hub",
+        "nothingNew": "Нічого нового на цьому ПК"
+      },
+      "item": {
+        "upToPlayers_one": "до {count} гравця",
+        "upToPlayers_few": "до {count} гравців",
+        "upToPlayers_many": "до {count} гравців",
+        "upToPlayers_other": "до {count} гравців",
+        "playersUnknown": "гравці невідомі",
+        "meta": "{store}, {players}",
+        "metaVerified": "{store}, {players}, перевірено",
+        "addLabel": "Додати {game}",
+        "localSource": "Місцевий"
+      }
+    }
+  },
+  "catalog": {
+    "title": "Отримати ігри",
+    "hints": {
+      "previousSection": "Попередній розділ",
+      "nextSection": "Наступний розділ"
+    },
+    "heading": "Знайдіть гру, щоб пограти разом",
+    "intro": "Кожна гра тут має обробник спільноти. Виберіть один, встановіть його в один клік і роздайте контролери.",
+    "search": {
+      "placeholder": "Пошук за автором гри чи обробника",
+      "label": "Пошукові ігри",
+      "total_one": "{count} гра",
+      "total_few": "{count} ігор",
+      "total_many": "{count} ігор",
+      "total_other": "{count} ігор",
+      "filtered": "{shown} з {total}"
+    },
+    "genres": {
+      "label": "Жанри",
+      "gameCount_one": "{count} гра",
+      "gameCount_few": "{count} ігор",
+      "gameCount_many": "{count} ігор",
+      "gameCount_other": "{count} ігор"
+    },
+    "filters": {
+      "label": "Фільтри",
+      "maxPlayers": "Максимальна кількість гравців",
+      "playersRange": "{range} гравців",
+      "anyPlayers": "Будь-яка кількість гравців",
+      "maxPlayersHint": "Максимальна кількість гравців, які підтримує обробник одночасно.",
+      "worksWith": "Працює з",
+      "verifiedOnly": "Тільки перевірені",
+      "verifiedHint": "Перевірено модераторами Hub",
+      "genres": "Жанри",
+      "clearAll": "Очистити всі фільтри",
+      "queryToken": "“{query}”",
+      "verifiedToken": "Перевірено",
+      "remove": "Видалити фільтр {filter}"
+    },
+    "offlineCopy": "Хаб недоступний. Показ каталогу, збереженого <b>{date}</b>.",
+    "results": {
+      "loading": "Завантаження каталогу…",
+      "all_one": "Усі ігри {count}",
+      "all_few": "Усі ігри {count}",
+      "all_many": "Усі ігри {count}",
+      "all_other": "Усі ігри {count}",
+      "count_one": "{count} гра",
+      "count_few": "{count} ігор",
+      "count_many": "{count} ігор",
+      "count_other": "{count} ігор",
+      "sortBy": "Сортувати за",
+      "sortLabel": "Сортування ігор",
+      "showMore_one": "Показати ще {count}",
+      "showMore_few": "Показати ще {count}",
+      "showMore_many": "Показати ще {count}",
+      "showMore_other": "Показати ще {count}",
+      "showing": "Показано {shown} з {total}"
+    },
+    "noMatch": {
+      "title": "Збігів обробника ще немає",
+      "withQuery": "Нічого для “{query}” з цими фільтрами. Перевірте правопис, спробуйте менше фільтрів або попросіть спільноту: автори обробників вибирають запити з Discord.",
+      "text": "Спробуйте менше фільтрів або запитайте у спільноти потрібну гру: автори обробників вибирають запити з Discord.",
+      "clear": "Очистити фільтри",
+      "request": "Подайте запит на Discord"
+    },
+    "unreachable": {
+      "title": "Хаб поза межами досяжності",
+      "withMessage": "{message} Ваша бібліотека все ще працює офлайн. Каталог з’являється тут, щойно Nucleus Co-op один раз досягає центру.",
+      "text": "Не вдалося завантажити каталог. Ваша бібліотека все ще працює офлайн. Каталог з’являється тут, щойно Nucleus Co-op один раз досягає центру."
+    },
+    "card": {
+      "verified": "Перевірений обробник",
+      "inLibrary": "В бібліотеці",
+      "inLibraryTitle": "Встановлено, гра у вашій бібліотеці",
+      "installed": "встановлено",
+      "installedTitle": "Обробник встановлено, гри ще немає у вашій бібліотеці",
+      "updateTitle": "Новіша версія цього обробника є на Hub"
+    }
+  },
+  "handler": {
+    "defaultTitle": "обробник",
+    "hints": {
+      "install": "Інсталювати обробник",
+      "update": "Обробник оновлення",
+      "addGame": "Додайте гру"
+    },
+    "loading": "Завантаження обробника",
+    "unavailable": {
+      "offlineTitle": "Хаб поза межами досяжності",
+      "offlineText": "Nucleus Co-op не вдалося завантажити цей обробник. Перевірте підключення та повторіть спробу.",
+      "goneTitle": "Цього обробника більше немає на хабі",
+      "goneText": "Можливо, його автор видалив або зробив приватним. Можуть існувати інші обробники для тієї ж гри.",
+      "back": "Назад до отримання ігор"
+    },
+    "hero": {
+      "allGames": "Всі ігри",
+      "summary": {
+        "_note": "Речення під назвою гри: скільки гравців і вхідні дані, які підтримує обробник. upTo дає максимальну кількість гравців ({count}); splitScreen використовується, коли обробник не говорить.",
+        "upTo": {
+          "none_one": "До {count} гравця на одному ПК.",
+          "none_few": "До {count} гравців на одному ПК.",
+          "none_many": "До {count} гравців на одному ПК.",
+          "none_other": "До {count} гравців на одному ПК.",
+          "controllers_one": "До {count} гравця на одному ПК з контролерами.",
+          "controllers_few": "До {count} гравців на одному ПК з контролерами.",
+          "controllers_many": "До {count} гравців на одному ПК з контролерами.",
+          "controllers_other": "До {count} гравців на одному ПК з контролерами.",
+          "keyboardMouse_one": "До {count} гравця на одному ПК з клавіатурою та мишею.",
+          "keyboardMouse_few": "До {count} гравців на одному ПК з клавіатурою та мишею.",
+          "keyboardMouse_many": "До {count} гравців на одному ПК з клавіатурою та мишею.",
+          "keyboardMouse_other": "До {count} гравців на одному ПК з клавіатурою та мишею.",
+          "multiKeyboardMouse_one": "До {count} плеєра на одному ПК з декількома клавіатурами та мишками.",
+          "multiKeyboardMouse_few": "До {count} гравців на одному ПК з декількома клавіатурами та мишками.",
+          "multiKeyboardMouse_many": "До {count} гравців на одному ПК з декількома клавіатурами та мишками.",
+          "multiKeyboardMouse_other": "До {count} гравців на одному ПК з декількома клавіатурами та мишками.",
+          "controllersKeyboardMouse_one": "До {count} гравця на одному ПК з контролерами або клавіатурою та мишею.",
+          "controllersKeyboardMouse_few": "До {count} гравців на одному ПК з контролерами або клавіатурою та мишею.",
+          "controllersKeyboardMouse_many": "До {count} гравців на одному ПК з контролерами або клавіатурою та мишею.",
+          "controllersKeyboardMouse_other": "До {count} гравців на одному ПК з контролерами або клавіатурою та мишею.",
+          "controllersMultiKeyboardMouse_one": "До {count} плеєра на одному ПК з контролерами або кількома клавіатурами та мишками.",
+          "controllersMultiKeyboardMouse_few": "До {count} гравців на одному ПК з контролерами або кількома клавіатурами та мишками.",
+          "controllersMultiKeyboardMouse_many": "До {count} гравців на одному ПК з контролерами або кількома клавіатурами та мишками.",
+          "controllersMultiKeyboardMouse_other": "До {count} гравців на одному ПК з контролерами або кількома клавіатурами та мишками.",
+          "keyboardMouseMultiKeyboardMouse_one": "До {count} гравця на одному комп’ютері з клавіатурою та мишкою або кількома клавіатурами та мишками.",
+          "keyboardMouseMultiKeyboardMouse_few": "До {count} гравців на одному комп’ютері з клавіатурою та мишкою або кількома клавіатурами та мишками.",
+          "keyboardMouseMultiKeyboardMouse_many": "До {count} гравців на одному комп’ютері з клавіатурою та мишкою або кількома клавіатурами та мишками.",
+          "keyboardMouseMultiKeyboardMouse_other": "До {count} гравців на одному комп’ютері з клавіатурою та мишкою або кількома клавіатурами та мишками.",
+          "all_one": "До {count} гравця на одному ПК з контролерами, клавіатурою та мишкою або декількома клавіатурами та мишками.",
+          "all_few": "До {count} гравців на одному комп’ютері з контролерами, клавіатурою та мишкою або кількома клавіатурами та мишками.",
+          "all_many": "До {count} гравців на одному комп’ютері з контролерами, клавіатурою та мишкою або кількома клавіатурами та мишками.",
+          "all_other": "До {count} гравців на одному комп’ютері з контролерами, клавіатурою та мишкою або кількома клавіатурами та мишками."
+        },
+        "splitScreen": {
+          "none": "Розділений екран на одному ПК.",
+          "controllers": "Розділений екран на одному ПК, з контролерами.",
+          "keyboardMouse": "Розділений екран на одному ПК з клавіатурою та мишкою.",
+          "multiKeyboardMouse": "Розділений екран на одному ПК з кількома клавіатурами та мишками.",
+          "controllersKeyboardMouse": "Розділений екран на одному ПК з контролерами або клавіатурою та мишею.",
+          "controllersMultiKeyboardMouse": "Розділений екран на одному ПК з контролерами або кількома клавіатурами та мишками.",
+          "keyboardMouseMultiKeyboardMouse": "Розділений екран на одному комп’ютері з клавіатурою та мишкою або кількома клавіатурами та мишками.",
+          "all": "Розділений екран на одному комп’ютері з контролерами, клавіатурою та мишкою або кількома клавіатурами та мишками."
+        }
+      },
+      "verified": "Перевірений обробник",
+      "byline": "Обробник “{title}” від {author}, версія {version}",
+      "previewLabel_one": "{game} розділений на {count} перегляд гравця, спосіб розташування вікон у Nucleus Co-op",
+      "previewLabel_few": "{game} розділено на {count} перегляди гравців, як Nucleus Co-op розташовує вікна",
+      "previewLabel_many": "{game} розділено на {count} перегляди гравців, як Nucleus Co-op розташовує вікна",
+      "previewLabel_other": "{game} розділено на {count} перегляди гравців, як Nucleus Co-op розташовує вікна",
+      "moreSeats_one": "{count} більше місць",
+      "moreSeats_few": "{count} більше місць",
+      "moreSeats_many": "{count} більше місць",
+      "moreSeats_other": "{count} більше місць"
+    },
+    "compat": {
+      "title": "Сумісність",
+      "players": "Гравці",
+      "moderators": "Модератори хабу",
+      "supported": "Підтримується",
+      "notSupported": "Не підтримується",
+      "onePerPlayer": "По одному на гравця",
+      "verified": "Перевірено",
+      "notVerified": "Ще не перевірено",
+      "notStated": "Не зазначено"
+    },
+    "notes": {
+      "title": "Примітки обробника",
+      "loading": "Завантаження нотаток…",
+      "none": "{author} ще не написав нотаток для цього обробника. Nucleus показує будь-які примітки від автора перед запуском, а коментарі нижче часто містять поради від інших гравців.",
+      "about": "Про {game}"
+    },
+    "steps": {
+      "title": "Грайте в {game} разом",
+      "installTitle": "Встановіть обробник",
+      "installBody": "Один клік. Nucleus завантажує його з Hub і додає {game} до вашої бібліотеки.",
+      "locateTitle": "Вкажіть на гру",
+      "locateBody": "У перший раз Nucleus знаходить {game} на цьому ПК або один раз запитує, де його встановлено.",
+      "seatTitle": "Сідайте на місце",
+      "seatBody": "Кожен гравець натискає «Пуск» на своєму контролері, щоб приєднатися. Nucleus відкриває по одному вікну на гравця та викладає їх у плитку.",
+      "seatTip": "Користуєтесь клавіатурою та мишкою? Натисніть <kbd>{key}</kbd>, коли все буде на місці, щоб надати кожному вікну окремий курсор.",
+      "connectTitle": "Підключитися в грі",
+      "connectBody": "Дотримуйтесь приміток обробника, щоб зв’язати вікна: зазвичай один гравець є хостом, а інші приєднуються."
+    },
+    "installPane": "Встановіть цей обробник",
+    "related": {
+      "title": "Відтворіть ці наступні",
+      "browseAll": "Переглянути всі ігри"
+    },
+    "comments": {
+      "title": "Коментарі <count>{number}</count>",
+      "commentOnHub": "Коментар на Hub",
+      "loading": "Завантаження коментарів…",
+      "loadError": "Не вдалося завантажити коментарі.",
+      "none": "Поки немає коментарів. Грали? Поділіться тим, що спрацювало для вашої групи в Hub.",
+      "showMore_one": "Показати ще {count} ланцюжок",
+      "showMore_few": "Показати ще {count} тем",
+      "showMore_many": "Показати ще {count} тем",
+      "showMore_other": "Показати ще {count} тем"
+    },
+    "action": {
+      "toasts": {
+        "updated": "Обробник {game} оновлено до версії {version}",
+        "installed": "Встановлено обробник {game}",
+        "showGame": "Встановлено обробник. Покажіть Ядру, де знаходиться {game}."
+      },
+      "facts": {
+        "version": "Версія",
+        "updated": "Оновлено",
+        "downloads": "Завантаження",
+        "stars": "Зірки",
+        "comments": "Коментарі"
+      },
+      "cancelLabel": "Скасувати завантаження {game}",
+      "updatingNote": "Оновлення обробника. При цьому гра залишається доступною.",
+      "installingNote": "Встановлення обробника {game} з концентратора.",
+      "waitingForFile": "Очікування файлу гри…",
+      "pickNote": "Виберіть виконуваний файл {game} у відкритому вікні Nucleus.",
+      "locate": "Знайдіть гру",
+      "missingNote": "Встановлено, версія {version}. Nucleus більше не може знайти {game}: покажіть йому, де знаходиться гра.",
+      "setUpSession": "Налаштувати сеанс",
+      "inLibraryNote": "Встановлено, версія {version}. {game} у вашій бібліотеці.",
+      "addGame": "Додайте гру",
+      "notInLibraryNote": "Обробник встановлено, але {game} ще немає у вашій бібліотеці. Покажіть Nucleus, де знаходиться гра.",
+      "notInLibraryNoteVersion": "Обробник встановлено (версія {version}), але {game} ще немає у вашій бібліотеці. Покажіть Nucleus, де знаходиться гра.",
+      "updateTo": "Оновлення до версії {version}",
+      "install": "Інсталювати обробник",
+      "offline": "Хаб офлайн. Встановлення знову працює, щойно Nucleus досягає його.",
+      "updateNote": "Встановлено версію {version}. Оновлення зберігає ваші профілі та налаштування.",
+      "installNote": "Завантажує обробник із Hub і додає {game} до вашої бібліотеки. Nucleus один раз запитує, де встановлена ​​гра.",
+      "openOnHub": "Відкрийте в Hub",
+      "authorHandlers_one": "{count} обробник",
+      "authorHandlers_few": "{count} обробники",
+      "authorHandlers_many": "{count} обробники",
+      "authorHandlers_other": "{count} обробники",
+      "authorStats": "{handlers}, {downloads}",
+      "reportProblem": "Обробник не працює після оновлення гри? <link>Розкажіть автору в коментарях</link>."
+    }
+  },
+  "downloads": {
+    "title": "Завантаження",
+    "intro": "Обробники, які ви встановлюєте або оновлюєте з Hub. Ігри залишаються доступними, поки їх обробник оновлюється.",
+    "hints": {
+      "updateAll": "Оновити все"
+    },
+    "toasts": {
+      "handlerUpdated": "Оновлено обробник {game}",
+      "handlerUpdatedTo": "Обробник {game} оновлено до версії {version}",
+      "checked": "Перевірено концентратор на наявність оновлень обробника"
+    },
+    "hubOffline": "Хаб офлайн",
+    "checkUpdates": "Перевірте наявність оновлень",
+    "clearFinished": "Очищення завершено",
+    "updates": {
+      "title": "Доступні оновлення",
+      "updating": "Оновлення…",
+      "updateAll": "Оновити все",
+      "offline": "Хаб офлайн. Оновлення знову працюють, щойно Nucleus досягає його.",
+      "fromTo": "Оновлення обробника v{from} до v{to}",
+      "to": "Оновлення обробника до v{to}",
+      "updateLabel": "Оновіть обробник {game}"
+    },
+    "list": {
+      "inProgress": "В роботі",
+      "recent": "Останні завантаження",
+      "count_one": "{count} пункт",
+      "count_few": "{count} предметів",
+      "count_many": "{count} предметів",
+      "count_other": "{count} предметів",
+      "empty": "Нічого не завантажено з початку Nucleus Co-op. Обробники, які ви встановлюєте з Get Games або скидаєте у вікно як файли .nc, відображаються тут із їхнім прогресом.",
+      "getGames": "Отримати ігри"
+    },
+    "row": {
+      "defaultName": "обробник",
+      "update": "Оновлення обробника",
+      "updateTo": "Оновлення обробника до версії {version}",
+      "file": "З файлу",
+      "install": "обробник",
+      "installVersion": "Обробник, версія {version}",
+      "cancelLabel": "Скасувати завантаження {game}",
+      "addGame": "Додайте гру",
+      "setUpSession": "Налаштувати сеанс",
+      "retryLabel": "Спробуйте завантажити {game} знову",
+      "progressLabel": "{game}: {stage}",
+      "failed": "Помилка: {error}",
+      "failedUnknown": "Помилка: встановлення не завершено.",
+      "notInLibrary": "встановлено. Гра поки що відсутня у вашій бібліотеці.",
+      "statusWhen": "{status} <when>{ago}</when>"
+    },
+    "stage": {
+      "queued": "Очікування…",
+      "downloading": "Завантаження…",
+      "downloadingPercent": "Завантаження… {percent}",
+      "extracting": "Встановлення…",
+      "done": "встановлено",
+      "failed": "Не вдалося",
+      "cancelled": "Скасовано"
+    },
+    "errors": {
+      "title": "Обробники з помилками",
+      "intro": "Ці файли-обробники не можна використовувати як вони є. Виправте або видаліть їх у папці обробників: Nucleus самостійно вносить зміни.",
+      "openFolder": "Відкрийте папку обробників",
+      "previousInUse": "Попередня версія {game} все ще використовується",
+      "notLoaded": "Не завантажений"
+    }
+  },
+  "hub": {
+    "upToPlayers_one": "До {count} гравця",
+    "upToPlayers_few": "До {count} гравців",
+    "upToPlayers_many": "До {count} гравців",
+    "upToPlayers_other": "До {count} гравців",
+    "downloadCount_one": "{downloads} завантажити",
+    "downloadCount_few": "{downloads} завантажень",
+    "downloadCount_many": "{downloads} завантажень",
+    "downloadCount_other": "{downloads} завантажень",
+    "players": {
+      "any": "Будь-який"
+    },
+    "sort": {
+      "trending": "В тренді",
+      "downloads": "Найчастіше завантажувані",
+      "updated": "Нещодавно оновлено",
+      "az": "А–Я"
+    },
+    "genres": {
+      "_note": "Жанри IGDB, скорочені для фішок і списків.",
+      "adventure": "Пригода",
+      "arcade": "Аркада",
+      "cardAndBoardGame": "Карткова та настільна гра",
+      "fighting": "бойові дії",
+      "hackAndSlash": "Хак і слеш",
+      "indie": "Інді",
+      "moba": "MOBA",
+      "music": "музика",
+      "pinball": "Пінбол",
+      "platform": "Платформер",
+      "pointAndClick": "Наведіть і клацніть",
+      "puzzle": "Головоломка",
+      "quizTrivia": "Вікторина/Дрібниці",
+      "racing": "Перегони",
+      "realTimeStrategy": "Стратегія в реальному часі",
+      "rolePlaying": "Рольова гра",
+      "shooter": "Стрілець",
+      "simulator": "Симуляція",
+      "sport": "спорт",
+      "strategy": "Стратегія",
+      "tactical": "Тактичний",
+      "turnBasedStrategy": "Покрокова стратегія",
+      "visualNovel": "Візуальний роман"
+    },
+    "fallbacks": {
+      "_note": "Заміщення, коли Хаб надсилає обробник або коментар без цих полів.",
+      "untitledHandler": "Обробник без назви",
+      "unknownAuthor": "Невідомий автор",
+      "unknownGame": "Невідома гра",
+      "someone": "Хтось"
+    },
+    "errors": {
+      "unreachable": "Хаб недоступний. Перевірте підключення.",
+      "busyRetryIn": "Хаб зараз зайнятий. Повторіть спробу через {seconds} с.",
+      "busy": "Хаб зараз зайнятий. Повторіть спробу за мить.",
+      "status": "Хаб відповів {status}.",
+      "_note": "status: код стану HTTP, наприклад 503.",
+      "unreadable": "Хаб надіслав нерозбірливу відповідь.",
+      "cspBlocked": "Content-Security-Policy цієї збірки інтерфейсу не дозволяє {origin} (Settings.ini [Dev] HubUrl). Перебудуйте інтерфейс за допомогою NUCLEUS_HUB_ORIGINS={origin} або завантажте його з сервера Vite dev."
+    }
+  },
+  "lobby": {
+    "thisGame": "ця гра",
+    "backToLibrary": "Назад до бібліотеки",
+    "breadcrumbs": {
+      "library": "Бібліотека",
+      "settingUp": "Налаштування"
+    },
+    "opening": "Відкриття налаштування {game}",
+    "openingUnnamed": "Відкриття налаштування гри",
+    "openError": {
+      "title": "Цю гру не можна налаштувати"
+    },
+    "asideLabel": "Сесія",
+    "keys": {
+      "waiting": "Очікування контролера: <b>{cancel}</b> скасовується",
+      "help": "Клавіатура: <b>{pickUp}</b> підбирає гравця, <b>{resize}</b> змінює розмір, <b>{remove}</b> знімає його",
+      "helpGuests": "Клавіатура: <b>{pickUp}</b> підбирає плеєр, <b>{guest}</b> додає контролер до своєї копії, <b>{resize}</b> змінює розмір, <b>{remove}</b> знімає їх"
+    },
+    "hints": {
+      "join": "Приєднуйтесь",
+      "resize": "Змінити розмір",
+      "arrowsKey": "Стрілки",
+      "moveCorner": "Перемістіть кут",
+      "otherCorner": "Інший куточок",
+      "addController": "Додайте контролер"
+    },
+    "header": {
+      "label": "Гра",
+      "handlerVersion": "Версія обробника {version}",
+      "handlerFromFile": "Обробник, встановлений з файлу",
+      "maintainer": "від {name}",
+      "maxPlayers_one": "До {count} гравця",
+      "maxPlayers_few": "До {count} гравців",
+      "maxPlayers_many": "До {count} гравців",
+      "maxPlayers_other": "До {count} гравців",
+      "playersPerCopy_one": "{count} гравець на копію",
+      "playersPerCopy_few": "{count} гравців на копію",
+      "playersPerCopy_many": "{count} гравців на копію",
+      "playersPerCopy_other": "{count} гравців на копію",
+      "notes": "Примітки обробника"
+    },
+    "notes": {
+      "title": "Примітки обробника",
+      "withVersion": "{game}, версія обробника {version}",
+      "withMaintainer": "{game} від {maintainer}",
+      "withVersionAndMaintainer": "{game}, версія обробника {version} від {maintainer}",
+      "empty": "Цей обробник не має приміток."
+    },
+    "screen": {
+      "name": "Дисплей {number}"
+    },
+    "where": {
+      "screenAndSlot": "{screen}, {slot}",
+      "unknownScreen": "екран"
+    },
+    "slots": {
+      "fullScreen": "повний екран",
+      "left": "зліва",
+      "right": "правильно",
+      "top": "зверху",
+      "bottom": "дно",
+      "topLeft": "вгорі ліворуч",
+      "topRight": "вгорі праворуч",
+      "bottomLeft": "внизу ліворуч",
+      "bottomRight": "праворуч внизу",
+      "grid": "рядок {row}, стовпець {column}"
+    },
+    "layouts": {
+      "fullScreen": {
+        "label": "Один гравець, повний екран"
+      },
+      "dualHorizontal": {
+        "label": "Два гравці, верхній і нижній"
+      },
+      "dualVertical": {
+        "label": "Два гравці, пліч-о-пліч"
+      },
+      "fourPlayers": {
+        "label": "Чотири гравці, 2 × 2"
+      },
+      "sixPlayers": {
+        "label": "Шість гравців",
+        "short": "6 гравців",
+        "description": "2 рядки, 3 стовпці"
+      },
+      "eightPlayers": {
+        "label": "Вісім гравців",
+        "short": "8 гравців",
+        "description": "2 рядки, 4 стовпці"
+      },
+      "sixteenPlayers": {
+        "label": "Шістнадцять гравців",
+        "short": "16 гравців",
+        "description": "4 рядки, 4 стовпці"
+      },
+      "custom": {
+        "label": "Спеціальна сітка",
+        "short": "Custom",
+        "description": "Рядки та стовпці з налаштувань, макета"
+      },
+      "manual": {
+        "label": "Інструкція",
+        "short": "Інструкція",
+        "description": "Перетягуйте гравців у будь-яке місце на екрані"
+      },
+      "groupLabel": "Макет {screen}",
+      "moreMenu": "Більше макетів для {screen}",
+      "setByProfile": "Встановлюється за профілем",
+      "lockedIcon": "Макет, заданий профілем",
+      "lockedNote": "Завантажений профіль встановлює цей макет. Вивантажте профіль, щоб змінити його.",
+      "changed": "{screen} встановлено на {layout}."
+    },
+    "monitor": {
+      "label": "{screen}, {width} від {height}",
+      "labelPrimary": "{screen}, {width} по {height}, первинний",
+      "primary": "Первинний"
+    },
+    "canvas": {
+      "title": "Екрани",
+      "description": "Перетягніть гравця в інше місце, щоб поміняти його місцями, або на лоток, щоб вийняти його.",
+      "descriptionGuests": "Перетягніть гравця в інше місце, щоб поміняти його місцями, або на лоток, щоб вийняти його. Опустіть безкоштовний контролер на гравця, щоб поділитися його копією.",
+      "seats_one": "<b>{seats}</b> з {count} гравця",
+      "seats_few": "<b>{seats}</b> з {count} гравців",
+      "seats_many": "<b>{seats}</b> з {count} гравців",
+      "seats_other": "<b>{seats}</b> з {count} гравців"
+    },
+    "manual": {
+      "hint": "Розкладка вручну: перемістіть гравця в будь-яке місце на цьому екрані або клацніть місце й натисніть кнопку на контролері.",
+      "label": "{screen}, розкладка вручну: скиньте гравця будь-де або активуйте та натисніть кнопку на безкоштовному контролері.",
+      "labelMoving": "{screen}, розкладка вручну: кидайте гравця будь-де, Enter розміщує гравця посередині."
+    },
+    "slot": {
+      "label": "{place}: порожній. Натисніть «Пуск» на вільному контролері, щоб приєднатися, або активуйте, щоб дочекатися контролера тут.",
+      "labelMoving": "{place}: порожній. Enter переміщує гравця сюди.",
+      "labelExpected": "{place}: профіль очікує гравця тут. Натисніть «Пуск» на вільному контролері, щоб приєднатися, або активуйте, щоб дочекатися контролера тут.",
+      "labelExpectedMoving": "{place}: профіль очікує гравця тут. Enter переміщує гравця сюди.",
+      "moveHere": "Переїзд сюди",
+      "expected": "Очікування гравця",
+      "expectedNote": "Встановлюється за профілем",
+      "join": "Натисніть «Пуск», щоб приєднатися",
+      "joinNote": "Або виберіть його та натисніть будь-яку кнопку"
+    },
+    "spot": {
+      "pressButton": "Натисніть кнопку на контролері",
+      "cancelHint": "B або Esc скасовує",
+      "label": "{place}: очікування контролера. Натисніть кнопку на вільному контролері, щоб розмістити його тут. Втеча скасовується.",
+      "waiting": "Очікування контролера на {place}: натисніть на ньому кнопку. Втеча скасовується.",
+      "waitingHere": "Чекаємо контролера на цьому місці: натисніть на ньому кнопку. Втеча скасовується.",
+      "cancelled": "Більше не чекати контролера."
+    },
+    "guestWait": {
+      "pressButton": "Натисніть кнопку на вільному контролері",
+      "note": "Він грає в цій копії. B або Esc скасовує",
+      "label": "Гравець {number}, {name}: очікується, поки контролер відтворить цю копію. Натисніть кнопку на вільному контролері. Втеча скасовується.",
+      "waiting": "Очікування контролера для відтворення в копії {player}: натисніть на ньому кнопку. Втеча скасовується."
+    },
+    "move": {
+      "pickedUp": "Взяв {player}. Перейдіть в інше місце та натисніть Enter. Втеча скасовується.",
+      "putBack": "Поставте назад.",
+      "cancelled": "Переїзд скасовано.",
+      "swapped": "{first} і {second} поміняно місцями.",
+      "moved": "{player} переміщено до {place}."
+    },
+    "resize": {
+      "size": "{player}: {width} від {height}.",
+      "started": "Зміна розміру {player}, {width} на {height}. Стрілки пересувають нижній правий кут, X змінює кути, після завершення Enter.",
+      "cornerBottomRight": "Стрілки пересувають нижній правий кут.",
+      "cornerTopLeft": "Стрілки пересувають верхній лівий кут.",
+      "done": "Змінено розмір {player}."
+    },
+    "region": {
+      "label": "Гравець {number}, {name}, {devices}, {place}. Enter, щоб перемістити, Delete, щоб видалити.",
+      "labelResizable": "Гравець {number}, {name}, {devices}, {place}. Enter, щоб перемістити, R, щоб змінити розмір, Delete, щоб видалити.",
+      "labelGuests": "Гравець {number}, {name}, {devices}, {place}. Enter, щоб перемістити, G, щоб додати контролер до цієї копії, Delete, щоб видалити.",
+      "labelResizableGuests": "Гравець {number}, {name}, {devices}, {place}. Enter, щоб перемістити, R, щоб змінити розмір, G, щоб додати контролер до цієї копії, Delete, щоб видалити.",
+      "resizingBottomRight": "Зміна розміру гравця {number}, {name}: {width} на {height}. Стрілки пересувають нижній правий кут, X змінює кути, після завершення Enter.",
+      "resizingTopLeft": "Зміна розміру гравця {number}, {name}: {width} на {height}. Стрілки пересувають верхній лівий кут, X змінює кути, після завершення Enter.",
+      "dropGuest": "Грайте в цій копії",
+      "dropGuestNote": "Відпустіть контролер, щоб поділитися копією цього гравця",
+      "deviceChip": "{device}: перетягніть його, щоб перемістити його самостійно"
+    },
+    "tray": {
+      "title": "Чекаю на приєднання",
+      "dropToRemove": "Киньте сюди, щоб вивести цього гравця",
+      "joinPadsAndKeyboards": "Натисніть «Пуск» на контролері або будь-яку клавішу на клавіатурі, щоб приєднатися. Або перетягніть пристрій на екран.",
+      "joinPads": "Натисніть «Пуск» на одному з них, щоб приєднатися, або перетягніть його на екран.",
+      "joinKeyboards": "Натисніть будь-яку клавішу на одній із них, щоб приєднатися, або перетягніть її на екран.",
+      "joinDrag": "Перетягніть один із них на екран.",
+      "hiddenInputs": "Клавіатури та миші з’являються тут, коли ви їх використовуєте.",
+      "hiddenInputsShort": "Клавіатури та миші з’являються, коли ви їх використовуєте.",
+      "allJoined": "Кожен пристрій приєднався. Щоб додати гравця, підключіть інший контролер.",
+      "rescan": "Повторне сканування",
+      "rescanned": "Пристрої проскановано повторно",
+      "placeEveryone": "Розмістіть усіх",
+      "clear": "ясно",
+      "clearConfirm": {
+        "title": "Вивести всіх?",
+        "message": "Кожен гравець повертається до лотка.",
+        "messageProfile": "Кожен гравець повертається в трей, і профіль вивантажується.",
+        "confirm": "Вивести всіх"
+      },
+      "cleared": "Кожен гравець пішов.",
+      "device": {
+        "identifyLabel": "{device}: натисніть на ньому кнопку, щоб ідентифікувати його.",
+        "joinLabel": "{device}: чекаю. Активуйте, щоб приєднатися, або перетягніть його на екран.",
+        "identify": "Натисніть кнопку, щоб визначити його",
+        "pressKey": "Натисніть будь-яку клавішу, щоб приєднатися",
+        "dragMouse": "Перетягніть на клавіатуру",
+        "pressStart": "Натисніть «Пуск», щоб приєднатися",
+        "vibrateLabel": "Змусити {device} вібрувати",
+        "vibrateHint": "Вібруйте, щоб дізнатися, який це"
+      },
+      "dropDeviceToRemove": "Киньте сюди, щоб вивести {device}"
+    },
+    "players": {
+      "title": "Гравці",
+      "count": "{seats} з {max}",
+      "full_one": "Повний. {game} підтримує до {count} гравців.",
+      "full_few": "Повний. {game} підтримує до {count} гравців.",
+      "full_many": "Повний. {game} підтримує до {count} гравців.",
+      "full_other": "Повний. {game} підтримує до {count} гравців.",
+      "moreCanJoinFree_one": "Ще {count} можуть приєднатися. Натисніть «Пуск» на вільному контролері або будь-яку клавішу на вільній клавіатурі.",
+      "moreCanJoinFree_few": "Ще {count} можуть приєднатися. Натисніть «Пуск» на вільному контролері або будь-яку клавішу на вільній клавіатурі.",
+      "moreCanJoinFree_many": "Ще {count} можуть приєднатися. Натисніть «Пуск» на вільному контролері або будь-яку клавішу на вільній клавіатурі.",
+      "moreCanJoinFree_other": "Ще {count} можуть приєднатися. Натисніть «Пуск» на вільному контролері або будь-яку клавішу на вільній клавіатурі.",
+      "moreCanJoin_one": "Ще {count} можуть приєднатися. Підключіть контролер і натисніть на ньому «Пуск».",
+      "moreCanJoin_few": "Ще {count} можуть приєднатися. Підключіть контролер і натисніть на ньому «Пуск».",
+      "moreCanJoin_many": "Ще {count} можуть приєднатися. Підключіть контролер і натисніть на ньому «Пуск».",
+      "moreCanJoin_other": "Ще {count} можуть приєднатися. Підключіть контролер і натисніть на ньому «Пуск».",
+      "apiIndex": {
+        "label": "Визначте геймпади за слотами",
+        "description": "Розміщує геймпади за номером контролера без натискання кнопки. Деякі обробники ігнорують це."
+      }
+    },
+    "player": {
+      "name": "Гравець {number}",
+      "short": "P{number}",
+      "noDevice": "Немає пристрою",
+      "dragHint": "Перетягніть на екран, щоб перемістити цього гравця",
+      "nicknameLabel": "Нік гравця {number}",
+      "expandLabel": "Збільшити або зменшити гравця {number}",
+      "expandHint": "Наростають на вільні сусідні місця або зменшуються",
+      "removeLabel": "Вивести гравця {number}",
+      "remove": "Виймайте",
+      "removeDeviceLabel": "Видалити {device} з гравця {number}",
+      "removeDevice": "Видаліть цей пристрій",
+      "guest": "Гість: {device}",
+      "removeGuestLabel": "Видалити гостя {device}",
+      "removeGuest": "Видалити гостя",
+      "audioLabel": "Аудіовихід плеєра {number}",
+      "audioHint": "Аудіовихід цього плеєра",
+      "audioHintOff": "Аудіовихід (вибір одного вмикає аудіо для кожного гравця)",
+      "defaultAudio": "Вихід за замовчуванням",
+      "steamIdLabel": "Гравець {number} Steam ID",
+      "steamIdHint": "Steam ID, що використовується в грі (17 цифр)",
+      "addGuestHint": "Гість грає в копію гри цього гравця",
+      "addController": "Додайте контролер",
+      "addControllerLabel": "Додайте контролер до копії гравця {number}",
+      "waitingController": "Чекаємо на контролера…",
+      "waitingControllerLabel": "Припиніть очікування контролера для гравця {number}"
+    },
+    "announce": {
+      "playerLeft": "{player} залишилося. Їхні пристрої повернулися в трей.",
+      "playersLeft_one": "{names} залишилося.",
+      "playersLeft_few": "{names} залишилося.",
+      "playersLeft_many": "{names} залишилося.",
+      "playersLeft_other": "{names} залишилося.",
+      "joined": "{device} приєднався: {player}, гравець {number}.",
+      "controllerJoined": "Приєднався контролер: {player}, гравець {number}.",
+      "guestJoined": "{device} приєднався до копії {player}.",
+      "controllerJoinedCopy": "Контролер приєднався до копії {player}.",
+      "deviceLeft": "{device} повернувся в трей."
+    },
+    "deviceLost": {
+      "namedPlayer": "{nickname} (гравець {number})",
+      "gamepad": "{player} втратив геймпад. Підключіть його знову або натисніть «Пуск» на іншому.",
+      "keyboard": "{player} втратили клавіатуру. Підключіть його знову або скористайтеся іншим.",
+      "mouse": "{player} втратили свою мишку. Підключіть його знову або скористайтеся іншим.",
+      "keyboardMouse": "{player} втратив клавіатуру та мишу. Підключіть його знову або скористайтеся іншим.",
+      "unknownPlayer": {
+        "gamepad": "Гравець втратив геймпад. Підключіть його знову або натисніть «Пуск» на іншому.",
+        "keyboard": "Гравець втратив клавіатуру. Підключіть його знову або скористайтеся іншим.",
+        "mouse": "Гравець втратив свою мишку. Підключіть його знову або скористайтеся іншим.",
+        "keyboardMouse": "Гравець втратив клавіатуру та мишку. Підключіть його знову або скористайтеся іншим."
+      }
+    }
+  },
+  "setup": {
+    "hints": {
+      "pressButtonToIdentify": "Натисніть кнопку на кожному геймпаді, щоб Nucleus відрізнив їх.",
+      "dragPlayersToScreens": "Натисніть «Пуск» на контролері, щоб приєднатися, або перетягніть пристрій на екран.",
+      "profileWaitingForPlayer": {
+        "gamepad": "Гравець {number} профілю: натисніть кнопку на геймпаді.",
+        "keyboard": "Гравець {number} профілю: натисніть кнопку на клавіатурі.",
+        "mouse": "Гравець {number} профілю: натисніть кнопку мишки.",
+        "keyboardMouse": "Гравець {number} профілю: натисніть кнопку на клавіатурі та миші."
+      },
+      "profileReady": "Кожен гравець профілю тут. Запустіть, коли будете готові.",
+      "readyToPlay": "Усі готові. Запустіть, коли будете готові."
+    },
+    "options": {
+      "title": "Параметри обробника",
+      "intro": "Автор обробника пропонує ці варіанти. Вони застосовуються до кожної копії {game}.",
+      "introFromProfile": "Автор обробника пропонує ці варіанти. Вони застосовуються до кожної копії {game} і походять із завантаженого профілю.",
+      "empty": "Цей обробник не має параметрів, які ви можете змінити тут.",
+      "choose": "Виберіть…",
+      "unsupported": "Використовує стандартне значення обробника",
+      "outdated": "Цей профіль було збережено з іншими параметрами обробки. Нові параметри отримали значення за замовчуванням; перевірте їх перед грою."
+    },
+    "customStep": {
+      "required": "Виберіть один, щоб продовжити.",
+      "requiredFromProfile": "Виберіть один, щоб продовжити. Завантажений профіль вже вибрав за вас.",
+      "optional": "Додатково: виберіть один або продовжуйте без нього.",
+      "optionalFromProfile": "Додатково: виберіть один або продовжуйте без нього. Завантажений профіль вже вибрав за вас.",
+      "chosenByProfile": "Підбирається за профілем"
+    },
+    "checks": {
+      "title": "Перед запуском",
+      "state": {
+        "ok": "Готово",
+        "warning": "Попередження",
+        "blocking": "Блокування",
+        "info": "Примітка",
+        "busy": "В роботі"
+      },
+      "howToFix": "Як виправити",
+      "howToFixLabel": "Як виправити: {check}. Відкривається у вашому браузері."
+    },
+    "flow": {
+      "stepsLabel": "Кроки",
+      "step": "{number}. {title}",
+      "backTo": "Назад до {step}",
+      "backToPlayers": "Повернемося до гравців",
+      "backToOptions": "Повернутися до параметрів",
+      "backToPrevious": "Повернення до попереднього кроку",
+      "next": "Далі",
+      "currentStep": "Поточний крок: {step}"
+    },
+    "launch": {
+      "label": "Запуск",
+      "starting": "Запуск копій…",
+      "blocking": "{check}. Виправте це в \"{section}\".",
+      "busy": "{check}: працюємо над цим…",
+      "nextStep": "Далі: {step}. Потім запустіть.",
+      "nextPlayers": "Далі: гравці. Потім запустіть.",
+      "nextOptions": "Далі: параметри. Потім запустіть.",
+      "noPlayers": "Натисніть «Пуск» на контролері, щоб приєднатися.",
+      "finishStep": "Завершіть цей крок, щоб запустити.",
+      "warning": "{check}. Ви все ще можете запускати.",
+      "ready_one": "{count} копія {game}.",
+      "ready_few": "{count} примірників {game}.",
+      "ready_many": "{count} примірників {game}.",
+      "ready_other": "{count} примірників {game}.",
+      "launching": "Запуск...",
+      "button_one": "Запустіть плеєр {count}",
+      "button_few": "Запустіть {count} гравців",
+      "button_many": "Запустіть {count} гравців",
+      "button_other": "Запустіть {count} гравців",
+      "saveProfile": "Збережіть профіль після початку сеансу"
+    }
+  },
+  "profiles": {
+    "defaultTitle": "Профіль {number}",
+    "picker": {
+      "label": "Профіль",
+      "menuLabel": "Профілі",
+      "unknown": "Профіль",
+      "none": "Без профілю",
+      "noneSaved": "Немає збережених профілів",
+      "noneDescription": "Розміщуйте гравців вільно",
+      "manage": "Керувати профілями",
+      "manageHint": "Налаштування профілю, видалити профіль",
+      "disabled": "Профілі для цієї гри вимкнено"
+    },
+    "summary": {
+      "players_one": "{count} гравець",
+      "players_few": "{count} гравців",
+      "players_many": "{count} гравців",
+      "players_other": "{count} гравців",
+      "gamepads_one": "Геймпад {count}",
+      "gamepads_few": "Геймпади {count}",
+      "gamepads_many": "Геймпади {count}",
+      "gamepads_other": "Геймпади {count}",
+      "keyboardMice_one": "{count} клавіатура та миша",
+      "keyboardMice_few": "{count} клавіатури та мишки",
+      "keyboardMice_many": "{count} клавіатури та мишки",
+      "keyboardMice_other": "{count} клавіатури та мишки",
+      "autoPlay": "починається сам по собі",
+      "withNotes": "{summary}. {notes}"
+    },
+    "status": {
+      "assigned": "{assigned} з {total} в",
+      "assignedAutoPlay": "{assigned} з {total} в, починається самостійно"
+    },
+    "toasts": {
+      "loaded": "Завантажено {profile}. Гравці приєднуються, натискаючи кнопку.",
+      "loadedUnnamed": "Завантажив профіль. Гравці приєднуються, натискаючи кнопку.",
+      "unloaded": "Профіль вивантажено. Розміщуйте гравців вільно."
+    },
+    "manager": {
+      "title": "Профілі {game}",
+      "intro": "У профілі зберігаються макети, параметри та хто де грає. Завантаження одного відновлює їх; його гравці приєднуються, коли натискають кнопку.",
+      "empty": "Ще немає збережених профілів.",
+      "listLabel": "Збережені профілі",
+      "nextProfileSaveOn": "<b>Наступний профіль.</b> Наступний сеанс зберігає ці налаштування як новий профіль із цими налаштуваннями.",
+      "nextProfileSaveOff": "<b>Наступний профіль.</b> Увімкніть «{setting}», щоб зберегти ці налаштування як новий профіль.",
+      "loaded": "Завантажено",
+      "autoPlay": "Запускається сам по собі",
+      "playersLabel": "Гравці {profile}",
+      "load": "навантаження",
+      "unload": "Розвантажити",
+      "settingsLabel": "Налаштування {profile}",
+      "settingsHint": "Завантажте його та відкрийте налаштування",
+      "shortcutLabel": "Створити ярлик на робочому столі для {profile}",
+      "shortcutTitle": "Створити ярлик на робочому столі",
+      "shortcutCreated": "Створено ярлик на робочому столі: {name}",
+      "deleteLabel": "Видалити {profile}"
+    },
+    "delete": {
+      "title": "Видалити {profile}?",
+      "toRecycleBin": "{profile} потрапляє в кошик.",
+      "permanent": "{profile} видалено назавжди: на його диску немає кошика.",
+      "renumbered": "Профілі після нього перенумеровуються.",
+      "reset": "Налаштування починається спочатку: кожен гравець повертається в трей.",
+      "done": "{profile} видалено"
+    },
+    "settings": {
+      "title": "Налаштування {profile}",
+      "titleUnnamed": "Налаштування профілю",
+      "titleNext": "Налаштування наступного профілю",
+      "intro": "{game}: ці налаштування зберігаються в профілі.",
+      "introNext": "{game}: наступний профіль, збережений сеансом, отримує ці налаштування. Налаштування для кожного гравця відповідають поточним гравцям.",
+      "loading": "Читання налаштувань профілю…",
+      "loadError": "Не вдалося прочитати налаштування профілю.",
+      "fixErrors": "Виправте поля червоним, потім збережіть знову.",
+      "footer": "Збереження перезавантажує профіль.",
+      "footerNext": "Використовується, коли сеанс зберігає ці налаштування як новий профіль.",
+      "saved": "{profile} збережено. Його гравці приєднуються знову, натискаючи кнопку.",
+      "savedUnnamed": "Профіль збережено. Його гравці приєднуються знову, натискаючи кнопку.",
+      "savedNext": "Налаштування збережені для наступного профілю",
+      "discard": {
+        "title": "Скасувати зміни?",
+        "message": "Профіль зберігає збережені налаштування.",
+        "messageNext": "Наступний профіль зберігає налаштування, які він мав."
+      },
+      "notSet": "Не встановлено",
+      "range": "{min} до {max}.",
+      "units": {
+        "milliseconds": "мс",
+        "seconds": "с"
+      },
+      "sections": {
+        "profile": "Профіль",
+        "players": "Гравці",
+        "windows": "вікна",
+        "customLayout": "Нестандартний макет",
+        "customLayoutNote": "Використовується, коли екран має спеціальний макет.",
+        "mergedWindow": "Об’єднане вікно",
+        "cutscenes": "Режим катсцени",
+        "network": "Мережа"
+      },
+      "fields": {
+        "title": {
+          "label": "Назва",
+          "help": "Відображається в списку профілів. Пусто означає «Профіль» і його номер.",
+          "placeholder": "Профіль"
+        },
+        "notes": {
+          "label": "Примітки",
+          "placeholder": "Хто де грає, який контролер до кого…"
+        },
+        "autoPlay": {
+          "label": "Почати сам",
+          "help": "Запускається, щойно кожен гравець профілю приєднається."
+        },
+        "useNicknames": {
+          "label": "Використовуйте псевдоніми в грі"
+        },
+        "customAudio": {
+          "label": "Аудіо для кожного гравця",
+          "help": "Кожна копія гри відтворюється на виході, вибраному для свого гравця."
+        },
+        "windowSetupDelay": {
+          "label": "Затримка установки вікна",
+          "help": "Час, протягом якого кожне вікно осідає перед налаштуванням наступного."
+        },
+        "pauseBetweenCopies": {
+          "label": "Пауза між копіями",
+          "help": "Зачекайте між запусками двох копій гри."
+        },
+        "autoDesktopScaling": {
+          "label": "Налаштуйте масштабування Windows",
+          "help": "Встановлює масштаб відображення, необхідний вікнам гри під час сеансу."
+        },
+        "splitDivider": {
+          "label": "Фон за вікнами",
+          "help": "Заповнює простір навколо ігрових вікон."
+        },
+        "splitDividerHideDesktopOnly": {
+          "label": "Приховати лише робочий стіл",
+          "help": "Приховує робочий стіл замість малювання фонового кольору."
+        },
+        "splitDividerColor": {
+          "label": "Колір фону"
+        },
+        "customLayoutHorizontalLines": {
+          "label": "Горизонтальні лінії"
+        },
+        "customLayoutVerticalLines": {
+          "label": "Вертикальні лінії"
+        },
+        "customLayoutMaxPlayers": {
+          "label": "Гравці",
+          "help": "Більшість гравців тримає спеціальний макет."
+        },
+        "windowsMerger": {
+          "label": "Об'єднайте вікна гри",
+          "help": "Показує кожну копію гри в одному вікні."
+        },
+        "losslessHook": {
+          "label": "Гачок без втрат",
+          "help": "Використовує хук без втрат із об’єднаним вікном."
+        },
+        "mergerResolution": {
+          "label": "роздільна здатність",
+          "help": "Розмір об'єднаного вікна."
+        },
+        "cutscenesKeepAspectRatio": {
+          "label": "Зберігайте співвідношення сторін"
+        },
+        "cutscenesMuteAudioOnly": {
+          "label": "Вимкніть лише звук",
+          "help": "Інші вікна зберігають свій розмір і лише приглушуються."
+        },
+        "cutscenesUnfocus": {
+          "label": "Зніміть фокус з інших вікон"
+        },
+        "network": {
+          "label": "Мережевий інтерфейс",
+          "help": "Підключення, яке використовують копії гри."
+        }
+      },
+      "slots": {
+        "empty": "Розміщуйте гравців у лобі, щоб установити їхні псевдоніми, ідентифікатори Steam і вихід звуку.",
+        "nickname": "псевдонім",
+        "steamId": "Steam ID",
+        "audio": "Аудіовихід",
+        "steamIdLocked": "Обробник встановлює ідентифікатори Steam цієї гри.",
+        "steamIdLockedLabel": "Гравець {number} Steam ID, встановлений обробником",
+        "advanced": "Процесор і пріоритет",
+        "priority": "Пріоритет",
+        "idealProcessor": "Ідеальний процесор",
+        "idealProcessorHint": "* дозволяє Windows вибирати",
+        "affinity": "Спорідненість",
+        "affinityHint": "Номери процесорів, розділені комами, пусті для всіх",
+        "priorityLabel": "Пріоритет процесу гравця {number}",
+        "idealProcessorLabel": "Плеєр {number} ідеальний процесор, * для будь-якого",
+        "affinityLabel": "Гравець {number} спорідненість процесора, числа розділені комами",
+        "affinityPlaceholder": "Всі процесори",
+        "coresDetected": "Виявлено {count} логічних ядер ЦП",
+        "autoSplitCores": "Автоматичне розділення ядер",
+        "clearAffinity": "Всі ядра"
+      },
+      "priority": {
+        "normal": "нормальний",
+        "aboveNormal": "Вище норми",
+        "high": "Високий",
+        "realTime": "реального часу"
+      }
+    }
+  },
+  "session": {
+    "loading": "Завантаження сеансу",
+    "player": "Гравець {number}",
+    "chrome": {
+      "library": "Бібліотека",
+      "gameSession": "{game} сесія",
+      "unknownGameSession": "Ігровий сеанс",
+      "session": "Сесія"
+    },
+    "hints": {
+      "backToLibrary": "Назад до бібліотеки",
+      "lockInputs": "Блокування входів",
+      "unlockInputs": "Розблокувати входи",
+      "stop": "Зупинити сеанс",
+      "restartInstance": "Перезапустіть цю копію"
+    },
+    "links": {
+      "lobby": "Назад у вестибюль",
+      "gameLobby": "Назад у лобі {game}",
+      "setUpGame": "Налаштувати {game}",
+      "openLobby": "Відкрийте вестибюль",
+      "playAgain": "Грати знову",
+      "library": "Бібліотека",
+      "goToLibrary": "Іди до бібліотеки"
+    },
+    "outcome": {
+      "failed": "Не вдалося почати сеанс",
+      "stoppedEarly": "Під час запуску сеанс зупинився",
+      "ended": "Сеанс закінчився"
+    },
+    "ended": {
+      "copiesClosed_one": "Копію {game} закрито. Налаштування все ще відкрито: грайте знову з тими ж гравцями.",
+      "copiesClosed_few": "Усі {count} копії {game} закрито. Налаштування все ще відкрито: грайте знову з тими ж гравцями.",
+      "copiesClosed_many": "Усі {count} копії {game} закрито. Налаштування все ще відкрито: грайте знову з тими ж гравцями.",
+      "copiesClosed_other": "Усі {count} копії {game} закрито. Налаштування все ще відкрито: грайте знову з тими ж гравцями.",
+      "copiesClosedUnknownGame_one": "Копія гри закрита. Налаштування все ще відкрито: грайте знову з тими ж гравцями.",
+      "copiesClosedUnknownGame_few": "Усі {count} копії гри закриті. Налаштування все ще відкрито: грайте знову з тими ж гравцями.",
+      "copiesClosedUnknownGame_many": "Усі {count} копії гри закриті. Налаштування все ще відкрито: грайте знову з тими ж гравцями.",
+      "copiesClosedUnknownGame_other": "Усі {count} копії гри закриті. Налаштування все ще відкрито: грайте знову з тими ж гравцями."
+    },
+    "idle": {
+      "title": "Немає сесії",
+      "lastLaunchFailed": "<b>Останній запуск не вдався.</b> {error}",
+      "hint": "Виберіть гру зі своєї бібліотеки, дозвольте кожному натиснути «Пуск» на контролері, щоб приєднатися, а потім запустіть. Тут відображається кожна копія гри та її прогрес."
+    },
+    "header": {
+      "untitled": "Сесія",
+      "elapsed": "Час, що минув {time}",
+      "inputsLocked": "Входи заблоковані",
+      "inputsUnlocked": "Входи розблоковані",
+      "stopKeys": "Зупинка: {keys}",
+      "status": {
+        "failed": "Не вдалося запустити",
+        "ended": "Сеанс закінчився",
+        "launching_one": "Запуск плеєра {count}",
+        "launching_few": "Запуск {count} гравців",
+        "launching_many": "Запуск {count} гравців",
+        "launching_other": "Запуск {count} гравців",
+        "running_one": "{count} гравець працює",
+        "running_few": "Бігає {count} гравців",
+        "running_many": "Бігає {count} гравців",
+        "running_other": "Бігає {count} гравців",
+        "ending": "Припинення сеансу",
+        "setup": "Налаштування"
+      },
+      "note": {
+        "failed": "Запуск зупинився до того, як кожна копія була готова.",
+        "ended": "Кожна копія закрита.",
+        "locked": "Вхідні дані заблоковані для вікон гри. Натисніть {key}, щоб розблокувати їх.",
+        "lockedNoKey": "Вхідні дані заблоковані для вікон гри. Натисніть клавішу блокування, щоб розблокувати їх.",
+        "lockHint": "Натисніть {key}, коли кожне вікно буде на місці, щоб надати кожну клавіатуру та мишу своєму гравцеві.",
+        "lockHintNoKey": "Натисніть клавішу блокування, коли кожне вікно буде на місці, щоб надати кожну клавіатуру та мишу своєму гравцеві.",
+        "pads": "Ігрові вікна зберігають контролери.",
+        "padsStopKey": "Ігрові вікна зберігають контролери. {key} також зупиняє сеанс."
+      }
+    },
+    "stop": {
+      "hold": "Утримуйте, щоб зупинитися",
+      "holding": "Тримайте",
+      "blocked": "Розблокуйте, щоб зупинитися",
+      "stopping": "Зупинка…",
+      "stopped": "Зупинився",
+      "hint": "Утримуйте одну секунду, щоб закрити всі копії гри.",
+      "blockedHint": "Входи заблоковані: спочатку розблокуйте їх клавішею блокування."
+    },
+    "preview": {
+      "screenCount_one": "Екран {count}",
+      "screenCount_few": "{count} екранів",
+      "screenCount_many": "{count} екранів",
+      "screenCount_other": "{count} екранів",
+      "display": "Дисплей {number}",
+      "windowsTitle": "Ігрові вікна",
+      "resolution": "{width} × {height}",
+      "resolutionPrimary": "{resolution}, первинний",
+      "caption": "<b>Дисплей {number}</b> {resolution}",
+      "captionPrimary": "<b>Дисплей {number}</b> {resolution}, основний",
+      "displayLabel": "Дисплей {number}, {resolution}",
+      "displayLabelPrimary": "Дисплей {number}, {resolution}, основний",
+      "windowCount_one": "вікно {count}",
+      "windowCount_few": "{count} вікна",
+      "windowCount_many": "{count} вікна",
+      "windowCount_other": "{count} вікна",
+      "displayUnused": "Дисплей {number}: не використовується",
+      "unused": "Не використовується",
+      "noWindowOpened": "Жодне вікно гри не було відкрито.",
+      "preparing": "Підготовка екземплярів…"
+    },
+    "instance": {
+      "label": "Гравець {number}, {name}: {stage}",
+      "pid": "PID {pid}",
+      "noDevice": "Немає пристрою",
+      "progress": "Прогрес запуску",
+      "_noteSteps": "stepDone і stepPending: частина <sr> читається лише програмами зчитування екрана після видимої назви кроку.",
+      "stepDone": "{step}<sr>, виконано</sr>",
+      "stepPending": "{step}<sr>, очікує</sr>",
+      "steps": {
+        "waiting": "Очікування",
+        "starting": "Запуск",
+        "ready": "Готовий"
+      },
+      "stage": {
+        "closed": "Закрито",
+        "waiting": "Очікування початку…",
+        "starting": "Початок, розміщення вікна…",
+        "ready": "Готовий",
+        "crashed": "Розбився",
+        "restarting": "Перезапуск…",
+        "restartFailed": "Не вдалося перезапустити"
+      },
+      "restart": "Перезапустіть",
+      "restartLabel": "Перезапустіть копію гравця {number}, {name}",
+      "restartHint": "Запустіть цю копію гри знову",
+      "restartBusy": "Інша копія перезапускається.",
+      "restartUnsupported": "Цей обробник не може перезапустити копію гри."
+    },
+    "log": {
+      "title": "Журнал подій",
+      "count_one": "Подія {count}",
+      "count_few": "{count} події",
+      "count_many": "{count} події",
+      "count_other": "{count} події",
+      "copy": "Копіювати журнал",
+      "listLabel": "Події сесії",
+      "empty": "Ще нічого не зареєстровано. Кожен крок кожної копії відображається тут.",
+      "playerPrefix": "Гравець {number}:",
+      "levels": {
+        "info": "Інформація",
+        "success": "Готово",
+        "warning": "Попередження",
+        "error": "Помилка"
+      }
+    },
+    "summary": {
+      "game": "Гра",
+      "duration": "Тривалість",
+      "played": "Грав",
+      "timeRange": "{start} до {end}",
+      "players": "Гравці",
+      "guest": "Гість: {device}",
+      "noDevice": "Пристрій не зареєстровано",
+      "noErrors": "У журналі сеансу немає помилок.",
+      "logErrors_one": "{count} помилка в журналі сеансу",
+      "logErrors_few": "{count} помилки в журналі сеансу",
+      "logErrors_many": "{count} помилки в журналі сеансу",
+      "logErrors_other": "{count} помилки в журналі сеансу",
+      "errors": "Помилки",
+      "moreErrors_one": "І ще {count}: повний журнал нижче.",
+      "moreErrors_few": "І ще {count}: повний журнал нижче.",
+      "moreErrors_many": "І ще {count}: повний журнал нижче.",
+      "moreErrors_other": "І ще {count}: повний журнал нижче.",
+      "playerShort": "P{number}"
+    },
+    "errorDetails": {
+      "show": "Показати деталі",
+      "hide": "Приховати деталі"
+    },
+    "notes": {
+      "title": "Примітки обробника",
+      "byMaintainer": "Як з'єднати копії, за {name}",
+      "byAuthor": "Як підключити копії, від автора обробника",
+      "textLabel": "Текст приміток обробника",
+      "loading": "Читання нотаток…",
+      "error": "Ноти не можна було прочитати.",
+      "empty": "Автор обробника не залишив приміток. Зазвичай один гравець проводить кооперативну гру, а інші приєднуються до неї з меню гри."
+    },
+    "controls": {
+      "title": "Елементи керування",
+      "lockKey": "Блокування та розблокування клавіатур і мишок",
+      "stopKey": "Зупинити сеанс",
+      "empty": "Немає елементів керування для цього сеансу.",
+      "keysHint": "Клавіші також працюють, коли вікно гри знаходиться у фокусі.",
+      "unavailable": {
+        "ended": "Сеанс закінчився.",
+        "notRunning": "Доступно після запуску кожної копії.",
+        "notApplicable": "Не стосується цього сеансу.",
+        "locked": "Входи заблоковані: спочатку натисніть {key}.",
+        "lockedNoKey": "Входи заблоковані: спочатку натисніть клавішу блокування."
+      }
+    },
+    "capacity": {
+      "title": "SplitCalculator",
+      "maxPhysicalBadge": "Безпечна кришка: {count}",
+      "perInstance": "Екземпляр 1 використовує {instance} (1,7-кратний запас підйому: {headroom}).",
+      "idleRam": "Вільна фізична оперативна пам'ять перед запуском: {free} / {total}.",
+      "virtualWarning": "До {count} екземплярів може працювати з використанням віртуальної пам’яті (файл сторінки), що є менш надійним і може зависати."
+    },
+    "commands": {
+      "locked": "Вхідні дані заблоковані для вікон гри. Спочатку натисніть {key}, щоб розблокувати їх.",
+      "lockedNoKey": "Вхідні дані заблоковані для вікон гри. Щоб розблокувати їх, натисніть клавішу блокування."
+    }
+  },
+  "settings": {
+    "title": "Налаштування",
+    "loading": "Завантаження налаштувань",
+    "nav": "Розділи налаштувань",
+    "error": {
+      "title": "Не вдалося прочитати налаштування",
+      "message": "Nucleus Co-op не повернув свої налаштування. Перезапустіть програму; якщо це повторюється, перевірте журнал програми."
+    },
+    "fields": {
+      "notSet": "Не встановлено",
+      "restartBadge": "Застосовується після перезавантаження",
+      "showPassword": "Показати пароль",
+      "hidePassword": "Сховати пароль",
+      "hotkey": {
+        "label": "{label}: {value}. Зміна",
+        "labelNotSet": "{label}: не встановлено. Зміна",
+        "listeningLabel": "{label}: натисніть клавішу швидкого доступу, Escape скасовує",
+        "listening": "Натисніть ярлик…",
+        "cancelHint": "{key} скасовується"
+      },
+      "combo": {
+        "pressOne": "Натисніть кнопку на контролері…",
+        "pressTwo": "Натисніть одночасно дві кнопки на контролері…"
+      },
+      "path": {
+        "pickFile": "{label}: вибрати файл",
+        "pickFolder": "{label}: виберіть папку"
+      }
+    },
+    "players": {
+      "title": "Гравці",
+      "description": "Псевдонім і Steam ID, які кожен гравець використовує в грі.",
+      "loading": "Читання слотів для гравців…",
+      "error": "Не вдалося прочитати слоти гравців.",
+      "editorTitle": "Ніки та ідентифікатори Steam",
+      "editorHint": "Гравець 1 завжди отримує перший слот, гравець 2 другий і так далі. Порожнє означає значення за замовчуванням.",
+      "nickname": "псевдонім",
+      "steamId": "Steam ID",
+      "nicknameLabel": "Нік гравця {number}",
+      "steamIdLabel": "Гравець {number} Steam ID",
+      "showFirst_one": "Показати перший {count}",
+      "showFirst_few": "Показати перший {count}",
+      "showFirst_many": "Показати перший {count}",
+      "showFirst_other": "Показати перший {count}",
+      "showAll_one": "Показати всі {count}",
+      "showAll_few": "Показати всі {count}",
+      "showAll_many": "Показати всі {count}",
+      "showAll_other": "Показати всі {count}",
+      "hiddenErrors_one": "({count} з помилками)",
+      "hiddenErrors_few": "({count} з помилками)",
+      "hiddenErrors_many": "({count} з помилками)",
+      "hiddenErrors_other": "({count} з помилками)",
+      "undo": "Скасувати зміни",
+      "save": "Зберегти гравців",
+      "saved": "Гравці врятовані"
+    },
+    "gameFolders": {
+      "loading": "Завантаження папок гри…",
+      "error": "Папки гри не читаються.",
+      "editorTitle": "Ваші папки з грою",
+      "editorHint": "Також здійснюється пошук у їхніх підпапках.",
+      "empty": "Папок з грою ще немає. Додайте папки, у які ви встановлюєте ігри, наприклад D:\\Games або бібліотеку Steam.",
+      "missing": "Не знайдено",
+      "missingHint": "Цю папку зараз неможливо знайти (відключений диск?). Він залишається в списку та знову шукається, коли він повертається.",
+      "remove": "видалити",
+      "removeLabel": "Видаліть {folder} зі своїх папок гри",
+      "removed": "{folder} видалено з папок вашої гри",
+      "add": "Додайте папку",
+      "searchNow": "Шукайте зараз"
+    },
+    "backup": {
+      "title": "Резервне копіювання та перенесення",
+      "description": "Експортуйте свої налаштування, обробники, збережені профілі, збереження гравців (папка NucleusCoop) і список ігор до архіву zip або відновіть їх на новому ПК.",
+      "export": "Експорт резервної копії",
+      "import": "Імпорт резервної копії",
+      "exported": "Експортована резервна копія ({count} файлів): {path}",
+      "imported": "Резервну копію відновлено ({count} файлів).",
+      "missingExecutablesTitle": "Деякі ігри з цієї резервної копії не знайдено на своїх старих шляхах:",
+      "missingExecutablesHint": "Скористайтеся функцією «Пошук у моїх іграх» у бібліотеці або в папках ігор, щоб перепризначити їх на цьому ПК.",
+      "exportingTitle": "Створення резервної копії…",
+      "exportingMessage": "Параметри пакування, обробники, профілі та збереження. Будь ласка, зачекайте.",
+      "importingTitle": "Імпорт резервної копії…",
+      "importingMessage": "Відновлення налаштувань, обробників, профілів і збереження. Будь ласка, зачекайте."
+    },
+    "savesFolder": {
+      "title": "Папка збереження Nucleus",
+      "description": "Де Nucleus зберігає збереження для кожного гравця, AppData та документи (за замовчуванням %USERPROFILE%\\NucleusCoop).",
+      "change": "Змінити папку",
+      "reset": "Скинути до замовчування",
+      "pickTitle": "Виберіть нову папку збереження Nucleus",
+      "movingTitle": "Переміщення папки збереження…",
+      "phaseScanning": "Сканування наявних збережень…",
+      "phaseCopying": "Копіювання збережених файлів до нової папки…",
+      "phaseVerifying": "Перевірка цілісності файлу…",
+      "movedToast": "Зберігає папку, переміщену та перевірену ({count} файлів): {path}",
+      "deleteConfirmTitle": "Видалити стару папку збереження?",
+      "deleteConfirmBody": "Усі файли {count} було скопійовано та перевірено за допомогою 100% відповідності SHA-256 у {newPath}. Ви бажаєте видалити стару папку ({oldPath})?",
+      "keepOld": "Я видалю його пізніше",
+      "deleteOld": "Видалити стару папку",
+      "deletedOldToast": "Стару папку збереження видалено.",
+      "deletedOldPartialToast": "Стару папку збереження очищено (використані файли {skipped} пропущено)."
+    },
+    "infoTools": {
+      "title": "Інформація та інструменти",
+      "description": "Деталі середовища, папки Nucleus і дії з обслуговування."
+    },
+    "about": {
+      "title": "про",
+      "tagline": "Безкоштовний розділений екран із відкритим кодом для комп’ютерних ігор. Зроблено гравцями, для диванів скрізь.",
+      "overview": "Nucleus Co-op запускає кілька ізольованих екземплярів однієї гри на одному ПК, тож ви можете грати в розділеному екрані, розділеному екрані + локальна мережа або на кількох моніторах. Використовуючи обробники, створені спільнотою, він керує розміщенням вікон, виправленнями, змінами конфігурації, збереженням гри, маршрутизацією аудіо та незалежними контролерами, клавіатурами та мишами для кожного гравця.",
+      "facts": {
+        "version": "Версія",
+        "hub": "Хаб",
+        "admin": "Адміністратор"
+      },
+      "hubOnline": "Онлайн",
+      "hubOffline": "Офлайн",
+      "folders": {
+        "install": "Встановлено в",
+        "openInstall": "Відкрийте папку встановлення у Провіднику файлів",
+        "handlers": "Папка обробників",
+        "openHandlers": "Відкрийте папку обробників у Провіднику файлів"
+      },
+      "updates": {
+        "label": "Оновлення обробника",
+        "description": "Запитує Hub нові версії обробників ваших ігор. Оновлення потім відображаються в бібліотеці та в завантаженнях.",
+        "button": "Перевір зараз",
+        "done": "Перевірку оновлень виконано"
+      },
+      "reload": {
+        "label": "Обробники перезавантаження",
+        "description": "Читає кожен файл обробника знову, наприклад, після редагування одного.",
+        "button": "Перезавантажити",
+        "done": "Обробники перезавантажено"
+      },
+      "artwork": {
+        "label": "Обкладинки та скріншоти",
+        "description": "Завантажує відсутні зображення кожної гри у вашій бібліотеці з Hub. Файли, які ви вже маєте, зберігаються.",
+        "button": "Завантажити для кожної гри",
+        "starting": "Початок...",
+        "progress_one": "{done} з {count} гри",
+        "progress_few": "{done} з {count} ігор",
+        "progress_many": "{done} з {count} ігор",
+        "progress_other": "{done} з {count} ігор",
+        "done": "Обкладинки та скріншоти завантажені"
+      },
+      "admin": {
+        "label": "Права адміністратора",
+        "description": "Деякі обробники працюють лише тоді, коли Nucleus Co-op працює як адміністратор.",
+        "button": "Перезапустіть як адміністратор",
+        "confirmTitle": "Перезапустити як адміністратор?",
+        "confirmMessage": "Nucleus Co-op закривається та знову відкривається з правами адміністратора. Деяким обробникам вони потрібні. Windows просить дозволити це."
+      },
+      "links": {
+        "docs": "Документація",
+        "faq": "FAQ",
+        "hub": "Хаб"
+      },
+      "supporters": {
+        "label": "Прихильники Patreon",
+        "description": "Nucleus Co-op залишається безкоштовним завдяки людям, які підтримують його на Patreon.",
+        "button": "Згорнути кредити"
+      }
+    },
+    "supporters": {
+      "crumb": "Прихильники",
+      "title": "Прихильники Patreon",
+      "intro": "Nucleus Co-op є безкоштовним і відкритим кодом. Ці люди допомагають залишатися таким.",
+      "count_one": "Прихильник {count}",
+      "count_few": "{count} прихильників",
+      "count_many": "{count} прихильників",
+      "count_other": "{count} прихильників",
+      "thanks": "♥♥ ДЯКУЮ ♥♥",
+      "patreon": "Підтримайте Nucleus Co-op на Patreon",
+      "musicCredit": "Музика: {link}",
+      "replay": "Знову розкачати",
+      "mute": "Вимкніть музику",
+      "unmute": "Запустіть музику",
+      "muteShort": "Вимкнути звук",
+      "unmuteShort": "музика",
+      "paused": "Призупинено",
+      "savedCopy": "Офлайн: список збережено {date}",
+      "loading": "Завантаження прихильників…",
+      "errorTitle": "Список прихильників недоступний",
+      "keys": "Клавіатура: <b>{pause}</b> робить паузу, <b>{mute}</b> вимикає звук, <b>{back}</b> повертає назад",
+      "keysStill": "Клавіатура: <b>{mute}</b> вимикає звук, <b>{back}</b> повертається"
+    }
+  },
+  "host": {
+    "settings": {
+      "sections": {
+        "general": {
+          "title": "Загальний",
+          "description": "Мова, мережа та облікові записи користувачів Windows, які використовуються екземплярами гри."
+        },
+        "players": {
+          "title": "Гравці",
+          "description": "Як геймпади призначаються гравцям. Псевдоніми та ідентифікатори Steam редагуються зі списком гравців."
+        },
+        "gameFolders": {
+          "title": "Папки з іграми",
+          "description": "Папки, в які ви встановлюєте ігри. Nucleus шукає в них ігри ваших встановлених обробників, тому вам не потрібно вибирати кожен виконуваний файл. Він працює в автономному режимі."
+        },
+        "hotkeys": {
+          "title": "Комбінації клавіш",
+          "description": "Ярлики доступні під час ігрового сеансу. Зміни застосовуються з наступного сеансу."
+        },
+        "gamepad": {
+          "title": "Ярлики геймпада",
+          "description": "Комбінації кнопок, доступні під час ігрового сеансу (геймпади XInput). Подача пари може заважати їм. Саме вікно Nucleus працює з будь-яким геймпадом: D-pad або лівий джойстик для переміщення, A для вибору, B для повернення назад, правий джойстик для прокручування."
+        },
+        "audio": {
+          "title": "Аудіо",
+          "description": "Пристрій відтворення кожного екземпляра гри. Це може працювати не з кожною грою.",
+          "descriptionWithDefault": "Пристрій відтворення кожного екземпляра гри. Це може працювати не з кожною грою. Пристрій відтворення за замовчуванням: {device}."
+        },
+        "layout": {
+          "title": "Макет",
+          "description": "За замовчуванням користувацький макет екрана, фон розділеного екрана, режим роликів і злиття Windows. Профілі зберігають власну копію."
+        }
+      },
+      "fields": {
+        "misc": {
+          "appLanguage": {
+            "label": "Мова",
+            "description": "Мова вікон і повідомлень Nucleus Co-op. Примітки до обробника та назви ігор залишаються такими, якими їх написали автори."
+          },
+          "gameLanguage": {
+            "label": "Мова гри",
+            "description": "Мова повідомлена грі. Якщо гра не перевіряє вашу системну мову, використовуватиметься ця мова.",
+            "automatic": "Автоматично (мова клієнта Steam)"
+          },
+          "network": {
+            "label": "Мережевий адаптер",
+            "description": "Адаптер, який використовується обробниками, які змінюють IP-адресу кожного екземпляра."
+          },
+          "useNicknames": {
+            "label": "Використовуйте псевдоніми в грі",
+            "description": "Псевдоніми гравців передаються в гру, якщо це підтримується обробником."
+          },
+          "keepAccounts": {
+            "label": "Зберігайте облікові записи користувачів Nucleus",
+            "description": "Зберігає облікові записи користувачів Windows, створені Nucleus для деяких ігор. Коли вимкнено, наступна гра, яка їх використовує, видаляє їх разом із файлами та збереженнями.",
+            "confirm": {
+              "title": "Вимкнути облікові записи користувачів Keep Nucleus?",
+              "message": "Наступного разу, коли ви запустите гру, яка використовує окремі облікові записи користувачів Windows, Nucleus видалить усі створені облікові записи разом із їхніми файлами та збереженнями.",
+              "confirmLabel": "Вимкнути"
+            }
+          },
+          "nucleusAccountPassword": {
+            "label": "Пароль облікових записів користувачів Nucleus",
+            "description": "Пароль облікових записів Windows, які створює Nucleus. Зберігається у вигляді звичайного тексту в Settings.ini. 12345 або порожній використовує вбудований пароль."
+          },
+          "autoDesktopScaling": {
+            "label": "Встановіть масштаб робочого столу на 100% під час сеансів",
+            "description": "Деякі ігри потребують 100% масштабування дисплея, щоб правильно розмістити вікна."
+          },
+          "fastLaunch": {
+            "label": "Швидкий запуск",
+            "description": "Запускає кожен екземпляр, щойно попередній готовий, замість того, щоб завжди чекати повних пауз обробника. Вимкніть його, якщо гра не запускається належним чином."
+          },
+          "ignoreInputLockReminder": {
+            "label": "Не нагадувати мені про блокування входів",
+            "description": "Коли вимкнено, повідомлення під час запуску пояснює, як заблокувати введення з клавіатури та миші."
+          },
+          "disableGameProfiles": {
+            "label": "Вимкнути ігрові профілі",
+            "description": "Nucleus використовує ці глобальні налаштування замість профілів гри."
+          },
+          "autoSearchGame": {
+            "label": "Пошук у цих папках після встановлення обробника",
+            "description": "Коли ви встановлюєте обробник, Nucleus шукає свою гру в папках нижче, перш ніж запитати вас, де знаходиться виконуваний файл."
+          }
+        },
+        "players": {
+          "assignGamepadsByIndex": {
+            "label": "Призначити геймпади за індексом",
+            "description": "За замовчуванням для нових ігор: профілі зберігають індекси API геймпада замість ідентифікаторів обладнання (деякі обробники вимикають це). Перемикання режимів може перешкоджати завантаженню старих профілів."
+          },
+          "assignGamepadsOnButtonPress": {
+            "label": "Призначайте геймпади після натискання кнопки",
+            "description": "За умовчанням для нових ігор: профілі призначають геймпади, коли гравці натискають кнопку замість повторного використання збережених. Добре працює з власними псевдонімами."
+          }
+        },
+        "hotkeys": {
+          "closeApp": {
+            "label": "Закрити ядро"
+          },
+          "stopSession": {
+            "label": "Зупинити сеанс"
+          },
+          "topMost": {
+            "label": "Перемкнути верхню частину"
+          },
+          "setFocus": {
+            "label": "Перемкнути фокус"
+          },
+          "resetWindows": {
+            "label": "Скидання вікон"
+          },
+          "cutscenesMode": {
+            "label": "Режим роликів"
+          },
+          "switchLayout": {
+            "label": "Переключити макет"
+          },
+          "shortcutsReminder": {
+            "label": "Показати нагадування про ярлики"
+          },
+          "switchMergerWindow": {
+            "label": "Переключити об’єднане вікно",
+            "description": "З об’єднанням Windows: кожне натискання виводить інше ігрове вікно на передній план (наприклад, Alt+Tab)."
+          },
+          "lockInputs": {
+            "label": "Клавіша блокування входів",
+            "description": "Блокує та розблоковує введення з клавіатури та миші під час сеансу (без модифікатора)."
+          }
+        },
+        "gamepad": {
+          "setFocus": {
+            "label": "Перемкнути фокус"
+          },
+          "close": {
+            "label": "Закрити ядро"
+          },
+          "stopSession": {
+            "label": "Зупинити сеанс"
+          },
+          "topMost": {
+            "label": "Перемкнути верхню частину"
+          },
+          "resetWindows": {
+            "label": "Скидання вікон"
+          },
+          "cutscenesMode": {
+            "label": "Режим роликів"
+          },
+          "switchLayout": {
+            "label": "Переключити макет"
+          },
+          "lockInputs": {
+            "label": "Блокування/розблокування входів"
+          },
+          "releaseCursor": {
+            "description": "Надсилає Alt+Tab, щоб вивести курсор із вікна гри."
+          },
+          "type": {
+            "label": "Тип геймпада",
+            "description": "Назви кнопок і зображення для ярликів."
+          }
+        },
+        "audio": {
+          "mode": {
+            "label": "Пристрої відтворення",
+            "choices": {
+              "sameDevice": "Використовуйте пристрій відтворення за умовчанням для кожного екземпляра",
+              "perInstance": "Виберіть пристрій для кожного екземпляра"
+            }
+          },
+          "instance": {
+            "label": "Примірник {number}",
+            "description": "Використовується, коли вибрано «Вибрати пристрій для кожного екземпляра»."
+          }
+        },
+        "layout": {
+          "verticalLines": {
+            "label": "Вертикальні поділки",
+            "description": "Стовпці власної сітки макета, мінус один."
+          },
+          "horizontalLines": {
+            "label": "Горизонтальні поділки",
+            "description": "Рядки власної сітки макета, мінус один. Максимальна кількість гравців = (по горизонталі + 1) × (по вертикалі + 1)."
+          },
+          "splitDiv": {
+            "label": "Поділ екрану",
+            "description": "Заповнює екран за вікнами гри кольором. Може працювати не для всіх ігор."
+          },
+          "splitDivColor": {
+            "label": "Колір фону"
+          },
+          "hideDesktopOnly": {
+            "label": "Приховати лише робочий стіл",
+            "description": "Показує лише фонове вікно без зміни розміру або переміщення вікон гри."
+          },
+          "cutscenesMuteAudioOnly": {
+            "label": "Режим роликів: вимкнення лише звуку",
+            "description": "Не можна поєднувати з двома наведеними нижче варіантами."
+          },
+          "cutscenesKeepAspectRatio": {
+            "label": "Режим кат-сцени: збережіть оригінальний розмір вікна"
+          },
+          "cutscenesUnfocus": {
+            "label": "Режим роликів: розфокусувати вікна"
+          },
+          "windowsMerger": {
+            "label": "Злиття Windows",
+            "description": "Об’єднує вікна гри в одне вікно, тому можна використовувати масштабування без втрат. Кілька моніторів ще не підтримуються."
+          },
+          "losslessHook": {
+            "label": "Гачок без втрат",
+            "description": "Масштабування без втрат продовжує масштабувати, коли фокус потрапляє на інше вікно (для ігор, яким потрібен реальний фокус для отримання вхідних даних)."
+          },
+          "mergerResolution": {
+            "label": "Вирішення злиття Windows",
+            "description": "Розмір об'єднаного вікна. За замовчуванням основний екран.",
+            "choice": "{width} × {height} ({screens})"
+          }
+        }
+      },
+      "colors": {
+        "black": "чорний",
+        "gray": "Сірий",
+        "white": "Білий",
+        "darkBlue": "Темно-синій",
+        "blue": "Синій",
+        "purple": "Фіолетовий",
+        "pink": "Рожевий",
+        "red": "Червоний",
+        "orange": "Помаранчевий",
+        "yellow": "Жовтий",
+        "green": "Зелений"
+      },
+      "gamepadButtons": {
+        "dpadUp": "D-pad Вгору",
+        "dpadDown": "D-pad вниз",
+        "dpadLeft": "D-pad ліворуч",
+        "dpadRight": "D-pad справа",
+        "leftStick": "Лівий джойстик",
+        "rightStick": "Права палиця",
+        "cross": "Хрестик",
+        "circle": "Коло",
+        "square": "Квадратний",
+        "triangle": "Трикутник"
+      },
+      "rules": {
+        "gamepadAssignment": "Функції «Призначити геймпади за індексом» і «Призначити геймпади після натискання кнопки» не можуть бути одночасно ввімкнені.",
+        "cutscenesMuteAudioOnly": "«Вимкнути лише звук» не можна поєднувати з іншими параметрами режиму роликів."
+      },
+      "reminderImage": {
+        "keyboardTitle": "Комбінації клавіш",
+        "gamepadTitle": "Ярлики геймпада",
+        "rows": {
+          "closeApp": "Закрити ядро",
+          "stopSession": "Зупинити сеанс",
+          "topMost": "Перемкнути верхню частину",
+          "setFocus": "Перемкнути фокус",
+          "resetWindows": "Скидання вікон",
+          "cutscenesMode": "Режим роликів",
+          "switchLayout": "Переключити макет",
+          "shortcutsReminder": "Нагадування про ярлики",
+          "switchMergerWindow": "Переключити об’єднане вікно",
+          "lockInputs": "Блокування/розблокування входів"
+        }
+      },
+      "errors": {
+        "unknownSetting": "Невідоме налаштування.",
+        "invalidValue": "Недійсне значення.",
+        "alreadyUsed": "Вже використано \"{label}\".",
+        "toggle": "Використовуйте true або false.",
+        "wholeNumber": "Введіть ціле число.",
+        "numberRange": "Введіть число від {min} до {max}.",
+        "choice": "Виберіть одне з наведених значень.",
+        "maxLength_one": "Використовуйте не більше {count} символів.",
+        "maxLength_few": "Використовуйте щонайбільше {count} символів.",
+        "maxLength_many": "Використовуйте щонайбільше {count} символів.",
+        "maxLength_other": "Використовуйте щонайбільше {count} символів.",
+        "lineBreaks": "Розриви рядків не допускаються.",
+        "codePage": "Деякі символи не можна зберегти в Settings.ini на цьому ПК (він використовує системну кодову сторінку).",
+        "hotkeyFormat": "Використовуйте один модифікатор і одну клавішу, наприклад Ctrl+Q.",
+        "hotkeyModifier": "Модифікатор має бути Ctrl, Alt або Shift.",
+        "hotkeyKey": "Ключ повинен складатися з однієї літери або цифри.",
+        "singleButton": "Використовуйте одну кнопку.",
+        "twoButtons": "Використовуйте комбінацію двох кнопок, наприклад Guide + Y.",
+        "unknownButton": "'{code}' не є кодом кнопки геймпада.",
+        "differentButtons": "Використовуйте дві різні кнопки.",
+        "bothTriggers": "Обидва тригери не можна комбінувати: використовуйте тригер із кнопкою.",
+        "noGamepad": "Геймпад XInput не підключено.",
+        "noButtonPressed": "Жодна кнопка геймпада не була натиснута."
+      },
+      "players": {
+        "errors": {
+          "numberRange": "Номери гравців змінюються від 1 до {max}.",
+          "listedTwice": "Гравець {number} вказано двічі.",
+          "steamIdFormat": "Steam ID складається з 17 цифр, наприклад 76561199075562883.",
+          "nicknameInUse": "Цей псевдонім вже використовується гравцем {number}.",
+          "steamIdInUse": "Цей ідентифікатор Steam вже використовується гравцем {number}.",
+          "nicknameCharacters": "Псевдоніми використовуються як імена папок: уникайте \\ / : * ? \" < > |."
+        }
+      }
+    },
+    "errors": {
+      "gameNotFound": "Гра не знайдена.",
+      "fileNotFound": "Файл не існує.",
+      "folderNotFound": "Папка не існує."
+    },
+    "library": {
+      "gameMenu": {
+        "notes": {
+          "label": "Примітки автора обробника",
+          "description": "Показує нотатки, написані автором обробника."
+        },
+        "details": {
+          "label": "Деталі гри Nucleus",
+          "description": "Виконуваний файл, архітектура, файл-обробник, папка вмісту та підтримувані вхідні дані."
+        },
+        "openHandler": {
+          "label": "Відкрийте обробник гри",
+          "description": "Відкриває сценарій обробки у текстовому редакторі."
+        },
+        "openExeFolder": {
+          "label": "Відкрийте оригінальний шлях до Exe",
+          "description": "Відкриває папку з виконуваним файлом гри."
+        },
+        "openContentFolder": {
+          "label": "Відкрити папку вмісту Nucleus",
+          "description": "Відкриває папку, яка містить екземпляри гри."
+        },
+        "deleteContentFolder": {
+          "label": "Видалити папку вмісту гри",
+          "description": "Закриває залишкові ігрові процеси та видаляє екземпляри гри.",
+          "confirmRecycle": "Видалити '{folder}' і весь його вміст? Папка потрапляє до кошика. Запущені процеси {game} закриваються першими.",
+          "confirmPermanent": "Видалити \"{folder}\" і весь його вміст назавжди? Цей диск не має кошика. Запущені процеси {game} закриваються першими."
+        },
+        "openUserConfig": {
+          "label": "Відкрийте шлях конфігурації профілю користувача"
+        },
+        "deleteUserConfig": {
+          "label": "Видалити шлях конфігурації профілю користувача"
+        },
+        "openUserSave": {
+          "label": "Відкрийте UserProfile Save Path"
+        },
+        "deleteUserSave": {
+          "label": "Видалити шлях збереження профілю користувача"
+        },
+        "openDocumentsConfig": {
+          "label": "Відкрийте шлях конфігурації документа"
+        },
+        "deleteDocumentsConfig": {
+          "label": "Видалити шлях конфігурації документа"
+        },
+        "openDocumentsSave": {
+          "label": "Відкрийте шлях збереження документа"
+        },
+        "deleteDocumentsSave": {
+          "label": "Видалити шлях збереження документа"
+        },
+        "deleteFolder": {
+          "confirmRecycle": "Видалити '{folder}' і весь його вміст? Папка потрапляє до кошика.",
+          "confirmPermanent": "Видалити \"{folder}\" і весь його вміст назавжди? Цей диск не має кошика."
+        },
+        "nucleusFolder": "Ядро: {name}",
+        "openBackup": {
+          "label": "Відкрийте резервну папку",
+          "description": "Файли, які обробник створює резервні копії для кожного гравця між сеансами."
+        },
+        "deleteBackup": {
+          "label": "Видалити резервну папку",
+          "confirmRecycle": "Видалити резервну папку {nickname} для {game}? Він потрапляє в кошик.",
+          "confirmPermanent": "Назавжди видалити резервну папку {game} {nickname}? Цей диск не має кошика."
+        },
+        "useApiIndex": {
+          "label": "Призначити геймпади за індексом",
+          "description": "Профілі зберігають індекси API геймпада замість ідентифікаторів обладнання. Вимикає призначення після натискання кнопки."
+        },
+        "useGamepadButtonPress": {
+          "label": "Призначити геймпади при натисканні кнопки (профіль)",
+          "description": "Профілі призначають геймпади натисканням кнопки замість повторного використання збережених. Вимикає призначення за індексом."
+        },
+        "useApiIndexForGuests": {
+          "label": "Призначайте геймпади за індексом лише для гостей",
+          "description": "Тільки гостьові гравці (декілька гравців на екземпляр) призначаються за індексом API."
+        },
+        "keepInstancesFolder": {
+          "label": "Зберігати папку вмісту екземплярів",
+          "description": "Зберігає екземпляри гри, коли гру вибрано знову або закінчується сеанс, замість того, щоб їх перебудовувати."
+        },
+        "disableProfiles": {
+          "label": "Вимкнути профіль",
+          "description": "Вимикає профілі для цієї гри: замість них використовуються глобальні налаштування."
+        },
+        "disableHandlerUpdate": {
+          "label": "Вимкнути оновлення обробника",
+          "description": "Зупиняє перевірку концентратора на нові версії цього обробника."
+        },
+        "changeIcon": {
+          "label": "Змінити значок гри",
+          "description": "Виберіть зображення або виконуваний файл для використання в якості значка гри.",
+          "filters": {
+            "imagesAndExecutables": "Зображення та виконувані файли",
+            "images": "Зображення",
+            "executables": "Виконувані файли"
+          }
+        },
+        "gameAssets": {
+          "label": "Ігрові активи",
+          "description": "Скачав обкладинку та скріншоти."
+        },
+        "openCoverFolder": {
+          "label": "Відкрити папку обкладинки"
+        },
+        "openScreenshotsFolder": {
+          "label": "Відкрийте папку зі знімками екрана"
+        },
+        "steamLanguage": {
+          "label": "Мова Steam",
+          "description": "Мова, повідомлена емулятором Steam для цієї гри. \"{appSetting}\" використовує глобальне налаштування.",
+          "appSetting": "Налаштування програми"
+        },
+        "remove": {
+          "label": "Видалити гру зі списку",
+          "description": "Видаляє гру з бібліотеки. Обробник залишається встановленим.",
+          "confirm": "Ви впевнені, що хочете видалити {game} зі своєї бібліотеки? Обробник залишається встановленим."
+        }
+      },
+      "errors": {
+        "itemUnavailable": "Цей пункт меню недоступний для цієї гри.",
+        "exeFolderMissing": "Неможливо відкрити вихідний шлях до виконуваного файлу для цієї гри: папка не існує.",
+        "contentFilesLocked": "Деякі файли папки вмісту заблоковано іншою програмою, і Nucleus не зміг їх видалити. Закрийте цю програму або перезавантажте комп’ютер, а потім повторіть спробу.",
+        "invalidSteamLanguage": "Виберіть одну з мов Steam у списку.",
+        "handlerFileMissing": "Файл обробника не існує.",
+        "folderGone": "Папка більше не існує.",
+        "fileGone": "Файл більше не існує.",
+        "sessionRunning": "Спершу зупиніть поточний сеанс гри.",
+        "sessionRunningReload": "Зупиніть поточний ігровий сеанс перед перезавантаженням обробників.",
+        "deleteFailed": "\"{folder}\" не вдалося видалити: {error}",
+        "unsupportedIcon": "Використовуйте зображення (png, jpg, gif, bmp, tif, ico) або виконуваний файл.",
+        "contextMissing": "Обробник {game} очікує {files} поруч із {executable}. Виберіть виконуваний файл у папці встановлення гри.",
+        "noHandler": "Жоден встановлений обробник не підтримує {executable}. Спочатку встановіть обробник гри.",
+        "alreadyInLibrary": "Цей виконуваний файл уже використовується {game} у вашій бібліотеці.",
+        "noHubHandler": "Обробник цієї гри не надходить із центру: немає ілюстрації для завантаження.",
+        "executableNotFound": "Виконуваний файл не існує.",
+        "exFat": "\"exFAT\" не є підтримуваним форматом накопичувача: він не підтримує символьні посилання. Перемістіть гру на диск NTFS або відформатуйте диск у NTFS.",
+        "handlerNotFound": "Обробник не знайдено.",
+        "handlerMismatch": "{executable} не відповідає обробнику {game} (він очікує {expected} з файлами, які обробник перевіряє поруч із ним).",
+        "artworkFailed": "Ілюстрацію не вдалося завантажити: {error}",
+        "contextExcluded": "Обробник {game} не приймає {executable}, коли {files} знаходиться поруч із ним (інше видання чи версія гри). Виберіть виконуваний файл випуску, для якого цей обробник."
+      }
+    },
+    "handlers": {
+      "errors": {
+        "unsupportedFile": "Непідтримуваний файл: використовуйте архів обробника (.nc, .zip) або сценарій обробника (.js).",
+        "notAHandler": "Цей файл не є обробником Nucleus (немає Game.GameName або Game.ExecutableName).",
+        "notFromHub": "Цей обробник не надходить із концентратора, тому його не можна оновити звідти.",
+        "unknownToHub": "Хаб не знає цього обробника.",
+        "noPackage": "Цей обробник не має опублікованого пакета на хабі.",
+        "noChecksum": "Концентратор не надав контрольну суму пакета цього обробника, тому її неможливо перевірити. Спробуйте пізніше.",
+        "installFailed": "Не вдалося встановити обробник: {error}",
+        "alreadyInstalled": "Обробник для {game} вже встановлено.",
+        "invalidHandler": "Обробник було встановлено, але не вдалося завантажити: він має помилки.",
+        "sessionRunning": "Зупиніть сеанс запущеної гри перед встановленням обробників."
+      },
+      "package": {
+        "unsafePath": "Архів містить небезпечний шлях: {path}",
+        "invalidArchive": "Файл не є дійсним архівом обробника (.nc або .zip).",
+        "noScript": "В архіві немає handler.js: переконайтеся, що це пакет обробки Nucleus.",
+        "notAHandler": "Сценарій архіву не оголошує Game.GameName або Game.ExecutableName: це не обробник Nucleus.",
+        "noGameName": "Обробник не має придатної для використання назви гри."
+      },
+      "reload": {
+        "keptPrevious": "{file} не було перезавантажено: його останні зміни містять помилку. Попередня версія залишається у використанні, доки файл не буде виправлено.\n\n{details}"
+      }
+    },
+    "hub": {
+      "errors": {
+        "offline": "{hub} недоступний.",
+        "offlineBecause": "{hub} недоступний: {error}",
+        "unexpectedAnswer": "Хаб надіслав неочікувану відповідь.",
+        "busy": "Хаб зайнятий (забагато запитів з цієї адреси), спробуйте пізніше.",
+        "busyRetryIn_one": "Хаб зайнятий (забагато запитів із цієї адреси), повторіть спробу через {count} с.",
+        "busyRetryIn_few": "Хаб зайнятий (забагато запитів із цієї адреси), повторіть спробу через {count} с.",
+        "busyRetryIn_many": "Хаб зайнятий (забагато запитів із цієї адреси), повторіть спробу через {count} с.",
+        "busyRetryIn_other": "Хаб зайнятий (забагато запитів із цієї адреси), повторіть спробу через {count} с.",
+        "httpStatus": "Сервер відповів {status} {reason}.",
+        "downloadBusy": "Помилка завантаження: хаб зайнятий (забагато запитів із цієї адреси), повторіть спробу пізніше.",
+        "downloadBusyRetryIn_one": "Помилка завантаження: хаб зайнятий (забагато запитів із цієї адреси), повторіть спробу через {count} с.",
+        "downloadBusyRetryIn_few": "Помилка завантаження: хаб зайнятий (забагато запитів із цієї адреси), повторіть спробу через {count} с.",
+        "downloadBusyRetryIn_many": "Помилка завантаження: хаб зайнятий (забагато запитів із цієї адреси), повторіть спробу через {count} с.",
+        "downloadBusyRetryIn_other": "Помилка завантаження: хаб зайнятий (забагато запитів із цієї адреси), повторіть спробу через {count} с.",
+        "downloadHttpStatus": "Помилка завантаження: сервер відповів {status} {reason}.",
+        "timeout": "Сервер не відповів вчасно.",
+        "unreachable": "Не вдалося отримати доступ до сервера: {error}",
+        "checksumMismatch": "Завантажений пакет не відповідає опублікованому на хабі (SHA-256 {actual}, очікується {expected}). Він не був встановлений."
+      }
+    },
+    "setup": {
+      "steps": {
+        "players": "Позиція гравців",
+        "options": "Опції"
+      },
+      "checks": {
+        "gameFound": {
+          "ok": "Гра знайдена",
+          "missing": "Гра не знайдена",
+          "action": "Знайдіть"
+        },
+        "handler": {
+          "updating": "Оновлення обробника",
+          "updateAvailable": "Доступне оновлення обробника",
+          "version": "Версія {version}",
+          "action": "оновлення",
+          "upToDate": "Оновлений обробник"
+        },
+        "oneDrive": {
+          "title": "Папка «Документи» в OneDrive",
+          "detail": "Цей обробник не може працювати, якщо папка «Документи» знаходиться в OneDrive ({folder})."
+        },
+        "gameLocation": {
+          "title": "Непідтримуване розташування гри",
+          "detail": "Цей обробник не підтримує ігри, встановлені в C:\\Users (Documents, Desktop, Downloads…) або C:\\Windows."
+        },
+        "admin": {
+          "ok": "Права адміністратора",
+          "needed": "Потрібні права адміністратора",
+          "detail": "Цей обробник потребує запуску Nucleus Co-op від імені адміністратора.",
+          "action": "Перезапустіть як адміністратор"
+        },
+        "nucleusLocation": {
+          "title": "Непідтримуване розташування Nucleus Co-op",
+          "detail": "Встановіть Nucleus Co-op поза папками гри, C:\\Users і захищеними папками, наприклад C:\\Nucleus."
+        },
+        "devices": {
+          "none": "Немає пристрою введення",
+          "noneDetail": "Підключіть контролер.",
+          "count_one": "{count} пристрій введення",
+          "count_few": "{count} пристрої введення",
+          "count_many": "{count} пристрої введення",
+          "count_other": "{count} пристрої введення"
+        },
+        "players": {
+          "count_one": "{count} гравець",
+          "count_few": "{count} гравців",
+          "count_many": "{count} гравців",
+          "count_other": "{count} гравців",
+          "waitingForProfile": "Чекаємо гравців профілю",
+          "profileMatched": "{matched} з {total} збігається.",
+          "none": "Гравець не розміщений",
+          "noneDetail": "Помістіть хоча б одного гравця на екран."
+        },
+        "inputLock": {
+          "title": "Натисніть {key}, щоб заблокувати входи",
+          "detail": "Деякі обробники потребують прив’язки клавіатури та миші до вікон гри. Натисніть {key} знову, коли закінчите грати.",
+          "action": "Більше не показувати"
+        }
+      },
+      "hints": {
+        "pickStepItem": "Виберіть один: {step}",
+        "profileWaitingForPlayer": "Гравець {number}: натисніть кнопку або клавішу на пристрої для використання.",
+        "noDevices": "Підключіть контролер.",
+        "padNotIdentified": "Було натиснуто геймпад, але Nucleus не міг визначити, який це пристрій. Натисніть «Пуск» лише на цьому геймпаді. Якщо збій продовжується, закрийте інструменти, які дублюють геймпади (DS4Windows без HidHide, Steam Input).",
+        "padNotIdentifiedSlotMode": "Було натиснуто геймпад, але Nucleus не міг визначити, який це пристрій. Натисніть «Пуск» лише на цьому геймпаді. Якщо збій продовжується, закрийте інструменти, які дублюють геймпади (DS4Windows без HidHide, Steam Input) або ввімкніть «Ідентифікувати геймпади за слотом».",
+        "dragPlayersToScreens": "Перетягніть пристрій на екран, щоб додати гравця.",
+        "pressButtonToIdentify": "Натисніть кнопку на контролері (або скористайтеся клавіатурою), щоб показати його."
+      },
+      "devices": {
+        "xinput": "XВхідний контролер {number}",
+        "controllerNumber": "Контролер {number}",
+        "controller": "Контролер",
+        "dinput": "Контролер DirectInput {number}",
+        "keyboardMouse": "Клавіатура і миша",
+        "virtualMouse": "Віртуальна миша",
+        "mouse": "миша",
+        "keyboard": "Клавіатура",
+        "virtualKeyboard": "Віртуальна клавіатура",
+        "withIds": "{device} ({vid}:{pid})"
+      },
+      "refusals": {
+        "invalidScreen": "Монітора з таким індексом немає.",
+        "invalidSlot": "Немає слота з таким індексом.",
+        "manualLayout": "Розкладка вручну не має слотів: розмістіть гравця в точці.",
+        "profileLocked": "Завантажений профіль вирішує, куди йдуть гравці.",
+        "deviceNotRevealed": "Спочатку натисніть кнопку на цьому пристрої.",
+        "slotOccupied": "Це місце зайняте.",
+        "notAssigned": "Цей пристрій не розміщено.",
+        "notAGamepad": "Гості повинні мати геймпади, як і їх господар.",
+        "guestsNotSupported": "Ця гра не підтримує кілька гравців на екземпляр.",
+        "guestLimitReached": "Цей екземпляр не може приймати більше гостей.",
+        "alreadyGuest": "Цей геймпад уже є гостем.",
+        "notAGuest": "Цей геймпад не є гостьовим.",
+        "cannotExpand": "Цей гравець не може рости чи зменшуватися тут.",
+        "cannotResize": "Цей програвач не можна змінити таким чином.",
+        "noFreeSlot": "Немає вільного місця.",
+        "nothingToPlace": "Жоден виявлений пристрій не очікує на розміщення.",
+        "full": "Кожен слот зайнятий, і жоден монітор не може бути розділений далі."
+      },
+      "errors": {
+        "noSetup": "Налаштування гри не відкриті.",
+        "sessionRunning": "Триває сеанс.",
+        "libraryNotLoaded": "Ігротека ще не завантажена.",
+        "cannotGoNext": "Цей крок не завершено або останній.",
+        "firstStep": "Це перший крок.",
+        "notAChoice": "Цей параметр не є списком значень.",
+        "noValue": "Немає значення за цим індексом.",
+        "notAText": "Ця опція не є текстом.",
+        "customStepNotFound": "Спеціальний крок не знайдено.",
+        "noItem": "Немає елементів у цьому індексі.",
+        "noIdentitySlot": "Цей гравець не має ідентифікаційного слота.",
+        "emptyNickname": "Псевдоніми не можуть бути пустими.",
+        "steamIdLocked": "Цей обробник встановлює ідентифікатори Steam.",
+        "steamIdFormat": "Ідентифікатор Steam має складатися з 17 цифр, наприклад 76561199075562883.",
+        "steamIdInUse": "Інший слот гравця використовує цей ідентифікатор Steam.",
+        "noAudioSlot_one": "Аудіо для кожного гравця доступне для першого гравця.",
+        "noAudioSlot_few": "Аудіо для кожного гравця доступне для перших {count} гравців.",
+        "noAudioSlot_many": "Аудіо для кожного гравця доступне для перших {count} гравців.",
+        "noAudioSlot_other": "Аудіо для кожного гравця доступне для перших {count} гравців.",
+        "audioOutputNotFound": "Аудіовихід не знайдено.",
+        "checkNotFound": "Чек не знайдено.",
+        "noFix": "Ця перевірка не має виправлення.",
+        "needsPicker": "Виберіть виконуваний файл гри.",
+        "adminCancelled": "Перезапуск від імені адміністратора скасовано.",
+        "updatesUnavailable": "Оновлення обробника недоступні.",
+        "updateBusy": "Обробник уже оновлюється.",
+        "cannotVibrate": "Цей пристрій не може вібрувати.",
+        "deviceNotFound": "Пристрій не знайдено.",
+        "playerNotFound": "Гравець не знайдений.",
+        "optionNotFound": "Варіант не знайдено."
+      }
+    },
+    "profiles": {
+      "unreadable": "Цей профіль не можна прочитати.",
+      "errors": {
+        "disabled": "Для цієї гри профілі вимкнено.",
+        "notFound": "Профіль не знайдено.",
+        "cannotLoad": "Не вдається завантажити профіль.",
+        "audioUnavailable": "Цей аудіовихід недоступний."
+      }
+    },
+    "session": {
+      "actions": {
+        "toggleTopmost": "Перемикайте завжди зверху",
+        "setFocus": "Розфокусувати ігрові вікна",
+        "resetWindows": "Скидання вікон",
+        "cutscenesMode": "Режим роликів",
+        "switchLayout": "Переключити макет",
+        "shortcutsReminder": "Нагадування про ярлики",
+        "switchMergerForeground": "Наступне об’єднане вікно"
+      },
+      "errors": {
+        "alreadyRunning": "Сесія вже запущена.",
+        "notReady": "Налаштування не готове до відтворення.",
+        "startFailed": "Не вдалося почати сеанс: {error}",
+        "notRunning": "Жоден сеанс не запущено.",
+        "inputsLocked": "Спочатку розблокуйте входи (натисніть {key}).",
+        "stopLocked": "Сеанс не вдалося зупинити: входи заблоковані.",
+        "launchFailed": "Запуск не вдався.",
+        "actionUnavailable": "{action} зараз не доступний."
+      },
+      "restart": {
+        "noSession": "Жоден сеанс не запущено: немає копії для перезапуску.",
+        "notReady": "Копії ще починаються. Зачекайте, доки кожне вікно буде на місці, а потім повторіть спробу.",
+        "busy": "Інша копія перезапускається. Зачекайте, поки це закінчиться, а потім повторіть спробу.",
+        "notSupported": "Цей обробник не може перезапустити копію гри. Зупиніть сеанс і грайте знову.",
+        "unknownPlayer": "Цей гравець не має копії гри для перезапуску.",
+        "failed": "Не вдалося перезапустити копію."
+      }
+    },
+    "notices": {
+      "handlerError": "Помилка обробника",
+      "setupError": "Помилка налаштування"
+    },
+    "i18n": {
+      "errors": {
+        "notAvailable": "Ця мова недоступна."
+      }
+    },
+    "app": {
+      "errors": {
+        "sessionRunning": "Зупиніть поточний сеанс перед перезапуском Nucleus Co-op.",
+        "adminDeclined": "Права адміністратора не надано.",
+        "adminFailed": "Не вдалося перезапустити Nucleus Co-op від імені адміністратора.",
+        "invalidUrl": "Можна відкрити лише абсолютні URL-адреси http і https.",
+        "browserFailed": "Не вдалося запустити браузер за умовчанням.",
+        "invalidPath": "Шлях має бути абсолютним локальним шляхом.",
+        "pathNotFound": "Цей файл або папка не існує.",
+        "explorerFailed": "Не вдалося запустити Провідник файлів."
+      },
+      "dialogs": {
+        "selectFile": "Виберіть файл",
+        "selectFolder": "Виберіть папку",
+        "allFiles": "Всі файли"
+      },
+      "envChecks": {
+        "learnMore": "Дізнайтесь більше",
+        "download": "Завантажити",
+        "installLocation": {
+          "title": "Папка Нуклеус",
+          "problem": "Перемістіть Nucleus Co-op у коротку незахищену папку, наприклад C:\\NucleusCoop (наразі {path})."
+        },
+        "writeAccess": {
+          "title": "Дозволи папки",
+          "ok": "Nucleus Co-op може писати у свою папку.",
+          "problem": "Nucleus Co-op не може писати у свою папку. Перемістіть його із захищених папок або перевірте дозволи."
+        },
+        "oneDrive": {
+          "title": "Папка з документами",
+          "ok": "Ваша папка «Документи» є локальною.",
+          "problem": "Документи знаходяться в OneDrive, що може порушити збереження ігор і середовища обробки."
+        },
+        "antivirus": {
+          "title": "Виключення антивірусу",
+          "ok": "Папка Nucleus Co-op виключена в Windows Defender.",
+          "warning": "Додайте папку Nucleus Co-op до виключень антивірусної програми, щоб файли підключення та емулятора не видалялися."
+        },
+        "vcRedist": {
+          "title": "Visual C++ Runtimes",
+          "ok": "Встановлено Visual C++ 2015-2022 (x86 і x64).",
+          "problem": "Встановіть x86 і x64 Visual C++ 2015-2022 Redistributables."
+        },
+        "directX": {
+          "title": "DirectX End-User Runtime",
+          "ok": "Присутні застарілі DLL середовища виконання DirectX.",
+          "warning": "Для старих ігор може знадобитися DirectX End-User Runtime (червень 2010)."
+        },
+        "overlays": {
+          "title": "Перекриття та підключення DirectX",
+          "ok": "Конфліктних накладень або програм-перехоплювачів не виявлено.",
+          "warning": "Виявлено запущене програмне забезпечення для накладання/перехоплення ({apps}). Якщо ігри виходять з ладу або не вдається розділити, вимкніть ці накладки (і Discord Overlay) перед запуском."
+        },
+        "devMode": {
+          "title": "Режим розробника Windows",
+          "ok": "Увімкнено — Nucleus може створювати символічні посилання без підказок адміністратора.",
+          "warning": "Вимкнено. Увімкніть його один раз, щоб більшість обробників і запусків CLI запускалися без підказок адміністратора UAC.",
+          "info": "Навіщо це вмикати: Дозволяє Windows 10/11 створювати символічні посилання файлів ігор без прав адміністратора (зберігаючи CLI та звичайний запуск без проблем). Наслідки: Windows дозволяє стороннє завантаження непідписаних пакетів UWP/MSIX і послаблює локальні політики налагодження розробників.",
+          "enable": "Увімкнути"
+        }
+      }
+    },
+    "supporters": {
+      "errors": {
+        "unavailable": "Список прихильників зараз неможливо завантажити. Перевірте підключення до Інтернету та повторіть спробу."
+      }
+    }
+  },
+  "engine": {
+    "titles": {
+      "error": "Помилка",
+      "warning": "Попередження",
+      "info": "Інформація"
+    },
+    "startChecks": {
+      "alreadyRunning": {
+        "title": "Nucleus Co-op вже працює",
+        "message": "Nucleus Co-op вже працює. Якщо ви не бачите його вікно, можливо, він працює у фоновому режимі: закрийте процес за допомогою диспетчера завдань."
+      },
+      "missingFile": {
+        "title": "Відсутній файл",
+        "message": "{file} відсутній у вашій папці Nucleus Co-op. Переконайтеся, що ваша антивірусна програма не видаляє та не блокує файли Nucleus Co-op: додайте папку Nucleus Co-op до винятків і знову розпакуйте Nucleus Co-op. Натисніть OK для отримання додаткової інформації."
+      },
+      "environmentError": {
+        "title": "Помилка під час перевірки середовища користувача."
+      },
+      "installPathUnknown": {
+        "message": "Не вдалося перевірити шлях встановлення Nucleus."
+      },
+      "oneDrive": {
+        "title": "OneDrive має бути вимкнено",
+        "messageHelp": "Використання OneDrive як шляху документів за замовчуванням призведе до поломки багатьох обробників, оскільки Nucleus не може отримати доступ до свого сховища. Щоб змінити шлях до документів, вийдіть із програми OneDrive і клацніть правою кнопкою миші папку «Документи» у провіднику файлів, перейдіть до властивостей, виберіть шлях або розташування та встановіть для нього значення за замовчуванням у Windows.\n\nВідкрити сторінку довідки у своєму браузері, щоб дізнатися більше?"
+      },
+      "installFolder": {
+        "message": "Nucleus Co-op тут не слід встановлювати.\n\nНЕ встановлюйте його в жодну з цих папок:\n- Папка, що містить будь-які файли гри\n- {programFiles} або {programFilesX86}\n- {users} (включаючи документи, робочий стіл або завантаження)\n- Будь-яка папка з налаштуваннями безпеки, наприклад {windows}\n\nГарне місце {example}"
+      },
+      "vcRedist": {
+        "message": "Установіть Microsoft Visual C++ 2015 - 2022 Redistributable {architecture}\n\nБажаєте завантажити та інсталювати версію Microsoft Visual C++ 2015–2022 Redistributable {architecture} зараз?",
+        "downloading": "Завантаження Microsoft Visual C++ 2015 - 2022 Redistributable {architecture} версії"
+      },
+      "webView2": {
+        "title": "Microsoft WebView2 Runtime не встановлено.",
+        "message": "Бажаєте завантажити та інсталювати Microsoft WebView2 Runtime зараз?\n\nБез нього ви не зможете завантажити обробники з програми.",
+        "downloading": "Завантаження Microsoft WebView2 Runtime"
+      }
+    },
+    "downloader": {
+      "windowTitle": "Завантаження {file}."
+    },
+    "startGame": {
+      "launchFailed": "Nucleus не вдалося запустити та/або знайти відповідний процес для цього екземпляра. Закрийте Nucleus і повторіть спробу."
+    },
+    "host": {
+      "fatalError": {
+        "title": "Фатальна помилка",
+        "message": "Сталася фатальна помилка:\n{message} {stackTrace}"
+      },
+      "interface": {
+        "startFailed": "Не вдалося запустити інтерфейс Nucleus Co-op.\n\n{error}\n\nЗакрийте будь-яке інше вікно Nucleus Co-op і натисніть «Повторити».",
+        "keepsCrashing": "Інтерфейс Nucleus Co-op продовжує несподівано зупинятися та закривається.\n\nПодробиці в {logFile}. Якщо це повторюється, відновіть або переінсталюйте Microsoft Edge WebView2 Runtime.",
+        "crashed": "Інтерфейс Nucleus Co-op несподівано зупинився. Він буде перезавантажений.",
+        "notResponding": "Інтерфейс Nucleus Co-op не відповідає.\n\nПерезавантажити зараз? Натисніть Ні, щоб продовжити очікування.",
+        "runtimeMissing": "Nucleus Co-op потребує Microsoft Edge WebView2 Runtime, щоб показати свій інтерфейс, і він не встановлений.\n\nВідкрити сторінку завантаження?"
+      }
+    },
+    "settingsLoad": {
+      "title": "Помилка завантаження налаштувань Nucleus! Помилка: {error}\nStackTrace:\n{stackTrace}",
+      "message": "Nucleus не може завантажити свої налаштування.\nНе редагуйте settings.ini вручну.\nСпробуйте повторно видобути Nucleus за допомогою 7-Zip.\nЯкщо проблема не зникає, зверніться за підтримкою на нашому сервері Discord."
+    },
+    "handlers": {
+      "errorTitle": "Помилка з обробником {file}",
+      "reloadFailed": "{file} містить помилки, тому його не вдалося перезавантажити.",
+      "scriptError": {
+        "title": "Помилка в обробнику",
+        "atLine": "Помилка в рядку {line} {message}",
+        "messageReload": "Виникла помилка в обробнику гри {file}.\n\nГра, для якої призначений цей обробник, не з’явиться в списку, доки помилку не буде виправлено. Nucleus перезавантажує обробник, щойно файл буде збережено: гра повертається сама, перезапуск не потрібен. Якщо обробник щойно оновлено з концентратора, повідомте про проблему його автору.\n\nПоширені помилки включають:\n- Синтаксична помилка (наприклад, відсутність «,» «;» або «]»)\n- Інший обробник має цей GUID (має бути унікальним!)\n- Код не в тому місці чи форматі\n(наприклад: методи, що використовують Context, повинні входити до функції Game.Play)\n\n{details}"
+      },
+      "invalid": {
+        "unreadable": "Не вдалося прочитати файл обробника.",
+        "noGameName": "Обробник не встановлює \"Game.GameName\".",
+        "noGuid": "Обробник не встановлює «Game.GUID»."
+      }
+    },
+    "launch": {
+      "inputLockReminder": "Деякі обробники вимагатимуть натискання клавіші {key}, щоб заблокувати введення. Не забудьте розблокувати вхід, натиснувши {key} знову, коли закінчите гру. Ви можете вимкнути це повідомлення в налаштуваннях.",
+      "pickLauncher": {
+        "messageNamed": "Натисніть OK після вибору виконуваного файлу запуску гри ({file}), і ви готові продовжити.",
+        "message": "Натисніть OK після вибору виконуваного файлу запуску гри, і ви готові продовжити.",
+        "dialogTitleNamed": "Виберіть виконуваний файл {file} як засіб запуску",
+        "dialogTitle": "Виберіть виконуваний файл, який буде запуском",
+        "fileType": "Виконувані файли програми запуску ігор"
+      },
+      "waitForOk": {
+        "gameLaunched": "Натисніть OK, коли гра запущена.",
+        "processChanges": "Натисніть OK, коли будете готові внести зміни в ігрові процеси.",
+        "launchRest": "Натисніть OK, коли будете готові запустити решту екземплярів.",
+        "launchInstance": "Натисніть OK, коли будете готові запустити екземпляр {number}.",
+        "searchProcess": "Натисніть OK, коли будете готові, щоб Nucleus здійснив пошук процесу гри.",
+        "installHooks": "Натисніть OK, коли будете готові встановити хуки та/або почати надсилати фальшиві повідомлення.",
+        "instanceLaunched": "Натисніть OK, коли екземпляр гри {number} було запущено та/або ви хочете продовжити.",
+        "launchFile": "Натисніть OK, коли будете готові запустити {file}",
+        "launchGameAfterFile": "Натисніть OK, коли будете готові продовжити запуск екземпляра гри {file}",
+        "handlerTextWithPath": "{text} Шлях до файлу: {path}"
+      },
+      "windowNotFound": {
+        "idInWindowTitle": "IdInWindowTitle: Не вдалося знайти дескриптор головного вікна для {process} (pid: {pid})",
+        "changeWindowTitle": "ChangeWindowTitle: Не вдалося знайти дескриптор головного вікна для {process} (pid: {pid})"
+      },
+      "invalidZip": "Zip-файл не існує, він пошкоджений або має непідтримуваний формат.",
+      "errorReportFailed": "Ми так зазнали невдачі, коли намагалися записати причину, через яку ми не змогли спочатку. вибач",
+      "processNotFound": "Не вдалося знайти процес гри."
+    },
+    "crashReport": {
+      "title": "Щось пішло не так :(",
+      "release": "- Версія ядра: {version}\n-Місце встановлення: {installPath}\n-OneDrive: {oneDrive}\n\nNucleus не вдалося налаштувати обробник. Буде зроблена спроба прибрати.\n\n[Тип]\n\n{type}\n\n[Повідомлення]\n\n{message}\n\n{help}",
+      "debug": "Версія ядра: {version}\n\nNucleus не вдалося налаштувати обробник. Буде зроблена спроба прибрати.\n\n[Тип]\n\n{type}\n\n[Повідомлення]\n\n{message}\n{help}\n\n[Stacktrace]\n\n{stackTrace}",
+      "help": {
+        "fileNotFound": "Nucleus Co-op не може знайти файл конфігурації гри. Переконайтеся, що ви запустили свою основну гру принаймні один раз без Nucleus і що ви змінили деякі параметри графіки та застосували їх, таким чином ви переконаєтеся, що створено правильні файли конфігурації.\nЯкщо після цього ви все ще отримуєте цю помилку, виберіть гру в інтерфейсі користувача Nucleus Co-op, натисніть «Параметри гри» та виберіть «Видалити шлях конфігурації профілю користувача» для всіх гравців. Ви також можете спробувати видалити папку вмісту Nucleus Co-op і знову додати гру.",
+        "access": "Nucleus Co-op не має необхідних дозволів або намагається отримати доступ до файлу, який уже використовується,\nфайл може бути відсутнім (Для помічників: у випадку \"IOException\" перевірте, чи існують усі необхідні файли з \"Game.Play = function()\".)\nбудь ласка, переконайтеся, що Nucleus Co-op знаходиться поза будь-якими ігровими файлами чи захищеними папками,\nЩоб уникнути проблем із дозволом, рекомендується розмістити папку програми Nucleus Co-op у корені головного диска: {suggestedFolder}.\nПереконайтеся, що інші програми не використовують файли, до яких намагається отримати доступ Nucleus. Якщо нічого не допомагає, запустіть Nucleus Co-op з правами адміністратора."
+      }
+    },
+    "debugLog": {
+      "enable": {
+        "title": "Увімкнути журнал налагодження",
+        "message": "Натисніть «Так», якщо ви хочете ввімкнути журнал налагодження. Запустіть гру ще раз, щоб створити журнал налагодження.\nНатисніть «Ні», щоб вимкнути цей запит."
+      }
+    },
+    "hotkeys": {
+      "registerFailed": "Помилка реєстрації гарячих клавіш {error}",
+      "unregisterFailed": "Помилка скасування реєстрації гарячих клавіш {error}"
+    },
+    "protoInput": {
+      "startupInjectFailed": "ProtoInput не вдалося ввести під час запуску",
+      "runtimeInjectFailed": "ProtoInput не вдалося ввести під час виконання"
+    },
+    "gameContent": {
+      "lockedFiles": {
+        "title": "Ризик аварії!",
+        "message": "Один або кілька файлів у {path} заблоковані системою або використовуються іншою програмою, і Nucleus не зміг їх розблокувати. Це може призвести до збою гри під час запуску.\n\nЗакрийте програму, яка їх використовує, видаліть або розблокуйте файли вручну або перезавантажте комп’ютер. Ви також можете проігнорувати це повідомлення та ризикувати збоєм або неочікуваною поведінкою."
+      }
+    },
+    "gameFiles": {
+      "directoryNotFound": "Каталог не знайдено:\n{path}",
+      "pathTooLong": {
+        "_note": "{limit} завжди дорівнює 256.",
+        "title": "Шлях до файлу задовгий!",
+        "message_one": "Шлях до файлу задовгий.\n{path}\nМаксимальна кількість символів – {limit}, а шлях до файлу – {count} символів.\nВи можете спробувати перемістити гру в корінь диска, щоб зменшити її довжину.",
+        "message_few": "Шлях до файлу задовгий.\n{path}\nМаксимальна кількість символів – {limit}, а шлях до файлу – {count} символів.\nВи можете спробувати перемістити гру в корінь диска, щоб зменшити її довжину.",
+        "message_many": "Шлях до файлу задовгий.\n{path}\nМаксимальна кількість символів – {limit}, а шлях до файлу – {count} символів.\nВи можете спробувати перемістити гру в корінь диска, щоб зменшити її довжину.",
+        "message_other": "Шлях до файлу задовгий.\n{path}\nМаксимальна кількість символів – {limit}, а шлях до файлу – {count} символів.\nВи можете спробувати перемістити гру в корінь диска, щоб зменшити її довжину."
+      }
+    },
+    "flawlessWidescreen": {
+      "pluginMissing": {
+        "title": "Nucleus - використовуйте бездоганний широкоформатний екран",
+        "message": "Nucleus не може знайти встановлений плагін для \"{plugin}\" у FlawlessWidescreen. Відкриється FlawlessWidescreen. Обов’язково встановіть плагін і внесіть необхідні зміни. Коли ви закриєте FlawlessWidescreen, Nucleus продовжить роботу. Натисніть OK, щоб відкрити FlawlessWidescreen"
+      }
+    },
+    "network": {
+      "interfaceNotFound": "Неможливо вирішити мережевий інтерфейс",
+      "defaultSettingsError": "Помилка отримання параметрів IP за замовчуванням. {error}",
+      "changeIp": {
+        "title": "Nucleus - зміна IP-адреси для кожного екземпляра",
+        "message": "ПОПЕРЕДЖЕННЯ. Ця функція є надзвичайно експериментальною!\n\nIP-адресу вашого комп’ютера буде змінено. Одразу після цього ви можете отримати підказку виконати цю дію. Після звичайного виходу з Nucleus ваші налаштування IP буде повернено до нормальних. Однак, якщо Nucleus виходить з ладу, немає гарантії, що ваші налаштування буде відновлено.\n\nНатисніть OK, коли будете готові змінити свою IP-адресу.\n\nОригінальні налаштування:\nМережевий інтерфейс: {networkInterface}\nIP: {ip}\nМаска підмережі: {subnetMask}\nШлюз за замовчуванням: {gateway}\nDHCP: {dhcp}\nДинамічний DNS: {dynamicDns}\nDNS: {dns}"
+      },
+      "reverting": "Повернення налаштувань IP до нормальних. Ви можете отримати інший запит на виконання."
+    },
+    "deleteFiles": {
+      "configPathTitle": "Nucleus - видалення файлів у шляху конфігурації",
+      "savePathTitle": "Nucleus - видалення файлів у шляху збереження",
+      "confirm": "Ви впевнені, що хочете видалити '{file}'?"
+    },
+    "goldberg": {
+      "interfacesMissing": "Голдбергу не вдалося знайти steam_interfaces.txt або створити його. Процес продовжиться без використання цього файлу.",
+      "customDllPathMissing": "До \"{option}\" не додано шлях до файлу",
+      "steamApiMissing": "Голдбергу не вдалося знайти файл steam_api(64).dll.\nВбудований Goldberg використовуватися не буде.",
+      "lobbyConnect": {
+        "waitForHost": "Goldberg Lobby Connect: натисніть OK після проведення гри.",
+        "lobbyNotFound": "Goldberg Lobby Connect: не вдалося знайти ідентифікатор лобі.",
+        "outputError": "Помилка вихідних даних Goldberg Lobby Connect. {error}"
+      }
+    },
+    "drives": {
+      "exFat": {
+        "title": "Несумісний формат накопичувача!",
+        "message": "\"exFat\" не є підтримуваним форматом накопичувача.\n\nПеремістіть папку встановлення Nucleus на диск у форматі NTFS або відформатуйте диск у форматі NTFS.\n\nпричини:\n\nexFat не підтримує функції символічних посилань."
+      },
+      "checkFailed": "Помилка: {error}\nЩось пішло не так під час перевірки дисків на сумісність!"
+    },
+    "profiles": {
+      "loaded": "Профіль обробника \"{title}\" завантажено",
+      "loadedNumber": "Профіль обробника №{number} завантажено",
+      "updated": "Профіль обробника \"{title}\" Оновлено",
+      "updatedNumber": "Профіль оператора №{number} Оновлено",
+      "setupFinished": "Налаштування завершено",
+      "savedSetupFinished": "Профіль обробника збережено. Налаштування завершено",
+      "notEnoughScreens": "Недостатньо активних екранів",
+      "loadFailed": "Не вдається завантажити профіль.\n\nЯкщо помилка не зникає, видаліть профіль і створіть новий.\n\n[Помилка]\n\n{error}",
+      "unloaded": {
+        "title": "Профіль вивантажено",
+        "message": "Ой!\nЩось пішло не так, профіль вивантажено."
+      }
+    },
+    "profileSettings": {
+      "errors": {
+        "_note": "Normal, AboveNormal, High, RealTime і * в полях процесора – це значення, які потрібно ввести: залиште їх такими, як вони є.",
+        "nicknameEmpty": "Псевдоніми не можуть бути пустими.",
+        "steamIdFormat": "Ідентифікатор Steam має складатися з 17 цифр, наприклад {example}.",
+        "steamIdDuplicate": "Кожному гравцеві потрібен окремий ідентифікатор Steam.",
+        "idealProcessor_one": "Цей ПК має ядро {count}: використовуйте * або число до {count}.",
+        "idealProcessor_few": "Цей ПК має {count} ядер: використовуйте * або число до {count}.",
+        "idealProcessor_many": "Цей ПК має {count} ядер: використовуйте * або число до {count}.",
+        "idealProcessor_other": "Цей ПК має {count} ядер: використовуйте * або число до {count}.",
+        "affinity_one": "Цей ПК має ядро {count}: використовуйте числа до {count}, розділені комами.",
+        "affinity_few": "Цей ПК має {count} ядер: використовуйте числа до {count}, розділені комами.",
+        "affinity_many": "Цей ПК має {count} ядер: використовуйте числа до {count}, розділені комами.",
+        "affinity_other": "Цей ПК має {count} ядер: використовуйте числа до {count}, розділені комами.",
+        "priorityClass": "Пріоритет має бути Нормальний, Наднормальний, Високий або Реальний час.",
+        "horizontalLines": "Використовуйте від 0 до 5 горизонтальних ліній.",
+        "verticalLines": "Використовуйте від 0 до 5 вертикальних ліній.",
+        "maxPlayers": "Для спеціальної розкладки потрібен принаймні 1 гравець.",
+        "delayNegative": "Затримка не може бути негативною.",
+        "pauseNegative": "Пауза не може бути негативною.",
+        "unknownColor": "Невідомий колір.",
+        "mergerResolution": "Розв’язка має виглядати як {example}."
+      }
+    },
+    "osd": {
+      "playerStarting": "Запуск екземпляра {game} для {nickname} як гравець №{number}",
+      "inputsLocked": "Входи заблоковано",
+      "inputsUnlocked": "Входи розблоковані",
+      "unlockInputsFirst": "Спочатку розблокуйте входи",
+      "unlockInputsFirstKey": "Спочатку розблокуйте входи (натисніть клавішу {key})",
+      "windowsUnfocused": "Гра Windows Unfocused",
+      "sessionEnded": "Сеанс завершено",
+      "customHotkey": "Спеціальна гаряча клавіша {number}",
+      "windowFocused": "{nickname} Вікно в фокусі",
+      "cantBeUsedNow": "Зараз не можна використовувати",
+      "switchingLayouts": "Перемикання макетів",
+      "cutscenesModeOn": "Режим роликів увімкнено",
+      "cutscenesModeOff": "Режим роликів вимкнено",
+      "resettingWindows": "Скидання ігрових вікон. Будь ласка, зачекайте...",
+      "windowsReset": "Гра Скидання Windows",
+      "waitForReset": "Дочекайтеся скидання Windows гри",
+      "windowsMinimized": "Гра Windows згорнуто",
+      "windowsRestored": "Гра Windows відновлена",
+      "lostProcessSearching": "Екземпляр закрито: очікуємо, поки гра почнеться знову…",
+      "instanceHookedAgain": "Примірник знову підключився",
+      "lostProcessRestarting": "Перезапуск примірника…",
+      "instanceRestartFailed": "Не вдалося перезапустити примірник"
+    },
+    "overlay": {
+      "device": {
+        "controller": "Контролер",
+        "keyboard": "Клавіатура",
+        "mouse": "миша",
+        "keyboardMouse": "Клавіатура та миша",
+        "withGuests_one": "{device} + ще {count}",
+        "withGuests_few": "{device} + ще {count}",
+        "withGuests_many": "{device} + ще {count}",
+        "withGuests_other": "{device} + ще {count}"
+      },
+      "playerFallback": "Гравець {number}",
+      "badge": "P{number}",
+      "starting": "Початок...",
+      "ready": "Готовий",
+      "windowTitle": "Кооперативний гравець Nucleus {number}"
+    },
+    "dialogs": {
+      "prompt": {
+        "windowTitle": "NucleusCoop - Підказка"
+      },
+      "customPrompt": {
+        "windowTitle": "NucleusCoop – користувацький запит"
+      },
+      "processPicker": {
+        "windowTitle": "Вибір процесу",
+        "description": "Виберіть процес, який Nucleus використовуватиме для маніпулювання процесом.",
+        "refresh": "Оновити",
+        "noSelection": "Жоден процес не вибрано.",
+        "alreadyAssigned": "(НЕ ВИКОРИСТОВУЙТЕ - уже призначено в Nucleus) {process}"
+      }
+    }
+  },
+  "splitCalculator": {
+    "launcher": {
+      "button": "SplitCalculator: перевірте свій ПК на цьому обробнику"
+    },
+    "setup": {
+      "title": "SplitCalculator — тест продуктивності ПК",
+      "intro": "SplitCalculator — це моделювання, щоб перевірити, наскільки далеко може зайти ваш комп’ютер із цим обробником. Nucleus відстежує середнє використання центрального процесора, оперативної пам’яті та графічного процесора під час простою та після кожного відкриття екземпляра, а потім підсумовує, як ваш ПК обробив вибрані вами налаштування. Перш ніж запускати наступний екземпляр, настійно рекомендуємо зайти в гру для більш точного тестування.",
+      "description": "Виберіть макет цільового розділення для {game}.",
+      "slots": "{count} слотів",
+      "horizontal": "Горизонтальний",
+      "vertical": "Вертикальний",
+      "custom": "Custom",
+      "customCount": "Примірники:",
+      "customHint": "{count} екземплярів у сітці {grid} ({empty} порожній)",
+      "monitor": "Монітор",
+      "monitorItem": "Монітор {number} ({width}×{height})",
+      "monitorPrimary": "Первинний",
+      "devices": "Контролер і/або клавіатура/миша (керує всіма екземплярами) — натисніть будь-що, щоб пристрій засвітився",
+      "noDevices": "Підключених пристроїв не виявлено; буде використовуватися віртуальний контролер.",
+      "start": "Почати тест"
+    },
+    "disclaimer": "Попередження: ця симуляція не ідеальна і не працює для кожної гри через те, як побудовано кожен обробник. Можуть виникнути проблеми з керуванням усіма екземплярами або з фокусом вікна.",
+    "live": {
+      "title": "SplitCalculator — {current} / {max} екземплярів",
+      "launching": "Запуск екземпляра {number}…",
+      "warnLoadWarning": "Попередження: середнє використання системи досягло 85%+. Ваш ПК наближається до свого ліміту.",
+      "highLoadWarning": "Небезпека: середнє використання системи досягло 95%+. Додавання нових екземплярів, швидше за все, призведе до нестабільності, збоїв або серйозних зависань — ви можете продовжити, якщо хочете.",
+      "noInstances": "Немає запущених екземплярів",
+      "instanceRow": "Примірник {count}",
+      "finish": "Закінчити та переглянути підсумок",
+      "nextInstance": "Запустити екземпляр {number}",
+      "minimize": "Мінімізуйте ядро"
+    },
+    "summary": {
+      "safeResult": "Приблизний безпечний ліміт: {safe} екземплярів ({unsafe}+ може спричинити проблеми).",
+      "avgIncrease": "Середнє збільшення на екземпляр: CPU {cpu} · RAM {ram} · GPU {gpu}",
+      "stopAndClose": "Зупинити та закрити тестові екземпляри"
+    }
+  }
+}

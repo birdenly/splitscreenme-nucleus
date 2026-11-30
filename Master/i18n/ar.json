@@ -1,0 +1,3307 @@
+{
+  "_meta": {
+    "locale": "ar",
+    "englishName": "Arabic",
+    "nativeName": "العربية",
+    "direction": "rtl"
+  },
+  "common": {
+    "ok": "حسنًا",
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "back": "العودة",
+    "save": "حفظ",
+    "delete": "حذف",
+    "retry": "أعد المحاولة",
+    "tryAgain": "حاول مرة أخرى",
+    "loading": "جاري التحميل",
+    "edit": "تحرير",
+    "add": "أضف",
+    "remove": "إزالة",
+    "rename": "إعادة تسمية",
+    "search": "بحث",
+    "select": "اختر",
+    "change": "التغيير",
+    "browse": "تصفح",
+    "open": "مفتوح",
+    "openMenu": "فتح القائمة",
+    "more": "المزيد",
+    "showMore": "عرض المزيد",
+    "showLess": "عرض أقل",
+    "yes": "نعم",
+    "no": "لا",
+    "continue": "متابعة",
+    "done": "تم",
+    "apply": "تطبيق",
+    "reset": "إعادة تعيين",
+    "restart": "إعادة التشغيل",
+    "discard": "تجاهل",
+    "skip": "تخطي",
+    "install": "تثبيت",
+    "update": "تحديث",
+    "download": "تحميل",
+    "launch": "إطلاق",
+    "stop": "توقف",
+    "copy": "نسخ",
+    "copied": "منقول",
+    "details": "التفاصيل",
+    "settings": "الإعدادات",
+    "learnMore": "تعلم المزيد",
+    "on": "على",
+    "off": "إيقاف",
+    "none": "لا شيء",
+    "unknown": "غير معروف",
+    "default": "الافتراضي",
+    "automatic": "تلقائي",
+    "notAvailable": "{value} (غير متوفر)",
+    "time": {
+      "justNow": "الآن فقط",
+      "inMonth": "في {month}"
+    },
+    "errors": {
+      "timeout": "لم ترد Nucleus Co-op في الوقت المناسب. حاول ثانية.",
+      "internal": "حدث خطأ ما في Nucleus Co-op. التفاصيل موجودة في سجل التطبيق.",
+      "methodNotFound": "لا يمكن لهذا الإصدار من Nucleus Co-op القيام بذلك بعد.",
+      "serviceFailed": "هذا الجزء من Nucleus Co-op لم يبدأ. أعد تشغيل التطبيق. التفاصيل موجودة في سجل التطبيق.",
+      "unreachable": "تعذر على الواجهة الوصول إلى Nucleus Co-op. حاول ثانية.",
+      "cancelled": "تم الإلغاء.",
+      "failed": "هذا لم ينجح. حاول ثانية.",
+      "unknown": "حدث خطأ ما. حاول ثانية."
+    },
+    "inputs": {
+      "_note": "المدخلات التي يدعمها المعالج، كتسميات (مرشحات، أيقونات، جداول).",
+      "controllers": "وحدات التحكم",
+      "keyboardMouse": "لوحة المفاتيح والفأرة",
+      "multiKeyboardMouse": "العديد من لوحات المفاتيح والفئران",
+      "unknown": "دعم الإدخال غير معروف"
+    },
+    "devices": {
+      "_note": "أنواع أجهزة الإدخال كما تقرأ داخل الجملة (الأحرف الصغيرة باللغة الإنجليزية).",
+      "gamepad": "لوحة اللعبة",
+      "keyboard": "لوحة المفاتيح",
+      "mouse": "الماوس",
+      "keyboardMouse": "لوحة المفاتيح والماوس"
+    }
+  },
+  "shell": {
+    "startup": {
+      "starting": "بدء تعاونية Nucleus",
+      "mismatchTitle": "واجهة المستخدم وإصدارات التطبيق غير متطابقة",
+      "mismatchMessage": "لم يتم إنشاء ملفات الواجهة الخاصة بهذا التثبيت لـ Nucleus Co-op {version}. أعد تثبيت Nucleus Co-op للحصول على الملفات المطابقة.",
+      "mismatchDetails": "عقد واجهة المستخدم {uiContract} (البروتوكول {uiProtocol})، عقد التطبيق {appContract} (البروتوكول {appProtocol})",
+      "hostDownTitle": "لم تجب Nucleus Co-op",
+      "hostDownMessage": "لا يمكن للواجهة الوصول إلى التطبيق. أغلق Nucleus Co-op وابدأ تشغيله مرة أخرى.",
+      "hostDownTimeout": "لم يستجب التطبيق للواجهة في الوقت المناسب. أغلق Nucleus Co-op وابدأ تشغيله مرة أخرى.",
+      "hostDownDetails": "التفاصيل: {error}",
+      "_noteHostDownDetails": "{error} هي رسالة فنية باللغة الإنجليزية لتقرير خطأ."
+    },
+    "titleBar": {
+      "home": "تعاونية Nucleus، اذهب إلى المكتبة",
+      "breadcrumb": "مسار التنقل",
+      "documentTitle": "{screen} - تعاونية النواة",
+      "search": "ابحث في الألعاب والمعالجات والإعدادات",
+      "setupDevices": "اللاعبين والأجهزة في هذا الإعداد",
+      "player": "اللاعب {number}: {devices}",
+      "playerNamed": "اللاعب {number} ({nickname}): {devices}",
+      "playerShort": "P{number}",
+      "noDevice": "لا يوجد جهاز",
+      "vibrateHint": "{label}. انقر لجعل لوحة اللعبة تهتز.",
+      "vibrateLabel": "{label}. يهتز",
+      "freeDevicesHint": "مجاني: {names}",
+      "freeDevicesLabel_zero": "{count} مجاني: {names}",
+      "freeDevicesLabel_one": "{count} مجاني: {names}",
+      "freeDevicesLabel_two": "{count} مجاني: {names}",
+      "freeDevicesLabel_few": "{count} مجاني: {names}",
+      "freeDevicesLabel_many": "{count} مجاني: {names}",
+      "freeDevicesLabel_other": "{count} مجاني: {names}",
+      "freeDevices_zero": "{count} مجاني",
+      "freeDevices_one": "{count} مجاني",
+      "freeDevices_two": "{count} مجاني",
+      "freeDevices_few": "{count} مجاني",
+      "freeDevices_many": "{count} مجاني",
+      "freeDevices_other": "{count} مجاني",
+      "controllers": "وحدات تحكم متصلة",
+      "controllerFallback": "وحدة التحكم {number}",
+      "controllerConnected": "{name}، متصل",
+      "controllerShort": "وسادة {number}",
+      "noController": "لا يوجد جهاز تحكم",
+      "noControllerHint": "لم يتم رؤية أي وحدة تحكم حتى الآن. اضغط على زر على وحدة التحكم لإظهاره هنا."
+    },
+    "window": {
+      "minimize": "تصغير",
+      "maximize": "تعظيم",
+      "restore": "استعادة"
+    },
+    "skipToContent": "انتقل إلى المحتوى",
+    "offlineBanner": {
+      "title": "المحور غير متصل.",
+      "message": "ألعابك لا تزال تعمل؛ وينتظر تثبيت المعالجات وتحديثها حتى تعود.",
+      "retry": "أعد المحاولة الآن",
+      "checking": "جارٍ التحقق…",
+      "stillOffline": "لا يزال غير متصل. تحاول النواة مرة أخرى بنفسها كل 30 ثانية.",
+      "backOnline": "عاد Hub إلى الإنترنت."
+    },
+    "hintBar": {
+      "label": "الضوابط",
+      "hintsLabel": "تلميحات الزر",
+      "version": "تعاونية النواة {version}"
+    },
+    "rail": {
+      "label": "الرئيسية",
+      "library": "مكتبة",
+      "games": "احصل على الألعاب",
+      "downloads": "التنزيلات",
+      "logs": "سجلات",
+      "settings": "الإعدادات",
+      "inProgress_zero": "{label}، {count} قيد التقدم",
+      "inProgress_one": "{label}، {count} قيد التقدم",
+      "inProgress_two": "{label}، {count} قيد التقدم",
+      "inProgress_few": "{label}، {count} قيد التقدم",
+      "inProgress_many": "{label}، {count} قيد التقدم",
+      "inProgress_other": "{label}، {count} قيد التقدم"
+    },
+    "palette": {
+      "label": "بحث",
+      "search": "ابحث في الألعاب والمعالجات والإعدادات",
+      "results": "النتائج",
+      "noMatch": "لا شيء يطابق \"{query}\".",
+      "groups": {
+        "goTo": "اذهب الى",
+        "yourGames": "ألعابك",
+        "getGames": "احصل على الألعاب",
+        "settings": "الإعدادات"
+      },
+      "screens": {
+        "library": "مكتبة",
+        "games": "احصل على الألعاب",
+        "gamesHint": "تصفح كل معالج على المحور",
+        "downloads": "التنزيلات",
+        "settings": "الإعدادات",
+        "session": "{game} الجلسة",
+        "sessionUnnamed": "جلسة اللعبة",
+        "sessionHint": "تشغيل الآن"
+      },
+      "gameHint_zero": "قم بإعداد جلسة لعدد يصل إلى {count} من اللاعبين",
+      "gameHint_one": "قم بإعداد جلسة تصل إلى {count} لاعب",
+      "gameHint_two": "قم بإعداد جلسة لعدد يصل إلى {count} من اللاعبين",
+      "gameHint_few": "قم بإعداد جلسة لعدد يصل إلى {count} من اللاعبين",
+      "gameHint_many": "قم بإعداد جلسة لعدد يصل إلى {count} من اللاعبين",
+      "gameHint_other": "قم بإعداد جلسة لعدد يصل إلى {count} من اللاعبين",
+      "handlerHint": "المعالج بواسطة {author}",
+      "settings": {
+        "general": "عام: اللغات والشبكة والألقاب وسجل التصحيح",
+        "players": "اللاعبون: الألقاب ومعرفات Steam",
+        "gameFolders": "مجلدات اللعبة",
+        "hotkeys": "اختصارات لوحة المفاتيح ومفتاح قفل الإدخال",
+        "gamepad": "اختصارات لوحة الألعاب ونوع وحدة التحكم",
+        "audio": "الصوت: جهاز تشغيل لكل مثيل",
+        "layout": "التخطيط: شبكة مخصصة، الخلفية، دمج النوافذ",
+        "about": "حول، مجلد المعالجات، التحديثات",
+        "supporters": "أنصار Patreon: الاعتمادات"
+      }
+    },
+    "notFound": {
+      "crumb": "لم يتم العثور عليه",
+      "title": "هذه الشاشة غير موجودة",
+      "message": "قد يكون الرابط من إصدار أقدم من Nucleus Co-op.",
+      "backToLibrary": "العودة إلى المكتبة"
+    },
+    "crashed": {
+      "title": "لقد انكسر شيء ما على هذه الشاشة",
+      "message": "لا يزال Nucleus Co-op قيد التشغيل. ارجع إلى المكتبة وحاول مرة أخرى؛ إذا حدث ذلك مرة أخرى، انسخ التفاصيل أدناه في تقرير الأخطاء.",
+      "unknownError": "خطأ غير معروف",
+      "backToLibrary": "العودة إلى المكتبة"
+    },
+    "news": {
+      "label": "الأخبار من SplitScreen.Me",
+      "announcement": "أخبار من SplitScreen.Me: {messages}",
+      "severity": {
+        "warning": "تحذير",
+        "critical": "مهم"
+      },
+      "position": "{index}/{count}",
+      "learnMoreLabel": "اعرف المزيد: {message}",
+      "dismiss_zero": "إخفاء هذه الرسائل {count} حتى يتم نشر شيء جديد",
+      "dismiss_one": "إخفاء هذه الرسالة حتى يتم نشر شيء جديد",
+      "dismiss_two": "إخفاء هذه الرسائل {count} حتى يتم نشر شيء جديد",
+      "dismiss_few": "إخفاء هذه الرسائل {count} حتى يتم نشر شيء جديد",
+      "dismiss_many": "إخفاء هذه الرسائل {count} حتى يتم نشر شيء جديد",
+      "dismiss_other": "إخفاء هذه الرسائل {count} حتى يتم نشر شيء جديد"
+    }
+  },
+  "ui": {
+    "compat": {
+      "playersUnknown": "لاعبين غير معروفين",
+      "maxPlayers_zero": "ما يصل إلى {count} من اللاعبين",
+      "maxPlayers_one": "ما يصل إلى {count} لاعب",
+      "maxPlayers_two": "ما يصل إلى {count} من اللاعبين",
+      "maxPlayers_few": "ما يصل إلى {count} من اللاعبين",
+      "maxPlayers_many": "ما يصل إلى {count} من اللاعبين",
+      "maxPlayers_other": "ما يصل إلى {count} من اللاعبين",
+      "playsWith": "يلعب مع: {inputs}",
+      "_note": "playWith: {inputs} هي قائمة بنصوص inputsInList.",
+      "inputsInList": {
+        "_note": "المدخلات كما تقرأ داخل قائمة عمليات التشغيل مع (الأحرف الصغيرة باللغة الإنجليزية).",
+        "controllers": "وحدات تحكم",
+        "keyboardMouse": "لوحة المفاتيح والماوس",
+        "multiKeyboardMouse": "العديد من لوحات المفاتيح والفئران"
+      },
+      "notSupported": "{input} (غير مدعوم)"
+    },
+    "playerTag": "P{number}",
+    "verified": "تم التحقق منه",
+    "markdown": {
+      "image": "صورة"
+    },
+    "glyph": {
+      "_note": "أسماء أزرار لوحة الألعاب التي تقرأها قارئات الشاشة. أحرف الأزرار وL1 / R1 هي أغطية للمفاتيح.",
+      "xbox": {
+        "a": "زر",
+        "b": "زر ب",
+        "x": "زر X",
+        "y": "زر Y",
+        "lb": "المصد الأيسر",
+        "rb": "المصد الأيمن",
+        "menu": "زر القائمة",
+        "view": "زر عرض"
+      },
+      "playstation": {
+        "a": "زر الصليب",
+        "b": "زر الدائرة",
+        "x": "زر مربع",
+        "y": "زر المثلث",
+        "menu": "زر الخيارات",
+        "view": "زر إنشاء"
+      }
+    },
+    "cover": {
+      "notVerified": "لم يتم التحقق منها"
+    }
+  },
+  "features": {
+    "addGame": {
+      "picker": {
+        "title": "اختر اللعبة القابلة للتنفيذ",
+        "titleNamed": "أين هو {game}؟ اختر الملف القابل للتنفيذ",
+        "titleWithFile": "أين هو {game}؟ اختر {file}",
+        "filter": "اللعبة قابلة للتنفيذ",
+        "filterFiles": "اللعبة القابلة للتنفيذ ({files})",
+        "filterNamed": "{game} قابل للتنفيذ ({files})"
+      },
+      "added": "{game} موجود في مكتبتك",
+      "located": "تم العثور على {game}. جاهز للعب.",
+      "chooser": {
+        "title": "أي لعبة هي؟",
+        "message": "تعمل العديد من المعالجات المثبتة على تشغيل <b>{file}</b>. اختر اللعبة التي ينتمي إليها هذا الملف القابل للتنفيذ."
+      },
+      "context": {
+        "title": "لا يمكن إضافة هذا الملف القابل للتنفيذ",
+        "introOne": "يقوم المعالج {game} بتشغيل <b>{file}</b>، لكنه لا يقبل المجلد الذي توجد فيه هذه النسخة:",
+        "introMany": "تقوم العديد من المعالجات بتشغيل <b>{file}</b>، لكن لا أحد منها يقبل المجلد الذي توجد فيه هذه النسخة:",
+        "handlerFile": "المعالج: {file}",
+        "missing": "مفقود بجانب الملف القابل للتنفيذ",
+        "excluded": "بجانب الملف القابل للتنفيذ، ولكن تم رفضه من قبل هذا المعالج",
+        "excludedHint": "عادةً ما تكون علامة على إصدار أو إصدار آخر من اللعبة.",
+        "hintMissing": "اختر الملف القابل للتنفيذ في المجلد الرئيسي للعبة: الملف الموجود بجوار هذه الملفات.",
+        "hintExcluded": "اختر الملف القابل للتنفيذ للإصدار الذي تم إنشاء هذا المعالج من أجله.",
+        "pickAgain": "اختر ملفًا آخر"
+      },
+      "autoSearch": {
+        "ask": {
+          "title": "هل تبحث عن ألعابك تلقائيًا؟",
+          "text": "بإمكان Nucleus البحث عن {game} في المجلدات التي تقوم بتثبيت الألعاب فيها، بدلاً من سؤالك عن مكان الملف القابل للتنفيذ. وهو يفعل نفس الشيء بعد كل تثبيت للمعالج، ويعمل دون اتصال بالإنترنت.",
+          "hint": "يمكنك تغيير هذا في أي وقت من خلال الإعدادات ومجلدات اللعبة.",
+          "noThanks": "لا شكرا",
+          "turnOnSearch": "تشغيل والبحث",
+          "turnOnFolders": "قم بتشغيل واختيار مجلد"
+        },
+        "find": {
+          "title": "البحث عن {game}",
+          "text": "جارٍ البحث في مجلدات اللعبة...",
+          "skip": "اختاره بنفسي"
+        },
+        "found": {
+          "title": "تم العثور على {game}",
+          "text": "هذه النسخة من {game} موجودة في مجلدات اللعبة الخاصة بك:",
+          "add": "أضف هذه اللعبة",
+          "other": "اختر ملفًا آخر"
+        },
+        "notFound": "{game} ليس موجودًا في مجلدات اللعبة: اختر الملف القابل للتنفيذ."
+      }
+    },
+    "fileDrop": {
+      "replace": {
+        "title": "هل تريد استبدال المعالج المثبت؟",
+        "message": "{game} لديه معالج بالفعل. استبدله بـ {file}؟ تظل ملفات التعريف والإعدادات الخاصة بك.",
+        "messageUnknownGame": "تم بالفعل تثبيت معالج لهذه اللعبة. استبدله بـ {file}؟ تظل ملفات التعريف والإعدادات الخاصة بك.",
+        "oldToRecycleBin": "يذهب الإصدار المثبت إلى سلة المحذوفات.",
+        "confirm": "استبدال"
+      },
+      "installed": "تم تثبيت المعالج {game}",
+      "wrongType": "قم بإسقاط ملف معالج: .nc أو .zip أو .js.",
+      "noPath": "تعذر على Nucleus Co-op قراءة مكان وجود هذا الملف. احفظه في مجلد، ثم قم بإفلاته من File Explorer.",
+      "overlay": {
+        "title": "أسقط لتثبيت المعالج",
+        "hint": "ملفات .nc أو .zip أو .js. تسأل Nucleus عن مكان اللعبة بعد ذلك."
+      }
+    },
+    "notices": {
+      "position": "{current} من {total}"
+    },
+    "gameFolders": {
+      "pickTitle": "اختر المجلد الذي قمت بتثبيت الألعاب فيه",
+      "added": "تمت إضافة {folder} إلى مجلدات اللعبة الخاصة بك",
+      "already": "{folder} هو أحد مجلدات اللعبة بالفعل"
+    },
+    "gameSearch": {
+      "title": "ابحث في مجلدات لعبتي",
+      "loading": "قراءة مجلدات اللعبة...",
+      "noFolders": {
+        "title": "أين ألعابك؟",
+        "text": "قم بإضافة المجلدات التي قمت بتثبيت الألعاب بها، على سبيل المثال D:\\Games أو مكتبة Steam. تبحث Nucleus فيها عن ألعاب المعالجات المثبتة لديك.",
+        "allMissing": "لا يمكن العثور على أي من مجلدات اللعبة الخاصة بك الآن: قم بتوصيل محرك الأقراص مرة أخرى، أو قم بإضافة مجلد آخر.",
+        "add": "إضافة مجلد"
+      },
+      "editFolders": "تحرير المجلدات",
+      "searching": {
+        "title_zero": "جارٍ البحث في مجلدات اللعبة {count}...",
+        "title_one": "جارٍ البحث في مجلد اللعبة {count}...",
+        "title_two": "جارٍ البحث في مجلدات اللعبة {count}...",
+        "title_few": "جارٍ البحث في مجلدات اللعبة {count}...",
+        "title_many": "جارٍ البحث في مجلدات اللعبة {count}...",
+        "title_other": "جارٍ البحث في مجلدات اللعبة {count}...",
+        "progressLabel": "تقدم البحث",
+        "found_zero": "{percent} · تم العثور على ألعاب {count}",
+        "found_one": "{percent} · تم العثور على لعبة {count}",
+        "found_two": "{percent} · تم العثور على ألعاب {count}",
+        "found_few": "{percent} · تم العثور على ألعاب {count}",
+        "found_many": "{percent} · تم العثور على ألعاب {count}",
+        "found_other": "{percent} · تم العثور على ألعاب {count}",
+        "stop": "توقف"
+      },
+      "stopped": "توقف البحث. لم تتم إضافة أي شيء.",
+      "searchAgain": "ابحث مرة أخرى",
+      "nothing": {
+        "title": "لم يتم العثور على ألعاب جديدة",
+        "text": "لا توجد لعبة في مجلدات اللعبة الخاصة بك تتطابق مع المعالج الذي قمت بتثبيته. يمكن العثور على الألعاب التي تم تثبيت معالجها فقط: احصل على المعالجات من Get games، ثم ابحث مرة أخرى.",
+        "allInLibrary_zero": "ألعاب {count} الموجودة موجودة بالفعل في مكتبتك.",
+        "allInLibrary_one": "اللعبة التي تم العثور عليها موجودة بالفعل في مكتبتك.",
+        "allInLibrary_two": "ألعاب {count} الموجودة موجودة بالفعل في مكتبتك.",
+        "allInLibrary_few": "ألعاب {count} الموجودة موجودة بالفعل في مكتبتك.",
+        "allInLibrary_many": "ألعاب {count} الموجودة موجودة بالفعل في مكتبتك.",
+        "allInLibrary_other": "ألعاب {count} الموجودة موجودة بالفعل في مكتبتك.",
+        "getGames": "احصل على الألعاب"
+      },
+      "results": {
+        "found_zero": "{count} تم العثور على ألعاب جديدة. اختر ما تريد إضافته إلى مكتبتك.",
+        "found_one": "{count} تم العثور على لعبة جديدة. اختر ما تريد إضافته إلى مكتبتك.",
+        "found_two": "{count} تم العثور على ألعاب جديدة. اختر ما تريد إضافته إلى مكتبتك.",
+        "found_few": "{count} تم العثور على ألعاب جديدة. اختر ما تريد إضافته إلى مكتبتك.",
+        "found_many": "{count} تم العثور على ألعاب جديدة. اختر ما تريد إضافته إلى مكتبتك.",
+        "found_other": "{count} تم العثور على ألعاب جديدة. اختر ما تريد إضافته إلى مكتبتك.",
+        "finished": "منتهي. الألعاب المضافة موجودة في مكتبتك.",
+        "selectAll": "حدد الكل",
+        "selectNone": "حدد لا شيء",
+        "addCount_zero": "أضف ألعاب {count}",
+        "addCount_one": "إضافة لعبة {count}",
+        "addCount_two": "أضف ألعاب {count}",
+        "addCount_few": "أضف ألعاب {count}",
+        "addCount_many": "أضف ألعاب {count}",
+        "addCount_other": "أضف ألعاب {count}",
+        "selectToAdd": "حدد الألعاب لإضافتها",
+        "adding": "جارٍ إضافة الألعاب...",
+        "duplicates": "تم العثور على بعض الألعاب في عدة أماكن. تحتفظ مكتبتك بنسخة واحدة من كل لعبة: اختر اللعبة التي تلعبها."
+      },
+      "row": {
+        "addLabel": "إضافة {game} ({path})",
+        "inLibrary": "في مكتبتك",
+        "adding": "جارٍ الإضافة…",
+        "added": "تمت الإضافة",
+        "failed": "لم تتم إضافته",
+        "anotherCopy": "عدة نسخ"
+      },
+      "toasts": {
+        "added_zero": "تمت إضافة ألعاب {count} إلى مكتبتك",
+        "added_one": "تمت إضافة لعبة {count} إلى مكتبتك",
+        "added_two": "تمت إضافة ألعاب {count} إلى مكتبتك",
+        "added_few": "تمت إضافة ألعاب {count} إلى مكتبتك",
+        "added_many": "تمت إضافة ألعاب {count} إلى مكتبتك",
+        "added_other": "تمت إضافة ألعاب {count} إلى مكتبتك",
+        "noneAdded": "لم تتم إضافة أي لعبة"
+      }
+    },
+    "handlerReload": {
+      "added": "تمت إضافة المعالج {game}",
+      "updated": "تمت إعادة تحميل المعالج {game}",
+      "fixed": "تم إصلاح المعالج {game} وتم تحميله مرة أخرى",
+      "removed": "تم حذف المعالج {game}",
+      "several_zero": "تمت إعادة تحميل معالجات {count}",
+      "several_one": "تمت إعادة تحميل معالجات {count}",
+      "several_two": "تمت إعادة تحميل معالجات {count}",
+      "several_few": "تمت إعادة تحميل معالجات {count}",
+      "several_many": "تمت إعادة تحميل معالجات {count}",
+      "several_other": "تمت إعادة تحميل معالجات {count}"
+    }
+  },
+  "initialChecks": {
+    "title": "فحص النظام",
+    "description": "التحقق من إعداد جهاز الكمبيوتر الخاص بك قبل إضافة لعبتك الأولى.",
+    "running": "فحص النظام الخاص بك...",
+    "recheck": "أعد الفحص",
+    "continue": "متابعة",
+    "learnMore": "تعلم المزيد"
+  },
+  "language": {
+    "firstRun": {
+      "title": "اختر لغتك",
+      "description": "تعرض Nucleus Co-op نوافذها ورسائلها بهذه اللغة. ويمكنك تغييره في أي وقت من خلال الإعدادات. إذا كنت ترغب في إصلاح الترجمة أو إضافة لغة جديدة، فيرجى الاتصال بفريق Nucleus Co-op.",
+      "listLabel": "اللغات",
+      "detected": "لغة ويندوز الخاصة بك",
+      "completion": "{percent} مترجم",
+      "confirm": "المتابعة في {language}"
+    }
+  },
+  "library": {
+    "title": "مكتبة",
+    "hints": {
+      "gameOptions": "خيارات اللعبة",
+      "favourite": "المفضلة",
+      "updateHandler": "تحديث المعالج"
+    },
+    "loading": "جارٍ تحميل مكتبتك",
+    "loadError": "لا يمكن قراءة مكتبتك",
+    "toasts": {
+      "handlerUpdated": "تم تحديث معالج {game}",
+      "handlerUpdatedTo": "تم تحديث معالج {game} إلى v{version}",
+      "favouriteAdded": "تم اضافة {game} الى المفضلة",
+      "favouriteRemoved": "{game} تمت إزالته من المفضلة",
+      "gameRemoved": "تمت إزالة {game} من مكتبتك"
+    },
+    "attention": {
+      "_note": "القراءة بواسطة قارئي الشاشة فقط. {item} و{missing} و{updates} هي نصوص gamesNotFound وhandlerUpdates.",
+      "gamesNotFound_zero": "لم يتم العثور على ألعاب {count}",
+      "gamesNotFound_one": "لم يتم العثور على لعبة {count}",
+      "gamesNotFound_two": "لم يتم العثور على ألعاب {count}",
+      "gamesNotFound_few": "لم يتم العثور على ألعاب {count}",
+      "gamesNotFound_many": "لم يتم العثور على ألعاب {count}",
+      "gamesNotFound_other": "لم يتم العثور على ألعاب {count}",
+      "handlerUpdates_zero": "تحديثات المعالج {count}",
+      "handlerUpdates_one": "تحديث المعالج {count}",
+      "handlerUpdates_two": "تحديثات المعالج {count}",
+      "handlerUpdates_few": "تحديثات المعالج {count}",
+      "handlerUpdates_many": "تحديثات المعالج {count}",
+      "handlerUpdates_other": "تحديثات المعالج {count}",
+      "one": "{item}.",
+      "both": "{missing}، {updates}."
+    },
+    "empty": {
+      "title": "مكتبتك فارغة",
+      "text": "أضف ألعاب Nucleus الموجودة على هذا الكمبيوتر، أو اختر معالجًا على Hub، أو قم بتوجيه Nucleus إلى إحدى الألعاب المتوفرة لديك. تحصل كل لعبة على إعداد شاشة مقسمة جاهز.",
+      "getGames": "احصل على الألعاب",
+      "addGame": "أضف لعبة",
+      "searchGames": "ابحث في مجلدات لعبتي"
+    },
+    "upToPlayers_zero": "ما يصل إلى {count} من اللاعبين",
+    "upToPlayers_one": "ما يصل إلى {count} لاعب",
+    "upToPlayers_two": "ما يصل إلى {count} من اللاعبين",
+    "upToPlayers_few": "ما يصل إلى {count} من اللاعبين",
+    "upToPlayers_many": "ما يصل إلى {count} من اللاعبين",
+    "upToPlayers_other": "ما يصل إلى {count} من اللاعبين",
+    "handlerLine": {
+      "hub": "معالج المحور",
+      "fromFile": "تم تثبيت المعالج من ملف",
+      "version": "إصدار المعالج {version}",
+      "versionWithLatest": "إصدار المعالج {version}، الإصدار {latest} على المحور"
+    },
+    "inputs": {
+      "controllersKeyboardsMice": "وحدات التحكم ولوحات المفاتيح والفئران",
+      "controllersKeyboardMouse": "وحدات التحكم ولوحة المفاتيح والماوس",
+      "controllers": "وحدات التحكم",
+      "keyboardsMice": "لوحات المفاتيح والفئران",
+      "keyboardMouse": "لوحة المفاتيح والفأرة"
+    },
+    "featured": {
+      "setUpSession": "إعداد الجلسة",
+      "gameOptions": "خيارات اللعبة",
+      "locateGame": "تحديد موقع اللعبة",
+      "updating": "تحديث {percent}",
+      "updateTo": "التحديث إلى v{version}",
+      "missing": "لم تتمكن Nucleus من العثور على الملف القابل للتنفيذ لهذه اللعبة. ربما تحركت: حدد موقعها لتشغيلها مرة أخرى.",
+      "yourPlay": "لعبك",
+      "lastPlayed": "لعبت آخر مرة",
+      "notRecorded": "لم يتم تسجيلها",
+      "playTime": "وقت اللعب",
+      "underAMinute": "أقل من دقيقة",
+      "notPlayed": "لم تلعب بعد. قم بتوزيع وحدات التحكم: يضغط الجميع على \"ابدأ\" للانضمام."
+    },
+    "options": {
+      "title": "{game} الخيارات",
+      "defaultTitle": "خيارات اللعبة",
+      "summary_zero": "{handler}. ما يصل إلى {count} من اللاعبين.",
+      "summary_one": "{handler}. ما يصل إلى {count} لاعب.",
+      "summary_two": "{handler}. ما يصل إلى {count} من اللاعبين.",
+      "summary_few": "{handler}. ما يصل إلى {count} من اللاعبين.",
+      "summary_many": "{handler}. ما يصل إلى {count} من اللاعبين.",
+      "summary_other": "{handler}. ما يصل إلى {count} من اللاعبين.",
+      "executableMissing": "اللعبة القابلة للتنفيذ مفقودة.",
+      "setUpSession": "إعداد الجلسة",
+      "locateGame": "تحديد موقع اللعبة",
+      "updating": "تحديث {percent}",
+      "updateTo": "تحديث المعالج إلى v{version}",
+      "handlerPage": "صفحة المعالج",
+      "loading": "تحميل خيارات {game}",
+      "loadError": "لا يمكن قراءة خيارات هذه اللعبة."
+    },
+    "gameMenu": {
+      "pickFileTitle": "{action}: {game}",
+      "done": "{action}: تم"
+    },
+    "lockedFolder": {
+      "title": "تم تأمين المجلد عن طريق العمليات الجارية",
+      "description": "لا يزال هناك تطبيق واحد أو أكثر يحتفظ بملفات مفتوحة داخل هذا المجلد. قم بإغلاقها أو إنهائها ثم أعد المحاولة، أو قم بجدولة الحذف عند إعادة التشغيل التالية.",
+      "noneFound": "لم يتم الإبلاغ عن أي عملية قفل بواسطة Windows Restart Manager.",
+      "killProcess": "عملية قتل",
+      "processDetail": "{name} (معرف العملية {pid})",
+      "terminated": "تم إنهاؤه",
+      "killed": "تم إنهاء العملية {pid}.",
+      "retryDelete": "أعد محاولة الحذف",
+      "deleteOnReboot": "حذف عند إعادة التشغيل",
+      "scheduledReboot": "العناصر المجدولة {count} للحذف عند إعادة تشغيل Windows التالية."
+    },
+    "createHandler": {
+      "button": "إنشاء معالج",
+      "title": "إنشاء معالج من القالب",
+      "description": "يُنشئ معالج Unity أو Unreal Engine 4/5 المبدئي مع عناوين نوافذ ديناميكية ويضيف اللعبة إلى مكتبتك.",
+      "engine": "محرك اللعبة",
+      "engines": {
+        "unity": "الوحدة",
+        "unreal": "محرك غير واقعي 4 / 5"
+      },
+      "executable": "اللعبة قابلة للتنفيذ",
+      "executablePlaceholder": "اختر ملف exe الخاص باللعبة...",
+      "pickExeTitle": "حدد اللعبة القابلة للتنفيذ",
+      "exeFilter": "الملفات التنفيذية (*.exe)",
+      "browse": "تصفح",
+      "gameName": "اسم اللعبة",
+      "gameNamePlaceholder": "لعبتي",
+      "maxPlayers": "ماكس اللاعبين",
+      "create": "إنشاء معالج",
+      "created": "تم إنشاء معالج بداية لـ {game}"
+    },
+    "gameInfo": {
+      "readError": "لم تتمكن Nucleus Co-op من قراءة هذه اللعبة."
+    },
+    "notes": {
+      "title": "{game}: ملاحظات المعالج",
+      "defaultTitle": "ملاحظات المعالج",
+      "metaBy": "{file}، بواسطة {maintainer}",
+      "metaVersion": "{file}، الإصدار {version}",
+      "metaByVersion": "{file}، بواسطة {maintainer}، الإصدار {version}",
+      "none": "هذا المعالج ليس لديه ملاحظات."
+    },
+    "details": {
+      "title": "{game}: التفاصيل",
+      "defaultTitle": "تفاصيل اللعبة",
+      "executable": "قابل للتنفيذ",
+      "architecture": "الهندسة المعمارية",
+      "handlerFile": "ملف المعالج",
+      "handlerVersion": "نسخة المعالج",
+      "versionWithLatest": "{version} (الإصدار {latest} على المحور)",
+      "maintainer": "معيل",
+      "steamApp": "تطبيق البخار",
+      "players": "اللاعبين",
+      "playersValue_zero": "ما يصل إلى {count}",
+      "playersValue_one": "ما يصل إلى {count}",
+      "playersValue_two": "ما يصل إلى {count}",
+      "playersValue_few": "ما يصل إلى {count}",
+      "playersValue_many": "ما يصل إلى {count}",
+      "playersValue_other": "ما يصل إلى {count}",
+      "inputs": "المدخلات",
+      "profiles": "الملفات الشخصية",
+      "profileCount_zero": "{count} الملفات الشخصية المحفوظة",
+      "profileCount_one": "{count} الملف الشخصي المحفوظ",
+      "profileCount_two": "{count} الملفات الشخصية المحفوظة",
+      "profileCount_few": "{count} الملفات الشخصية المحفوظة",
+      "profileCount_many": "{count} الملفات الشخصية المحفوظة",
+      "profileCount_other": "{count} الملفات الشخصية المحفوظة",
+      "noProfiles": "لم يتم حفظ أي شيء حتى الآن",
+      "profilesOff": "تم الإيقاف",
+      "options": "خيارات",
+      "hasOptions": "المعالج لديه خيارات أو خطوات الإعداد",
+      "instancesFolder": "مجلد المثيلات",
+      "notSet": "لم يتم ضبطه",
+      "showInExplorer": "تظهر في مستكشف الملفات"
+    },
+    "hubStrip": {
+      "title_zero": "مشهورة لدى لاعبي {count} أو أكثر على المركز",
+      "title_one": "مشهورة لدى لاعبي {count} أو أكثر على المركز",
+      "title_two": "مشهورة لدى لاعبي {count} أو أكثر على المركز",
+      "title_few": "مشهورة لدى لاعبي {count} أو أكثر على المركز",
+      "title_many": "مشهورة لدى لاعبي {count} أو أكثر على المركز",
+      "title_other": "مشهورة لدى لاعبي {count} أو أكثر على المركز",
+      "openGetGames": "افتح الحصول على الألعاب",
+      "tileLabel": "{game} على المحور",
+      "tileMeta": "{players}، {downloads}"
+    },
+    "games": {
+      "title": "ألعابك",
+      "count_zero": "{count} ألعاب",
+      "count_one": "لعبة {count}",
+      "count_two": "{count} ألعاب",
+      "count_few": "{count} ألعاب",
+      "count_many": "{count} ألعاب",
+      "count_other": "{count} ألعاب",
+      "countFiltered": "{shown} من {total}",
+      "sort": "فرز",
+      "sortLabel": "فرز الألعاب",
+      "addGame": "أضف لعبة",
+      "searchGames": "ابحث في ألعابي",
+      "filtersLabel": "العاب التصفية",
+      "favourites": "المفضلة",
+      "needsAttention": "يحتاج إلى اهتمام",
+      "allReady": "كل لعبة جاهزة للعب. لا شيء يحتاج إلى اهتمامكم.",
+      "noMatch": "لا توجد لعبة في مكتبتك تتطابق مع هذه المرشحات.",
+      "showAll": "عرض كل لعبة"
+    },
+    "sort": {
+      "lastPlayed": "لعبت آخر مرة",
+      "name": "الاسم، من الألف إلى الياء",
+      "nameDescending": "الاسم، Z إلى A",
+      "maxPlayers": "معظم اللاعبين",
+      "playtime": "الأكثر لعبًا"
+    },
+    "filters": {
+      "controllers": "وحدات التحكم",
+      "keyboard": "لوحة المفاتيح والفأرة",
+      "multipleKeyboards": "العديد من لوحات المفاتيح"
+    },
+    "card": {
+      "addFavourite": "أضف {game} إلى المفضلة",
+      "removeFavourite": "قم بإزالة {game} من المفضلة",
+      "favouriteTitle": "المفضلة",
+      "addFavouriteTitle": "أضف إلى المفضلة",
+      "missingLabel": "{game}: لم يتم العثور على اللعبة القابلة للتنفيذ. حدد موقعه",
+      "notFound": "لم يتم العثور على اللعبة",
+      "locate": "تحديد موقع",
+      "executableMissing": "قابل للتنفيذ في عداد المفقودين",
+      "labelFavourite": "{game}، المفضل",
+      "labelUpdate": "{game}، يتوفر تحديث للمعالج",
+      "labelNew": "{game}، جديد",
+      "labelFavouriteUpdate": "{game}، المفضل، يتوفر تحديث للمعالج",
+      "labelFavouriteNew": "{game}، المفضل، الجديد",
+      "versionBadge": "v{version}",
+      "new": "جديد",
+      "updatingHandler": "تحديث المعالج، {percent}",
+      "handlerUpdate": "المعالج v{from} إلى v{to}",
+      "updateLabel": "قم بتحديث المعالج {game} إلى الإصدار {version}",
+      "updateTo": "التحديث إلى v{version}"
+    },
+    "found": {
+      "title": "وجدت على هذا الكمبيوتر",
+      "addFolder": "إضافة مجلد جديد للمسح الضوئي",
+      "selectNone": "حدد لا شيء",
+      "selectAll": "حدد الكل",
+      "readingLibraries": "قراءة مكتبات الألعاب الخاصة بك...",
+      "matching": "المطابقة مع كتالوج Hub...",
+      "readError": "لا يمكن قراءة مكتبات الألعاب الخاصة بك",
+      "running": "تثبيت المعالجات وإضافة الألعاب. أبقِ النواة مفتوحة.",
+      "finished": "منتهي. الألعاب التي تحتاج إليك مدرجة بما يجب عليك فعله.",
+      "_noteScanned": "{stores} هي قائمة المتاجر (\"Steam وEpic\")، {count} كم عددها؛ {ago} هو وقت نسبي (\"منذ 3 أيام\").",
+      "scannedStores_zero": "تم فحص مكتبات {stores} {ago} الخاصة بك. تحتوي هذه الألعاب على معالج جاهز على Hub.",
+      "scannedStores_one": "تم فحص مكتبتك {stores} {ago}. تحتوي هذه الألعاب على معالج جاهز على Hub.",
+      "scannedStores_two": "تم فحص مكتبات {stores} {ago} الخاصة بك. تحتوي هذه الألعاب على معالج جاهز على Hub.",
+      "scannedStores_few": "تم فحص مكتبات {stores} {ago} الخاصة بك. تحتوي هذه الألعاب على معالج جاهز على Hub.",
+      "scannedStores_many": "تم فحص مكتبات {stores} {ago} الخاصة بك. تحتوي هذه الألعاب على معالج جاهز على Hub.",
+      "scannedStores_other": "تم فحص مكتبات {stores} {ago} الخاصة بك. تحتوي هذه الألعاب على معالج جاهز على Hub.",
+      "scanned": "تم مسحها ضوئيًا {ago}. تحتوي هذه الألعاب على معالج جاهز على Hub.",
+      "offline": "Hub غير متصل بالإنترنت: لا يمكن تنزيل المعالجات الآن.",
+      "addingGames": "جارٍ إضافة الألعاب...",
+      "addCount_zero": "أضف ألعاب {count}",
+      "addCount_one": "إضافة لعبة {count}",
+      "addCount_two": "أضف ألعاب {count}",
+      "addCount_few": "أضف ألعاب {count}",
+      "addCount_many": "أضف ألعاب {count}",
+      "addCount_other": "أضف ألعاب {count}",
+      "selectToAdd": "حدد الألعاب لإضافتها",
+      "scanAgain": "مسح مرة أخرى",
+      "emptyTitle": "لا يوجد شيء جديد على هذا الكمبيوتر",
+      "noneNew_zero": "لا تحتوي أي من ألعاب {count} المثبتة من خلال {stores} على معالج ليس لديك بالفعل.",
+      "noneNew_one": "لا تحتوي أي لعبة من ألعاب {count} المثبتة من خلال {stores} على معالج ليس لديك بالفعل.",
+      "noneNew_two": "لا تحتوي أي من ألعاب {count} المثبتة من خلال {stores} على معالج ليس لديك بالفعل.",
+      "noneNew_few": "لا تحتوي أي من ألعاب {count} المثبتة من خلال {stores} على معالج ليس لديك بالفعل.",
+      "noneNew_many": "لا تحتوي أي من ألعاب {count} المثبتة من خلال {stores} على معالج ليس لديك بالفعل.",
+      "noneNew_other": "لا تحتوي أي من ألعاب {count} المثبتة من خلال {stores} على معالج ليس لديك بالفعل.",
+      "noneNewAnyStore_zero": "لا تحتوي أي من ألعاب {count} المثبتة في متاجرك على معالج ليس لديك بالفعل.",
+      "noneNewAnyStore_one": "لا تحتوي أي لعبة من ألعاب {count} المثبتة في متاجرك على معالج ليس لديك بالفعل.",
+      "noneNewAnyStore_two": "لا تحتوي أي من ألعاب {count} المثبتة في متاجرك على معالج ليس لديك بالفعل.",
+      "noneNewAnyStore_few": "لا تحتوي أي من ألعاب {count} المثبتة في متاجرك على معالج ليس لديك بالفعل.",
+      "noneNewAnyStore_many": "لا تحتوي أي من ألعاب {count} المثبتة في متاجرك على معالج ليس لديك بالفعل.",
+      "noneNewAnyStore_other": "لا تحتوي أي من ألعاب {count} المثبتة في متاجرك على معالج ليس لديك بالفعل.",
+      "noGames": "تبحث Nucleus عن الألعاب المثبتة من خلال Steam وEpic وGOG وUbisoft وEA ومجلدات الألعاب الخاصة بك. قم بتثبيت لعبة أو إضافة مجلد، ثم قم بالمسح الضوئي مرة أخرى.",
+      "steps": {
+        "waiting": "في انتظار",
+        "installing": "تثبيت المعالج",
+        "installingProgress": "تثبيت المعالج، {percent}",
+        "searching": "أبحث عن اللعبة",
+        "picking": "اختر الملف القابل للتنفيذ",
+        "adding": "إضافة",
+        "added": "تمت إضافتها إلى مكتبتك",
+        "installed": "تم تثبيت المعالج، ولم تتم إضافة اللعبة",
+        "failed": "فشل",
+        "cancelled": "تم الإلغاء",
+        "addLater": "أضف اللعبة لاحقًا من ألعابك",
+        "addFailed": "لا يمكن إضافة اللعبة",
+        "needsDependencies": "يتطلب التبعيات"
+      },
+      "dependenciesDialog": {
+        "title": "التبعيات المطلوبة",
+        "message_zero": "لا يمكن إضافة ألعاب {count} هذه تلقائيًا لأن معالجاتها تتطلب ملفات إضافية أو تعديلات أساسية:",
+        "message_one": "لا يمكن إضافة هذه اللعبة تلقائيًا لأن معالجها يتطلب ملفات إضافية أو تعديلات أساسية:",
+        "message_two": "لا يمكن إضافة ألعاب {count} هذه تلقائيًا لأن معالجاتها تتطلب ملفات إضافية أو تعديلات أساسية:",
+        "message_few": "لا يمكن إضافة ألعاب {count} هذه تلقائيًا لأن معالجاتها تتطلب ملفات إضافية أو تعديلات أساسية:",
+        "message_many": "لا يمكن إضافة ألعاب {count} هذه تلقائيًا لأن معالجاتها تتطلب ملفات إضافية أو تعديلات أساسية:",
+        "message_other": "لا يمكن إضافة ألعاب {count} هذه تلقائيًا لأن معالجاتها تتطلب ملفات إضافية أو تعديلات أساسية:",
+        "missing": "مفقود:",
+        "excluded": "غير متوافق:",
+        "hint": "قم بتثبيت التبعيات المطلوبة يدويًا، ثم قم بإضافة اللعبة من ألعابك."
+      },
+      "toasts": {
+        "added_zero": "تمت إضافة ألعاب {count} إلى مكتبتك",
+        "added_one": "تمت إضافة لعبة {count} إلى مكتبتك",
+        "added_two": "تمت إضافة ألعاب {count} إلى مكتبتك",
+        "added_few": "تمت إضافة ألعاب {count} إلى مكتبتك",
+        "added_many": "تمت إضافة ألعاب {count} إلى مكتبتك",
+        "added_other": "تمت إضافة ألعاب {count} إلى مكتبتك",
+        "noneAdded": "لم تتم إضافة أي لعبة",
+        "found_zero": "تم العثور على ألعاب {count} مع معالج على المحور",
+        "found_one": "تم العثور على لعبة {count} مع معالج على المركز",
+        "found_two": "تم العثور على ألعاب {count} مع معالج على المحور",
+        "found_few": "تم العثور على ألعاب {count} مع معالج على المحور",
+        "found_many": "تم العثور على ألعاب {count} مع معالج على المحور",
+        "found_other": "تم العثور على ألعاب {count} مع معالج على المحور",
+        "nothingNew": "لا يوجد شيء جديد على هذا الكمبيوتر"
+      },
+      "item": {
+        "upToPlayers_zero": "ما يصل إلى {count} من اللاعبين",
+        "upToPlayers_one": "ما يصل إلى {count} لاعب",
+        "upToPlayers_two": "ما يصل إلى {count} من اللاعبين",
+        "upToPlayers_few": "ما يصل إلى {count} من اللاعبين",
+        "upToPlayers_many": "ما يصل إلى {count} من اللاعبين",
+        "upToPlayers_other": "ما يصل إلى {count} من اللاعبين",
+        "playersUnknown": "لاعبين غير معروفين",
+        "meta": "{store}، {players}",
+        "metaVerified": "{store}، {players}، تم التحقق منه",
+        "addLabel": "أضف {game}",
+        "localSource": "محلي"
+      }
+    }
+  },
+  "catalog": {
+    "title": "احصل على الألعاب",
+    "hints": {
+      "previousSection": "القسم السابق",
+      "nextSection": "القسم التالي"
+    },
+    "heading": "ابحث عن لعبة للعبها معًا",
+    "intro": "كل لعبة هنا لديها معالج مجتمعي. اختر واحدة، وقم بتثبيتها بنقرة واحدة، وقم بتوزيع وحدات التحكم.",
+    "search": {
+      "placeholder": "البحث حسب اللعبة أو مؤلف المعالج",
+      "label": "ألعاب البحث",
+      "total_zero": "{count} ألعاب",
+      "total_one": "لعبة {count}",
+      "total_two": "{count} ألعاب",
+      "total_few": "{count} ألعاب",
+      "total_many": "{count} ألعاب",
+      "total_other": "{count} ألعاب",
+      "filtered": "{shown} من {total}"
+    },
+    "genres": {
+      "label": "الأنواع",
+      "gameCount_zero": "{count} ألعاب",
+      "gameCount_one": "لعبة {count}",
+      "gameCount_two": "{count} ألعاب",
+      "gameCount_few": "{count} ألعاب",
+      "gameCount_many": "{count} ألعاب",
+      "gameCount_other": "{count} ألعاب"
+    },
+    "filters": {
+      "label": "المرشحات",
+      "maxPlayers": "الحد الأقصى من اللاعبين",
+      "playersRange": "{range} اللاعبين",
+      "anyPlayers": "أي عدد من اللاعبين",
+      "maxPlayersHint": "أكبر عدد من اللاعبين يدعمهم المعالج مرة واحدة.",
+      "worksWith": "يعمل مع",
+      "verifiedOnly": "تم التحقق منها فقط",
+      "verifiedHint": "تم التحقق من قبل مشرفي المحور",
+      "genres": "الأنواع",
+      "clearAll": "مسح كافة عوامل التصفية",
+      "queryToken": "\"{query}\"",
+      "verifiedToken": "تم التحقق منه",
+      "remove": "إزالة عامل التصفية {filter}"
+    },
+    "offlineCopy": "المحور لا يمكن الوصول إليه. عرض الكتالوج المحفوظ على <b>{date}</b>.",
+    "results": {
+      "loading": "جارٍ تحميل الكتالوج…",
+      "all_zero": "جميع ألعاب {count}",
+      "all_one": "جميع ألعاب {count}",
+      "all_two": "جميع ألعاب {count}",
+      "all_few": "جميع ألعاب {count}",
+      "all_many": "جميع ألعاب {count}",
+      "all_other": "جميع ألعاب {count}",
+      "count_zero": "لا توجد ألعاب",
+      "count_one": "لعبة {count}",
+      "count_two": "{count} ألعاب",
+      "count_few": "{count} ألعاب",
+      "count_many": "{count} ألعاب",
+      "count_other": "{count} ألعاب",
+      "sortBy": "الترتيب حسب",
+      "sortLabel": "فرز الألعاب",
+      "showMore_zero": "أظهر {count} المزيد",
+      "showMore_one": "أظهر {count} المزيد",
+      "showMore_two": "أظهر {count} المزيد",
+      "showMore_few": "أظهر {count} المزيد",
+      "showMore_many": "أظهر {count} المزيد",
+      "showMore_other": "أظهر {count} المزيد",
+      "showing": "عرض {shown} من {total}"
+    },
+    "noMatch": {
+      "title": "لا يوجد معالج متطابق حتى الآن",
+      "withQuery": "لا شيء لـ \"{query}\" مع هذه المرشحات. تحقق من التهجئة، أو جرب مرشحات أقل، أو اسأل المجتمع: يقوم المؤلفون المعالجون باختيار الطلبات من Discord.",
+      "text": "جرّب عددًا أقل من المرشحات، أو اطلب من المجتمع اللعبة التي تريدها: يختار مؤلفو المعالج الطلبات من Discord.",
+      "clear": "مسح المرشحات",
+      "request": "اطلبها على الديسكورد"
+    },
+    "unreachable": {
+      "title": "المحور بعيد المنال",
+      "withMessage": "{message} لا تزال مكتبتك تعمل دون اتصال بالإنترنت. يظهر الكتالوج هنا بمجرد وصول Nucleus Co-op إلى المركز مرة واحدة.",
+      "text": "لا يمكن تحميل الكتالوج. مكتبتك لا تزال تعمل دون اتصال بالإنترنت. يظهر الكتالوج هنا بمجرد وصول Nucleus Co-op إلى المركز مرة واحدة."
+    },
+    "card": {
+      "verified": "معالج تم التحقق منه",
+      "inLibrary": "في المكتبة",
+      "inLibraryTitle": "تم التثبيت، اللعبة موجودة في مكتبتك",
+      "installed": "تم التثبيت",
+      "installedTitle": "تم تثبيت المعالج، اللعبة ليست في مكتبتك بعد",
+      "updateTitle": "يوجد إصدار أحدث من هذا المعالج على Hub"
+    }
+  },
+  "handler": {
+    "defaultTitle": "معالج",
+    "hints": {
+      "install": "تثبيت المعالج",
+      "update": "تحديث المعالج",
+      "addGame": "أضف اللعبة"
+    },
+    "loading": "تحميل المعالج",
+    "unavailable": {
+      "offlineTitle": "المحور بعيد المنال",
+      "offlineText": "تعذر على Nucleus Co-op تحميل هذا المعالج. تحقق من اتصالك وحاول مرة أخرى.",
+      "goneTitle": "هذا المعالج لم يعد موجودًا على المحور بعد الآن",
+      "goneText": "ربما قام مؤلفها بإزالتها أو جعلها خاصة. قد يكون هناك معالجات أخرى لنفس اللعبة.",
+      "back": "العودة إلى الحصول على الألعاب"
+    },
+    "hero": {
+      "allGames": "جميع الألعاب",
+      "summary": {
+        "_note": "الجملة الموجودة تحت اسم اللعبة: عدد اللاعبين والمدخلات التي يدعمها المعالج. upTo يعطي الحد الأقصى لعدد اللاعبين ({count})؛ يتم استخدام SplitScreen عندما لا يذكر المعالج.",
+        "upTo": {
+          "none_zero": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد.",
+          "none_one": "ما يصل إلى {count} لاعب على جهاز كمبيوتر واحد.",
+          "none_two": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد.",
+          "none_few": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد.",
+          "none_many": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد.",
+          "none_other": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد.",
+          "controllers_zero": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات تحكم.",
+          "controllers_one": "ما يصل إلى مشغل {count} على جهاز كمبيوتر واحد، مع وحدات تحكم.",
+          "controllers_two": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات تحكم.",
+          "controllers_few": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات تحكم.",
+          "controllers_many": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات تحكم.",
+          "controllers_other": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات تحكم.",
+          "keyboardMouse_zero": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع لوحة المفاتيح والماوس.",
+          "keyboardMouse_one": "ما يصل إلى مشغل {count} على جهاز كمبيوتر واحد، مع لوحة المفاتيح والماوس.",
+          "keyboardMouse_two": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع لوحة المفاتيح والماوس.",
+          "keyboardMouse_few": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع لوحة المفاتيح والماوس.",
+          "keyboardMouse_many": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع لوحة المفاتيح والماوس.",
+          "keyboardMouse_other": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع لوحة المفاتيح والماوس.",
+          "multiKeyboardMouse_zero": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع العديد من لوحات المفاتيح وأجهزة الماوس.",
+          "multiKeyboardMouse_one": "ما يصل إلى مشغل {count} على جهاز كمبيوتر واحد، مع العديد من لوحات المفاتيح وأجهزة الماوس.",
+          "multiKeyboardMouse_two": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع العديد من لوحات المفاتيح وأجهزة الماوس.",
+          "multiKeyboardMouse_few": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع العديد من لوحات المفاتيح وأجهزة الماوس.",
+          "multiKeyboardMouse_many": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع العديد من لوحات المفاتيح وأجهزة الماوس.",
+          "multiKeyboardMouse_other": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع العديد من لوحات المفاتيح وأجهزة الماوس.",
+          "controllersKeyboardMouse_zero": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات التحكم أو لوحة المفاتيح والماوس.",
+          "controllersKeyboardMouse_one": "ما يصل إلى مشغل {count} على جهاز كمبيوتر واحد، مع وحدات التحكم أو لوحة المفاتيح والماوس.",
+          "controllersKeyboardMouse_two": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات التحكم أو لوحة المفاتيح والماوس.",
+          "controllersKeyboardMouse_few": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات التحكم أو لوحة المفاتيح والماوس.",
+          "controllersKeyboardMouse_many": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات التحكم أو لوحة المفاتيح والماوس.",
+          "controllersKeyboardMouse_other": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات التحكم أو لوحة المفاتيح والماوس.",
+          "controllersMultiKeyboardMouse_zero": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات تحكم أو عدة لوحات مفاتيح وأجهزة ماوس.",
+          "controllersMultiKeyboardMouse_one": "ما يصل إلى مشغل {count} على جهاز كمبيوتر واحد، مع وحدات تحكم أو عدة لوحات مفاتيح وأجهزة ماوس.",
+          "controllersMultiKeyboardMouse_two": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات تحكم أو عدة لوحات مفاتيح وأجهزة ماوس.",
+          "controllersMultiKeyboardMouse_few": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات تحكم أو عدة لوحات مفاتيح وأجهزة ماوس.",
+          "controllersMultiKeyboardMouse_many": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات تحكم أو عدة لوحات مفاتيح وأجهزة ماوس.",
+          "controllersMultiKeyboardMouse_other": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات تحكم أو عدة لوحات مفاتيح وأجهزة ماوس.",
+          "keyboardMouseMultiKeyboardMouse_zero": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع لوحة المفاتيح والماوس أو عدة لوحات مفاتيح وأجهزة ماوس.",
+          "keyboardMouseMultiKeyboardMouse_one": "ما يصل إلى مشغل {count} على جهاز كمبيوتر واحد، مع لوحة المفاتيح والماوس أو عدة لوحات مفاتيح وأجهزة ماوس.",
+          "keyboardMouseMultiKeyboardMouse_two": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع لوحة المفاتيح والماوس أو عدة لوحات مفاتيح وأجهزة ماوس.",
+          "keyboardMouseMultiKeyboardMouse_few": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع لوحة المفاتيح والماوس أو عدة لوحات مفاتيح وأجهزة ماوس.",
+          "keyboardMouseMultiKeyboardMouse_many": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع لوحة المفاتيح والماوس أو عدة لوحات مفاتيح وأجهزة ماوس.",
+          "keyboardMouseMultiKeyboardMouse_other": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع لوحة المفاتيح والماوس أو عدة لوحات مفاتيح وأجهزة ماوس.",
+          "all_zero": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات التحكم ولوحة المفاتيح والماوس أو العديد من لوحات المفاتيح وأجهزة الماوس.",
+          "all_one": "ما يصل إلى مشغل {count} على جهاز كمبيوتر واحد، مزود بوحدات تحكم ولوحة مفاتيح وماوس أو عدة لوحات مفاتيح وأجهزة ماوس.",
+          "all_two": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات التحكم ولوحة المفاتيح والماوس أو العديد من لوحات المفاتيح وأجهزة الماوس.",
+          "all_few": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات التحكم ولوحة المفاتيح والماوس أو العديد من لوحات المفاتيح وأجهزة الماوس.",
+          "all_many": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات التحكم ولوحة المفاتيح والماوس أو العديد من لوحات المفاتيح وأجهزة الماوس.",
+          "all_other": "ما يصل إلى {count} من اللاعبين على جهاز كمبيوتر واحد، مع وحدات التحكم ولوحة المفاتيح والماوس أو العديد من لوحات المفاتيح وأجهزة الماوس."
+        },
+        "splitScreen": {
+          "none": "تقسيم الشاشة على جهاز كمبيوتر واحد.",
+          "controllers": "تقسيم الشاشة على جهاز كمبيوتر واحد، مع وحدات التحكم.",
+          "keyboardMouse": "شاشة مقسمة على جهاز كمبيوتر واحد، مع لوحة المفاتيح والماوس.",
+          "multiKeyboardMouse": "شاشة مقسمة على جهاز كمبيوتر واحد، مع العديد من لوحات المفاتيح وأجهزة الماوس.",
+          "controllersKeyboardMouse": "شاشة مقسمة على جهاز كمبيوتر واحد، مع وحدات تحكم أو لوحة مفاتيح وماوس.",
+          "controllersMultiKeyboardMouse": "شاشة مقسمة على جهاز كمبيوتر واحد، مع وحدات تحكم أو عدة لوحات مفاتيح وماوس.",
+          "keyboardMouseMultiKeyboardMouse": "شاشة مقسمة على جهاز كمبيوتر واحد، مع لوحة المفاتيح والماوس أو عدة لوحات مفاتيح وأجهزة ماوس.",
+          "all": "شاشة مقسمة على جهاز كمبيوتر واحد، مع وحدات تحكم ولوحة مفاتيح وماوس أو عدة لوحات مفاتيح وماوس."
+        }
+      },
+      "verified": "معالج تم التحقق منه",
+      "byline": "المعالج \"{title}\" بواسطة {author}، الإصدار {version}",
+      "previewLabel_zero": "يتم تقسيم {game} إلى مشاهدات اللاعب {count}، بالطريقة التي تقوم بها Nucleus Co-op بترتيب النوافذ",
+      "previewLabel_one": "تم تقسيم {game} إلى عرض اللاعب {count}، بالطريقة التي تقوم بها Nucleus Co-op بترتيب النوافذ",
+      "previewLabel_two": "يتم تقسيم {game} إلى مشاهدات اللاعب {count}، بالطريقة التي تقوم بها Nucleus Co-op بترتيب النوافذ",
+      "previewLabel_few": "يتم تقسيم {game} إلى مشاهدات اللاعب {count}، بالطريقة التي تقوم بها Nucleus Co-op بترتيب النوافذ",
+      "previewLabel_many": "يتم تقسيم {game} إلى مشاهدات اللاعب {count}، بالطريقة التي تقوم بها Nucleus Co-op بترتيب النوافذ",
+      "previewLabel_other": "يتم تقسيم {game} إلى مشاهدات اللاعب {count}، بالطريقة التي تقوم بها Nucleus Co-op بترتيب النوافذ",
+      "moreSeats_zero": "{count} المزيد من المقاعد",
+      "moreSeats_one": "{count} مقعد إضافي",
+      "moreSeats_two": "{count} المزيد من المقاعد",
+      "moreSeats_few": "{count} المزيد من المقاعد",
+      "moreSeats_many": "{count} المزيد من المقاعد",
+      "moreSeats_other": "{count} المزيد من المقاعد"
+    },
+    "compat": {
+      "title": "التوافق",
+      "players": "اللاعبين",
+      "moderators": "مشرفو المحور",
+      "supported": "المدعومة",
+      "notSupported": "غير معتمد",
+      "onePerPlayer": "واحد لكل لاعب",
+      "verified": "تم التحقق منه",
+      "notVerified": "لم يتم التحقق منها بعد",
+      "notStated": "لم يذكر"
+    },
+    "notes": {
+      "title": "ملاحظات المعالج",
+      "loading": "جارٍ تحميل الملاحظات…",
+      "none": "{author} لم يكتب ملاحظات لهذا المعالج بعد. تعرض Nucleus أي ملاحظات من المؤلف قبل الإطلاق، وغالبًا ما تحتوي التعليقات أدناه على نصائح من لاعبين آخرين.",
+      "about": "حول {game}"
+    },
+    "steps": {
+      "title": "العبوا {game} معًا",
+      "installTitle": "قم بتثبيت المعالج",
+      "installBody": "نقرة واحدة. تقوم Nucleus بتنزيله من Hub وتضيف {game} إلى مكتبتك.",
+      "locateTitle": "أشر إلى اللعبة",
+      "locateBody": "في المرة الأولى، تعثر Nucleus على {game} على هذا الكمبيوتر أو تسأل مرة واحدة عن مكان تثبيته.",
+      "seatTitle": "شغل مقعدا",
+      "seatBody": "يضغط كل لاعب على Start (ابدأ) على وحدة التحكم الخاصة به للانضمام. تفتح Nucleus نافذة واحدة لكل لاعب وتقوم بتجانبها.",
+      "seatTip": "باستخدام لوحات المفاتيح والفئران؟ اضغط على <kbd>{key}</kbd> بمجرد أن يصبح كل شيء في مكانه لمنح كل نافذة المؤشر الخاص بها.",
+      "connectTitle": "الاتصال في اللعبة",
+      "connectBody": "اتبع ملاحظات المعالج لربط النوافذ: عادةً ما يستضيف أحد اللاعبين وينضم الآخرون."
+    },
+    "installPane": "تثبيت هذا المعالج",
+    "related": {
+      "title": "العب هذه بعد ذلك",
+      "browseAll": "تصفح جميع الألعاب"
+    },
+    "comments": {
+      "title": "التعليقات <count>{number}</count>",
+      "commentOnHub": "التعليق على المحور",
+      "loading": "جارٍ تحميل التعليقات…",
+      "loadError": "لا يمكن تحميل التعليقات.",
+      "none": "لا توجد تعليقات حتى الآن. لعبت ذلك؟ شارك ما نجح مع مجموعتك على Hub.",
+      "showMore_zero": "عرض {count} المزيد من المواضيع",
+      "showMore_one": "عرض {count} المزيد من المواضيع",
+      "showMore_two": "عرض {count} المزيد من المواضيع",
+      "showMore_few": "عرض {count} المزيد من المواضيع",
+      "showMore_many": "عرض {count} المزيد من المواضيع",
+      "showMore_other": "عرض {count} المزيد من المواضيع"
+    },
+    "action": {
+      "toasts": {
+        "updated": "تم تحديث معالج {game} إلى الإصدار {version}",
+        "installed": "تم تثبيت المعالج {game}",
+        "showGame": "تم تثبيت المعالج. أظهر النواة حيث يوجد {game}."
+      },
+      "facts": {
+        "version": "الإصدار",
+        "updated": "تم التحديث",
+        "downloads": "التنزيلات",
+        "stars": "النجوم",
+        "comments": "التعليقات"
+      },
+      "cancelLabel": "قم بإلغاء التنزيل {game}",
+      "updatingNote": "تحديث المعالج. تبقى اللعبة قابلة للعب في هذه الأثناء.",
+      "installingNote": "تثبيت معالج {game} من Hub.",
+      "waitingForFile": "في انتظار ملف اللعبة...",
+      "pickNote": "اختر الملف القابل للتنفيذ {game} في النافذة التي فتحتها Nucleus.",
+      "locate": "حدد موقع اللعبة",
+      "missingNote": "تم التثبيت، الإصدار {version}. لم يعد بإمكان Nucleus العثور على {game} بعد الآن: أظهر لها مكان اللعبة.",
+      "setUpSession": "إعداد الجلسة",
+      "inLibraryNote": "تم التثبيت، الإصدار {version}. {game} موجود في مكتبتك.",
+      "addGame": "أضف اللعبة",
+      "notInLibraryNote": "تم تثبيت المعالج، ولكن {game} ليس موجودًا في مكتبتك بعد. أظهر Nucleus حيث توجد اللعبة.",
+      "notInLibraryNoteVersion": "تم تثبيت المعالج (الإصدار {version})، ولكن {game} ليس موجودًا في مكتبتك بعد. أظهر Nucleus حيث توجد اللعبة.",
+      "updateTo": "التحديث إلى الإصدار {version}",
+      "install": "تثبيت المعالج",
+      "offline": "المحور غير متصل. التثبيت يعمل مرة أخرى بمجرد وصول Nucleus إليه.",
+      "updateNote": "تم تثبيت الإصدار {version}. يحتفظ التحديث بملفاتك الشخصية وإعداداتك.",
+      "installNote": "يقوم بتنزيل المعالج من Hub وإضافة {game} إلى مكتبتك. تسأل Nucleus مرة واحدة عن مكان تثبيت اللعبة.",
+      "openOnHub": "فتح على المحور",
+      "authorHandlers_zero": "معالجات {count}",
+      "authorHandlers_one": "{count} المعالج",
+      "authorHandlers_two": "معالجات {count}",
+      "authorHandlers_few": "معالجات {count}",
+      "authorHandlers_many": "معالجات {count}",
+      "authorHandlers_other": "معالجات {count}",
+      "authorStats": "{handlers}، {downloads}",
+      "reportProblem": "المعالج لا يعمل بعد تحديث اللعبة؟ <link>أخبر المؤلف في التعليقات</link>."
+    }
+  },
+  "downloads": {
+    "title": "التنزيلات",
+    "intro": "المعالجات التي تقوم بتثبيتها أو تحديثها من Hub. تظل الألعاب قابلة للتشغيل أثناء تحديثات معالجها.",
+    "hints": {
+      "updateAll": "تحديث الكل"
+    },
+    "toasts": {
+      "handlerUpdated": "تم تحديث معالج {game}",
+      "handlerUpdatedTo": "تم تحديث معالج {game} إلى الإصدار {version}",
+      "checked": "تم فحص Hub للحصول على تحديثات المعالج"
+    },
+    "hubOffline": "المحور غير متصل",
+    "checkUpdates": "التحقق من وجود تحديثات",
+    "clearFinished": "واضح الانتهاء",
+    "updates": {
+      "title": "التحديثات متاحة",
+      "updating": "جارٍ التحديث…",
+      "updateAll": "تحديث الكل",
+      "offline": "المحور غير متصل. تعمل التحديثات مرة أخرى بمجرد وصول Nucleus إليها.",
+      "fromTo": "تحديث المعالج v{from} إلى v{to}",
+      "to": "تحديث المعالج إلى v{to}",
+      "updateLabel": "قم بتحديث المعالج {game}"
+    },
+    "list": {
+      "inProgress": "قيد التقدم",
+      "recent": "التنزيلات الأخيرة",
+      "count_zero": "{count} العناصر",
+      "count_one": "{count} البند",
+      "count_two": "{count} العناصر",
+      "count_few": "{count} العناصر",
+      "count_many": "{count} العناصر",
+      "count_other": "{count} العناصر",
+      "empty": "لم يتم تنزيل أي شيء منذ بدء Nucleus Co-op. تظهر هنا المعالجات التي تثبتها من Get games، أو تظهر على النافذة كملفات ‎.nc، مع تقدمها.",
+      "getGames": "احصل على الألعاب"
+    },
+    "row": {
+      "defaultName": "معالج",
+      "update": "تحديث المعالج",
+      "updateTo": "تحديث المعالج إلى الإصدار {version}",
+      "file": "من ملف",
+      "install": "معالج",
+      "installVersion": "المعالج، الإصدار {version}",
+      "cancelLabel": "قم بإلغاء التنزيل {game}",
+      "addGame": "أضف اللعبة",
+      "setUpSession": "إعداد الجلسة",
+      "retryLabel": "حاول تنزيل {game} مرة أخرى",
+      "progressLabel": "{game}: {stage}",
+      "failed": "فشل: {error}",
+      "failedUnknown": "فشل: التثبيت لم يكتمل.",
+      "notInLibrary": "تم التثبيت. اللعبة ليست في مكتبتك بعد.",
+      "statusWhen": "{status} <when>{ago}</when>"
+    },
+    "stage": {
+      "queued": "في انتظار…",
+      "downloading": "جارٍ التنزيل…",
+      "downloadingPercent": "جاري التحميل… {percent}",
+      "extracting": "جارٍ التثبيت…",
+      "done": "تم التثبيت",
+      "failed": "فشل",
+      "cancelled": "تم الإلغاء"
+    },
+    "errors": {
+      "title": "المعالجين مع الأخطاء",
+      "intro": "لا يمكن استخدام ملفات المعالج هذه كما هي. قم بإصلاحها أو حذفها في مجلد المعالجات: تلتقط Nucleus التغيير بنفسها.",
+      "openFolder": "افتح مجلد المعالجات",
+      "previousInUse": "لا يزال الإصدار السابق من {game} مستخدمًا",
+      "notLoaded": "لم يتم تحميلها"
+    }
+  },
+  "hub": {
+    "upToPlayers_zero": "ما يصل إلى {count} من اللاعبين",
+    "upToPlayers_one": "ما يصل إلى {count} لاعب",
+    "upToPlayers_two": "ما يصل إلى {count} من اللاعبين",
+    "upToPlayers_few": "ما يصل إلى {count} من اللاعبين",
+    "upToPlayers_many": "ما يصل إلى {count} من اللاعبين",
+    "upToPlayers_other": "ما يصل إلى {count} من اللاعبين",
+    "downloadCount_zero": "{downloads} التنزيلات",
+    "downloadCount_one": "{downloads} تحميل",
+    "downloadCount_two": "{downloads} التنزيلات",
+    "downloadCount_few": "{downloads} التنزيلات",
+    "downloadCount_many": "{downloads} التنزيلات",
+    "downloadCount_other": "{downloads} التنزيلات",
+    "players": {
+      "any": "أي"
+    },
+    "sort": {
+      "trending": "تتجه",
+      "downloads": "الأكثر تحميلا",
+      "updated": "تم تحديثها مؤخرا",
+      "az": "من الألف إلى الياء"
+    },
+    "genres": {
+      "_note": "أنواع IGDB، مختصرة للرقائق والقوائم.",
+      "adventure": "مغامرة",
+      "arcade": "أركيد",
+      "cardAndBoardGame": "لعبة الورق واللوحة",
+      "fighting": "القتال",
+      "hackAndSlash": "هاك والقطع",
+      "indie": "إندي",
+      "moba": "موبا",
+      "music": "موسيقى",
+      "pinball": "الكرة والدبابيس",
+      "platform": "منهاج",
+      "pointAndClick": "أشر وانقر",
+      "puzzle": "لغز",
+      "quizTrivia": "مسابقة / التوافه",
+      "racing": "سباق",
+      "realTimeStrategy": "استراتيجية في الوقت الحقيقي",
+      "rolePlaying": "لعب الأدوار",
+      "shooter": "مطلق النار",
+      "simulator": "محاكاة",
+      "sport": "الرياضة",
+      "strategy": "الإستراتيجية",
+      "tactical": "التكتيكية",
+      "turnBasedStrategy": "استراتيجية بدورها القائم",
+      "visualNovel": "رواية بصرية"
+    },
+    "fallbacks": {
+      "_note": "المواقف الاحتياطية عندما يرسل Hub معالجًا أو تعليقًا بدون هذه الحقول.",
+      "untitledHandler": "معالج بلا عنوان",
+      "unknownAuthor": "مؤلف غير معروف",
+      "unknownGame": "لعبة غير معروفة",
+      "someone": "شخص ما"
+    },
+    "errors": {
+      "unreachable": "المحور لا يمكن الوصول إليه. تحقق من اتصالك.",
+      "busyRetryIn": "المحور مشغول الآن. حاول مرة أخرى خلال {seconds} ثانية.",
+      "busy": "المحور مشغول الآن. حاول مرة أخرى بعد قليل.",
+      "status": "أجاب المحور {status}.",
+      "_note": "الحالة: رمز حالة HTTP، مثل 503.",
+      "unreadable": "أرسل Hub إجابة غير قابلة للقراءة.",
+      "cspBlocked": "لا تسمح سياسة أمان المحتوى الخاصة ببنية الواجهة هذه بـ {origin} (Settings.ini [Dev] HubUrl). أعد بناء الواجهة باستخدام NUCLEUS_HUB_ORIGINS={origin}، أو قم بتحميلها من خادم Vite dev."
+    }
+  },
+  "lobby": {
+    "thisGame": "هذه اللعبة",
+    "backToLibrary": "العودة إلى المكتبة",
+    "breadcrumbs": {
+      "library": "مكتبة",
+      "settingUp": "الإعداد"
+    },
+    "opening": "فتح إعداد {game}",
+    "openingUnnamed": "فتح إعداد اللعبة",
+    "openError": {
+      "title": "لا يمكن إعداد هذه اللعبة"
+    },
+    "asideLabel": "جلسة",
+    "keys": {
+      "waiting": "في انتظار وحدة التحكم: <b>{cancel}</b> يلغي",
+      "help": "لوحة المفاتيح: <b>{pickUp}</b> يلتقط اللاعب، <b>{resize}</b> يغير حجمه، <b>{remove}</b> يخرجه",
+      "helpGuests": "لوحة المفاتيح: <b>{pickUp}</b> يلتقط اللاعب، <b>{guest}</b> يضيف وحدة تحكم إلى نسخته، <b>{resize}</b> يغير الحجم، <b>{remove}</b> يخرجه"
+    },
+    "hints": {
+      "join": "انضم",
+      "resize": "تغيير الحجم",
+      "arrowsKey": "السهام",
+      "moveCorner": "حرك الزاوية",
+      "otherCorner": "ركن آخر",
+      "addController": "إضافة وحدة تحكم"
+    },
+    "header": {
+      "label": "لعبة",
+      "handlerVersion": "إصدار المعالج {version}",
+      "handlerFromFile": "تم تثبيت المعالج من ملف",
+      "maintainer": "بواسطة {name}",
+      "maxPlayers_zero": "ما يصل إلى {count} من اللاعبين",
+      "maxPlayers_one": "ما يصل إلى {count} لاعب",
+      "maxPlayers_two": "ما يصل إلى {count} من اللاعبين",
+      "maxPlayers_few": "ما يصل إلى {count} من اللاعبين",
+      "maxPlayers_many": "ما يصل إلى {count} من اللاعبين",
+      "maxPlayers_other": "ما يصل إلى {count} من اللاعبين",
+      "playersPerCopy_zero": "{count} لاعب لكل نسخة",
+      "playersPerCopy_one": "{count} لاعب لكل نسخة",
+      "playersPerCopy_two": "{count} لاعب لكل نسخة",
+      "playersPerCopy_few": "{count} لاعب لكل نسخة",
+      "playersPerCopy_many": "{count} لاعب لكل نسخة",
+      "playersPerCopy_other": "{count} لاعب لكل نسخة",
+      "notes": "ملاحظات المعالج"
+    },
+    "notes": {
+      "title": "ملاحظات المعالج",
+      "withVersion": "{game}، إصدار المعالج {version}",
+      "withMaintainer": "{game} بواسطة {maintainer}",
+      "withVersionAndMaintainer": "{game}، إصدار المعالج {version} بواسطة {maintainer}",
+      "empty": "هذا المعالج ليس لديه ملاحظات."
+    },
+    "screen": {
+      "name": "عرض {number}"
+    },
+    "where": {
+      "screenAndSlot": "{screen}، {slot}",
+      "unknownScreen": "شاشة"
+    },
+    "slots": {
+      "fullScreen": "ملء الشاشة",
+      "left": "اليسار",
+      "right": "صحيح",
+      "top": "أعلى",
+      "bottom": "أسفل",
+      "topLeft": "أعلى اليسار",
+      "topRight": "أعلى اليمين",
+      "bottomLeft": "أسفل اليسار",
+      "bottomRight": "أسفل اليمين",
+      "grid": "الصف {row}، العمود {column}"
+    },
+    "layouts": {
+      "fullScreen": {
+        "label": "لاعب واحد، شاشة كاملة"
+      },
+      "dualHorizontal": {
+        "label": "لاعبين اثنين، العلوي والسفلي"
+      },
+      "dualVertical": {
+        "label": "لاعبان جنبًا إلى جنب"
+      },
+      "fourPlayers": {
+        "label": "أربعة لاعبين، 2 × 2"
+      },
+      "sixPlayers": {
+        "label": "ستة لاعبين",
+        "short": "6 لاعبين",
+        "description": "صفين، 3 أعمدة"
+      },
+      "eightPlayers": {
+        "label": "ثمانية لاعبين",
+        "short": "8 لاعبين",
+        "description": "صفين، 4 أعمدة"
+      },
+      "sixteenPlayers": {
+        "label": "ستة عشر لاعباً",
+        "short": "16 لاعبا",
+        "description": "4 صفوف، 4 أعمدة"
+      },
+      "custom": {
+        "label": "شبكة مخصصة",
+        "short": "مخصص",
+        "description": "الصفوف والأعمدة من الإعدادات والتخطيط"
+      },
+      "manual": {
+        "label": "دليل",
+        "short": "دليل",
+        "description": "قم بإسقاط اللاعبين في أي مكان على الشاشة"
+      },
+      "groupLabel": "{screen} التخطيط",
+      "moreMenu": "المزيد من التخطيطات لـ {screen}",
+      "setByProfile": "تعيين بواسطة الملف الشخصي",
+      "lockedIcon": "التخطيط الذي تم تعيينه بواسطة الملف الشخصي",
+      "lockedNote": "يقوم ملف التعريف الذي تم تحميله بتعيين هذا التخطيط. قم بإلغاء تحميل ملف التعريف لتغييره.",
+      "changed": "{screen} تم ضبطه على {layout}."
+    },
+    "monitor": {
+      "label": "{screen}, {width} بواسطة {height}",
+      "labelPrimary": "{screen}، {width} بواسطة {height}، ابتدائي",
+      "primary": "الابتدائية"
+    },
+    "canvas": {
+      "title": "شاشات",
+      "description": "اسحب اللاعب إلى مكان آخر لتبديله، أو إلى الدرج لإخراجه.",
+      "descriptionGuests": "اسحب اللاعب إلى مكان آخر لتبديله، أو إلى الدرج لإخراجه. قم بإسقاط وحدة تحكم مجانية على اللاعب لمشاركة نسخته.",
+      "seats_zero": "<b>{seats}</b> من {count} اللاعبين",
+      "seats_one": "<b>{seats}</b> للاعب {count}",
+      "seats_two": "<b>{seats}</b> من {count} اللاعبين",
+      "seats_few": "<b>{seats}</b> من {count} اللاعبين",
+      "seats_many": "<b>{seats}</b> من {count} اللاعبين",
+      "seats_other": "<b>{seats}</b> من {count} اللاعبين"
+    },
+    "manual": {
+      "hint": "التخطيط اليدوي: قم بإسقاط اللاعب في أي مكان على هذه الشاشة، أو انقر فوق مكان ما واضغط على زر على وحدة التحكم.",
+      "label": "{screen}، التخطيط اليدوي: قم بإسقاط اللاعب في أي مكان، أو قم بالتنشيط والضغط على زر على وحدة التحكم المجانية.",
+      "labelMoving": "{screen}، التخطيط اليدوي: قم بإسقاط اللاعب في أي مكان، ثم أدخل يضع اللاعب في المنتصف."
+    },
+    "slot": {
+      "label": "{place}: فارغة. اضغط على \"ابدأ\" في وحدة التحكم المجانية للانضمام، أو قم بالتنشيط لانتظار وحدة التحكم هنا.",
+      "labelMoving": "{place}: فارغة. أدخل يتحرك اللاعب هنا.",
+      "labelExpected": "{place}: الملف الشخصي يتوقع وجود لاعب هنا. اضغط على \"ابدأ\" في وحدة التحكم المجانية للانضمام، أو قم بالتنشيط لانتظار وحدة التحكم هنا.",
+      "labelExpectedMoving": "{place}: الملف الشخصي يتوقع وجود لاعب هنا. أدخل يتحرك اللاعب هنا.",
+      "moveHere": "تحرك هنا",
+      "expected": "في انتظار اللاعب",
+      "expectedNote": "تعيين بواسطة الملف الشخصي",
+      "join": "اضغط على ابدأ للانضمام",
+      "joinNote": "أو حدده، ثم اضغط على أي زر"
+    },
+    "spot": {
+      "pressButton": "اضغط على زر على وحدة التحكم",
+      "cancelHint": "إلغاء B أو Esc",
+      "label": "{place}: في انتظار وحدة التحكم. اضغط على زر على وحدة تحكم مجانية لوضعه هنا. الهروب يلغي.",
+      "waiting": "في انتظار وحدة التحكم على {place}: اضغط على الزر الموجود عليها. الهروب يلغي.",
+      "waitingHere": "في انتظار وحدة التحكم في هذا المكان: اضغط على الزر الموجود عليها. الهروب يلغي.",
+      "cancelled": "لم تعد تنتظر وحدة تحكم."
+    },
+    "guestWait": {
+      "pressButton": "اضغط على زر على وحدة تحكم مجانية",
+      "note": "يلعب في هذه النسخة. إلغاء B أو Esc",
+      "label": "اللاعب {number}، {name}: في انتظار تشغيل وحدة التحكم في هذه النسخة. اضغط على زر على وحدة تحكم مجانية. الهروب يلغي.",
+      "waiting": "في انتظار تشغيل وحدة التحكم في نسخة {player}: اضغط على الزر الموجود عليها. الهروب يلغي."
+    },
+    "move": {
+      "pickedUp": "التقطت {player}. انتقل إلى مكان آخر واضغط على Enter. الهروب يلغي.",
+      "putBack": "أعد.",
+      "cancelled": "تم إلغاء التحرك.",
+      "swapped": "تم تبديل {first} و{second}.",
+      "moved": "تم نقل {player} إلى {place}."
+    },
+    "resize": {
+      "size": "{player}: {width} بواسطة {height}.",
+      "started": "تغيير الحجم {player}، {width} بواسطة {height}. تحرك الأسهم الزاوية اليمنى السفلية، ويبدل X الزوايا، ثم أدخل عند الانتهاء.",
+      "cornerBottomRight": "تحرك الأسهم الزاوية اليمنى السفلية.",
+      "cornerTopLeft": "تحرك الأسهم الزاوية اليسرى العليا.",
+      "done": "تم تغيير الحجم {player}."
+    },
+    "region": {
+      "label": "اللاعب {number}، {name}، {devices}، {place}. أدخل للتحرك، احذف للإخراج.",
+      "labelResizable": "اللاعب {number}، {name}، {devices}، {place}. أدخل للتحرك، R لتغيير الحجم، احذف للإخراج.",
+      "labelGuests": "اللاعب {number}، {name}، {devices}، {place}. أدخل للتنقل، وG لإضافة وحدة تحكم إلى هذه النسخة، وحذف لإخراجها.",
+      "labelResizableGuests": "اللاعب {number}، {name}، {devices}، {place}. أدخل للتنقل، وR لتغيير الحجم، وG لإضافة وحدة تحكم إلى هذه النسخة، وحذف لإخراجها.",
+      "resizingBottomRight": "تغيير حجم المشغل {number}، {name}: {width} بواسطة {height}. تحرك الأسهم الزاوية اليمنى السفلية، ويبدل X الزوايا، ثم أدخل عند الانتهاء.",
+      "resizingTopLeft": "تغيير حجم المشغل {number}، {name}: {width} بواسطة {height}. تحرك الأسهم الزاوية اليسرى العليا، ويبدل X الزوايا، ثم أدخل عند الانتهاء.",
+      "dropGuest": "العب في هذه النسخة",
+      "dropGuestNote": "قم بإسقاط وحدة التحكم لمشاركة نسخة هذا اللاعب",
+      "deviceChip": "{device}: اسحبه لتحريكه بمفرده"
+    },
+    "tray": {
+      "title": "في انتظار الانضمام",
+      "dropToRemove": "أسقط هنا لإخراج هذا اللاعب",
+      "joinPadsAndKeyboards": "اضغط على \"ابدأ\" في وحدة التحكم، أو أي مفتاح على لوحة المفاتيح، للانضمام. أو اسحب الجهاز إلى الشاشة.",
+      "joinPads": "اضغط على \"ابدأ\" في أحد هذه العناصر للانضمام، أو اسحبه إلى الشاشة.",
+      "joinKeyboards": "اضغط على أي مفتاح في أحد هذه العناصر للانضمام، أو اسحبه إلى الشاشة.",
+      "joinDrag": "اسحب واحدة منها إلى الشاشة.",
+      "hiddenInputs": "تظهر لوحات المفاتيح وأجهزة الماوس هنا بمجرد استخدامها.",
+      "hiddenInputsShort": "تظهر لوحات المفاتيح وأجهزة الماوس بمجرد استخدامها.",
+      "allJoined": "لقد انضم كل جهاز. قم بتوصيل وحدة تحكم أخرى لإضافة مشغل.",
+      "rescan": "إعادة المسح",
+      "rescanned": "تم فحص الأجهزة مرة أخرى",
+      "placeEveryone": "مكان الجميع",
+      "clear": "واضح",
+      "clearConfirm": {
+        "title": "أخرج الجميع؟",
+        "message": "يعود كل لاعب إلى الدرج.",
+        "messageProfile": "يعود كل لاعب إلى الدرج ويتم إلغاء تحميل الملف الشخصي.",
+        "confirm": "أخرج الجميع"
+      },
+      "cleared": "غادر كل لاعب.",
+      "device": {
+        "identifyLabel": "{device}: اضغط على الزر الموجود عليه للتعرف عليه.",
+        "joinLabel": "{device}: انتظار. قم بالتنشيط للانضمام، أو اسحبه إلى الشاشة.",
+        "identify": "اضغط على زر للتعرف عليه",
+        "pressKey": "اضغط على أي مفتاح للانضمام",
+        "dragMouse": "اسحب إلى مشغل لوحة المفاتيح",
+        "pressStart": "اضغط على ابدأ للانضمام",
+        "vibrateLabel": "جعل {device} يهتز",
+        "vibrateHint": "اهتزاز، للعثور على أي واحد هو"
+      },
+      "dropDeviceToRemove": "أسقط هنا لإخراج {device}"
+    },
+    "players": {
+      "title": "اللاعبين",
+      "count": "{seats} من {max}",
+      "full_zero": "كامل. {game} يدعم ما يصل إلى {count} من اللاعبين.",
+      "full_one": "ممتلىء. {game} يدعم ما يصل إلى {count} لاعب.",
+      "full_two": "كامل. {game} يدعم ما يصل إلى {count} من اللاعبين.",
+      "full_few": "كامل. {game} يدعم ما يصل إلى {count} من اللاعبين.",
+      "full_many": "كامل. {game} يدعم ما يصل إلى {count} من اللاعبين.",
+      "full_other": "كامل. {game} يدعم ما يصل إلى {count} من اللاعبين.",
+      "moreCanJoinFree_zero": "{count} المزيد يمكنهم الانضمام. اضغط على \"ابدأ\" على وحدة التحكم المجانية، أو أي مفتاح على لوحة المفاتيح المجانية.",
+      "moreCanJoinFree_one": "{count} المزيد يمكنهم الانضمام. اضغط على \"ابدأ\" على وحدة التحكم المجانية، أو أي مفتاح على لوحة المفاتيح المجانية.",
+      "moreCanJoinFree_two": "{count} المزيد يمكنهم الانضمام. اضغط على \"ابدأ\" على وحدة التحكم المجانية، أو أي مفتاح على لوحة المفاتيح المجانية.",
+      "moreCanJoinFree_few": "{count} المزيد يمكنهم الانضمام. اضغط على \"ابدأ\" على وحدة التحكم المجانية، أو أي مفتاح على لوحة المفاتيح المجانية.",
+      "moreCanJoinFree_many": "{count} المزيد يمكنهم الانضمام. اضغط على \"ابدأ\" على وحدة التحكم المجانية، أو أي مفتاح على لوحة المفاتيح المجانية.",
+      "moreCanJoinFree_other": "{count} المزيد يمكنهم الانضمام. اضغط على \"ابدأ\" على وحدة التحكم المجانية، أو أي مفتاح على لوحة المفاتيح المجانية.",
+      "moreCanJoin_zero": "{count} المزيد يمكنهم الانضمام. قم بتوصيل وحدة التحكم، ثم اضغط على ابدأ عليها.",
+      "moreCanJoin_one": "{count} المزيد يمكنهم الانضمام. قم بتوصيل وحدة التحكم، ثم اضغط على ابدأ عليها.",
+      "moreCanJoin_two": "{count} المزيد يمكنهم الانضمام. قم بتوصيل وحدة التحكم، ثم اضغط على ابدأ عليها.",
+      "moreCanJoin_few": "{count} المزيد يمكنهم الانضمام. قم بتوصيل وحدة التحكم، ثم اضغط على ابدأ عليها.",
+      "moreCanJoin_many": "{count} المزيد يمكنهم الانضمام. قم بتوصيل وحدة التحكم، ثم اضغط على ابدأ عليها.",
+      "moreCanJoin_other": "{count} المزيد يمكنهم الانضمام. قم بتوصيل وحدة التحكم، ثم اضغط على ابدأ عليها.",
+      "apiIndex": {
+        "label": "تحديد لوحات الألعاب عن طريق الفتحة",
+        "description": "يضع لوحات الألعاب حسب رقم وحدة التحكم الخاصة بها، دون الضغط على زر. بعض المعالجين يتجاهلون ذلك."
+      }
+    },
+    "player": {
+      "name": "اللاعب {number}",
+      "short": "P{number}",
+      "noDevice": "لا يوجد جهاز",
+      "dragHint": "اسحب إلى الشاشة لتحريك هذا اللاعب",
+      "nicknameLabel": "لقب اللاعب {number}",
+      "expandLabel": "تكبير أو تقليص حجم اللاعب {number}",
+      "expandHint": "تنمو فوق الأماكن المجاورة الحرة، أو تتقلص",
+      "removeLabel": "أخرج اللاعب {number}",
+      "remove": "اخراج",
+      "removeDeviceLabel": "قم بإزالة {device} من اللاعب {number}",
+      "removeDevice": "قم بإزالة هذا الجهاز",
+      "guest": "الضيف: {device}",
+      "removeGuestLabel": "إزالة الضيف {device}",
+      "removeGuest": "إزالة الضيف",
+      "audioLabel": "مشغل {number} إخراج الصوت",
+      "audioHint": "إخراج الصوت من هذا اللاعب",
+      "audioHintOff": "إخراج الصوت (اختيار تشغيل الصوت لكل مشغل)",
+      "defaultAudio": "الإخراج الافتراضي",
+      "steamIdLabel": "معرف اللاعب {number} Steam",
+      "steamIdHint": "معرف Steam المستخدم في اللعبة (17 رقمًا)",
+      "addGuestHint": "يلعب الضيف في نسخة هذا اللاعب من اللعبة",
+      "addController": "إضافة وحدة تحكم",
+      "addControllerLabel": "أضف وحدة تحكم إلى نسخة اللاعب {number}",
+      "waitingController": "في انتظار وحدة التحكم...",
+      "waitingControllerLabel": "توقف عن انتظار وحدة التحكم للاعب {number}"
+    },
+    "announce": {
+      "playerLeft": "{player} اليسار. عادت أجهزتهم إلى الدرج.",
+      "playersLeft_zero": "{names} اليسار.",
+      "playersLeft_one": "{names} اليسار.",
+      "playersLeft_two": "{names} اليسار.",
+      "playersLeft_few": "{names} اليسار.",
+      "playersLeft_many": "{names} اليسار.",
+      "playersLeft_other": "{names} اليسار.",
+      "joined": "{device} انضم: {player}، اللاعب {number}.",
+      "controllerJoined": "انضمت وحدة التحكم: {player}، اللاعب {number}.",
+      "guestJoined": "انضم {device} إلى نسخة {player}.",
+      "controllerJoinedCopy": "انضمت وحدة التحكم إلى نسخة {player}.",
+      "deviceLeft": "{device} عاد إلى الدرج."
+    },
+    "deviceLost": {
+      "namedPlayer": "{nickname} (لاعب {number})",
+      "gamepad": "{player} فقد لوحة الألعاب الخاصة به. قم بتوصيله مرة أخرى، أو اضغط على ابدأ على واحد آخر.",
+      "keyboard": "{player} فقد لوحة المفاتيح الخاصة بهم. قم بتوصيله مرة أخرى، أو استخدم واحدًا آخر.",
+      "mouse": "{player} فقدوا الماوس. قم بتوصيله مرة أخرى، أو استخدم واحدًا آخر.",
+      "keyboardMouse": "{player} فقد لوحة المفاتيح والماوس. قم بتوصيله مرة أخرى، أو استخدم واحدًا آخر.",
+      "unknownPlayer": {
+        "gamepad": "فقد أحد اللاعبين لوحة الألعاب الخاصة به. قم بتوصيله مرة أخرى، أو اضغط على ابدأ على واحد آخر.",
+        "keyboard": "أحد اللاعبين فقد لوحة المفاتيح الخاصة به. قم بتوصيله مرة أخرى، أو استخدم واحدًا آخر.",
+        "mouse": "أحد اللاعبين فقد فأرته. قم بتوصيله مرة أخرى، أو استخدم واحدًا آخر.",
+        "keyboardMouse": "فقد أحد اللاعبين لوحة المفاتيح والماوس. قم بتوصيله مرة أخرى، أو استخدم واحدًا آخر."
+      }
+    }
+  },
+  "setup": {
+    "hints": {
+      "pressButtonToIdentify": "اضغط على زر على كل لوحة ألعاب حتى تتمكن Nucleus من التمييز بينها.",
+      "dragPlayersToScreens": "اضغط على \"ابدأ\" في وحدة التحكم للانضمام، أو اسحب الجهاز إلى الشاشة.",
+      "profileWaitingForPlayer": {
+        "gamepad": "اللاعب {number} في الملف الشخصي: اضغط على الزر الموجود على لوحة الألعاب.",
+        "keyboard": "المشغل {number} للملف الشخصي: اضغط على زر على لوحة المفاتيح.",
+        "mouse": "اللاعب {number} في الملف الشخصي: اضغط على زر بالماوس.",
+        "keyboardMouse": "اللاعب {number} في الملف الشخصي: اضغط على الزر الموجود على لوحة المفاتيح والماوس."
+      },
+      "profileReady": "كل لاعب في الملف الشخصي موجود هنا. ابدأ عندما تكون جاهزًا.",
+      "readyToPlay": "الجميع موجود. ابدأ التشغيل عندما تكون جاهزًا."
+    },
+    "options": {
+      "title": "خيارات المعالج",
+      "intro": "يقدم مؤلف المعالج هذه الاختيارات. تنطبق على كل نسخة من {game}.",
+      "introFromProfile": "يقدم مؤلف المعالج هذه الاختيارات. تنطبق على كل نسخة من {game} وتأتي من الملف الشخصي الذي تم تحميله.",
+      "empty": "ليس لدى هذا المعالج أي خيار يمكنك تغييره هنا.",
+      "choose": "اختر…",
+      "unsupported": "يستخدم القيمة الافتراضية للمعالج",
+      "outdated": "تم حفظ ملف التعريف هذا مع خيارات المعالج الأخرى. حصلت الخيارات الجديدة على قيمتها الافتراضية؛ التحقق منها قبل اللعب."
+    },
+    "customStep": {
+      "required": "اختر واحدًا للمتابعة.",
+      "requiredFromProfile": "اختر واحدًا للمتابعة. الملف الشخصي الذي تم تحميله تم اختياره لك بالفعل.",
+      "optional": "اختياري: اختر واحدة، أو استمر بدونها.",
+      "optionalFromProfile": "اختياري: اختر واحدة، أو استمر بدونها. الملف الشخصي الذي تم تحميله تم اختياره لك بالفعل.",
+      "chosenByProfile": "تم اختياره بواسطة الملف الشخصي"
+    },
+    "checks": {
+      "title": "قبل الانطلاق",
+      "state": {
+        "ok": "تم",
+        "warning": "تحذير",
+        "blocking": "الحظر",
+        "info": "ملاحظة",
+        "busy": "قيد التقدم"
+      },
+      "howToFix": "كيفية الإصلاح",
+      "howToFixLabel": "كيفية الإصلاح: {check}. يفتح في المتصفح الخاص بك."
+    },
+    "flow": {
+      "stepsLabel": "خطوات",
+      "step": "{number}. {title}",
+      "backTo": "العودة إلى {step}",
+      "backToPlayers": "العودة إلى اللاعبين",
+      "backToOptions": "العودة إلى الخيارات",
+      "backToPrevious": "العودة إلى الخطوة السابقة",
+      "next": "التالي",
+      "currentStep": "الخطوة الحالية: {step}"
+    },
+    "launch": {
+      "label": "إطلاق",
+      "starting": "بدء النسخ…",
+      "blocking": "{check}. أصلحه في \"{section}\".",
+      "busy": "{check}: العمل على ذلك...",
+      "nextStep": "التالي: {step}. ثم إطلاق.",
+      "nextPlayers": "التالي: اللاعبين. ثم إطلاق.",
+      "nextOptions": "التالي: الخيارات. ثم إطلاق.",
+      "noPlayers": "اضغط على ابدأ في وحدة التحكم للانضمام.",
+      "finishStep": "قم بإنهاء هذه الخطوة للبدء.",
+      "warning": "{check}. لا يزال بإمكانك إطلاق.",
+      "ready_zero": "{count} نسخ من {game}.",
+      "ready_one": "{count} نسخة من {game}.",
+      "ready_two": "{count} نسخ من {game}.",
+      "ready_few": "{count} نسخ من {game}.",
+      "ready_many": "{count} نسخ من {game}.",
+      "ready_other": "{count} نسخ من {game}.",
+      "launching": "جارٍ الإطلاق…",
+      "button_zero": "إطلاق",
+      "button_one": "قم بتشغيل مشغل {count}",
+      "button_two": "إطلاق لاعبين {count}",
+      "button_few": "إطلاق لاعبين {count}",
+      "button_many": "إطلاق لاعبين {count}",
+      "button_other": "إطلاق لاعبين {count}",
+      "saveProfile": "احفظ ملف التعريف عند بدء الجلسة"
+    }
+  },
+  "profiles": {
+    "defaultTitle": "الملف الشخصي {number}",
+    "picker": {
+      "label": "الملف الشخصي",
+      "menuLabel": "الملفات الشخصية",
+      "unknown": "الملف الشخصي",
+      "none": "لا يوجد ملف شخصي",
+      "noneSaved": "لا يوجد ملف شخصي محفوظ",
+      "noneDescription": "ضع اللاعبين بحرية",
+      "manage": "إدارة الملفات الشخصية",
+      "manageHint": "إعدادات الملف الشخصي، حذف الملف الشخصي",
+      "disabled": "الملفات الشخصية معطلة لهذه اللعبة"
+    },
+    "summary": {
+      "players_zero": "{count} اللاعبين",
+      "players_one": "{count} لاعب",
+      "players_two": "{count} اللاعبين",
+      "players_few": "{count} اللاعبين",
+      "players_many": "{count} اللاعبين",
+      "players_other": "{count} اللاعبين",
+      "gamepads_zero": "{count} لوحات الألعاب",
+      "gamepads_one": "{count} لوحة الألعاب",
+      "gamepads_two": "{count} لوحات الألعاب",
+      "gamepads_few": "{count} لوحات الألعاب",
+      "gamepads_many": "{count} لوحات الألعاب",
+      "gamepads_other": "{count} لوحات الألعاب",
+      "keyboardMice_zero": "{count} لوحات المفاتيح والفأرة",
+      "keyboardMice_one": "{count} لوحة المفاتيح والماوس",
+      "keyboardMice_two": "{count} لوحات المفاتيح والفأرة",
+      "keyboardMice_few": "{count} لوحات المفاتيح والفأرة",
+      "keyboardMice_many": "{count} لوحات المفاتيح والفأرة",
+      "keyboardMice_other": "{count} لوحات المفاتيح والفأرة",
+      "autoPlay": "يبدأ من تلقاء نفسه",
+      "withNotes": "{summary}. {notes}"
+    },
+    "status": {
+      "assigned": "{assigned} من {total} في",
+      "assignedAutoPlay": "{assigned} من {total} في، يبدأ من تلقاء نفسه"
+    },
+    "toasts": {
+      "loaded": "تم التحميل {profile}. ينضم اللاعبون عندما يضغطون على الزر.",
+      "loadedUnnamed": "تم تحميل الملف الشخصي. ينضم اللاعبون عندما يضغطون على الزر.",
+      "unloaded": "تم تفريغ الملف الشخصي. ضع اللاعبين بحرية."
+    },
+    "manager": {
+      "title": "الملفات الشخصية لـ {game}",
+      "intro": "يحتفظ الملف الشخصي بالتخطيطات والخيارات ومن يلعب أين. تحميل واحد يعيدهم. ينضم لاعبوها عندما يضغطون على الزر.",
+      "empty": "لا يوجد ملف شخصي محفوظ حتى الآن.",
+      "listLabel": "الملفات الشخصية المحفوظة",
+      "nextProfileSaveOn": "<b>ملف التعريف التالي.</b> تقوم الجلسة التالية بحفظ هذا الإعداد كملف تعريف جديد بهذه الإعدادات.",
+      "nextProfileSaveOff": "<b>الملف الشخصي التالي.</b> قم بتشغيل \"{setting}\" لحفظ هذا الإعداد كملف تعريف جديد.",
+      "loaded": "محملة",
+      "autoPlay": "يبدأ من تلقاء نفسه",
+      "playersLabel": "لاعبو {profile}",
+      "load": "تحميل",
+      "unload": "تفريغ",
+      "settingsLabel": "إعدادات {profile}",
+      "settingsHint": "قم بتحميله وافتح إعداداته",
+      "shortcutLabel": "إنشاء اختصار على سطح المكتب لـ {profile}",
+      "shortcutTitle": "إنشاء اختصار سطح المكتب",
+      "shortcutCreated": "تم إنشاء اختصار سطح المكتب: {name}",
+      "deleteLabel": "حذف {profile}"
+    },
+    "delete": {
+      "title": "هل تريد حذف {profile}؟",
+      "toRecycleBin": "{profile} يذهب إلى سلة المحذوفات.",
+      "permanent": "تم حذف {profile} نهائيًا: لا يحتوي محرك الأقراص الخاص به على سلة المحذوفات.",
+      "renumbered": "يتم إعادة ترقيم الملفات الشخصية بعد ذلك.",
+      "reset": "يبدأ الإعداد من جديد: يعود كل لاعب إلى الدرج.",
+      "done": "{profile} محذوف"
+    },
+    "settings": {
+      "title": "إعدادات {profile}",
+      "titleUnnamed": "إعدادات الملف الشخصي",
+      "titleNext": "إعدادات الملف الشخصي التالي",
+      "intro": "{game}: يتم حفظ هذه الإعدادات في الملف الشخصي.",
+      "introNext": "{game}: ملف التعريف التالي الذي تحفظه الجلسة يحصل على هذه الإعدادات. تتبع إعدادات كل لاعب اللاعبين الموجودين الآن.",
+      "loading": "قراءة إعدادات الملف الشخصي...",
+      "loadError": "لا يمكن قراءة إعدادات الملف الشخصي.",
+      "fixErrors": "أصلح الحقول باللون الأحمر، ثم احفظها مرة أخرى.",
+      "footer": "يؤدي الحفظ إلى إعادة تحميل الملف الشخصي.",
+      "footerNext": "يُستخدم عندما تحفظ الجلسة هذا الإعداد كملف تعريف جديد.",
+      "saved": "{profile} تم الحفظ. ينضم لاعبوها مرة أخرى عندما يضغطون على الزر.",
+      "savedUnnamed": "تم حفظ الملف الشخصي. ينضم لاعبوها مرة أخرى عندما يضغطون على الزر.",
+      "savedNext": "تم الاحتفاظ بالإعدادات للملف الشخصي التالي",
+      "discard": {
+        "title": "هل تريد تجاهل تغييراتك؟",
+        "message": "يحتفظ ملف التعريف بإعداداته المحفوظة.",
+        "messageNext": "يحتفظ ملف التعريف التالي بالإعدادات الموجودة به."
+      },
+      "notSet": "لم يتم ضبطه",
+      "range": "{min} إلى {max}.",
+      "units": {
+        "milliseconds": "مللي",
+        "seconds": "ق"
+      },
+      "sections": {
+        "profile": "الملف الشخصي",
+        "players": "اللاعبين",
+        "windows": "ويندوز",
+        "customLayout": "تخطيط مخصص",
+        "customLayoutNote": "يُستخدم عندما تحتوي الشاشة على تخطيط مخصص.",
+        "mergedWindow": "نافذة مدمجة",
+        "cutscenes": "وضع المشهد",
+        "network": "الشبكة"
+      },
+      "fields": {
+        "title": {
+          "label": "العنوان",
+          "help": "تظهر في قائمة الملفات الشخصية. فارغ يعني \"الملف الشخصي\" ورقمه.",
+          "placeholder": "الملف الشخصي"
+        },
+        "notes": {
+          "label": "ملاحظات",
+          "placeholder": "من يلعب وأين وأي وحدة تحكم تذهب لمن..."
+        },
+        "autoPlay": {
+          "label": "ابدأ من تلقاء نفسه",
+          "help": "يتم إطلاقه بمجرد انضمام كل لاعب في الملف الشخصي."
+        },
+        "useNicknames": {
+          "label": "استخدام الألقاب في اللعبة"
+        },
+        "customAudio": {
+          "label": "الصوت لكل لاعب",
+          "help": "يتم تشغيل كل نسخة من اللعبة على الإخراج المختار للاعبها."
+        },
+        "windowSetupDelay": {
+          "label": "تأخير إعداد النافذة",
+          "help": "الوقت الذي تستغرقه كل نافذة حتى تستقر قبل إعداد النافذة التالية."
+        },
+        "pauseBetweenCopies": {
+          "label": "وقفة بين النسخ",
+          "help": "انتظر بين إطلاق نسختين من اللعبة."
+        },
+        "autoDesktopScaling": {
+          "label": "ضبط حجم ويندوز",
+          "help": "يضبط حجم العرض الذي تحتاجه نوافذ اللعبة أثناء الجلسة."
+        },
+        "splitDivider": {
+          "label": "الخلفية خلف النوافذ",
+          "help": "يملأ المساحة حول نوافذ اللعبة."
+        },
+        "splitDividerHideDesktopOnly": {
+          "label": "إخفاء سطح المكتب فقط",
+          "help": "إخفاء سطح المكتب بدلاً من رسم لون الخلفية."
+        },
+        "splitDividerColor": {
+          "label": "لون الخلفية"
+        },
+        "customLayoutHorizontalLines": {
+          "label": "خطوط أفقية"
+        },
+        "customLayoutVerticalLines": {
+          "label": "خطوط عمودية"
+        },
+        "customLayoutMaxPlayers": {
+          "label": "اللاعبين",
+          "help": "يحمل معظم اللاعبين التصميم المخصص."
+        },
+        "windowsMerger": {
+          "label": "دمج نوافذ اللعبة",
+          "help": "يظهر كل نسخة من اللعبة في نافذة واحدة."
+        },
+        "losslessHook": {
+          "label": "هوك ضياع",
+          "help": "يستخدم الخطاف بدون فقدان مع النافذة المدمجة."
+        },
+        "mergerResolution": {
+          "label": "القرار",
+          "help": "حجم النافذة المدمجة."
+        },
+        "cutscenesKeepAspectRatio": {
+          "label": "حافظ على نسبة العرض إلى الارتفاع"
+        },
+        "cutscenesMuteAudioOnly": {
+          "label": "كتم الصوت فقط",
+          "help": "تحافظ النوافذ الأخرى على حجمها ويتم كتم صوتها فقط."
+        },
+        "cutscenesUnfocus": {
+          "label": "قم بإلغاء التركيز على النوافذ الأخرى"
+        },
+        "network": {
+          "label": "واجهة الشبكة",
+          "help": "اتصال نسخ استخدام اللعبة."
+        }
+      },
+      "slots": {
+        "empty": "ضع اللاعبين في الردهة لتعيين لقبهم ومعرف Steam وإخراج الصوت.",
+        "nickname": "اللقب",
+        "steamId": "معرف البخار",
+        "audio": "إخراج الصوت",
+        "steamIdLocked": "يقوم المعالج بتعيين معرفات Steam لهذه اللعبة.",
+        "steamIdLockedLabel": "معرف اللاعب {number} Steam، الذي تم تعيينه بواسطة المعالج",
+        "advanced": "المعالج والأولوية",
+        "priority": "الأولوية",
+        "idealProcessor": "المعالج المثالي",
+        "idealProcessorHint": "* يتيح لنظام التشغيل Windows الاختيار",
+        "affinity": "تقارب",
+        "affinityHint": "أرقام المعالجات مفصولة بفواصل، فارغة للجميع",
+        "priorityLabel": "أولوية معالجة اللاعب {number}",
+        "idealProcessorLabel": "لاعب {number} المعالج المثالي، * لأي",
+        "affinityLabel": "تقارب المعالج {number} للمشغل، أرقام مفصولة بفواصل",
+        "affinityPlaceholder": "جميع المعالجات",
+        "coresDetected": "{count} تم اكتشاف نوى وحدة المعالجة المركزية المنطقية",
+        "autoSplitCores": "النوى الانقسام التلقائي",
+        "clearAffinity": "جميع النوى"
+      },
+      "priority": {
+        "normal": "عادي",
+        "aboveNormal": "فوق المعدل الطبيعي",
+        "high": "عالية",
+        "realTime": "الوقت الحقيقي"
+      }
+    }
+  },
+  "session": {
+    "loading": "جارٍ تحميل الجلسة",
+    "player": "اللاعب {number}",
+    "chrome": {
+      "library": "مكتبة",
+      "gameSession": "{game} الجلسة",
+      "unknownGameSession": "جلسة اللعبة",
+      "session": "جلسة"
+    },
+    "hints": {
+      "backToLibrary": "العودة إلى المكتبة",
+      "lockInputs": "قفل المدخلات",
+      "unlockInputs": "فتح المدخلات",
+      "stop": "إيقاف الجلسة",
+      "restartInstance": "أعد تشغيل هذه النسخة"
+    },
+    "links": {
+      "lobby": "العودة إلى الردهة",
+      "gameLobby": "العودة إلى الردهة {game}",
+      "setUpGame": "إعداد {game}",
+      "openLobby": "افتح الردهة",
+      "playAgain": "العب مرة أخرى",
+      "library": "مكتبة",
+      "goToLibrary": "اذهب إلى المكتبة"
+    },
+    "outcome": {
+      "failed": "تعذر بدء الجلسة",
+      "stoppedEarly": "توقفت الجلسة أثناء الإطلاق",
+      "ended": "انتهت الجلسة"
+    },
+    "ended": {
+      "copiesClosed_zero": "جميع نسخ {count} من {game} مغلقة. الإعداد لا يزال مفتوحًا: العب مرة أخرى مع نفس اللاعبين.",
+      "copiesClosed_one": "نسخة {game} مغلقة. الإعداد لا يزال مفتوحًا: العب مرة أخرى مع نفس اللاعبين.",
+      "copiesClosed_two": "جميع نسخ {count} من {game} مغلقة. الإعداد لا يزال مفتوحًا: العب مرة أخرى مع نفس اللاعبين.",
+      "copiesClosed_few": "جميع نسخ {count} من {game} مغلقة. الإعداد لا يزال مفتوحًا: العب مرة أخرى مع نفس اللاعبين.",
+      "copiesClosed_many": "جميع نسخ {count} من {game} مغلقة. الإعداد لا يزال مفتوحًا: العب مرة أخرى مع نفس اللاعبين.",
+      "copiesClosed_other": "جميع نسخ {count} من {game} مغلقة. الإعداد لا يزال مفتوحًا: العب مرة أخرى مع نفس اللاعبين.",
+      "copiesClosedUnknownGame_zero": "جميع نسخ {count} من اللعبة مغلقة. الإعداد لا يزال مفتوحًا: العب مرة أخرى مع نفس اللاعبين.",
+      "copiesClosedUnknownGame_one": "تم إغلاق نسخة اللعبة. الإعداد لا يزال مفتوحًا: العب مرة أخرى مع نفس اللاعبين.",
+      "copiesClosedUnknownGame_two": "جميع نسخ {count} من اللعبة مغلقة. الإعداد لا يزال مفتوحًا: العب مرة أخرى مع نفس اللاعبين.",
+      "copiesClosedUnknownGame_few": "جميع نسخ {count} من اللعبة مغلقة. الإعداد لا يزال مفتوحًا: العب مرة أخرى مع نفس اللاعبين.",
+      "copiesClosedUnknownGame_many": "جميع نسخ {count} من اللعبة مغلقة. الإعداد لا يزال مفتوحًا: العب مرة أخرى مع نفس اللاعبين.",
+      "copiesClosedUnknownGame_other": "جميع نسخ {count} من اللعبة مغلقة. الإعداد لا يزال مفتوحًا: العب مرة أخرى مع نفس اللاعبين."
+    },
+    "idle": {
+      "title": "لا توجد جلسة قيد التشغيل",
+      "lastLaunchFailed": "<b>فشل الإطلاق الأخير.</b> {error}",
+      "hint": "اختر لعبة من مكتبتك، واسمح للجميع بالضغط على زر \"ابدأ\" على وحدة التحكم الخاصة بهم للانضمام، ثم قم بتشغيلها. تظهر هنا كل نسخة من اللعبة وتقدمها."
+    },
+    "header": {
+      "untitled": "جلسة",
+      "elapsed": "الوقت المنقضي {time}",
+      "inputsLocked": "المدخلات مغلقة",
+      "inputsUnlocked": "المدخلات مقفلة",
+      "stopKeys": "توقف: {keys}",
+      "status": {
+        "failed": "فشل الإطلاق",
+        "ended": "انتهت الجلسة",
+        "launching_zero": "إطلاق لاعبين {count}",
+        "launching_one": "إطلاق مشغل {count}",
+        "launching_two": "إطلاق لاعبين {count}",
+        "launching_few": "إطلاق لاعبين {count}",
+        "launching_many": "إطلاق لاعبين {count}",
+        "launching_other": "إطلاق لاعبين {count}",
+        "running_zero": "{count} لاعبين يركضون",
+        "running_one": "{count} لاعب يجري",
+        "running_two": "{count} لاعبين يركضون",
+        "running_few": "{count} لاعبين يركضون",
+        "running_many": "{count} لاعبين يركضون",
+        "running_other": "{count} لاعبين يركضون",
+        "ending": "إيقاف الجلسة",
+        "setup": "الإعداد"
+      },
+      "note": {
+        "failed": "توقف الإطلاق قبل أن تصبح كل نسخة جاهزة.",
+        "ended": "كل نسخة مغلقة.",
+        "locked": "يتم تأمين المدخلات إلى نوافذ اللعبة. اضغط {key} لفتحها.",
+        "lockedNoKey": "يتم تأمين المدخلات إلى نوافذ اللعبة. اضغط على مفتاح القفل لفتحها.",
+        "lockHint": "اضغط على {key} بمجرد وضع كل نافذة في مكانها الصحيح لتسليم كل لوحة مفاتيح وماوس إلى المشغل الخاص بها.",
+        "lockHintNoKey": "اضغط على مفتاح القفل بمجرد وضع كل نافذة في مكانها لإعطاء كل لوحة مفاتيح وماوس للمشغل الخاص بها.",
+        "pads": "تحتفظ نوافذ اللعبة بوحدات التحكم.",
+        "padsStopKey": "تحتفظ نوافذ اللعبة بوحدات التحكم. {key} يوقف الجلسة أيضًا."
+      }
+    },
+    "stop": {
+      "hold": "اضغط للتوقف",
+      "holding": "استمر في الإمساك",
+      "blocked": "فتح للتوقف",
+      "stopping": "جارٍ الإيقاف…",
+      "stopped": "توقف",
+      "hint": "استمر لمدة ثانية واحدة لإغلاق كل نسخة من اللعبة.",
+      "blockedHint": "المدخلات مقفلة: افتحها باستخدام مفتاح القفل أولاً."
+    },
+    "preview": {
+      "screenCount_zero": "{count} شاشات",
+      "screenCount_one": "{count} الشاشة",
+      "screenCount_two": "{count} شاشات",
+      "screenCount_few": "{count} شاشات",
+      "screenCount_many": "{count} شاشات",
+      "screenCount_other": "{count} شاشات",
+      "display": "عرض {number}",
+      "windowsTitle": "نوافذ اللعبة",
+      "resolution": "{width} × {height}",
+      "resolutionPrimary": "{resolution}، الابتدائي",
+      "caption": "<b>عرض {number}</b> {resolution}",
+      "captionPrimary": "<b>عرض {number}</b> {resolution}، ابتدائي",
+      "displayLabel": "عرض {number}، {resolution}",
+      "displayLabelPrimary": "عرض {number}، {resolution}، أساسي",
+      "windowCount_zero": "لا توجد نافذة بعد",
+      "windowCount_one": "نافذة {count}",
+      "windowCount_two": "{count} النوافذ",
+      "windowCount_few": "{count} النوافذ",
+      "windowCount_many": "{count} النوافذ",
+      "windowCount_other": "{count} النوافذ",
+      "displayUnused": "العرض {number}: غير مستخدم",
+      "unused": "غير مستخدم",
+      "noWindowOpened": "لم يتم فتح نافذة اللعبة.",
+      "preparing": "تحضير الحالات…"
+    },
+    "instance": {
+      "label": "اللاعب {number}، {name}: {stage}",
+      "pid": "معرف المنتج {pid}",
+      "noDevice": "لا يوجد جهاز",
+      "progress": "إطلاق التقدم",
+      "_noteSteps": "stepDone وstepPending: تتم قراءة الجزء <sr> بواسطة برامج قراءة الشاشة فقط، بعد اسم الخطوة المرئي.",
+      "stepDone": "{step}<sr>، تم</sr>",
+      "stepPending": "{step}<sr>، معلق</sr>",
+      "steps": {
+        "waiting": "في انتظار",
+        "starting": "البدء",
+        "ready": "جاهز"
+      },
+      "stage": {
+        "closed": "مغلق",
+        "waiting": "في انتظار البدء…",
+        "starting": "البدء بوضع النافذة...",
+        "ready": "جاهز",
+        "crashed": "تحطمت",
+        "restarting": "جارٍ إعادة التشغيل...",
+        "restartFailed": "تعذرت إعادة التشغيل"
+      },
+      "restart": "إعادة التشغيل",
+      "restartLabel": "أعد تشغيل نسخة المشغل {number}، {name}",
+      "restartHint": "ابدأ هذه النسخة من اللعبة مرة أخرى",
+      "restartBusy": "جاري إعادة تشغيل نسخة أخرى.",
+      "restartUnsupported": "لا يمكن لهذا المعالج إعادة تشغيل نسخة من اللعبة."
+    },
+    "log": {
+      "title": "سجل الأحداث",
+      "count_zero": "{count} الأحداث",
+      "count_one": "حدث {count}",
+      "count_two": "{count} الأحداث",
+      "count_few": "{count} الأحداث",
+      "count_many": "{count} الأحداث",
+      "count_other": "{count} الأحداث",
+      "copy": "نسخ السجل",
+      "listLabel": "أحداث الجلسة",
+      "empty": "لم يتم تسجيل أي شيء حتى الآن. تظهر هنا كل خطوة من كل نسخة.",
+      "playerPrefix": "اللاعب {number}:",
+      "levels": {
+        "info": "معلومات",
+        "success": "تم",
+        "warning": "تحذير",
+        "error": "خطأ"
+      }
+    },
+    "summary": {
+      "game": "لعبة",
+      "duration": "المدة",
+      "played": "لعبت",
+      "timeRange": "{start} إلى {end}",
+      "players": "اللاعبين",
+      "guest": "الضيف: {device}",
+      "noDevice": "لم يتم تسجيل أي جهاز",
+      "noErrors": "لا توجد أخطاء في سجل الجلسة.",
+      "logErrors_zero": "{count} أخطاء في سجل الجلسة",
+      "logErrors_one": "{count} خطأ في سجل الجلسة",
+      "logErrors_two": "{count} أخطاء في سجل الجلسة",
+      "logErrors_few": "{count} أخطاء في سجل الجلسة",
+      "logErrors_many": "{count} أخطاء في سجل الجلسة",
+      "logErrors_other": "{count} أخطاء في سجل الجلسة",
+      "errors": "أخطاء",
+      "moreErrors_zero": "و{count} المزيد: السجل الكامل أدناه.",
+      "moreErrors_one": "و{count} المزيد: السجل الكامل أدناه.",
+      "moreErrors_two": "و{count} المزيد: السجل الكامل أدناه.",
+      "moreErrors_few": "و{count} المزيد: السجل الكامل أدناه.",
+      "moreErrors_many": "و{count} المزيد: السجل الكامل أدناه.",
+      "moreErrors_other": "و{count} المزيد: السجل الكامل أدناه.",
+      "playerShort": "P{number}"
+    },
+    "errorDetails": {
+      "show": "إظهار التفاصيل",
+      "hide": "إخفاء التفاصيل"
+    },
+    "notes": {
+      "title": "ملاحظات المعالج",
+      "byMaintainer": "كيفية توصيل النسخ بواسطة {name}",
+      "byAuthor": "كيفية توصيل النسخ، من المؤلف المعالج",
+      "textLabel": "معالج الملاحظات النص",
+      "loading": "قراءة المذكرات…",
+      "error": "لا يمكن قراءة الملاحظات.",
+      "empty": "لم يترك المؤلف المعالج أي ملاحظات. عادةً ما يستضيف أحد اللاعبين لعبة تعاونية وينضم إليها الآخرون من القائمة داخل اللعبة."
+    },
+    "controls": {
+      "title": "الضوابط",
+      "lockKey": "قفل أو فتح لوحات المفاتيح وأجهزة الماوس",
+      "stopKey": "أوقف الجلسة",
+      "empty": "لا توجد ضوابط لهذه الجلسة.",
+      "keysHint": "تعمل المفاتيح أيضًا أثناء التركيز على نافذة اللعبة.",
+      "unavailable": {
+        "ended": "انتهت الجلسة.",
+        "notRunning": "متاح بمجرد تشغيل كل نسخة.",
+        "notApplicable": "لا ينطبق على هذه الدورة.",
+        "locked": "المدخلات مقفلة: اضغط على {key} أولاً.",
+        "lockedNoKey": "المدخلات مقفلة: اضغط على مفتاح القفل أولاً."
+      }
+    },
+    "capacity": {
+      "title": "SplitCalculator",
+      "maxPhysicalBadge": "الغطاء الآمن: {count}",
+      "perInstance": "يستخدم المثيل 1 {instance} (1.7× ارتفاع الارتفاع: {headroom}).",
+      "idleRam": "ذاكرة الوصول العشوائي الفعلية المجانية قبل الإطلاق: {free} / {total}.",
+      "virtualWarning": "قد يتم تشغيل ما يصل إلى {count} من المثيلات باستخدام الذاكرة الظاهرية (ملف ترحيل الصفحات)، وهي أقل موثوقية وقد تتلعثم."
+    },
+    "commands": {
+      "locked": "يتم تأمين المدخلات إلى نوافذ اللعبة. اضغط {key} لفتحها أولاً.",
+      "lockedNoKey": "يتم تأمين المدخلات إلى نوافذ اللعبة. اضغط على مفتاح القفل لفتحها أولاً."
+    }
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "loading": "جارٍ تحميل الإعدادات",
+    "nav": "أقسام الإعدادات",
+    "error": {
+      "title": "لا يمكن قراءة الإعدادات",
+      "message": "لم يُرجع Nucleus Co-op إعداداته. إعادة تشغيل التطبيق؛ إذا استمر حدوث ذلك، فتحقق من سجل التطبيق."
+    },
+    "fields": {
+      "notSet": "لم يتم ضبطه",
+      "restartBadge": "ينطبق بعد إعادة التشغيل",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور",
+      "hotkey": {
+        "label": "{label}: {value}. التغيير",
+        "labelNotSet": "{label}: غير محدد. التغيير",
+        "listeningLabel": "{label}: اضغط على الاختصار، وسيتم إلغاء الهروب",
+        "listening": "اضغط على الاختصار…",
+        "cancelHint": "{key} يلغي"
+      },
+      "combo": {
+        "pressOne": "اضغط على زر على وحدة التحكم ...",
+        "pressTwo": "اضغط على زرين معًا على وحدة التحكم ..."
+      },
+      "path": {
+        "pickFile": "{label}: اختر ملفًا",
+        "pickFolder": "{label}: اختر مجلدًا"
+      }
+    },
+    "players": {
+      "title": "اللاعبين",
+      "description": "الاسم المستعار ومعرف Steam الذي يستخدمه كل رقم لاعب في اللعبة.",
+      "loading": "قراءة فتحات اللاعب ...",
+      "error": "لا يمكن قراءة فتحات اللاعب.",
+      "editorTitle": "الألقاب ومعرفات البخار",
+      "editorHint": "يحصل اللاعب 1 دائمًا على الفتحة الأولى، واللاعب 2 على الثانية، وهكذا. فارغ يعني الافتراضي.",
+      "nickname": "اللقب",
+      "steamId": "معرف البخار",
+      "nicknameLabel": "لقب اللاعب {number}",
+      "steamIdLabel": "معرف اللاعب {number} Steam",
+      "showFirst_zero": "إظهار الأول {count}",
+      "showFirst_one": "إظهار الأول {count}",
+      "showFirst_two": "إظهار الأول {count}",
+      "showFirst_few": "إظهار الأول {count}",
+      "showFirst_many": "إظهار الأول {count}",
+      "showFirst_other": "إظهار الأول {count}",
+      "showAll_zero": "إظهار الكل {count}",
+      "showAll_one": "إظهار الكل {count}",
+      "showAll_two": "إظهار الكل {count}",
+      "showAll_few": "إظهار الكل {count}",
+      "showAll_many": "إظهار الكل {count}",
+      "showAll_other": "إظهار الكل {count}",
+      "hiddenErrors_zero": "({count} مع وجود أخطاء)",
+      "hiddenErrors_one": "({count} مع وجود أخطاء)",
+      "hiddenErrors_two": "({count} مع وجود أخطاء)",
+      "hiddenErrors_few": "({count} مع وجود أخطاء)",
+      "hiddenErrors_many": "({count} مع وجود أخطاء)",
+      "hiddenErrors_other": "({count} مع وجود أخطاء)",
+      "undo": "التراجع عن التغييرات",
+      "save": "حفظ اللاعبين",
+      "saved": "تم حفظ اللاعبين"
+    },
+    "gameFolders": {
+      "loading": "جارٍ تحميل مجلدات اللعبة...",
+      "error": "لا يمكن قراءة مجلدات اللعبة.",
+      "editorTitle": "مجلدات اللعبة الخاصة بك",
+      "editorHint": "يتم البحث في المجلدات الفرعية الخاصة بهم أيضًا.",
+      "empty": "لا توجد مجلدات اللعبة حتى الآن. قم بإضافة المجلدات التي قمت بتثبيت الألعاب بها، على سبيل المثال D:\\Games أو مكتبة Steam.",
+      "missing": "لم يتم العثور عليه",
+      "missingHint": "لا يمكن العثور على هذا المجلد الآن (محرك أقراص غير متصل؟). ويظل في القائمة ويتم البحث عنه مرة أخرى بمجرد عودته.",
+      "remove": "إزالة",
+      "removeLabel": "قم بإزالة {folder} من مجلدات اللعبة",
+      "removed": "تمت إزالة {folder} من مجلدات اللعبة",
+      "add": "إضافة مجلد",
+      "searchNow": "ابحث الآن"
+    },
+    "backup": {
+      "title": "النسخ الاحتياطي والنقل",
+      "description": "قم بتصدير الإعدادات والمعالجات وملفات التعريف المحفوظة وحفظات اللاعب (مجلد NucleusCoop) وقائمة الألعاب إلى أرشيف مضغوط أو استعادتها على جهاز كمبيوتر شخصي جديد.",
+      "export": "تصدير النسخة الاحتياطية",
+      "import": "استيراد نسخة احتياطية",
+      "exported": "تم تصدير النسخة الاحتياطية (ملفات {count}): {path}",
+      "imported": "تمت استعادة النسخة الاحتياطية (ملفات {count}).",
+      "missingExecutablesTitle": "لم يتم العثور على بعض الألعاب من هذه النسخة الاحتياطية في مساراتها القديمة:",
+      "missingExecutablesHint": "استخدم \"البحث في ألعابي\" في المكتبة أو مجلدات الألعاب لإعادة تعيينها على هذا الكمبيوتر.",
+      "exportingTitle": "جارٍ إنشاء نسخة احتياطية…",
+      "exportingMessage": "إعدادات التعبئة والتغليف والمعالجات والملفات الشخصية والحفظ. انتظر من فضلك.",
+      "importingTitle": "جارٍ استيراد النسخة الاحتياطية...",
+      "importingMessage": "استعادة الإعدادات والمعالجات والملفات الشخصية والحفظ. انتظر من فضلك."
+    },
+    "savesFolder": {
+      "title": "النواة تحفظ المجلد",
+      "description": "حيث تقوم Nucleus بتخزين عمليات الحفظ وبيانات التطبيقات والمستندات لكل لاعب (الإعداد الافتراضي هو %USERPROFILE%\\NucleusCoop).",
+      "change": "تغيير المجلد",
+      "reset": "إعادة التعيين إلى الوضع الافتراضي",
+      "pickTitle": "حدد مجلد حفظ Nucleus الجديد",
+      "movingTitle": "جارٍ نقل مجلد الحفظ...",
+      "phaseScanning": "جارٍ فحص عمليات الحفظ الحالية...",
+      "phaseCopying": "جارٍ نسخ الحفظ إلى المجلد الجديد...",
+      "phaseVerifying": "جارٍ التحقق من سلامة الملف...",
+      "movedToast": "تم نقل مجلد الحفظ والتحقق منه (ملفات {count}): {path}",
+      "deleteConfirmTitle": "هل تريد حذف مجلد الحفظ القديم؟",
+      "deleteConfirmBody": "تم نسخ جميع ملفات {count} والتحقق منها بمطابقة SHA-256 بنسبة 100% في {newPath}. هل تريد حذف المجلد القديم ({oldPath})؟",
+      "keepOld": "وسوف حذفه في وقت لاحق",
+      "deleteOld": "حذف المجلد القديم",
+      "deletedOldToast": "تم حذف مجلد الحفظ القديم.",
+      "deletedOldPartialToast": "تم تنظيف مجلد الحفظ القديم (تم تخطي الملفات {skipped} المستخدمة)."
+    },
+    "infoTools": {
+      "title": "المعلومات والأدوات",
+      "description": "تفاصيل البيئة ومجلدات Nucleus وإجراءات الصيانة."
+    },
+    "about": {
+      "title": "حول",
+      "tagline": "شاشة مقسمة مجانية ومفتوحة المصدر لألعاب الكمبيوتر. مصنوعة من قبل اللاعبين، للأرائك في كل مكان.",
+      "overview": "تطلق لعبة Nucleus Co-op عدة مثيلات معزولة لنفس اللعبة على جهاز كمبيوتر واحد حتى تتمكن من اللعب في شاشة مقسمة وشاشة مقسمة + شبكة LAN، أو عبر شاشات متعددة. باستخدام المعالجات التي أنشأها المجتمع، فإنه يدير وضع النوافذ والتصحيح وتغييرات التكوين وحفظ اللعبة وتوجيه الصوت ووحدات التحكم المستقلة ولوحات المفاتيح والفأرة لكل لاعب.",
+      "facts": {
+        "version": "الإصدار",
+        "hub": "المحور",
+        "admin": "المسؤول"
+      },
+      "hubOnline": "على الانترنت",
+      "hubOffline": "غير متصل",
+      "folders": {
+        "install": "تم التثبيت في",
+        "openInstall": "افتح مجلد التثبيت في File Explorer",
+        "handlers": "مجلد المعالجات",
+        "openHandlers": "افتح مجلد المعالجات في File Explorer"
+      },
+      "updates": {
+        "label": "تحديثات المعالج",
+        "description": "يطلب من Hub الإصدارات الأحدث من معالجات ألعابك. تظهر التحديثات بعد ذلك في المكتبة وفي التنزيلات.",
+        "button": "تحقق الآن",
+        "done": "تم التحقق من التحديث"
+      },
+      "reload": {
+        "label": "إعادة تحميل المعالجات",
+        "description": "يقرأ كل ملف معالج مرة أخرى، على سبيل المثال بعد تحرير ملف.",
+        "button": "إعادة تحميل",
+        "done": "تم إعادة تحميل المعالجات"
+      },
+      "artwork": {
+        "label": "الأغلفة ولقطات الشاشة",
+        "description": "قم بتنزيل الفن المفقود لكل لعبة في مكتبتك من Hub. يتم الاحتفاظ بالملفات الموجودة لديك بالفعل.",
+        "button": "تحميل لكل لعبة",
+        "starting": "جارٍ البدء…",
+        "progress_zero": "{done} من {count} الألعاب",
+        "progress_one": "{done} من لعبة {count}",
+        "progress_two": "{done} من {count} الألعاب",
+        "progress_few": "{done} من {count} الألعاب",
+        "progress_many": "{done} من {count} الألعاب",
+        "progress_other": "{done} من {count} الألعاب",
+        "done": "تم تنزيل الأغلفة ولقطات الشاشة"
+      },
+      "admin": {
+        "label": "حقوق المسؤول",
+        "description": "تعمل بعض المعالجات فقط عند تشغيل Nucleus Co-op كمسؤول.",
+        "button": "أعد التشغيل كمسؤول",
+        "confirmTitle": "هل تريد إعادة التشغيل كمسؤول؟",
+        "confirmMessage": "يتم إغلاق Nucleus Co-op وفتحه مرة أخرى باستخدام حقوق المسؤول. بعض المعالجين في حاجة إليها. يطلب منك Windows السماح بذلك."
+      },
+      "links": {
+        "docs": "التوثيق",
+        "faq": "الأسئلة الشائعة",
+        "hub": "المحور"
+      },
+      "supporters": {
+        "label": "أنصار باتريون",
+        "description": "تظل Nucleus Co-op مجانية بفضل الأشخاص الذين يدعمونها على Patreon.",
+        "button": "لفة الاعتمادات"
+      }
+    },
+    "supporters": {
+      "crumb": "أنصار",
+      "title": "أنصار باتريون",
+      "intro": "Nucleus Co-op مجاني ومفتوح المصدر. هؤلاء الناس يساعدون في الحفاظ على الأمر بهذه الطريقة.",
+      "count_zero": "{count} المؤيدين",
+      "count_one": "{count} مؤيد",
+      "count_two": "{count} المؤيدين",
+      "count_few": "{count} المؤيدين",
+      "count_many": "{count} المؤيدين",
+      "count_other": "{count} المؤيدين",
+      "thanks": "♥♥ شكرا لك ♥♥",
+      "patreon": "دعم Nucleus Co-op على Patreon",
+      "musicCredit": "الموسيقى: {link}",
+      "replay": "لفة مرة أخرى",
+      "mute": "كتم الموسيقى",
+      "unmute": "تشغيل الموسيقى",
+      "muteShort": "كتم الصوت",
+      "unmuteShort": "موسيقى",
+      "paused": "متوقف مؤقتًا",
+      "savedCopy": "غير متصل: القائمة محفوظة في {date}",
+      "loading": "تحميل المؤيدين...",
+      "errorTitle": "قائمة الداعمين غير متوفرة",
+      "keys": "لوحة المفاتيح: <b>{pause}</b> توقف مؤقت، <b>{mute}</b> كتم الصوت، <b>{back}</b> يعود",
+      "keysStill": "لوحة المفاتيح: <b>{mute}</b> كتم الصوت، <b>{back}</b> يعود"
+    }
+  },
+  "host": {
+    "settings": {
+      "sections": {
+        "general": {
+          "title": "عام",
+          "description": "حسابات مستخدمي اللغة والشبكة وWindows التي تستخدمها مثيلات اللعبة."
+        },
+        "players": {
+          "title": "اللاعبين",
+          "description": "كيف يتم تخصيص لوحات الألعاب للاعبين. يتم تحرير الألقاب ومعرفات Steam من خلال قائمة اللاعبين."
+        },
+        "gameFolders": {
+          "title": "مجلدات اللعبة",
+          "description": "المجلدات التي قمت بتثبيت الألعاب فيها. تبحث Nucleus فيها عن ألعاب المعالجات المثبتة لديك، لذلك لا يتعين عليك اختيار كل ملف قابل للتنفيذ. وهو يعمل حاليا."
+        },
+        "hotkeys": {
+          "title": "اختصارات لوحة المفاتيح",
+          "description": "الاختصارات المتاحة أثناء جلسة اللعبة. تنطبق التغييرات من الجلسة التالية."
+        },
+        "gamepad": {
+          "title": "اختصارات لوحة الألعاب",
+          "description": "مجموعات الأزرار متاحة أثناء جلسة اللعبة (لوحات ألعاب XInput). قد يتداخل مدخل البخار معهم. تعمل نافذة Nucleus نفسها مع أي لوحة ألعاب: لوحة D أو العصا اليسرى للتحرك، A للاختيار، B للعودة، والعصا اليمنى للتمرير."
+        },
+        "audio": {
+          "title": "الصوت",
+          "description": "جهاز التشغيل لكل مثيل لعبة. قد لا يعمل هذا مع كل لعبة.",
+          "descriptionWithDefault": "جهاز التشغيل لكل مثيل لعبة. قد لا يعمل هذا مع كل لعبة. جهاز التشغيل الافتراضي: {device}."
+        },
+        "layout": {
+          "title": "تَخطِيط",
+          "description": "الإعدادات الافتراضية لتخطيط الشاشة المخصص وخلفية الشاشة المقسمة ووضع المشاهد ودمج Windows. تحتفظ الملفات الشخصية بنسختها الخاصة."
+        }
+      },
+      "fields": {
+        "misc": {
+          "appLanguage": {
+            "label": "اللغة",
+            "description": "لغة نوافذ ورسائل Nucleus Co-op. تظل ملاحظات المعالج وأسماء الألعاب كما كتبها مؤلفوها."
+          },
+          "gameLanguage": {
+            "label": "لغة اللعبة",
+            "description": "اللغة المبلغ عنها في اللعبة. إذا لم تتحقق اللعبة من لغة النظام لديك، فستكون هذه هي اللغة المستخدمة.",
+            "automatic": "تلقائي (لغة عميل Steam)"
+          },
+          "network": {
+            "label": "محول الشبكة",
+            "description": "المحول المستخدم من قبل المعالجات التي تغير عنوان IP لكل مثيل."
+          },
+          "useNicknames": {
+            "label": "استخدام الألقاب في اللعبة",
+            "description": "يتم تمرير ألقاب اللاعبين إلى اللعبة عندما يدعمها المعالج."
+          },
+          "keepAccounts": {
+            "label": "احتفظ بحسابات مستخدمي Nucleus",
+            "description": "يحتفظ بحسابات مستخدمي Windows التي تنشئها Nucleus لبعض الألعاب. عند إيقافها، تقوم اللعبة التالية التي تستخدمها بحذفها مع ملفاتها وحفظها.",
+            "confirm": {
+              "title": "هل تريد إيقاف تشغيل حسابات مستخدمي Keep Nucleus؟",
+              "message": "في المرة التالية التي تقوم فيها بتشغيل لعبة تستخدم حسابات مستخدمين منفصلة لنظام التشغيل Windows، تقوم Nucleus بحذف كل حساب أنشأته مع ملفاتها وحفظها.",
+              "confirmLabel": "إيقاف"
+            }
+          },
+          "nucleusAccountPassword": {
+            "label": "كلمة مرور حسابات مستخدمي Nucleus",
+            "description": "كلمة مرور حسابات Windows التي تنشئها Nucleus. مخزنة في نص عادي في إعدادات.ini. 12345 أو فارغ يستخدم كلمة المرور المضمنة."
+          },
+          "autoDesktopScaling": {
+            "label": "اضبط مقياس سطح المكتب على 100% أثناء الجلسات",
+            "description": "تحتاج بعض الألعاب إلى تغيير حجم العرض بنسبة 100% لوضع النوافذ الخاصة بها بشكل صحيح."
+          },
+          "fastLaunch": {
+            "label": "إطلاق سريع",
+            "description": "يبدأ كل مثيل بمجرد أن يصبح المثيل السابق جاهزًا بدلاً من الانتظار دائمًا للتوقف المؤقت الكامل للمعالج. قم بإيقاف تشغيله إذا توقفت اللعبة عن التشغيل بشكل صحيح."
+          },
+          "ignoreInputLockReminder": {
+            "label": "لا تذكرني بقفل المدخلات",
+            "description": "عند إيقاف التشغيل، تظهر رسالة عند التشغيل توضح كيفية قفل إدخال لوحة المفاتيح والماوس."
+          },
+          "disableGameProfiles": {
+            "label": "تعطيل ملفات تعريف اللعبة",
+            "description": "تستخدم Nucleus هذه الإعدادات العامة بدلاً من الملفات الشخصية لكل لعبة."
+          },
+          "autoSearchGame": {
+            "label": "ابحث في هذه المجلدات بعد تثبيت المعالج",
+            "description": "عندما تقوم بتثبيت معالج، تبحث Nucleus عن لعبتها في المجلدات أدناه قبل أن تسألك عن مكان الملف القابل للتنفيذ."
+          }
+        },
+        "players": {
+          "assignGamepadsByIndex": {
+            "label": "قم بتعيين لوحات الألعاب حسب الفهرس",
+            "description": "الافتراضي للألعاب الجديدة: تقوم الملفات الشخصية بتخزين فهارس واجهة برمجة تطبيقات لوحة الألعاب بدلاً من معرفات الأجهزة (يقوم بعض المعالجات بإيقاف تشغيلها). يمكن أن يؤدي تبديل الأوضاع إلى منع تحميل الملفات الشخصية القديمة."
+          },
+          "assignGamepadsOnButtonPress": {
+            "label": "قم بتعيين لوحات الألعاب عند الضغط على الزر",
+            "description": "الافتراضي للألعاب الجديدة: تقوم الملفات الشخصية بتعيين لوحات الألعاب عندما يضغط اللاعبون على زر بدلاً من إعادة استخدام اللوحات المحفوظة. يعمل بشكل جيد مع الألقاب المخصصة."
+          }
+        },
+        "hotkeys": {
+          "closeApp": {
+            "label": "إغلاق النواة"
+          },
+          "stopSession": {
+            "label": "إيقاف الجلسة"
+          },
+          "topMost": {
+            "label": "تبديل أعلى معظم"
+          },
+          "setFocus": {
+            "label": "تبديل إلغاء التركيز"
+          },
+          "resetWindows": {
+            "label": "إعادة ضبط النوافذ"
+          },
+          "cutscenesMode": {
+            "label": "وضع المشاهد السينمائية"
+          },
+          "switchLayout": {
+            "label": "تخطيط التبديل"
+          },
+          "shortcutsReminder": {
+            "label": "عرض تذكير الاختصارات"
+          },
+          "switchMergerWindow": {
+            "label": "تبديل النافذة المدمجة",
+            "description": "مع دمج Windows: تؤدي كل ضغطة إلى جلب نافذة لعبة أخرى إلى المقدمة (مثل Alt+Tab)."
+          },
+          "lockInputs": {
+            "label": "مفتاح قفل المدخلات",
+            "description": "يقفل ويفتح مدخلات لوحة المفاتيح والماوس أثناء الجلسة (بدون تعديل)."
+          }
+        },
+        "gamepad": {
+          "setFocus": {
+            "label": "تبديل إلغاء التركيز"
+          },
+          "close": {
+            "label": "إغلاق النواة"
+          },
+          "stopSession": {
+            "label": "إيقاف الجلسة"
+          },
+          "topMost": {
+            "label": "تبديل أعلى معظم"
+          },
+          "resetWindows": {
+            "label": "إعادة ضبط النوافذ"
+          },
+          "cutscenesMode": {
+            "label": "وضع المشاهد السينمائية"
+          },
+          "switchLayout": {
+            "label": "تخطيط التبديل"
+          },
+          "lockInputs": {
+            "label": "قفل / فتح المدخلات"
+          },
+          "releaseCursor": {
+            "description": "يرسل Alt+Tab لإخراج المؤشر من نافذة اللعبة."
+          },
+          "type": {
+            "label": "نوع لوحة الألعاب",
+            "description": "أسماء الأزرار والصور المعروضة للاختصارات."
+          }
+        },
+        "audio": {
+          "mode": {
+            "label": "أجهزة التشغيل",
+            "choices": {
+              "sameDevice": "استخدم جهاز التشغيل الافتراضي لكل مثيل",
+              "perInstance": "اختر جهازًا لكل مثيل"
+            }
+          },
+          "instance": {
+            "label": "المثيل {number}",
+            "description": "يُستخدم عند تحديد \"اختيار جهاز لكل مثيل\"."
+          }
+        },
+        "layout": {
+          "verticalLines": {
+            "label": "الانقسامات العمودية",
+            "description": "أعمدة شبكة التخطيط المخصص، ناقص واحد."
+          },
+          "horizontalLines": {
+            "label": "الانقسامات الأفقية",
+            "description": "صفوف شبكة التخطيط المخصص، ناقص واحد. الحد الأقصى للاعبين = (أفقي + 1) × (عمودي + 1)."
+          },
+          "splitDiv": {
+            "label": "تقسيم الشاشة المقسمة",
+            "description": "يملأ الشاشة خلف نوافذ اللعبة باللون. قد لا تعمل لجميع الألعاب."
+          },
+          "splitDivColor": {
+            "label": "لون الخلفية"
+          },
+          "hideDesktopOnly": {
+            "label": "إخفاء سطح المكتب فقط",
+            "description": "يظهر فقط نافذة الخلفية، دون تغيير حجم نوافذ اللعبة أو تحريكها."
+          },
+          "cutscenesMuteAudioOnly": {
+            "label": "وضع Cutscenes: كتم الصوت فقط",
+            "description": "لا يمكن دمجه مع الخيارين أدناه."
+          },
+          "cutscenesKeepAspectRatio": {
+            "label": "وضع Cutscenes: حافظ على حجم النافذة الأصلي"
+          },
+          "cutscenesUnfocus": {
+            "label": "وضع Cutscenes: إلغاء التركيز على النوافذ"
+          },
+          "windowsMerger": {
+            "label": "دمج ويندوز",
+            "description": "دمج نوافذ اللعبة في نافذة واحدة، بحيث يمكن استخدام ضبط الحجم بدون فقدان البيانات. الشاشات المتعددة غير مدعومة حتى الآن."
+          },
+          "losslessHook": {
+            "label": "هوك ضياع",
+            "description": "تستمر ميزة Lossless Scaling في الارتقاء بالمستوى عندما تحصل نافذة أخرى على التركيز (بالنسبة للألعاب التي تحتاج إلى تركيز حقيقي لتلقي المدخلات)."
+          },
+          "mergerResolution": {
+            "label": "قرار دمج ويندوز",
+            "description": "حجم النافذة المدمجة. الإعدادات الافتراضية للشاشة الأساسية.",
+            "choice": "{width} × {height} ({screens})"
+          }
+        }
+      },
+      "colors": {
+        "black": "أسود",
+        "gray": "رمادي",
+        "white": "أبيض",
+        "darkBlue": "أزرق غامق",
+        "blue": "أزرق",
+        "purple": "أرجواني",
+        "pink": "وردي",
+        "red": "أحمر",
+        "orange": "برتقالي",
+        "yellow": "أصفر",
+        "green": "أخضر"
+      },
+      "gamepadButtons": {
+        "dpadUp": "لوحة D لأعلى",
+        "dpadDown": "وسادة D للأسفل",
+        "dpadLeft": "لوحة D لليسار",
+        "dpadRight": "لوحة D على اليمين",
+        "leftStick": "العصا اليسرى",
+        "rightStick": "العصا اليمنى",
+        "cross": "عبور",
+        "circle": "دائرة",
+        "square": "مربع",
+        "triangle": "مثلث"
+      },
+      "rules": {
+        "gamepadAssignment": "لا يمكن تشغيل \"تعيين لوحات الألعاب حسب الفهرس\" و\"تعيين لوحات الألعاب عند الضغط على الزر\".",
+        "cutscenesMuteAudioOnly": "لا يمكن دمج \"كتم الصوت فقط\" مع خيارات وضع المشاهد السينمائية الأخرى."
+      },
+      "reminderImage": {
+        "keyboardTitle": "اختصارات لوحة المفاتيح",
+        "gamepadTitle": "اختصارات لوحة الألعاب",
+        "rows": {
+          "closeApp": "إغلاق النواة",
+          "stopSession": "إيقاف الجلسة",
+          "topMost": "تبديل أعلى معظم",
+          "setFocus": "تبديل إلغاء التركيز",
+          "resetWindows": "إعادة ضبط النوافذ",
+          "cutscenesMode": "وضع المشاهد السينمائية",
+          "switchLayout": "تخطيط التبديل",
+          "shortcutsReminder": "تذكير بالاختصارات",
+          "switchMergerWindow": "تبديل النافذة المدمجة",
+          "lockInputs": "قفل / فتح المدخلات"
+        }
+      },
+      "errors": {
+        "unknownSetting": "إعداد غير معروف.",
+        "invalidValue": "قيمة غير صالحة.",
+        "alreadyUsed": "تم استخدامه بالفعل بواسطة \"{label}\".",
+        "toggle": "استخدم صحيح أو خطأ.",
+        "wholeNumber": "أدخل رقمًا صحيحًا.",
+        "numberRange": "أدخل رقمًا بين {min} و{max}.",
+        "choice": "اختر إحدى القيم المدرجة.",
+        "maxLength_zero": "استخدم {count} حرفًا على الأكثر.",
+        "maxLength_one": "استخدم حرف {count} على الأكثر.",
+        "maxLength_two": "استخدم {count} حرفًا على الأكثر.",
+        "maxLength_few": "استخدم {count} حرفًا على الأكثر.",
+        "maxLength_many": "استخدم {count} حرفًا على الأكثر.",
+        "maxLength_other": "استخدم {count} حرفًا على الأكثر.",
+        "lineBreaks": "فواصل الأسطر غير مسموح بها.",
+        "codePage": "لا يمكن حفظ بعض الأحرف فيSettings.ini على هذا الكمبيوتر (فهو يستخدم صفحة الرموز الخاصة بالنظام).",
+        "hotkeyFormat": "استخدم معدّلاً واحدًا ومفتاحًا واحدًا، على سبيل المثال Ctrl+Q.",
+        "hotkeyModifier": "يجب أن يكون المعدل Ctrl أو Alt أو Shift.",
+        "hotkeyKey": "يجب أن يكون المفتاح حرفًا أو رقمًا واحدًا.",
+        "singleButton": "استخدم زر واحد.",
+        "twoButtons": "استخدم مجموعة من الزرين، على سبيل المثال Guide + Y.",
+        "unknownButton": "\"{code}\" ليس رمز زر لوحة الألعاب.",
+        "differentButtons": "استخدم زرين مختلفين.",
+        "bothTriggers": "لا يمكن الجمع بين كلا المشغلين: استخدم مشغلًا مزودًا بزر.",
+        "noGamepad": "لا توجد لوحة ألعاب XInput متصلة.",
+        "noButtonPressed": "لم يتم الضغط على زر لوحة الألعاب."
+      },
+      "players": {
+        "errors": {
+          "numberRange": "أرقام اللاعبين تتراوح من 1 إلى {max}.",
+          "listedTwice": "تم إدراج اللاعب {number} مرتين.",
+          "steamIdFormat": "يتكون معرف Steam من 17 رقمًا، على سبيل المثال 76561199075562883.",
+          "nicknameInUse": "هذا اللقب مستخدم بالفعل من قبل اللاعب {number}.",
+          "steamIdInUse": "معرف Steam هذا مستخدم بالفعل بواسطة اللاعب {number}.",
+          "nicknameCharacters": "يتم استخدام الألقاب كأسماء للمجلدات: تجنب \\ / : * ? \" < > |."
+        }
+      }
+    },
+    "errors": {
+      "gameNotFound": "لم يتم العثور على اللعبة.",
+      "fileNotFound": "الملف غير موجود.",
+      "folderNotFound": "المجلد غير موجود."
+    },
+    "library": {
+      "gameMenu": {
+        "notes": {
+          "label": "معالج ملاحظات المؤلف",
+          "description": "يظهر الملاحظات التي كتبها مؤلف المعالج."
+        },
+        "details": {
+          "label": "تفاصيل لعبة النواة",
+          "description": "الملف القابل للتنفيذ والهندسة المعمارية وملف المعالج ومجلد المحتوى والمدخلات المدعومة."
+        },
+        "openHandler": {
+          "label": "افتح معالج اللعبة",
+          "description": "يفتح البرنامج النصي للمعالج في محرر النصوص الخاص بك."
+        },
+        "openExeFolder": {
+          "label": "افتح مسار Exe الأصلي",
+          "description": "يفتح مجلد اللعبة القابل للتنفيذ."
+        },
+        "openContentFolder": {
+          "label": "افتح مجلد محتوى Nucleus",
+          "description": "يفتح المجلد الذي يحتوي على مثيلات اللعبة."
+        },
+        "deleteContentFolder": {
+          "label": "حذف مجلد محتوى اللعبة",
+          "description": "يغلق عمليات اللعبة المتبقية ويحذف مثيلات اللعبة.",
+          "confirmRecycle": "هل تريد حذف '{folder}' وجميع محتوياته؟ ينتقل المجلد إلى \"سلة المحذوفات\". يتم إغلاق العمليات الجارية {game} أولاً.",
+          "confirmPermanent": "هل تريد حذف '{folder}' وجميع محتوياته نهائيًا؟ لا يحتوي محرك الأقراص هذا على سلة المحذوفات. يتم إغلاق العمليات الجارية {game} أولاً."
+        },
+        "openUserConfig": {
+          "label": "افتح مسار تكوين ملف تعريف المستخدم"
+        },
+        "deleteUserConfig": {
+          "label": "حذف مسار تكوين ملف تعريف المستخدم"
+        },
+        "openUserSave": {
+          "label": "افتح مسار حفظ ملف تعريف المستخدم"
+        },
+        "deleteUserSave": {
+          "label": "حذف مسار حفظ ملف تعريف المستخدم"
+        },
+        "openDocumentsConfig": {
+          "label": "افتح مسار تكوين المستند"
+        },
+        "deleteDocumentsConfig": {
+          "label": "حذف مسار تكوين المستند"
+        },
+        "openDocumentsSave": {
+          "label": "افتح مسار حفظ المستند"
+        },
+        "deleteDocumentsSave": {
+          "label": "حذف مسار حفظ المستند"
+        },
+        "deleteFolder": {
+          "confirmRecycle": "هل تريد حذف '{folder}' وجميع محتوياته؟ ينتقل المجلد إلى \"سلة المحذوفات\".",
+          "confirmPermanent": "هل تريد حذف '{folder}' وجميع محتوياته نهائيًا؟ لا يحتوي محرك الأقراص هذا على سلة المحذوفات."
+        },
+        "nucleusFolder": "النواة: {name}",
+        "openBackup": {
+          "label": "افتح مجلد النسخ الاحتياطي",
+          "description": "يقوم المعالج بعمل نسخة احتياطية لكل لاعب بين الجلسات."
+        },
+        "deleteBackup": {
+          "label": "حذف مجلد النسخ الاحتياطي",
+          "confirmRecycle": "هل تريد حذف مجلد النسخ الاحتياطي لـ {nickname} الخاص بـ {game}؟ ويذهب إلى سلة المحذوفات.",
+          "confirmPermanent": "هل تريد حذف مجلد النسخ الاحتياطي لـ {nickname} الخاص بـ {game} للأبد؟ لا يحتوي محرك الأقراص هذا على سلة المحذوفات."
+        },
+        "useApiIndex": {
+          "label": "تعيين لوحات الألعاب حسب الفهرس",
+          "description": "تقوم الملفات الشخصية بتخزين فهارس واجهة برمجة تطبيقات لوحة الألعاب بدلاً من معرفات الأجهزة. يقوم بإيقاف المهمة عند الضغط على الزر."
+        },
+        "useGamepadButtonPress": {
+          "label": "تعيين لوحات الألعاب عند الضغط على الزر (الملف الشخصي)",
+          "description": "تقوم الملفات الشخصية بتعيين لوحات الألعاب عن طريق الضغط على الزر بدلاً من إعادة استخدام اللوحات المحفوظة. يقوم بإيقاف التعيين حسب الفهرس."
+        },
+        "useApiIndexForGuests": {
+          "label": "قم بتعيين لوحات الألعاب حسب الفهرس للضيوف فقط",
+          "description": "يتم تعيين اللاعبين الضيوف فقط (عدة لاعبين لكل مثيل) بواسطة فهرس واجهة برمجة التطبيقات."
+        },
+        "keepInstancesFolder": {
+          "label": "احتفظ بمجلد محتوى المثيلات",
+          "description": "يحتفظ بمثيلات اللعبة عند تحديد اللعبة مرة أخرى أو عند انتهاء الجلسة، بدلاً من إعادة بنائها."
+        },
+        "disableProfiles": {
+          "label": "تعطيل الملف الشخصي",
+          "description": "يقوم بإيقاف تشغيل الملفات الشخصية لهذه اللعبة: يتم استخدام الإعدادات العامة بدلاً من ذلك."
+        },
+        "disableHandlerUpdate": {
+          "label": "تعطيل تحديث المعالج",
+          "description": "يتوقف عن التحقق من لوحة الوصل بحثًا عن إصدارات أحدث من هذا المعالج."
+        },
+        "changeIcon": {
+          "label": "تغيير أيقونة اللعبة",
+          "description": "اختر صورة أو ملفًا قابلاً للتنفيذ لاستخدامه كرمز للعبة.",
+          "filters": {
+            "imagesAndExecutables": "الصور والملفات التنفيذية",
+            "images": "الصور",
+            "executables": "الملفات التنفيذية"
+          }
+        },
+        "gameAssets": {
+          "label": "أصول اللعبة",
+          "description": "تم تنزيل الغلاف ولقطات الشاشة."
+        },
+        "openCoverFolder": {
+          "label": "افتح مجلد الغلاف"
+        },
+        "openScreenshotsFolder": {
+          "label": "افتح مجلد لقطات الشاشة"
+        },
+        "steamLanguage": {
+          "label": "لغة البخار",
+          "description": "اللغة التي أبلغ عنها محاكي Steam لهذه اللعبة. يستخدم \"{appSetting}\" الإعداد العام.",
+          "appSetting": "إعداد التطبيق"
+        },
+        "remove": {
+          "label": "إزالة اللعبة من القائمة",
+          "description": "إزالة اللعبة من المكتبة. يبقى المعالج مثبتًا.",
+          "confirm": "هل أنت متأكد أنك تريد إزالة {game} من مكتبتك؟ يبقى المعالج مثبتًا."
+        }
+      },
+      "errors": {
+        "itemUnavailable": "عنصر القائمة هذا غير متوفر لهذه اللعبة.",
+        "exeFolderMissing": "غير قادر على فتح المسار الأصلي القابل للتنفيذ لهذه اللعبة: المجلد غير موجود.",
+        "contentFilesLocked": "يتم قفل بعض ملفات مجلد المحتوى بواسطة برنامج آخر، ولا يمكن لـ Nucleus حذفها. أغلق هذا البرنامج أو أعد تشغيل الكمبيوتر، ثم حاول مرة أخرى.",
+        "invalidSteamLanguage": "اختر إحدى لغات Steam المدرجة.",
+        "handlerFileMissing": "ملف المعالج غير موجود.",
+        "folderGone": "المجلد غير موجود بعد الآن.",
+        "fileGone": "الملف غير موجود بعد الآن.",
+        "sessionRunning": "قم بإيقاف جلسة تشغيل اللعبة أولاً.",
+        "sessionRunningReload": "أوقف جلسة تشغيل اللعبة قبل إعادة تحميل المعالجات.",
+        "deleteFailed": "لا يمكن حذف '{folder}': {error}",
+        "unsupportedIcon": "استخدم صورة (png، jpg، gif، bmp، tif، ico) أو ملفًا قابلاً للتنفيذ.",
+        "contextMissing": "يتوقع المعالج {game} {files} بجوار {executable}. اختر الملف القابل للتنفيذ داخل مجلد تثبيت اللعبة.",
+        "noHandler": "لا يوجد معالج مثبت يدعم {executable}. قم بتثبيت معالج اللعبة أولاً.",
+        "alreadyInLibrary": "هذا الملف القابل للتنفيذ مستخدم بالفعل بواسطة {game} في مكتبتك.",
+        "noHubHandler": "لا يأتي معالج هذه اللعبة من المركز: لا يوجد عمل فني لتنزيله.",
+        "executableNotFound": "الملف القابل للتنفيذ غير موجود.",
+        "exFat": "\"exFAT\" ليس تنسيق محرك أقراص مدعومًا: فهو لا يدعم الروابط الرمزية. انقل اللعبة إلى محرك أقراص NTFS، أو قم بتهيئة محرك الأقراص إلى NTFS.",
+        "handlerNotFound": "لم يتم العثور على المعالج.",
+        "handlerMismatch": "{executable} لا يتطابق مع المعالج {game} (يتوقع {expected}، مع الملفات التي يتحقق منها المعالج بجواره).",
+        "artworkFailed": "لا يمكن تنزيل العمل الفني: {error}",
+        "contextExcluded": "لا يقبل معالج {game} {executable} عندما يكون {files} بجواره (إصدار أو إصدار آخر من اللعبة). اختر الملف القابل للتنفيذ للإصدار الذي يستخدمه هذا المعالج."
+      }
+    },
+    "handlers": {
+      "errors": {
+        "unsupportedFile": "ملف غير مدعوم: استخدم أرشيف المعالج (.nc، .zip) أو البرنامج النصي للمعالج (.js).",
+        "notAHandler": "هذا الملف ليس معالج Nucleus (لا يوجد Game.GameName أو Game.ExecutableName).",
+        "notFromHub": "لا يأتي هذا المعالج من لوحة الوصل، لذا لا يمكن تحديثه من هناك.",
+        "unknownToHub": "المحور لا يعرف هذا المعالج.",
+        "noPackage": "لا يحتوي هذا المعالج على حزمة منشورة على لوحة الوصل.",
+        "noChecksum": "لم يقدم المركز المجموع الاختباري لحزمة المعالج، لذا لا يمكن التحقق منه. حاول مرة أخرى لاحقًا.",
+        "installFailed": "لا يمكن تثبيت المعالج: {error}",
+        "alreadyInstalled": "تم بالفعل تثبيت معالج {game}.",
+        "invalidHandler": "تم تثبيت المعالج ولكن تعذر تحميله: به أخطاء.",
+        "sessionRunning": "قم بإيقاف تشغيل جلسة اللعبة قبل تثبيت المعالجات."
+      },
+      "package": {
+        "unsafePath": "يحتوي الأرشيف على مسار غير آمن: {path}",
+        "invalidArchive": "الملف ليس أرشيفًا معالجًا صالحًا (.nc أو .zip).",
+        "noScript": "لا يحتوي الأرشيف على Handler.js: تأكد من أنها حزمة معالج Nucleus.",
+        "notAHandler": "لا يعلن البرنامج النصي للأرشيف عن Game.GameName أو Game.ExecutableName: إنه ليس معالج Nucleus.",
+        "noGameName": "المعالج ليس له اسم لعبة قابل للاستخدام."
+      },
+      "reload": {
+        "keptPrevious": "لم يتم إعادة تحميل {file}: أحدث تغييراته بها خطأ. يظل الإصدار السابق قيد الاستخدام حتى يتم إصلاح الملف.\n\n{details}"
+      }
+    },
+    "hub": {
+      "errors": {
+        "offline": "{hub} لا يمكن الوصول إليه.",
+        "offlineBecause": "{hub} لا يمكن الوصول إليه: {error}",
+        "unexpectedAnswer": "أرسل المركز إجابة غير متوقعة.",
+        "busy": "المركز مشغول (عدد كبير جدًا من الطلبات من هذا العنوان)، حاول مرة أخرى لاحقًا.",
+        "busyRetryIn_zero": "المركز مشغول (عدد كبير جدًا من الطلبات من هذا العنوان)، حاول مرة أخرى خلال {count} s.",
+        "busyRetryIn_one": "المركز مشغول (عدد كبير جدًا من الطلبات من هذا العنوان)، حاول مرة أخرى خلال {count} s.",
+        "busyRetryIn_two": "المركز مشغول (عدد كبير جدًا من الطلبات من هذا العنوان)، حاول مرة أخرى خلال {count} s.",
+        "busyRetryIn_few": "المركز مشغول (عدد كبير جدًا من الطلبات من هذا العنوان)، حاول مرة أخرى خلال {count} s.",
+        "busyRetryIn_many": "المركز مشغول (عدد كبير جدًا من الطلبات من هذا العنوان)، حاول مرة أخرى خلال {count} s.",
+        "busyRetryIn_other": "المركز مشغول (عدد كبير جدًا من الطلبات من هذا العنوان)، حاول مرة أخرى خلال {count} s.",
+        "httpStatus": "أجاب الخادم {status} {reason}.",
+        "downloadBusy": "فشل التنزيل: المركز مشغول (عدد كبير جدًا من الطلبات من هذا العنوان)، حاول مرة أخرى لاحقًا.",
+        "downloadBusyRetryIn_zero": "فشل التنزيل: المركز مشغول (عدد كبير جدًا من الطلبات من هذا العنوان)، حاول مرة أخرى خلال {count} s.",
+        "downloadBusyRetryIn_one": "فشل التنزيل: المركز مشغول (عدد كبير جدًا من الطلبات من هذا العنوان)، حاول مرة أخرى خلال {count} s.",
+        "downloadBusyRetryIn_two": "فشل التنزيل: المركز مشغول (عدد كبير جدًا من الطلبات من هذا العنوان)، حاول مرة أخرى خلال {count} s.",
+        "downloadBusyRetryIn_few": "فشل التنزيل: المركز مشغول (عدد كبير جدًا من الطلبات من هذا العنوان)، حاول مرة أخرى خلال {count} s.",
+        "downloadBusyRetryIn_many": "فشل التنزيل: المركز مشغول (عدد كبير جدًا من الطلبات من هذا العنوان)، حاول مرة أخرى خلال {count} s.",
+        "downloadBusyRetryIn_other": "فشل التنزيل: المركز مشغول (عدد كبير جدًا من الطلبات من هذا العنوان)، حاول مرة أخرى خلال {count} s.",
+        "downloadHttpStatus": "فشل التنزيل: أجاب الخادم {status} {reason}.",
+        "timeout": "الخادم لم يرد في الوقت المناسب.",
+        "unreachable": "لا يمكن الوصول إلى الخادم: {error}",
+        "checksumMismatch": "الحزمة التي تم تنزيلها لا تتطابق مع الحزمة المنشورة على المركز (SHA-256 {actual}، المتوقع {expected}). لم يتم تثبيته."
+      }
+    },
+    "setup": {
+      "steps": {
+        "players": "موقف اللاعبين",
+        "options": "خيارات"
+      },
+      "checks": {
+        "gameFound": {
+          "ok": "تم العثور على اللعبة",
+          "missing": "لم يتم العثور على اللعبة",
+          "action": "تحديد موقع"
+        },
+        "handler": {
+          "updating": "تحديث المعالج",
+          "updateAvailable": "تحديث المعالج متاح",
+          "version": "الإصدار {version}",
+          "action": "تحديث",
+          "upToDate": "المعالج محدث"
+        },
+        "oneDrive": {
+          "title": "مجلد المستندات في OneDrive",
+          "detail": "لا يمكن تشغيل هذا المعالج عندما يكون مجلد المستندات في OneDrive ({folder})."
+        },
+        "gameLocation": {
+          "title": "موقع اللعبة غير معتمد",
+          "detail": "لا يدعم هذا المعالج الألعاب المثبتة في C:\\Users (المستندات، سطح المكتب، التنزيلات...) أو C:\\Windows."
+        },
+        "admin": {
+          "ok": "حقوق المسؤول",
+          "needed": "حقوق المسؤول المطلوبة",
+          "detail": "يتطلب هذا المعالج تشغيل Nucleus Co-op كمسؤول.",
+          "action": "أعد التشغيل كمسؤول"
+        },
+        "nucleusLocation": {
+          "title": "موقع Nucleus Co-op غير مدعوم",
+          "detail": "قم بتثبيت Nucleus Co-op خارج مجلدات اللعبة، C:\\Users والمجلدات المحمية، على سبيل المثال C:\\Nucleus."
+        },
+        "devices": {
+          "none": "لا يوجد جهاز الإدخال",
+          "noneDetail": "قم بتوصيل وحدة تحكم.",
+          "count_zero": "{count} أجهزة الإدخال",
+          "count_one": "{count} جهاز الإدخال",
+          "count_two": "{count} أجهزة الإدخال",
+          "count_few": "{count} أجهزة الإدخال",
+          "count_many": "{count} أجهزة الإدخال",
+          "count_other": "{count} أجهزة الإدخال"
+        },
+        "players": {
+          "count_zero": "{count} اللاعبين",
+          "count_one": "{count} لاعب",
+          "count_two": "{count} اللاعبين",
+          "count_few": "{count} اللاعبين",
+          "count_many": "{count} اللاعبين",
+          "count_other": "{count} اللاعبين",
+          "waitingForProfile": "في انتظار اللاعبين الملف الشخصي",
+          "profileMatched": "{matched} من {total} متطابقة.",
+          "none": "لم يتم وضع أي لاعب",
+          "noneDetail": "ضع لاعبًا واحدًا على الأقل على الشاشة."
+        },
+        "inputLock": {
+          "title": "اضغط {key} لقفل المدخلات",
+          "detail": "يحتاج بعض المعالجات إلى قفل لوحة المفاتيح والماوس في نوافذ اللعبة. اضغط {key} مرة أخرى عند الانتهاء من اللعب.",
+          "action": "لا تظهر مرة أخرى"
+        }
+      },
+      "hints": {
+        "pickStepItem": "اختر واحدًا: {step}",
+        "profileWaitingForPlayer": "المشغل {number}: اضغط على زر أو مفتاح على الجهاز المراد استخدامه.",
+        "noDevices": "قم بتوصيل وحدة تحكم.",
+        "padNotIdentified": "تم الضغط على لوحة الألعاب، لكن Nucleus لم تتمكن من معرفة الجهاز الذي هي عليه. اضغط على \"ابدأ\" على لوحة الألعاب هذه وحدها. إذا استمر الفشل، فأغلق الأدوات التي تكرر لوحات الألعاب (DS4Windows بدون HidHide وSteam Input).",
+        "padNotIdentifiedSlotMode": "تم الضغط على لوحة الألعاب، لكن Nucleus لم تتمكن من معرفة الجهاز الذي هي عليه. اضغط على \"ابدأ\" على لوحة الألعاب هذه وحدها. إذا استمر الفشل، فأغلق الأدوات التي تكرر لوحات الألعاب (DS4Windows بدون HidHide أو Steam Input) أو قم بتشغيل \"تحديد لوحات الألعاب عن طريق الفتحة\".",
+        "dragPlayersToScreens": "اسحب جهازًا إلى الشاشة لإضافة لاعب.",
+        "pressButtonToIdentify": "اضغط على زر على وحدة التحكم (أو استخدم لوحة المفاتيح) لإظهاره."
+      },
+      "devices": {
+        "xinput": "وحدة تحكم XInput {number}",
+        "controllerNumber": "وحدة التحكم {number}",
+        "controller": "المراقب المالي",
+        "dinput": "وحدة تحكم الإدخال المباشر {number}",
+        "keyboardMouse": "لوحة المفاتيح والفأرة",
+        "virtualMouse": "الفأرة الافتراضية",
+        "mouse": "الفأر",
+        "keyboard": "لوحة المفاتيح",
+        "virtualKeyboard": "لوحة المفاتيح الافتراضية",
+        "withIds": "{device} ({vid}:{pid})"
+      },
+      "refusals": {
+        "invalidScreen": "لا يوجد رصد مع هذا الفهرس.",
+        "invalidSlot": "لا توجد فتحة مع هذا الفهرس.",
+        "manualLayout": "لا يحتوي التخطيط اليدوي على فتحات: ضع اللاعب عند نقطة ما.",
+        "profileLocked": "يحدد الملف الشخصي الذي تم تحميله المكان الذي يذهب إليه اللاعبون.",
+        "deviceNotRevealed": "اضغط على زر على هذا الجهاز أولا.",
+        "slotOccupied": "هذا المكان مأخوذ.",
+        "notAssigned": "لم يتم وضع هذا الجهاز.",
+        "notAGamepad": "يجب أن يكون الضيوف عبارة عن لوحات ألعاب، وكذلك يجب أن يكون مضيفهم.",
+        "guestsNotSupported": "لا تدعم هذه اللعبة عدة لاعبين لكل مثيل.",
+        "guestLimitReached": "لا يمكن لهذا المثيل أن يستقبل المزيد من الضيوف.",
+        "alreadyGuest": "لوحة الألعاب هذه ضيف بالفعل.",
+        "notAGuest": "لوحة الألعاب هذه ليست ضيفًا.",
+        "cannotExpand": "لا يمكن لهذا اللاعب أن ينمو أو يتقلص هنا.",
+        "cannotResize": "لا يمكن تغيير حجم هذا اللاعب بهذه الطريقة.",
+        "noFreeSlot": "لا توجد فتحة مجانية.",
+        "nothingToPlace": "لا يوجد جهاز مكشوف في انتظار وضعه.",
+        "full": "يتم أخذ كل فتحة ولا يمكن تقسيم أي شاشة بشكل أكبر."
+      },
+      "errors": {
+        "noSetup": "لا يوجد إعداد لعبة مفتوح.",
+        "sessionRunning": "هناك جلسة قيد التشغيل.",
+        "libraryNotLoaded": "مكتبة الألعاب لم يتم تحميلها بعد.",
+        "cannotGoNext": "هذه الخطوة ليست كاملة، أو أنها الخطوة الأخيرة.",
+        "firstStep": "هذه هي الخطوة الأولى.",
+        "notAChoice": "هذا الخيار ليس قائمة القيم.",
+        "noValue": "لا قيمة في هذا المؤشر.",
+        "notAText": "هذا الخيار ليس نصًا.",
+        "customStepNotFound": "لم يتم العثور على الخطوة المخصصة.",
+        "noItem": "لا يوجد عنصر في هذا الفهرس.",
+        "noIdentitySlot": "هذا اللاعب ليس لديه فتحة هوية.",
+        "emptyNickname": "لا يمكن أن تكون الألقاب فارغة.",
+        "steamIdLocked": "يقوم هذا المعالج بتعيين معرفات Steam.",
+        "steamIdFormat": "يجب أن يتكون معرف Steam من 17 رقمًا، على سبيل المثال 76561199075562883.",
+        "steamIdInUse": "تستخدم فتحة لاعب أخرى معرف Steam هذا.",
+        "noAudioSlot_zero": "يتوفر الصوت لكل لاعب لأول لاعبين {count}.",
+        "noAudioSlot_one": "الصوت لكل لاعب متاح للاعب الأول.",
+        "noAudioSlot_two": "يتوفر الصوت لكل لاعب لأول لاعبين {count}.",
+        "noAudioSlot_few": "يتوفر الصوت لكل لاعب لأول لاعبين {count}.",
+        "noAudioSlot_many": "يتوفر الصوت لكل لاعب لأول لاعبين {count}.",
+        "noAudioSlot_other": "يتوفر الصوت لكل لاعب لأول لاعبين {count}.",
+        "audioOutputNotFound": "لم يتم العثور على إخراج الصوت.",
+        "checkNotFound": "لم يتم العثور على الشيك.",
+        "noFix": "هذا الاختيار ليس له إصلاح.",
+        "needsPicker": "اختر اللعبة القابلة للتنفيذ.",
+        "adminCancelled": "تم إلغاء إعادة التشغيل كمسؤول.",
+        "updatesUnavailable": "تحديثات المعالج غير متوفرة.",
+        "updateBusy": "يتم بالفعل تحديث المعالج.",
+        "cannotVibrate": "لا يمكن لهذا الجهاز أن يهتز.",
+        "deviceNotFound": "لم يتم العثور على الجهاز.",
+        "playerNotFound": "لم يتم العثور على اللاعب.",
+        "optionNotFound": "لم يتم العثور على الخيار."
+      }
+    },
+    "profiles": {
+      "unreadable": "لا يمكن قراءة هذا الملف الشخصي.",
+      "errors": {
+        "disabled": "تم إيقاف الملفات الشخصية لهذه اللعبة.",
+        "notFound": "لم يتم العثور على الملف الشخصي.",
+        "cannotLoad": "لا يمكن تحميل الملف الشخصي.",
+        "audioUnavailable": "مخرج الصوت هذا غير متوفر."
+      }
+    },
+    "session": {
+      "actions": {
+        "toggleTopmost": "تبديل دائما في الأعلى",
+        "setFocus": "نوافذ اللعبة غير التركيز",
+        "resetWindows": "إعادة ضبط النوافذ",
+        "cutscenesMode": "وضع المشاهد السينمائية",
+        "switchLayout": "تخطيط التبديل",
+        "shortcutsReminder": "تذكير بالاختصارات",
+        "switchMergerForeground": "النافذة المدمجة التالية"
+      },
+      "errors": {
+        "alreadyRunning": "هناك جلسة قيد التشغيل بالفعل.",
+        "notReady": "الإعداد ليس جاهزًا للعب.",
+        "startFailed": "تعذر بدء الجلسة: {error}",
+        "notRunning": "لا توجد جلسة قيد التشغيل.",
+        "inputsLocked": "افتح المدخلات أولاً (اضغط {key}).",
+        "stopLocked": "لا يمكن أن تتوقف الجلسة: المدخلات مقفلة.",
+        "launchFailed": "فشل الإطلاق.",
+        "actionUnavailable": "{action} غير متوفر الآن."
+      },
+      "restart": {
+        "noSession": "لا توجد جلسة قيد التشغيل: لا توجد نسخة لإعادة التشغيل.",
+        "notReady": "النسخ لا تزال تبدأ. انتظر حتى تصبح كل نافذة في مكانها الصحيح، ثم حاول مرة أخرى.",
+        "busy": "جاري إعادة تشغيل نسخة أخرى. انتظر حتى ينتهي، ثم حاول مرة أخرى.",
+        "notSupported": "لا يمكن لهذا المعالج إعادة تشغيل نسخة من اللعبة. أوقف الجلسة والعب مرة أخرى.",
+        "unknownPlayer": "هذا اللاعب ليس لديه نسخة من اللعبة لإعادة تشغيلها.",
+        "failed": "تعذرت إعادة تشغيل النسخة."
+      }
+    },
+    "notices": {
+      "handlerError": "خطأ في المعالج",
+      "setupError": "خطأ في الإعداد"
+    },
+    "i18n": {
+      "errors": {
+        "notAvailable": "هذه اللغة غير متوفرة."
+      }
+    },
+    "app": {
+      "errors": {
+        "sessionRunning": "قم بإيقاف جلسة التشغيل قبل إعادة تشغيل Nucleus Co-op.",
+        "adminDeclined": "لم يتم منح حقوق المسؤول.",
+        "adminFailed": "تعذرت إعادة تشغيل Nucleus Co-op كمسؤول.",
+        "invalidUrl": "يمكن فتح عناوين URL المطلقة http وhttps فقط.",
+        "browserFailed": "لا يمكن بدء تشغيل المتصفح الافتراضي.",
+        "invalidPath": "يجب أن يكون المسار مسارًا محليًا مطلقًا.",
+        "pathNotFound": "هذا الملف أو المجلد غير موجود.",
+        "explorerFailed": "لا يمكن بدء تشغيل مستكشف الملفات."
+      },
+      "dialogs": {
+        "selectFile": "حدد ملفًا",
+        "selectFolder": "حدد مجلدًا",
+        "allFiles": "جميع الملفات"
+      },
+      "envChecks": {
+        "learnMore": "تعلم المزيد",
+        "download": "تحميل",
+        "installLocation": {
+          "title": "مجلد النواة",
+          "problem": "انقل Nucleus Co-op إلى مجلد قصير غير محمي مثل C:\\NucleusCoop (حاليًا {path})."
+        },
+        "writeAccess": {
+          "title": "أذونات المجلد",
+          "ok": "بإمكان Nucleus Co-op الكتابة إلى المجلد الخاص به.",
+          "problem": "لا يمكن لـ Nucleus Co-op الكتابة إلى المجلد الخاص به. انقله من المجلدات المحمية أو تحقق من الأذونات."
+        },
+        "oneDrive": {
+          "title": "مجلد المستندات",
+          "ok": "مجلد المستندات الخاص بك محلي.",
+          "problem": "المستندات موجودة داخل OneDrive، والتي يمكنها تعطيل عمليات حفظ الألعاب وبيئات المعالج."
+        },
+        "antivirus": {
+          "title": "استبعاد مكافحة الفيروسات",
+          "ok": "تم استبعاد مجلد Nucleus Co-op في Windows Defender.",
+          "warning": "أضف مجلد Nucleus Co-op إلى استثناءات برنامج مكافحة الفيروسات لديك حتى لا تتم إزالة ملفات الخطاف والمحاكي."
+        },
+        "vcRedist": {
+          "title": "أوقات تشغيل Visual C++",
+          "ok": "تم تثبيت Visual C++ 2015-2022 (x86 وx64).",
+          "problem": "قم بتثبيت الإصدارين x86 وx64 Visual C++ 2015-2022 Redistributables."
+        },
+        "directX": {
+          "title": "وقت تشغيل المستخدم النهائي لـ DirectX",
+          "ok": "توجد ملفات DLL الخاصة بوقت تشغيل DirectX القديم.",
+          "warning": "قد تحتاج الألعاب القديمة إلى وقت تشغيل المستخدم النهائي لـ DirectX (يونيو 2010)."
+        },
+        "overlays": {
+          "title": "التراكبات وخطافات DirectX",
+          "ok": "لم يتم اكتشاف أي تطبيقات تراكب أو ربط متعارضة.",
+          "warning": "تم اكتشاف برنامج تراكب/ربط قيد التشغيل ({apps}). إذا تعطلت الألعاب أو فشلت في الانقسام، فقم بتعطيل هذه التراكبات (وDiscord Overlay) قبل التشغيل."
+        },
+        "devMode": {
+          "title": "وضع مطور Windows",
+          "ok": "ممكّن — يمكن لـ Nucleus إنشاء روابط رمزية دون الحاجة إلى مطالبات المسؤول.",
+          "warning": "عاجز. قم بتمكينه مرة واحدة حتى يتم تشغيل معظم المعالجات وCLI دون مطالبة Admin UAC.",
+          "info": "لماذا تمكينه: يسمح لنظام التشغيل Windows 10/11 بإنشاء روابط رمزية لملفات اللعبة دون حقوق المسؤول (مع الحفاظ على سلاسة واجهة سطر الأوامر (CLI) وعمليات التشغيل العادية). العواقب: يسمح Windows بالتحميل الجانبي لحزم UWP/MSIX غير الموقعة ويخفف من سياسات تصحيح أخطاء المطورين المحليين.",
+          "enable": "تمكين"
+        }
+      }
+    },
+    "supporters": {
+      "errors": {
+        "unavailable": "لا يمكن تنزيل قائمة الداعمين الآن. تحقق من اتصالك بالإنترنت وحاول مرة أخرى."
+      }
+    }
+  },
+  "engine": {
+    "titles": {
+      "error": "خطأ",
+      "warning": "تحذير",
+      "info": "معلومات"
+    },
+    "startChecks": {
+      "alreadyRunning": {
+        "title": "Nucleus Co-op قيد التشغيل بالفعل",
+        "message": "Nucleus Co-op قيد التشغيل بالفعل. إذا كنت لا ترى نافذته، فمن المحتمل أنه يعمل في الخلفية: أغلق العملية باستخدام مدير المهام."
+      },
+      "missingFile": {
+        "title": "ملف مفقود",
+        "message": "{file} مفقود من مجلد Nucleus Co-op. تأكد من أن برنامج مكافحة الفيروسات لديك لا يحذف أو يحظر ملفات Nucleus Co-op: أضف مجلد Nucleus Co-op إلى الاستثناءات الخاصة به واستخرج Nucleus Co-op مرة أخرى. انقر فوق موافق لمزيد من المعلومات."
+      },
+      "environmentError": {
+        "title": "حدث خطأ أثناء التحقق من بيئة المستخدم."
+      },
+      "installPathUnknown": {
+        "message": "غير قادر على التحقق من مسار تثبيت Nucleus."
+      },
+      "oneDrive": {
+        "title": "يجب تعطيل OneDrive",
+        "messageHelp": "سيؤدي استخدام OneDrive كمسار افتراضي للمستندات إلى انقطاع العديد من المعالجات لأن Nucleus لا يمكنه الوصول إلى مساحة التخزين الخاصة به. لتغيير مسار المستندات، قم بتسجيل الخروج من تطبيق OneDrive وانقر بزر الماوس الأيمن فوق مجلد المستندات في مستكشف الملفات، وانتقل إلى الخصائص، وحدد المسار أو الموقع وقم بتعيينه على Windows الافتراضي.\n\nافتح صفحة المساعدة في متصفحك للحصول على التفاصيل؟"
+      },
+      "installFolder": {
+        "message": "لا ينبغي تثبيت Nucleus Co-op هنا.\n\nلا تقم بتثبيته في أي من هذه المجلدات:\n- مجلد يحتوي على أي ملفات اللعبة\n- {programFiles} أو {programFilesX86}\n- {users} (بما في ذلك المستندات أو سطح المكتب أو التنزيلات)\n- أي مجلد بإعدادات أمان مثل {windows}\n\nالمكان الجيد هو {example}"
+      },
+      "vcRedist": {
+        "message": "الرجاء تثبيت Microsoft Visual C++ 2015 - 2022 القابل لإعادة التوزيع {architecture}\n\nهل تريد تنزيل وتثبيت إصدار Microsoft Visual C++ 2015 - 2022 القابل لإعادة التوزيع {architecture} الآن؟",
+        "downloading": "تنزيل إصدار Microsoft Visual C++ 2015 - 2022 القابل لإعادة التوزيع {architecture}"
+      },
+      "webView2": {
+        "title": "لم يتم تثبيت Microsoft WebView2 Runtime.",
+        "message": "هل تريد تنزيل وتثبيت Microsoft WebView2 Runtime الآن؟\n\nوبدون ذلك لن تتمكن من تنزيل المعالجات من التطبيق.",
+        "downloading": "تنزيل برنامج Microsoft WebView2 Runtime"
+      }
+    },
+    "downloader": {
+      "windowTitle": "جاري التحميل {file}."
+    },
+    "startGame": {
+      "launchFailed": "لم تتمكن Nucleus من تشغيل و/أو العثور على العملية المناسبة لهذه الحالة. الرجاء إغلاق Nucleus والمحاولة مرة أخرى."
+    },
+    "host": {
+      "fatalError": {
+        "title": "خطأ فادح",
+        "message": "حدث خطأ فادح:\n{message} {stackTrace}"
+      },
+      "interface": {
+        "startFailed": "تعذر بدء تشغيل واجهة Nucleus Co-op.\n\n{error}\n\nأغلق أي نافذة تعاونية أخرى لـ Nucleus، ثم انقر فوق \"إعادة المحاولة\".",
+        "keepsCrashing": "تستمر واجهة Nucleus Co-op في التوقف بشكل غير متوقع وسيتم إغلاقها.\n\nالتفاصيل في {logFile}. إذا استمر هذا الأمر، قم بإصلاح أو إعادة تثبيت Microsoft Edge WebView2 Runtime.",
+        "crashed": "توقفت واجهة Nucleus Co-op بشكل غير متوقع. سيتم إعادة تحميله.",
+        "notResponding": "واجهة Nucleus Co-op لا تستجيب.\n\nهل تريد إعادة تحميله الآن؟ انقر فوق لا لمواصلة الانتظار.",
+        "runtimeMissing": "يحتاج Nucleus Co-op إلى Microsoft Edge WebView2 Runtime لإظهار واجهته، ولم يتم تثبيته.\n\nافتح صفحة التحميل الآن؟"
+      }
+    },
+    "settingsLoad": {
+      "title": "حدث خطأ أثناء تحميل إعدادات Nucleus! خطأ: {error}\nتتبع المكدس:\n{stackTrace}",
+      "message": "Nucleus غير قادر على تحميل إعداداته.\nلا تقم بتحرير settings.ini يدويًا.\nحاول إعادة استخراج النواة باستخدام برنامج 7-Zip.\nإذا استمرت المشكلة، فاطلب الدعم على خادم Discord الخاص بنا."
+    },
+    "handlers": {
+      "errorTitle": "خطأ في المعالج {file}",
+      "reloadFailed": "{file} به أخطاء ولا يمكن إعادة تحميله.",
+      "scriptError": {
+        "title": "خطأ في المعالج",
+        "atLine": "خطأ في السطر {line} {message}",
+        "messageReload": "يوجد خطأ في معالج اللعبة {file}.\n\nلن تظهر اللعبة المخصصة لهذا المعالج في القائمة حتى يتم إصلاح الخطأ. تقوم Nucleus بإعادة تحميل المعالج بمجرد حفظ الملف: ثم تعود اللعبة من تلقاء نفسها، دون الحاجة إلى إعادة التشغيل. إذا تم تحديث المعالج للتو من المركز، فيرجى الإبلاغ عن المشكلة إلى مؤلفه.\n\nتتضمن الأخطاء الشائعة ما يلي:\n- خطأ في بناء الجملة (مثل \"،\" '؛' أو ']' مفقود)\n- معالج آخر لديه هذا المعرف GUID (يجب أن يكون فريدًا!)\n- الكود ليس في المكان أو الشكل المناسب\n(على سبيل المثال: يجب أن تكون الأساليب التي تستخدم السياق ضمن وظيفة Game.Play)\n\n{details}"
+      },
+      "invalid": {
+        "unreadable": "لا يمكن قراءة ملف المعالج.",
+        "noGameName": "لا يقوم المعالج بتعيين \"Game.GameName\".",
+        "noGuid": "لا يقوم المعالج بتعيين \"Game.GUID\"."
+      }
+    },
+    "launch": {
+      "inputLockReminder": "ستطلب منك بعض المعالجات الضغط على المفتاح {key} لقفل الإدخال. تذكر إلغاء قفل الإدخال بالضغط على {key} مرة أخرى عند الانتهاء من اللعب. يمكنك تعطيل هذه الرسالة في الإعدادات.",
+      "pickLauncher": {
+        "messageNamed": "اضغط على \"موافق\" بعد تحديد مشغل اللعبة القابل للتنفيذ ({file})، وستكون جاهزًا للمتابعة.",
+        "message": "اضغط على \"موافق\" بعد تحديد مشغل اللعبة القابل للتنفيذ، وستكون جاهزًا للمتابعة.",
+        "dialogTitleNamed": "حدد الملف القابل للتنفيذ، {file}، كمشغل",
+        "dialogTitle": "حدد الملف القابل للتنفيذ ليكون المشغل",
+        "fileType": "لعبة قاذفة الملفات القابلة للتنفيذ"
+      },
+      "waitForOk": {
+        "gameLaunched": "اضغط على \"موافق\" عند بدء تشغيل اللعبة.",
+        "processChanges": "اضغط على \"موافق\" عندما تكون جاهزًا لإجراء تغييرات على عمليات اللعبة.",
+        "launchRest": "اضغط على \"موافق\" عندما تكون جاهزًا لبدء تشغيل بقية المثيلات.",
+        "launchInstance": "اضغط على \"موافق\" عندما تكون جاهزًا لبدء تشغيل المثيل {number}.",
+        "searchProcess": "اضغط على \"موافق\" عندما تكون جاهزًا لـ Nucleus للبحث عن عملية اللعبة.",
+        "installHooks": "اضغط على \"موافق\" عندما تكون جاهزًا لتثبيت الخطافات و/أو البدء في إرسال رسائل مزيفة.",
+        "instanceLaunched": "اضغط على \"موافق\" عندما يتم تشغيل مثيل اللعبة {number} و/أو عندما ترغب في المتابعة.",
+        "launchFile": "اضغط على \"موافق\" عندما تكون جاهزًا لبدء تشغيل {file}",
+        "launchGameAfterFile": "اضغط على \"موافق\" عندما تكون مستعدًا لبدء تشغيل مثيل اللعبة {file}",
+        "handlerTextWithPath": "{text} مسار الملف: {path}"
+      },
+      "windowNotFound": {
+        "idInWindowTitle": "IdInWindowTitle: تعذر العثور على مقبض النافذة الرئيسية لـ {process} (رقم التعريف الشخصي: {pid})",
+        "changeWindowTitle": "ChangeWindowTitle: تعذر العثور على مقبض النافذة الرئيسية لـ {process} (رقم التعريف الشخصي: {pid})"
+      },
+      "invalidZip": "الملف المضغوط غير موجود أو تالف أو بتنسيق غير مدعوم.",
+      "errorReportFailed": "لقد فشلنا بشدة وفشلنا أثناء محاولتنا تسجيل سبب فشلنا في البداية. آسف.",
+      "processNotFound": "لا يمكن العثور على عملية اللعبة."
+    },
+    "crashReport": {
+      "title": "حدث خطأ ما :(",
+      "release": "-نسخة النواة: {version}\n-موقع التثبيت: {installPath}\n-ون درايف: {oneDrive}\n\nفشلت Nucleus في إعداد المعالج. سيتم إجراء محاولة للتنظيف.\n\n[النوع]\n\n{type}\n\n[الرسالة]\n\n{message}\n\n{help}",
+      "debug": "نسخة النواة: {version}\n\nفشلت Nucleus في إعداد المعالج. سيتم إجراء محاولة للتنظيف.\n\n[النوع]\n\n{type}\n\n[الرسالة]\n\n{message}\n{help}\n\n[تتبع المكدس]\n\n{stackTrace}",
+      "help": {
+        "fileNotFound": "لا يمكن لـ Nucleus Co-op العثور على ملف تكوين اللعبة، تأكد من تشغيل لعبتك الرئيسية مرة واحدة على الأقل بدون Nucleus وأنك قمت بتغيير بعض إعدادات الرسومات وتطبيقها، وبهذه الطريقة تتأكد من إنشاء ملفات التكوين المناسبة.\nإذا كنت لا تزال تتلقى هذا الخطأ بعد القيام بذلك، فحدد اللعبة في واجهة مستخدم Nucleus Co-op، وانقر فوق \"خيارات اللعبة\" وحدد \"حذف مسار تكوين ملف تعريف المستخدم\" لجميع اللاعبين. يمكنك أيضًا محاولة حذف مجلد محتوى Nucleus Co-op وإضافة اللعبة مرة أخرى.",
+        "access": "لا يمتلك Nucleus Co-op الأذونات اللازمة أو يحاول الوصول إلى ملف قيد الاستخدام بالفعل،\nقد يكون الملف مفقودًا (للمساعدين: في حالة \"IOException\"، تحقق من وجود جميع الملفات المطلوبة من \"Game.Play = function()\".)\nيرجى التأكد من وجود Nucleus Co-op خارج أي ملفات أو مجلدات خاصة باللعبة،\nيوصى بوضع مجلد تطبيق Nucleus Co-op في جذر محرك الأقراص الرئيسي لديك لتجنب مشكلات الأذونات: {suggestedFolder}.\nتأكد من أن التطبيقات الأخرى لا تستخدم أيًا من الملفات التي تحاول Nucleus الوصول إليها. إذا فشلت كل الخطوات الأخرى، قم بتشغيل Nucleus Co-op مع حقوق المسؤول."
+      }
+    },
+    "debugLog": {
+      "enable": {
+        "title": "تمكين سجل التصحيح",
+        "message": "انقر فوق \"نعم\" إذا كنت تريد تمكين تسجيل التصحيح. ابدأ اللعبة مرة أخرى لإنشاء سجل التصحيح.\nانقر فوق \"لا\" لتعطيل هذه المطالبة."
+      }
+    },
+    "hotkeys": {
+      "registerFailed": "خطأ في تسجيل مفاتيح التشغيل السريع {error}",
+      "unregisterFailed": "حدث خطأ أثناء إلغاء تسجيل مفاتيح التشغيل السريع {error}"
+    },
+    "protoInput": {
+      "startupInjectFailed": "فشل ProtoInput في حقن بدء التشغيل",
+      "runtimeInjectFailed": "فشل ProtoInput في حقن وقت التشغيل"
+    },
+    "gameContent": {
+      "lockedFiles": {
+        "title": "خطر الانهيار!",
+        "message": "تم قفل ملف واحد أو أكثر في {path} بواسطة النظام أو تم استخدامه بواسطة برنامج آخر، ولم تتمكن Nucleus من فتحها. قد يؤدي هذا إلى تعطل اللعبة عند بدء التشغيل.\n\nأغلق البرنامج الذي يستخدمها، أو احذف الملفات أو افتح قفلها يدويًا، أو أعد تشغيل الكمبيوتر. يمكنك أيضًا تجاهل هذه الرسالة والمخاطرة بحدوث عطل أو سلوكيات غير متوقعة."
+      }
+    },
+    "gameFiles": {
+      "directoryNotFound": "لم يتم العثور على الدليل:\n{path}",
+      "pathTooLong": {
+        "_note": "{limit} دائمًا 256.",
+        "title": "مسار الملف طويل جدًا!",
+        "message_zero": "مسار الملف طويل جدًا.\n{path}\nالحد الأقصى هو {limit} حرفًا ويبلغ طول مسار الملف {count} حرفًا.\nيمكنك محاولة نقل لعبتك إلى جذر محرك الأقراص لديك لتقليل طولها.",
+        "message_one": "مسار الملف طويل جدًا.\n{path}\nالحد الأقصى هو {limit} حرفًا ومسار الملف هو {count} حرفًا.\nيمكنك محاولة نقل لعبتك إلى جذر محرك الأقراص لديك لتقليل طولها.",
+        "message_two": "مسار الملف طويل جدًا.\n{path}\nالحد الأقصى هو {limit} حرفًا ويبلغ طول مسار الملف {count} حرفًا.\nيمكنك محاولة نقل لعبتك إلى جذر محرك الأقراص لديك لتقليل طولها.",
+        "message_few": "مسار الملف طويل جدًا.\n{path}\nالحد الأقصى هو {limit} حرفًا ويبلغ طول مسار الملف {count} حرفًا.\nيمكنك محاولة نقل لعبتك إلى جذر محرك الأقراص لديك لتقليل طولها.",
+        "message_many": "مسار الملف طويل جدًا.\n{path}\nالحد الأقصى هو {limit} حرفًا ويبلغ طول مسار الملف {count} حرفًا.\nيمكنك محاولة نقل لعبتك إلى جذر محرك الأقراص لديك لتقليل طولها.",
+        "message_other": "مسار الملف طويل جدًا.\n{path}\nالحد الأقصى هو {limit} حرفًا ويبلغ طول مسار الملف {count} حرفًا.\nيمكنك محاولة نقل لعبتك إلى جذر محرك الأقراص لديك لتقليل طولها."
+      }
+    },
+    "flawlessWidescreen": {
+      "pluginMissing": {
+        "title": "النواة - استخدم شاشة عريضة لا تشوبها شائبة",
+        "message": "تعذر على Nucleus العثور على مكون إضافي مثبت لـ \"{plugin}\" في FlawlessWidescreen. سيتم الآن فتح FlawlessWidescreen. يرجى التأكد من تثبيت البرنامج المساعد وإجراء أي تغييرات مطلوبة. عند إغلاق FlawlessWidescreen، ستستمر Nucleus. اضغط على \"موافق\" لفتح FlawlessWidescreen"
+      }
+    },
+    "network": {
+      "interfaceNotFound": "غير قادر على حل واجهة الشبكة",
+      "defaultSettingsError": "الحصول على خطأ في إعدادات IP الافتراضية. {error}",
+      "changeIp": {
+        "title": "النواة - تغيير IP لكل مثيل",
+        "message": "تحذير: هذه الميزة تجريبية للغاية!\n\nعنوان IP لجهاز الكمبيوتر الخاص بك على وشك التغيير. قد تتلقى مطالبة مباشرة بعد إكمال هذا الإجراء. ستتم إعادة إعدادات IP الخاصة بك إلى وضعها الطبيعي عند الخروج من Nucleus بشكل طبيعي. ومع ذلك، إذا تعطل Nucleus، فليس من المضمون أن يتم ضبط إعداداتك مرة أخرى.\n\nاضغط على \"موافق\" عندما تكون جاهزًا لتغيير عنوان IP الخاص بك.\n\nالإعدادات الأصلية:\nواجهة الشبكة: {networkInterface}\nإب: {ip}\nقناع الشبكة الفرعية: {subnetMask}\nالبوابة الافتراضية: {gateway}\nدكب: {dhcp}\nDNS الديناميكي: {dynamicDns}\nDNS: {dns}"
+      },
+      "reverting": "إعادة إعدادات IP إلى وضعها الطبيعي. قد تتلقى مطالبة أخرى لاتخاذ إجراء."
+    },
+    "deleteFiles": {
+      "configPathTitle": "النواة - حذف الملفات في مسار التكوين",
+      "savePathTitle": "النواة - حذف الملفات في حفظ المسار",
+      "confirm": "هل أنت متأكد أنك تريد حذف '{file}'؟"
+    },
+    "goldberg": {
+      "interfacesMissing": "لم يتمكن Goldberg من تحديد موقع ملف steam_interfaces.txt أو إنشاء واحد. ستستمر العملية دون استخدام هذا الملف.",
+      "customDllPathMissing": "لم تتم إضافة أي مسار ملف إلى \"{option}\"",
+      "steamApiMissing": "لم يتمكن Goldberg من تحديد موقع ملف steam_api(64).dll.\nلن يتم استخدام Goldberg المدمج.",
+      "lobbyConnect": {
+        "waitForHost": "Goldberg Lobby Connect: اضغط على \"موافق\" بعد استضافة إحدى الألعاب.",
+        "lobbyNotFound": "Goldberg Lobby Connect: تعذر العثور على معرف الردهة.",
+        "outputError": "خطأ في بيانات إخراج Goldberg Lobby Connect. {error}"
+      }
+    },
+    "drives": {
+      "exFat": {
+        "title": "تنسيق محرك الأقراص غير متوافق!",
+        "message": "\"exFat\" ليس تنسيق محرك أقراص مدعومًا.\n\nانقل مجلد تثبيت Nucleus إلى محرك أقراص بتنسيق NTFS، أو قم بتهيئة محرك الأقراص إلى تنسيق NTFS.\n\nالأسباب:\n\nexFat لا يدعم وظائف الارتباط الرمزي."
+      },
+      "checkFailed": "خطأ: {error}\nحدث خطأ ما أثناء التحقق من توافق محركات الأقراص!"
+    },
+    "profiles": {
+      "loaded": "تم تحميل ملف تعريف المعالج \"{title}\".",
+      "loadedNumber": "تم تحميل ملف تعريف المعالج رقم {number}",
+      "updated": "تم تحديث ملف تعريف المعالج \"{title}\".",
+      "updatedNumber": "تم تحديث ملف تعريف المعالج رقم {number}",
+      "setupFinished": "انتهى الإعداد",
+      "savedSetupFinished": "تم حفظ ملف تعريف المعالج. انتهى الإعداد",
+      "notEnoughScreens": "لا توجد شاشات نشطة كافية",
+      "loadFailed": "لا يمكن تحميل الملف الشخصي.\n\nإذا استمر الخطأ، فاحذف ملف التعريف وأنشئ ملفًا جديدًا.\n\n[خطأ]\n\n{error}",
+      "unloaded": {
+        "title": "تم تفريغ الملف الشخصي",
+        "message": "عفوًا!\nحدث خطأ ما، وتم إلغاء تحميل الملف الشخصي."
+      }
+    },
+    "profileSettings": {
+      "errors": {
+        "_note": "حقول Normal وAboveNormal وHigh وRealTime و* الخاصة بالمعالج هي قيم يجب كتابتها: احتفظ بها كما هي.",
+        "nicknameEmpty": "لا يمكن أن تكون الألقاب فارغة.",
+        "steamIdFormat": "يجب أن يتكون معرف Steam من 17 رقمًا، على سبيل المثال {example}.",
+        "steamIdDuplicate": "يحتاج كل لاعب إلى معرف Steam مختلف.",
+        "idealProcessor_zero": "يحتوي هذا الكمبيوتر على {count} من النوى: استخدم * أو رقمًا يصل إلى {count}.",
+        "idealProcessor_one": "يحتوي هذا الكمبيوتر على {count} أساسي: استخدم * أو رقمًا يصل إلى {count}.",
+        "idealProcessor_two": "يحتوي هذا الكمبيوتر على {count} من النوى: استخدم * أو رقمًا يصل إلى {count}.",
+        "idealProcessor_few": "يحتوي هذا الكمبيوتر على {count} من النوى: استخدم * أو رقمًا يصل إلى {count}.",
+        "idealProcessor_many": "يحتوي هذا الكمبيوتر على {count} من النوى: استخدم * أو رقمًا يصل إلى {count}.",
+        "idealProcessor_other": "يحتوي هذا الكمبيوتر على {count} من النوى: استخدم * أو رقمًا يصل إلى {count}.",
+        "affinity_zero": "يحتوي هذا الكمبيوتر على {count} من النوى: استخدم أرقامًا تصل إلى {count}، مفصولة بفواصل.",
+        "affinity_one": "يحتوي هذا الكمبيوتر على {count} أساسي: استخدم أرقامًا تصل إلى {count}، مفصولة بفواصل.",
+        "affinity_two": "يحتوي هذا الكمبيوتر على {count} من النوى: استخدم أرقامًا تصل إلى {count}، مفصولة بفواصل.",
+        "affinity_few": "يحتوي هذا الكمبيوتر على {count} من النوى: استخدم أرقامًا تصل إلى {count}، مفصولة بفواصل.",
+        "affinity_many": "يحتوي هذا الكمبيوتر على {count} من النوى: استخدم أرقامًا تصل إلى {count}، مفصولة بفواصل.",
+        "affinity_other": "يحتوي هذا الكمبيوتر على {count} من النوى: استخدم أرقامًا تصل إلى {count}، مفصولة بفواصل.",
+        "priorityClass": "يجب أن تكون الأولوية عادية أو فوق عادية أو عالية أو في الوقت الحقيقي.",
+        "horizontalLines": "استخدم من 0 إلى 5 خطوط أفقية.",
+        "verticalLines": "استخدم 0 إلى 5 خطوط عمودية.",
+        "maxPlayers": "يحتاج التخطيط المخصص إلى لاعب واحد على الأقل.",
+        "delayNegative": "لا يمكن أن يكون التأخير سلبيا.",
+        "pauseNegative": "لا يمكن أن يكون الإيقاف المؤقت سلبيًا.",
+        "unknownColor": "لون غير معروف.",
+        "mergerResolution": "يجب أن تبدو الدقة مثل {example}."
+      }
+    },
+    "osd": {
+      "playerStarting": "بدء مثيل {game} لـ {nickname} كلاعب #{number}",
+      "inputsLocked": "المدخلات مغلقة",
+      "inputsUnlocked": "المدخلات مقفلة",
+      "unlockInputsFirst": "فتح المدخلات أولا",
+      "unlockInputsFirstKey": "فتح المدخلات أولاً (اضغط على مفتاح {key})",
+      "windowsUnfocused": "لعبة ويندوز غير مركزة",
+      "sessionEnded": "انتهت الجلسة",
+      "customHotkey": "مفتاح التشغيل السريع المخصص {number}",
+      "windowFocused": "{nickname} نافذة مركزة",
+      "cantBeUsedNow": "لا يمكن استخدامها الآن",
+      "switchingLayouts": "تبديل التخطيطات",
+      "cutscenesModeOn": "وضع Cutscenes قيد التشغيل",
+      "cutscenesModeOff": "وضع Cutscenes معطل",
+      "resettingWindows": "إعادة ضبط نوافذ اللعبة. انتظر من فضلك...",
+      "windowsReset": "لعبة إعادة تعيين ويندوز",
+      "waitForReset": "انتظر حتى تتم إعادة ضبط نظام Windows الخاص باللعبة",
+      "windowsMinimized": "لعبة ويندوز المصغرة",
+      "windowsRestored": "لعبة ويندوز المستعادة",
+      "lostProcessSearching": "تم إغلاق المثيل: في انتظار بدء اللعبة مرة أخرى...",
+      "instanceHookedAgain": "تم ربط المثيل مرة أخرى",
+      "lostProcessRestarting": "إعادة تشغيل المثيل…",
+      "instanceRestartFailed": "لا يمكن إعادة تشغيل المثيل"
+    },
+    "overlay": {
+      "device": {
+        "controller": "المراقب المالي",
+        "keyboard": "لوحة المفاتيح",
+        "mouse": "الفأر",
+        "keyboardMouse": "لوحة المفاتيح والفأرة",
+        "withGuests_zero": "{device} + {count} المزيد",
+        "withGuests_one": "{device} + {count} المزيد",
+        "withGuests_two": "{device} + {count} المزيد",
+        "withGuests_few": "{device} + {count} المزيد",
+        "withGuests_many": "{device} + {count} المزيد",
+        "withGuests_other": "{device} + {count} المزيد"
+      },
+      "playerFallback": "اللاعب {number}",
+      "badge": "P{number}",
+      "starting": "جارٍ البدء…",
+      "ready": "جاهز",
+      "windowTitle": "لاعب Nucleus التعاوني {number}"
+    },
+    "dialogs": {
+      "prompt": {
+        "windowTitle": "NucleusCoop - موجه"
+      },
+      "customPrompt": {
+        "windowTitle": "NucleusCoop - موجه مخصص"
+      },
+      "processPicker": {
+        "windowTitle": "منتقي العمليات",
+        "description": "حدد عملية لـ Nucleus لاستخدامها في معالجة العملية.",
+        "refresh": "تحديث",
+        "noSelection": "لم يتم تحديد أي عملية.",
+        "alreadyAssigned": "(لا تستخدم - تم تعيينه بالفعل في Nucleus) {process}"
+      }
+    }
+  },
+  "splitCalculator": {
+    "launcher": {
+      "button": "SplitCalculator: اختبر جهاز الكمبيوتر الخاص بك على هذا المعالج"
+    },
+    "setup": {
+      "title": "SplitCalculator — اختبار قدرة الكمبيوتر",
+      "intro": "SplitCalculator عبارة عن محاكاة لاختبار المدى الذي يمكن أن يصل إليه جهاز الكمبيوتر الخاص بك باستخدام هذا المعالج. تراقب Nucleus متوسط ​​استخدام وحدة المعالجة المركزية (CPU) وذاكرة الوصول العشوائي (RAM) ووحدة معالجة الرسومات (GPU) أثناء الخمول وبعد فتح كل مثيل، ثم تلخص كيفية تعامل جهاز الكمبيوتر الخاص بك مع الإعداد الذي اخترته. قبل إطلاق المثيل التالي، يوصى بشدة بالدخول إلى اللعبة لإجراء اختبار أكثر دقة.",
+      "description": "اختر تخطيطًا منقسمًا مستهدفًا لـ {game}.",
+      "slots": "فتحات {count}",
+      "horizontal": "أفقي",
+      "vertical": "عمودي",
+      "custom": "مخصص",
+      "customCount": "المثيلات:",
+      "customHint": "مثيلات {count} على شبكة {grid} ({empty} فارغة)",
+      "monitor": "مراقب",
+      "monitorItem": "الشاشة {number} ({width}×{height})",
+      "monitorPrimary": "الابتدائية",
+      "devices": "وحدة التحكم و/أو لوحة المفاتيح/الماوس (تتحكم في جميع الحالات) - اضغط على أي شيء حتى يضيء الجهاز",
+      "noDevices": "لم يتم اكتشاف أي أجهزة متصلة؛ سيتم استخدام وحدة تحكم افتراضية.",
+      "start": "ابدأ الاختبار"
+    },
+    "disclaimer": "تحذير: هذه المحاكاة ليست مثالية ولا تعمل مع كل لعبة نظرًا للطريقة التي تم بها إنشاء كل معالج. قد تكون هناك مشكلات في التحكم في جميع المثيلات أو في التركيز على النافذة.",
+    "live": {
+      "title": "SplitCalculator — {current} / {max} مثيلات",
+      "launching": "إطلاق المثيل {number}...",
+      "warnLoadWarning": "تحذير: متوسط استخدام النظام وصل إلى 85%+. جهاز الكمبيوتر الخاص بك يقترب من الحد الأقصى.",
+      "highLoadWarning": "الخطورة: متوسط استخدام النظام يصل إلى 95%+. من المحتمل أن تؤدي إضافة المزيد من المثيلات إلى عدم الاستقرار أو الأعطال أو التأتأة الشديدة - لا يزال بإمكانك المتابعة إذا كنت تريد ذلك.",
+      "noInstances": "لا يوجد مثيلات قيد التشغيل",
+      "instanceRow": "المثيل {count}",
+      "finish": "أكمل وانظر الملخص",
+      "nextInstance": "إطلاق المثيل {number}",
+      "minimize": "تصغير النواة"
+    },
+    "summary": {
+      "safeResult": "الحد الآمن المقدر: {safe} مثيلات ({unsafe}+ قد يسبب مشاكل).",
+      "avgIncrease": "متوسط الزيادة لكل مثيل: وحدة المعالجة المركزية {cpu} · ذاكرة الوصول العشوائي {ram} · وحدة معالجة الرسومات {gpu}",
+      "stopAndClose": "إيقاف وإغلاق حالات الاختبار"
+    }
+  }
+}

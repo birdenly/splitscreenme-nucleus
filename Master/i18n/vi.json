@@ -1,0 +1,2882 @@
+{
+  "_meta": {
+    "locale": "vi",
+    "englishName": "Vietnamese",
+    "nativeName": "Tiếng Việt",
+    "direction": "ltr"
+  },
+  "common": {
+    "ok": "được rồi",
+    "cancel": "Hủy bỏ",
+    "close": "Đóng",
+    "back": "Quay lại",
+    "save": "Lưu",
+    "delete": "Xóa",
+    "retry": "Thử lại",
+    "tryAgain": "Thử lại",
+    "loading": "Đang tải",
+    "edit": "Chỉnh sửa",
+    "add": "Thêm",
+    "remove": "Xóa",
+    "rename": "Đổi tên",
+    "search": "Tìm kiếm",
+    "select": "chọn",
+    "change": "Thay đổi",
+    "browse": "Duyệt qua",
+    "open": "Mở",
+    "openMenu": "Mở trình đơn",
+    "more": "Thêm",
+    "showMore": "Hiển thị thêm",
+    "showLess": "Hiển thị ít hơn",
+    "yes": "Có",
+    "no": "Không",
+    "continue": "Tiếp tục",
+    "done": "Xong",
+    "apply": "Áp dụng",
+    "reset": "Đặt lại",
+    "restart": "Khởi động lại",
+    "discard": "Loại bỏ",
+    "skip": "Bỏ qua",
+    "install": "cài đặt",
+    "update": "cập nhật",
+    "download": "Tải xuống",
+    "launch": "Khởi chạy",
+    "stop": "Dừng lại",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "details": "Chi tiết",
+    "settings": "Cài đặt",
+    "learnMore": "Tìm hiểu thêm",
+    "on": "Bật",
+    "off": "Tắt",
+    "none": "không có",
+    "unknown": "Không xác định",
+    "default": "Mặc định",
+    "automatic": "tự động",
+    "notAvailable": "{value} (không có)",
+    "time": {
+      "justNow": "ngay bây giờ",
+      "inMonth": "trong {month}"
+    },
+    "errors": {
+      "timeout": "Nucleus Co-op không trả lời kịp thời. Hãy thử lại.",
+      "internal": "Đã xảy ra lỗi trong Nucleus Co-op. Các chi tiết có trong nhật ký ứng dụng.",
+      "methodNotFound": "Phiên bản Nucleus Co-op này chưa thể làm được điều đó.",
+      "serviceFailed": "Phần này của Nucleus Co-op chưa bắt đầu. Khởi động lại ứng dụng. Các chi tiết có trong nhật ký ứng dụng.",
+      "unreachable": "Giao diện không thể kết nối với Nucleus Co-op. Hãy thử lại.",
+      "cancelled": "Đã hủy.",
+      "failed": "Điều đó không hiệu quả. Hãy thử lại.",
+      "unknown": "Đã xảy ra lỗi. Hãy thử lại."
+    },
+    "inputs": {
+      "_note": "Các đầu vào mà trình xử lý hỗ trợ, dưới dạng nhãn (bộ lọc, biểu tượng, bảng).",
+      "controllers": "Bộ điều khiển",
+      "keyboardMouse": "Bàn phím và chuột",
+      "multiKeyboardMouse": "Một số bàn phím và chuột",
+      "unknown": "Hỗ trợ đầu vào không xác định"
+    },
+    "devices": {
+      "_note": "Các loại thiết bị đầu vào khi trẻ đọc bên trong câu (chữ thường trong tiếng Anh).",
+      "gamepad": "tay cầm chơi game",
+      "keyboard": "bàn phím",
+      "mouse": "chuột",
+      "keyboardMouse": "bàn phím và chuột"
+    }
+  },
+  "shell": {
+    "startup": {
+      "starting": "Bắt đầu hợp tác hạt nhân",
+      "mismatchTitle": "Phiên bản giao diện người dùng và ứng dụng không khớp",
+      "mismatchMessage": "Các tệp giao diện của bản cài đặt này không được tạo cho Nucleus Co-op {version}. Cài đặt lại Nucleus Co-op để nhận các tệp phù hợp.",
+      "mismatchDetails": "Hợp đồng giao diện người dùng {uiContract} (giao thức {uiProtocol}), hợp đồng ứng dụng {appContract} (giao thức {appProtocol})",
+      "hostDownTitle": "Hợp tác xã Nucleus không trả lời",
+      "hostDownMessage": "Giao diện không thể truy cập ứng dụng. Đóng Nucleus Co-op và khởi động lại.",
+      "hostDownTimeout": "Ứng dụng không phản hồi giao diện kịp thời. Đóng Nucleus Co-op và khởi động lại.",
+      "hostDownDetails": "Chi tiết: {error}",
+      "_noteHostDownDetails": "{error} là thông báo kỹ thuật bằng tiếng Anh, dùng để báo cáo lỗi."
+    },
+    "titleBar": {
+      "home": "Nucleus Co-op, đi đến thư viện",
+      "breadcrumb": "vụn bánh mì",
+      "documentTitle": "{screen} - Hợp tác hạt nhân",
+      "search": "Tìm kiếm trò chơi, trình xử lý, cài đặt",
+      "setupDevices": "Trình phát và thiết bị trong thiết lập này",
+      "player": "Người chơi {number}: {devices}",
+      "playerNamed": "Người chơi {number} ({nickname}): {devices}",
+      "playerShort": "P{number}",
+      "noDevice": "không có thiết bị",
+      "vibrateHint": "{label}. Bấm để làm cho gamepad rung.",
+      "vibrateLabel": "{label}. Rung",
+      "freeDevicesHint": "Miễn phí: {names}",
+      "freeDevicesLabel_other": "{count} miễn phí: {names}",
+      "freeDevices_other": "{count} miễn phí",
+      "controllers": "Bộ điều khiển được kết nối",
+      "controllerFallback": "Bộ điều khiển {number}",
+      "controllerConnected": "{name}, đã kết nối",
+      "controllerShort": "Đệm {number}",
+      "noController": "Không có bộ điều khiển",
+      "noControllerHint": "Chưa thấy bộ điều khiển nào Nhấn nút trên bộ điều khiển để hiển thị nó ở đây."
+    },
+    "window": {
+      "minimize": "Giảm thiểu",
+      "maximize": "Tối đa hóa",
+      "restore": "Khôi phục"
+    },
+    "skipToContent": "Chuyển đến nội dung",
+    "offlineBanner": {
+      "title": "Hub đang ngoại tuyến.",
+      "message": "Trò chơi của bạn vẫn hoạt động; việc cài đặt và cập nhật trình xử lý sẽ đợi cho đến khi nó hoạt động trở lại.",
+      "retry": "Thử lại ngay bây giờ",
+      "checking": "Đang kiểm tra…",
+      "stillOffline": "Vẫn ngoại tuyến. Nucleus tự thử lại sau mỗi 30 giây.",
+      "backOnline": "Hub đã trực tuyến trở lại."
+    },
+    "hintBar": {
+      "label": "Điều khiển",
+      "hintsLabel": "Gợi ý nút",
+      "version": "Hợp tác hạt nhân {version}"
+    },
+    "rail": {
+      "label": "Chính",
+      "library": "Thư viện",
+      "games": "Tải trò chơi",
+      "downloads": "Tải xuống",
+      "logs": "Nhật ký",
+      "settings": "Cài đặt",
+      "inProgress_other": "{label}, {count} đang tiến hành"
+    },
+    "palette": {
+      "label": "Tìm kiếm",
+      "search": "Tìm kiếm trò chơi, trình xử lý, cài đặt",
+      "results": "Kết quả",
+      "noMatch": "Không có gì khớp với “{query}”.",
+      "groups": {
+        "goTo": "Đi tới",
+        "yourGames": "Trò chơi của bạn",
+        "getGames": "Tải trò chơi",
+        "settings": "Cài đặt"
+      },
+      "screens": {
+        "library": "Thư viện",
+        "games": "Tải trò chơi",
+        "gamesHint": "Duyệt mọi trình xử lý trên Hub",
+        "downloads": "Tải xuống",
+        "settings": "Cài đặt",
+        "session": "{game} phiên",
+        "sessionUnnamed": "Phiên trò chơi",
+        "sessionHint": "Đang chạy"
+      },
+      "gameHint_other": "Thiết lập một phiên, tối đa {count} người chơi",
+      "handlerHint": "Handler by {author}",
+      "settings": {
+        "general": "Chung: ngôn ngữ, mạng, biệt hiệu, nhật ký gỡ lỗi",
+        "players": "Người chơi: biệt danh và ID Steam",
+        "gameFolders": "Game folders",
+        "hotkeys": "Phím tắt và phím khóa đầu vào",
+        "gamepad": "Phím tắt gamepad và loại bộ điều khiển",
+        "audio": "Âm thanh: thiết bị phát lại của từng phiên bản",
+        "layout": "Bố cục: lưới tùy chỉnh, nền, hợp nhất cửa sổ",
+        "about": "Giới thiệu, thư mục xử lý, cập nhật",
+        "supporters": "Những người ủng hộ Patreon: các khoản tín dụng"
+      }
+    },
+    "notFound": {
+      "crumb": "Không tìm thấy",
+      "title": "Màn hình này không tồn tại",
+      "message": "Liên kết có thể đến từ phiên bản cũ hơn của Nucleus Co-op.",
+      "backToLibrary": "Back to library"
+    },
+    "crashed": {
+      "title": "Đã xảy ra sự cố trên màn hình này",
+      "message": "Nucleus Co-op vẫn đang hoạt động. Hãy quay lại thư viện và thử lại; nếu điều đó xảy ra lần nữa, hãy sao chép chi tiết bên dưới vào báo cáo lỗi.",
+      "unknownError": "Unknown error",
+      "backToLibrary": "Back to library"
+    },
+    "news": {
+      "label": "News from SplitScreen.Me",
+      "announcement": "Tin tức từ SplitScreen.Me: {messages}",
+      "severity": {
+        "warning": "Cảnh báo",
+        "critical": "Quan trọng"
+      },
+      "position": "{index}/{count}",
+      "learnMoreLabel": "Learn more: {message}",
+      "dismiss_other": "Ẩn những tin nhắn {count} này cho đến khi có nội dung mới được đăng"
+    }
+  },
+  "ui": {
+    "compat": {
+      "playersUnknown": "Người chơi chưa biết",
+      "maxPlayers_other": "Tối đa {count} người chơi",
+      "playsWith": "Chơi với: {inputs}",
+      "_note": "playWith: {inputs} là danh sách các văn bản inputInList.",
+      "inputsInList": {
+        "_note": "Các đầu vào khi họ đọc bên trong danh sách playWith (chữ thường bằng tiếng Anh).",
+        "controllers": "bộ điều khiển",
+        "keyboardMouse": "bàn phím và chuột",
+        "multiKeyboardMouse": "một số bàn phím và chuột"
+      },
+      "notSupported": "{input} (không được hỗ trợ)"
+    },
+    "playerTag": "P{number}",
+    "verified": "Đã xác minh",
+    "markdown": {
+      "image": "Hình ảnh"
+    },
+    "glyph": {
+      "_note": "Tên các nút trên gamepad được trình đọc màn hình đọc. Các chữ cái nút và L1/R1 là keycap.",
+      "xbox": {
+        "a": "Một nút",
+        "b": "Nút B",
+        "x": "Nút X",
+        "y": "Nút Y",
+        "lb": "Cản trái",
+        "rb": "Cản phải",
+        "menu": "Nút trình đơn",
+        "view": "Nút xem"
+      },
+      "playstation": {
+        "a": "Nút chéo",
+        "b": "Nút vòng tròn",
+        "x": "Nút vuông",
+        "y": "Nút tam giác",
+        "menu": "Nút tùy chọn",
+        "view": "Nút tạo"
+      }
+    },
+    "cover": {
+      "notVerified": "Chưa được xác minh"
+    }
+  },
+  "features": {
+    "addGame": {
+      "picker": {
+        "title": "Chọn trò chơi thực thi",
+        "titleNamed": "{game} ở đâu? Chọn tệp thực thi của nó",
+        "titleWithFile": "{game} ở đâu? Chọn {file}",
+        "filter": "Trò chơi có thể thực thi được",
+        "filterFiles": "Thực thi trò chơi ({files})",
+        "filterNamed": "{game} có thể thực thi được ({files})"
+      },
+      "added": "{game} có trong thư viện của bạn",
+      "located": "{game} đã tìm thấy. Sẵn sàng để chơi.",
+      "chooser": {
+        "title": "Đó là trò chơi nào?",
+        "message": "Several installed handlers run <b>{file}</b>. Pick the game this executable belongs to."
+      },
+      "context": {
+        "title": "Không thể thêm tệp thực thi này",
+        "introOne": "The {game} handler runs <b>{file}</b>, but it doesn't accept the folder this copy is in:",
+        "introMany": "Several handlers run <b>{file}</b>, but none accepts the folder this copy is in:",
+        "handlerFile": "Người xử lý: {file}",
+        "missing": "Thiếu bên cạnh tệp thực thi",
+        "excluded": "Bên cạnh tệp thực thi nhưng bị trình xử lý này từ chối",
+        "excludedHint": "Thường là dấu hiệu của một phiên bản hoặc phiên bản khác của trò chơi.",
+        "hintMissing": "Chọn tệp thực thi trong thư mục chính của trò chơi: thư mục bên cạnh các tệp này.",
+        "hintExcluded": "Chọn phiên bản thực thi của trình xử lý này.",
+        "pickAgain": "Chọn một tập tin khác"
+      },
+      "autoSearch": {
+        "ask": {
+          "title": "Tự động tìm kiếm trò chơi của bạn?",
+          "text": "Nucleus có thể tìm kiếm {game} trong các thư mục nơi bạn cài đặt trò chơi, thay vì hỏi bạn nơi thực thi trò chơi. Nó thực hiện tương tự sau mỗi lần cài đặt trình xử lý và hoạt động ngoại tuyến.",
+          "hint": "Bạn có thể thay đổi điều này bất kỳ lúc nào trong Cài đặt, thư mục Trò chơi.",
+          "noThanks": "Không, cảm ơn",
+          "turnOnSearch": "Bật và tìm kiếm",
+          "turnOnFolders": "Bật và chọn thư mục"
+        },
+        "find": {
+          "title": "Đang tìm kiếm {game}",
+          "text": "Đang tìm kiếm thư mục trò chơi của bạn…",
+          "skip": "Tự mình chọn nó"
+        },
+        "found": {
+          "title": "{game} đã tìm thấy",
+          "text": "Bản sao {game} này nằm trong thư mục trò chơi của bạn:",
+          "add": "Thêm trò chơi này",
+          "other": "Chọn một tập tin khác"
+        },
+        "notFound": "{game} không có trong thư mục trò chơi của bạn: hãy chọn tệp thực thi của nó."
+      }
+    },
+    "fileDrop": {
+      "replace": {
+        "title": "Thay thế trình xử lý đã cài đặt?",
+        "message": "{game} đã có người xử lý. Thay thế nó bằng {file}? Hồ sơ và cài đặt của bạn vẫn được giữ nguyên.",
+        "messageUnknownGame": "Trình xử lý cho trò chơi này đã được cài đặt. Thay thế nó bằng {file}? Hồ sơ và cài đặt của bạn vẫn được giữ nguyên.",
+        "oldToRecycleBin": "Phiên bản đã cài đặt sẽ được chuyển vào Thùng rác.",
+        "confirm": "Thay thế"
+      },
+      "installed": "Đã cài đặt trình xử lý {game}",
+      "wrongType": "Thả tệp xử lý: .nc, .zip hoặc .js.",
+      "noPath": "Nucleus Co-op không thể đọc được tệp đó ở đâu. Lưu nó vào một thư mục, sau đó thả nó khỏi File Explorer.",
+      "overlay": {
+        "title": "Thả để cài đặt trình xử lý",
+        "hint": "Các tệp .nc, .zip hoặc .js. Nucleus hỏi sau đó trò chơi diễn ra ở đâu."
+      }
+    },
+    "notices": {
+      "position": "{current} của {total}"
+    },
+    "gameFolders": {
+      "pickTitle": "Chọn thư mục cài game",
+      "added": "{folder} đã được thêm vào thư mục trò chơi của bạn",
+      "already": "{folder} đã là một trong các thư mục trò chơi của bạn"
+    },
+    "gameSearch": {
+      "title": "Tìm kiếm thư mục trò chơi của tôi",
+      "loading": "Đang đọc thư mục trò chơi của bạn…",
+      "noFolders": {
+        "title": "Trò chơi của bạn ở đâu?",
+        "text": "Thêm các thư mục nơi bạn cài đặt trò chơi, ví dụ: D:\\Games hoặc thư viện Steam. Nucleus tìm trong đó các trò chơi của trình xử lý đã cài đặt của bạn.",
+        "allMissing": "Hiện tại không thể tìm thấy thư mục trò chơi nào của bạn: cắm lại ổ đĩa hoặc thêm thư mục khác.",
+        "add": "Thêm một thư mục"
+      },
+      "editFolders": "Chỉnh sửa thư mục",
+      "searching": {
+        "title_other": "Đang tìm kiếm {count} thư mục trò chơi…",
+        "progressLabel": "Tiến trình tìm kiếm",
+        "found_other": "{percent} · {count} trò chơi được tìm thấy",
+        "stop": "Dừng lại"
+      },
+      "stopped": "Tìm kiếm đã dừng lại. Không có gì được thêm vào.",
+      "searchAgain": "Tìm kiếm lại",
+      "nothing": {
+        "title": "Không tìm thấy trò chơi mới",
+        "text": "Không có trò chơi nào trong thư mục trò chơi của bạn khớp với trình xử lý bạn đã cài đặt. Chỉ có thể tìm thấy các trò chơi có trình xử lý được cài đặt: tải trình xử lý từ Tải trò chơi, sau đó tìm kiếm lại.",
+        "allInLibrary_other": "Trò chơi {count} được tìm thấy đã có trong thư viện của bạn.",
+        "getGames": "Tải trò chơi"
+      },
+      "results": {
+        "found_other": "{count} trò chơi mới được tìm thấy. Chọn những gì để thêm vào thư viện của bạn.",
+        "finished": "Xong. Các trò chơi được thêm vào đều có trong thư viện của bạn.",
+        "selectAll": "Chọn tất cả",
+        "selectNone": "Chọn không có",
+        "addCount_other": "Thêm trò chơi {count}",
+        "selectToAdd": "Chọn trò chơi để thêm",
+        "adding": "Đang thêm trò chơi…",
+        "duplicates": "Một số trò chơi đã được tìm thấy ở một số nơi. Thư viện của bạn giữ một bản sao của mỗi trò chơi: chọn trò chơi bạn chơi."
+      },
+      "row": {
+        "addLabel": "Thêm {game} ({path})",
+        "inLibrary": "Trong thư viện của bạn",
+        "adding": "Đang thêm…",
+        "added": "Đã thêm",
+        "failed": "Chưa được thêm",
+        "anotherCopy": "Một số bản sao"
+      },
+      "toasts": {
+        "added_other": "{count} trò chơi được thêm vào thư viện của bạn",
+        "noneAdded": "Không có trò chơi nào được thêm vào"
+      }
+    },
+    "handlerReload": {
+      "added": "Đã thêm trình xử lý {game}",
+      "updated": "Đã tải lại trình xử lý {game}",
+      "fixed": "Trình xử lý {game} đã được sửa và tải lại",
+      "removed": "Trình xử lý {game} đã bị xóa",
+      "several_other": "{count} trình xử lý đã được tải lại"
+    }
+  },
+  "initialChecks": {
+    "title": "Kiểm tra hệ thống",
+    "description": "Kiểm tra thiết lập PC của bạn trước khi thêm trò chơi đầu tiên.",
+    "running": "Đang kiểm tra hệ thống của bạn...",
+    "recheck": "Kiểm tra lại",
+    "continue": "Tiếp tục",
+    "learnMore": "Tìm hiểu thêm"
+  },
+  "language": {
+    "firstRun": {
+      "title": "Chọn ngôn ngữ của bạn",
+      "description": "Nucleus Co-op hiển thị các cửa sổ và thông báo bằng ngôn ngữ này. Bạn có thể thay đổi nó bất cứ lúc nào trong Cài đặt. Nếu bạn muốn sửa bản dịch hoặc thêm ngôn ngữ mới, vui lòng liên hệ với nhóm Nucleus Co-op.",
+      "listLabel": "Ngôn ngữ",
+      "detected": "Ngôn ngữ Windows của bạn",
+      "completion": "{percent} đã dịch",
+      "confirm": "Tiếp tục trong {language}"
+    }
+  },
+  "library": {
+    "title": "Thư viện",
+    "hints": {
+      "gameOptions": "Tùy chọn trò chơi",
+      "favourite": "yêu thích",
+      "updateHandler": "Cập nhật trình xử lý"
+    },
+    "loading": "Đang tải thư viện của bạn",
+    "loadError": "Thư viện của bạn không thể đọc được",
+    "toasts": {
+      "handlerUpdated": "Đã cập nhật trình xử lý {game}",
+      "handlerUpdatedTo": "Trình xử lý {game} được cập nhật lên v{version}",
+      "favouriteAdded": "{game} đã thêm vào mục yêu thích",
+      "favouriteRemoved": "{game} đã bị xóa khỏi mục yêu thích",
+      "gameRemoved": "{game} đã bị xóa khỏi thư viện của bạn"
+    },
+    "attention": {
+      "_note": "Chỉ đọc bằng trình đọc màn hình. {item}, {missing} và {updates} là các văn bản gamesNotFound và handlerUpdates.",
+      "gamesNotFound_other": "{count} trò chơi không tìm thấy",
+      "handlerUpdates_other": "{count} cập nhật trình xử lý",
+      "one": "{item}.",
+      "both": "{missing}, {updates}."
+    },
+    "empty": {
+      "title": "Thư viện của bạn trống",
+      "text": "Thêm các trò chơi mà Nucleus tìm thấy trên PC này, chọn người xử lý trên Hub hoặc chỉ Nucleus vào trò chơi mà bạn có. Mỗi trò chơi đều có thiết lập chia đôi màn hình được tạo sẵn.",
+      "getGames": "Tải trò chơi",
+      "addGame": "Thêm một trò chơi",
+      "searchGames": "Tìm kiếm thư mục trò chơi của tôi"
+    },
+    "upToPlayers_other": "Tối đa {count} người chơi",
+    "handlerLine": {
+      "hub": "Trình xử lý trung tâm",
+      "fromFile": "Trình xử lý được cài đặt từ một tập tin",
+      "version": "Phiên bản xử lý {version}",
+      "versionWithLatest": "Phiên bản xử lý {version}, phiên bản {latest} trên Hub"
+    },
+    "inputs": {
+      "controllersKeyboardsMice": "Bộ điều khiển, bàn phím và chuột",
+      "controllersKeyboardMouse": "Bộ điều khiển, bàn phím và chuột",
+      "controllers": "Bộ điều khiển",
+      "keyboardsMice": "Bàn phím và chuột",
+      "keyboardMouse": "Bàn phím và chuột"
+    },
+    "featured": {
+      "setUpSession": "Thiết lập phiên",
+      "gameOptions": "Tùy chọn trò chơi",
+      "locateGame": "Xác định vị trí trò chơi",
+      "updating": "Đang cập nhật {percent}",
+      "updateTo": "Cập nhật lên v{version}",
+      "missing": "Nucleus không thể tìm thấy trò chơi này có thể thực thi được. Nó có thể đã di chuyển: xác định vị trí của nó để chơi lại.",
+      "yourPlay": "Vở kịch của bạn",
+      "lastPlayed": "Chơi lần cuối",
+      "notRecorded": "Không được ghi lại",
+      "playTime": "thời gian chơi",
+      "underAMinute": "Dưới một phút",
+      "notPlayed": "Chưa chơi. Phát tay điều khiển: mọi người nhấn Start để tham gia."
+    },
+    "options": {
+      "title": "{game} tùy chọn",
+      "defaultTitle": "Tùy chọn trò chơi",
+      "summary_other": "{handler}. Tối đa {count} người chơi.",
+      "executableMissing": "Tệp thực thi trò chơi bị thiếu.",
+      "setUpSession": "Thiết lập phiên",
+      "locateGame": "Xác định vị trí trò chơi",
+      "updating": "Đang cập nhật {percent}",
+      "updateTo": "Cập nhật trình xử lý lên v{version}",
+      "handlerPage": "Trang xử lý",
+      "loading": "Đang tải các tùy chọn của {game}",
+      "loadError": "Không thể đọc được các tùy chọn của trò chơi này."
+    },
+    "gameMenu": {
+      "pickFileTitle": "{action}: {game}",
+      "done": "{action}: xong"
+    },
+    "lockedFolder": {
+      "title": "Thư mục bị khóa do tiến trình đang chạy",
+      "description": "Một hoặc nhiều ứng dụng vẫn đang giữ các tệp đang mở trong thư mục này. Đóng hoặc chấm dứt chúng và thử lại hoặc lên lịch xóa vào lần khởi động lại tiếp theo.",
+      "noneFound": "Không có quá trình khóa nào được báo cáo bởi Trình quản lý khởi động lại Windows.",
+      "killProcess": "Quá trình tiêu diệt",
+      "processDetail": "{name} (PID {pid})",
+      "terminated": "Đã chấm dứt",
+      "killed": "Quá trình {pid} đã chấm dứt.",
+      "retryDelete": "Thử xóa lại",
+      "deleteOnReboot": "Xóa khi khởi động lại",
+      "scheduledReboot": "Đã lên lịch {count} mục để xóa trong lần khởi động lại Windows tiếp theo."
+    },
+    "createHandler": {
+      "button": "Tạo trình xử lý",
+      "title": "Tạo trình xử lý từ mẫu",
+      "description": "Tạo trình xử lý Unity hoặc Unreal Engine 4/5 khởi đầu với tiêu đề cửa sổ động và thêm trò chơi vào thư viện của bạn.",
+      "engine": "Công cụ trò chơi",
+      "engines": {
+        "unity": "đoàn kết",
+        "unreal": "Động cơ không thật 4/5"
+      },
+      "executable": "Trò chơi có thể thực thi được",
+      "executablePlaceholder": "Chọn tệp .exe của trò chơi...",
+      "pickExeTitle": "Chọn trò chơi thực thi",
+      "exeFilter": "Các tệp thực thi (*.exe)",
+      "browse": "Duyệt qua",
+      "gameName": "Tên trò chơi",
+      "gameNamePlaceholder": "Trò chơi của tôi",
+      "maxPlayers": "Số người chơi tối đa",
+      "create": "Tạo trình xử lý",
+      "created": "Đã tạo trình xử lý khởi đầu cho {game}"
+    },
+    "gameInfo": {
+      "readError": "Nucleus Co-op không thể đọc được trò chơi này."
+    },
+    "notes": {
+      "title": "{game}: ghi chú xử lý",
+      "defaultTitle": "Ghi chú xử lý",
+      "metaBy": "{file}, bởi {maintainer}",
+      "metaVersion": "{file}, phiên bản {version}",
+      "metaByVersion": "{file}, bởi {maintainer}, phiên bản {version}",
+      "none": "Trình xử lý này không có ghi chú."
+    },
+    "details": {
+      "title": "{game}: chi tiết",
+      "defaultTitle": "Chi tiết trò chơi",
+      "executable": "Có thể thực thi",
+      "architecture": "Kiến trúc",
+      "handlerFile": "Tệp xử lý",
+      "handlerVersion": "Phiên bản xử lý",
+      "versionWithLatest": "{version} (phiên bản {latest} trên Hub)",
+      "maintainer": "Người bảo trì",
+      "steamApp": "ứng dụng hơi nước",
+      "players": "Người chơi",
+      "playersValue_other": "Lên tới {count}",
+      "inputs": "Đầu vào",
+      "profiles": "Hồ sơ",
+      "profileCount_other": "{count} hồ sơ đã lưu",
+      "noProfiles": "Chưa có ai được lưu",
+      "profilesOff": "Đã tắt",
+      "options": "Tùy chọn",
+      "hasOptions": "Trình xử lý có các tùy chọn hoặc các bước thiết lập",
+      "instancesFolder": "Thư mục phiên bản",
+      "notSet": "Chưa đặt",
+      "showInExplorer": "Hiển thị trong File Explorer"
+    },
+    "hubStrip": {
+      "title_other": "Phổ biến đối với người chơi {count} trở lên trên Hub",
+      "openGetGames": "Mở Tải trò chơi",
+      "tileLabel": "{game} trên Trung tâm",
+      "tileMeta": "{players}, {downloads}"
+    },
+    "games": {
+      "title": "Trò chơi của bạn",
+      "count_other": "{count} trò chơi",
+      "countFiltered": "{shown} của {total}",
+      "sort": "Sắp xếp",
+      "sortLabel": "Sắp xếp trò chơi",
+      "addGame": "Thêm một trò chơi",
+      "searchGames": "Tìm kiếm trò chơi của tôi",
+      "filtersLabel": "Lọc trò chơi",
+      "favourites": "Yêu thích",
+      "needsAttention": "Cần chú ý",
+      "allReady": "Mọi trò chơi đều sẵn sàng để chơi. Không có gì cần sự chú ý của bạn.",
+      "noMatch": "Không có trò chơi nào trong thư viện của bạn phù hợp với các bộ lọc này.",
+      "showAll": "Hiển thị mọi trò chơi"
+    },
+    "sort": {
+      "lastPlayed": "Chơi lần cuối",
+      "name": "Tên, A đến Z",
+      "nameDescending": "Tên, Z đến A",
+      "maxPlayers": "Hầu hết người chơi",
+      "playtime": "Chơi nhiều nhất"
+    },
+    "filters": {
+      "controllers": "Bộ điều khiển",
+      "keyboard": "Bàn phím và chuột",
+      "multipleKeyboards": "Một số bàn phím"
+    },
+    "card": {
+      "addFavourite": "Thêm {game} vào mục yêu thích",
+      "removeFavourite": "Xóa {game} khỏi mục yêu thích",
+      "favouriteTitle": "yêu thích",
+      "addFavouriteTitle": "Thêm vào mục yêu thích",
+      "missingLabel": "{game}: không tìm thấy game thực thi. Xác định vị trí nó",
+      "notFound": "Không tìm thấy trò chơi",
+      "locate": "Xác định vị trí",
+      "executableMissing": "Thiếu bản thực thi",
+      "labelFavourite": "{game}, yêu thích",
+      "labelUpdate": "{game}, đã có bản cập nhật trình xử lý",
+      "labelNew": "{game}, mới",
+      "labelFavouriteUpdate": "{game}, yêu thích, cập nhật trình xử lý có sẵn",
+      "labelFavouriteNew": "{game}, yêu thích, mới",
+      "versionBadge": "v{version}",
+      "new": "Mới",
+      "updatingHandler": "Đang cập nhật trình xử lý, {percent}",
+      "handlerUpdate": "Trình xử lý v{from} tới v{to}",
+      "updateLabel": "Cập nhật trình xử lý {game} lên phiên bản {version}",
+      "updateTo": "Cập nhật lên v{version}"
+    },
+    "found": {
+      "title": "Tìm thấy trên PC này",
+      "addFolder": "Thêm thư mục mới để Scan",
+      "selectNone": "Chọn không có",
+      "selectAll": "Chọn tất cả",
+      "readingLibraries": "Đang đọc thư viện trò chơi của bạn…",
+      "matching": "Phù hợp với danh mục Hub…",
+      "readError": "Thư viện trò chơi của bạn không thể đọc được",
+      "running": "Cài đặt trình xử lý và thêm trò chơi. Giữ Nucleus mở.",
+      "finished": "Xong. Những trò chơi cần bạn sẽ được liệt kê những việc cần làm.",
+      "_noteScanned": "{stores} là danh sách các cửa hàng (\"Steam và Epic\"), {count} có bao nhiêu; {ago} là thời gian tương đối (\"3 ngày trước\").",
+      "scannedStores_other": "Đã quét thư viện {stores} của bạn {ago}. Những trò chơi này có trình xử lý sẵn có trên Hub.",
+      "scanned": "Đã quét {ago}. Những trò chơi này có trình xử lý sẵn có trên Hub.",
+      "offline": "Hub đang ngoại tuyến: không thể tải xuống trình xử lý ngay bây giờ.",
+      "addingGames": "Đang thêm trò chơi…",
+      "addCount_other": "Thêm trò chơi {count}",
+      "selectToAdd": "Chọn trò chơi để thêm",
+      "scanAgain": "Quét lại",
+      "emptyTitle": "Không có gì mới trên PC này",
+      "noneNew_other": "Không có trò chơi {count} nào được cài đặt thông qua {stores} có trình xử lý mà bạn chưa có.",
+      "noneNewAnyStore_other": "Không có trò chơi {count} nào được cài đặt qua cửa hàng của bạn có trình xử lý mà bạn chưa có.",
+      "noGames": "Nucleus tìm kiếm các trò chơi được cài đặt thông qua Steam, Epic, GOG, Ubisoft, EA và các thư mục trò chơi của bạn. Cài đặt trò chơi hoặc thêm thư mục, sau đó quét lại.",
+      "steps": {
+        "waiting": "Đang chờ",
+        "installing": "Cài đặt trình xử lý",
+        "installingProgress": "Đang cài đặt trình xử lý, {percent}",
+        "searching": "Đang tìm kiếm trò chơi",
+        "picking": "Chọn tệp thực thi",
+        "adding": "Thêm",
+        "added": "Đã thêm vào thư viện của bạn",
+        "installed": "Đã cài đặt trình xử lý, trò chơi chưa được thêm vào",
+        "failed": "thất bại",
+        "cancelled": "Đã hủy",
+        "addLater": "Thêm trò chơi sau từ Trò chơi của bạn",
+        "addFailed": "Không thể thêm trò chơi",
+        "needsDependencies": "Yêu cầu phụ thuộc"
+      },
+      "dependenciesDialog": {
+        "title": "Yêu cầu phụ thuộc",
+        "message_other": "Các trò chơi {count} này không thể được thêm tự động vì trình xử lý của chúng yêu cầu các tệp bổ sung hoặc các mod tiên quyết:",
+        "missing": "Thiếu:",
+        "excluded": "Không tương thích:",
+        "hint": "Cài đặt thủ công các phần phụ thuộc cần thiết, sau đó thêm trò chơi từ Trò chơi của bạn."
+      },
+      "toasts": {
+        "added_other": "{count} trò chơi được thêm vào thư viện của bạn",
+        "noneAdded": "Không có trò chơi nào được thêm vào",
+        "found_other": "{count} trò chơi được tìm thấy bằng trình xử lý trên Hub",
+        "nothingNew": "Không có gì mới trên PC này"
+      },
+      "item": {
+        "upToPlayers_other": "tối đa {count} người chơi",
+        "playersUnknown": "người chơi chưa biết",
+        "meta": "{store}, {players}",
+        "metaVerified": "{store}, {players}, đã xác minh",
+        "addLabel": "Thêm {game}",
+        "localSource": "Địa phương"
+      }
+    }
+  },
+  "catalog": {
+    "title": "Tải trò chơi",
+    "hints": {
+      "previousSection": "Phần trước",
+      "nextSection": "Phần tiếp theo"
+    },
+    "heading": "Tìm trò chơi để chơi cùng nhau",
+    "intro": "Mỗi trò chơi ở đây đều có người xử lý cộng đồng. Chọn một cái, cài đặt nó chỉ bằng một cú nhấp chuột và giao bộ điều khiển.",
+    "search": {
+      "placeholder": "Tìm kiếm theo tác giả trò chơi hoặc trình xử lý",
+      "label": "Tìm kiếm trò chơi",
+      "total_other": "{count} trò chơi",
+      "filtered": "{shown} của {total}"
+    },
+    "genres": {
+      "label": "Thể loại",
+      "gameCount_other": "{count} trò chơi"
+    },
+    "filters": {
+      "label": "Bộ lọc",
+      "maxPlayers": "Số người chơi tối đa",
+      "playersRange": "{range} người chơi",
+      "anyPlayers": "Bất kỳ số lượng người chơi",
+      "maxPlayersHint": "Người chơi được người xử lý hỗ trợ nhiều nhất cùng một lúc.",
+      "worksWith": "Hoạt động với",
+      "verifiedOnly": "Chỉ được xác minh",
+      "verifiedHint": "Đã được kiểm tra bởi người điều hành Hub",
+      "genres": "Thể loại",
+      "clearAll": "Xóa tất cả bộ lọc",
+      "queryToken": "“{query}”",
+      "verifiedToken": "Đã xác minh",
+      "remove": "Xóa bộ lọc {filter}"
+    },
+    "offlineCopy": "The Hub is unreachable. Showing the catalogue saved on <b>{date}</b>.",
+    "results": {
+      "loading": "Đang tải danh mục…",
+      "all_other": "Tất cả trò chơi {count}",
+      "count_other": "{count} trò chơi",
+      "sortBy": "Sắp xếp theo",
+      "sortLabel": "Sắp xếp trò chơi",
+      "showMore_other": "Hiển thị thêm {count}",
+      "showing": "Đang hiển thị {shown} trong số {total}"
+    },
+    "noMatch": {
+      "title": "Chưa có trình xử lý nào phù hợp",
+      "withQuery": "Không có gì dành cho “{query}” với những bộ lọc này. Kiểm tra chính tả, thử ít bộ lọc hơn hoặc hỏi cộng đồng: tác giả xử lý chọn yêu cầu từ Discord.",
+      "text": "Hãy thử ít bộ lọc hơn hoặc hỏi cộng đồng về trò chơi bạn muốn: tác giả xử lý sẽ chọn yêu cầu từ Discord.",
+      "clear": "Xóa bộ lọc",
+      "request": "Yêu cầu nó trên Discord"
+    },
+    "unreachable": {
+      "title": "Hub nằm ngoài tầm với",
+      "withMessage": "{message} Thư viện của bạn vẫn hoạt động ngoại tuyến. Danh mục xuất hiện ở đây ngay khi Nucleus Co-op đến Hub một lần.",
+      "text": "Không thể tải danh mục. Thư viện của bạn vẫn hoạt động ngoại tuyến. Danh mục xuất hiện ở đây ngay khi Nucleus Co-op đến Hub một lần."
+    },
+    "card": {
+      "verified": "Trình xử lý đã được xác minh",
+      "inLibrary": "Trong thư viện",
+      "inLibraryTitle": "Đã cài đặt, trò chơi đã có trong thư viện của bạn",
+      "installed": "Đã cài đặt",
+      "installedTitle": "Đã cài đặt trình xử lý, trò chơi chưa có trong thư viện của bạn",
+      "updateTitle": "Phiên bản mới hơn của trình xử lý này có trên Hub"
+    }
+  },
+  "handler": {
+    "defaultTitle": "Người xử lý",
+    "hints": {
+      "install": "Trình xử lý cài đặt",
+      "update": "Cập nhật trình xử lý",
+      "addGame": "Thêm trò chơi"
+    },
+    "loading": "Đang tải trình xử lý",
+    "unavailable": {
+      "offlineTitle": "Hub nằm ngoài tầm với",
+      "offlineText": "Nucleus Co-op không thể tải trình xử lý này. Hãy kiểm tra kết nối của bạn và thử lại.",
+      "goneTitle": "Trình xử lý này không còn trên Hub nữa",
+      "goneText": "Tác giả của nó có thể đã xóa nó hoặc đặt nó ở chế độ riêng tư. Các trình xử lý khác cho cùng một trò chơi có thể tồn tại.",
+      "back": "Quay lại Tải trò chơi"
+    },
+    "hero": {
+      "allGames": "Tất cả trò chơi",
+      "summary": {
+        "_note": "Câu dưới tên trò chơi: có bao nhiêu người chơi và đầu vào mà trình xử lý hỗ trợ. upTo cung cấp số lượng người chơi tối đa ({count}); SplitScreen được sử dụng khi trình xử lý không nói.",
+        "upTo": {
+          "none_other": "Tối đa {count} người chơi trên một PC.",
+          "controllers_other": "Tối đa {count} người chơi trên một PC, có bộ điều khiển.",
+          "keyboardMouse_other": "Tối đa {count} người chơi trên một PC, bằng bàn phím và chuột.",
+          "multiKeyboardMouse_other": "Tối đa {count} người chơi trên một PC, với nhiều bàn phím và chuột.",
+          "controllersKeyboardMouse_other": "Tối đa {count} người chơi trên một PC, có bộ điều khiển hoặc bàn phím và chuột.",
+          "controllersMultiKeyboardMouse_other": "Tối đa {count} người chơi trên một PC, có bộ điều khiển hoặc nhiều bàn phím và chuột.",
+          "keyboardMouseMultiKeyboardMouse_other": "Tối đa {count} người chơi trên một PC, bằng bàn phím và chuột hoặc nhiều bàn phím và chuột.",
+          "all_other": "Tối đa {count} người chơi trên một PC, có bộ điều khiển, bàn phím và chuột hoặc nhiều bàn phím và chuột."
+        },
+        "splitScreen": {
+          "none": "Chia đôi màn hình trên một PC.",
+          "controllers": "Chia đôi màn hình trên một PC, có bộ điều khiển.",
+          "keyboardMouse": "Chia đôi màn hình trên một PC, bằng bàn phím và chuột.",
+          "multiKeyboardMouse": "Chia đôi màn hình trên một PC, với nhiều bàn phím và chuột.",
+          "controllersKeyboardMouse": "Chia đôi màn hình trên một PC, với bộ điều khiển hoặc bàn phím và chuột.",
+          "controllersMultiKeyboardMouse": "Chia đôi màn hình trên một PC, với bộ điều khiển hoặc nhiều bàn phím và chuột.",
+          "keyboardMouseMultiKeyboardMouse": "Chia đôi màn hình trên một PC, bằng bàn phím và chuột hoặc nhiều bàn phím và chuột.",
+          "all": "Chia đôi màn hình trên một PC, với bộ điều khiển, bàn phím và chuột hoặc nhiều bàn phím và chuột."
+        }
+      },
+      "verified": "Trình xử lý đã được xác minh",
+      "byline": "Trình xử lý “{title}” của {author}, phiên bản {version}",
+      "previewLabel_other": "{game} chia thành {count} lượt xem của người chơi, cách Nucleus Co-op sắp xếp các cửa sổ",
+      "moreSeats_other": "{count} thêm chỗ ngồi"
+    },
+    "compat": {
+      "title": "Khả năng tương thích",
+      "players": "Người chơi",
+      "moderators": "Người điều hành trung tâm",
+      "supported": "Được hỗ trợ",
+      "notSupported": "Không được hỗ trợ",
+      "onePerPlayer": "Một cho mỗi người chơi",
+      "verified": "Đã xác minh",
+      "notVerified": "Chưa được xác minh",
+      "notStated": "Không nêu"
+    },
+    "notes": {
+      "title": "Ghi chú xử lý",
+      "loading": "Đang tải ghi chú…",
+      "none": "{author} chưa viết ghi chú cho trình xử lý này. Nucleus hiển thị bất kỳ ghi chú nào của tác giả trước khi bạn khởi chạy và các bình luận bên dưới thường có lời khuyên từ những người chơi khác.",
+      "about": "Về {game}"
+    },
+    "steps": {
+      "title": "Chơi {game} cùng nhau",
+      "installTitle": "Cài đặt trình xử lý",
+      "installBody": "Một cú nhấp chuột. Nucleus tải xuống từ Hub và thêm {game} vào thư viện của bạn.",
+      "locateTitle": "Chỉ vào trò chơi",
+      "locateBody": "Lần đầu tiên, Nucleus tìm thấy {game} trên PC này hoặc hỏi nó được cài đặt ở đâu.",
+      "seatTitle": "Ngồi xuống đi",
+      "seatBody": "Mỗi người chơi nhấn Bắt đầu trên bộ điều khiển của họ để tham gia. Nucleus mở một cửa sổ cho mỗi người chơi và xếp chúng.",
+      "seatTip": "Using keyboards and mice? Press <kbd>{key}</kbd> once everything is in place to give each window its own cursor.",
+      "connectTitle": "Kết nối trong trò chơi",
+      "connectBody": "Thực hiện theo các ghi chú của trình xử lý để liên kết các cửa sổ: thông thường một người chơi sẽ tổ chức và những người khác tham gia."
+    },
+    "installPane": "Cài đặt trình xử lý này",
+    "related": {
+      "title": "Chơi những thứ này tiếp theo",
+      "browseAll": "Duyệt tất cả trò chơi"
+    },
+    "comments": {
+      "title": "Comments <count>{number}</count>",
+      "commentOnHub": "Bình luận về Hub",
+      "loading": "Đang tải nhận xét…",
+      "loadError": "Không thể tải bình luận.",
+      "none": "Chưa có bình luận nào Chơi nó? Chia sẻ những gì đã mang lại hiệu quả cho nhóm của bạn trên Hub.",
+      "showMore_other": "Hiển thị thêm {count} chủ đề"
+    },
+    "action": {
+      "toasts": {
+        "updated": "Trình xử lý {game} đã được cập nhật lên phiên bản {version}",
+        "installed": "Đã cài đặt trình xử lý {game}",
+        "showGame": "Đã cài đặt trình xử lý. Chỉ cho Nucleus biết {game} ở đâu."
+      },
+      "facts": {
+        "version": "Phiên bản",
+        "updated": "Đã cập nhật",
+        "downloads": "Tải xuống",
+        "stars": "Ngôi sao",
+        "comments": "Bình luận"
+      },
+      "cancelLabel": "Hủy tải xuống {game}",
+      "updatingNote": "Đang cập nhật trình xử lý. Trò chơi vẫn có thể chơi được trong khi đó.",
+      "installingNote": "Đang cài đặt trình xử lý {game} từ Hub.",
+      "waitingForFile": "Đang chờ tập tin trò chơi…",
+      "pickNote": "Chọn tệp thực thi {game} trong cửa sổ Nucleus đã mở.",
+      "locate": "Xác định vị trí trò chơi",
+      "missingNote": "Đã cài đặt, phiên bản {version}. Hạt nhân không thể tìm thấy {game} nữa: hãy chỉ cho nó biết trò chơi ở đâu.",
+      "setUpSession": "Thiết lập phiên",
+      "inLibraryNote": "Đã cài đặt, phiên bản {version}. {game} có trong thư viện của bạn.",
+      "addGame": "Thêm trò chơi",
+      "notInLibraryNote": "Trình xử lý đã được cài đặt nhưng {game} chưa có trong thư viện của bạn. Chỉ cho Nucleus vị trí của trò chơi.",
+      "notInLibraryNoteVersion": "Trình xử lý đã được cài đặt (phiên bản {version}), nhưng {game} chưa có trong thư viện của bạn. Chỉ cho Nucleus vị trí của trò chơi.",
+      "updateTo": "Cập nhật lên phiên bản {version}",
+      "install": "Trình xử lý cài đặt",
+      "offline": "Hub đang ngoại tuyến. Quá trình cài đặt sẽ hoạt động trở lại ngay khi Nucleus tiếp cận nó.",
+      "updateNote": "Phiên bản {version} đã được cài đặt. Bản cập nhật giữ lại hồ sơ và cài đặt của bạn.",
+      "installNote": "Tải xuống trình xử lý từ Hub và thêm {game} vào thư viện của bạn. Nucleus hỏi một lần trò chơi được cài đặt ở đâu.",
+      "openOnHub": "Mở trên Hub",
+      "authorHandlers_other": "{count} trình xử lý",
+      "authorStats": "{handlers}, {downloads}",
+      "reportProblem": "Trình xử lý không hoạt động sau khi cập nhật trò chơi? <link>Hãy kể cho tác giả ở phần bình luận</link>."
+    }
+  },
+  "downloads": {
+    "title": "Tải xuống",
+    "intro": "Trình xử lý bạn cài đặt hoặc cập nhật từ Hub. Trò chơi vẫn có thể chơi được trong khi trình xử lý của chúng được cập nhật.",
+    "hints": {
+      "updateAll": "Cập nhật tất cả"
+    },
+    "toasts": {
+      "handlerUpdated": "Đã cập nhật trình xử lý {game}",
+      "handlerUpdatedTo": "Trình xử lý {game} đã được cập nhật lên phiên bản {version}",
+      "checked": "Đã kiểm tra Hub để cập nhật trình xử lý"
+    },
+    "hubOffline": "Hub đang ngoại tuyến",
+    "checkUpdates": "Kiểm tra các bản cập nhật",
+    "clearFinished": "Xóa xong",
+    "updates": {
+      "title": "Cập nhật có sẵn",
+      "updating": "Đang cập nhật…",
+      "updateAll": "Cập nhật tất cả",
+      "offline": "Hub đang ngoại tuyến. Các bản cập nhật hoạt động trở lại ngay khi Nucleus tiếp cận nó.",
+      "fromTo": "Cập nhật trình xử lý v{from} lên v{to}",
+      "to": "Cập nhật trình xử lý lên v{to}",
+      "updateLabel": "Cập nhật trình xử lý {game}"
+    },
+    "list": {
+      "inProgress": "Đang tiến hành",
+      "recent": "Tải xuống gần đây",
+      "count_other": "{count} mục",
+      "empty": "Không có gì được tải xuống kể từ khi Nucleus Co-op bắt đầu. Các trình xử lý bạn cài đặt từ Tải trò chơi hoặc thả vào cửa sổ dưới dạng tệp .nc sẽ hiển thị tại đây cùng với tiến trình của chúng.",
+      "getGames": "Tải trò chơi"
+    },
+    "row": {
+      "defaultName": "Người xử lý",
+      "update": "Cập nhật trình xử lý",
+      "updateTo": "Cập nhật trình xử lý lên phiên bản {version}",
+      "file": "Từ một tập tin",
+      "install": "Người xử lý",
+      "installVersion": "Trình xử lý, phiên bản {version}",
+      "cancelLabel": "Hủy tải xuống {game}",
+      "addGame": "Thêm trò chơi",
+      "setUpSession": "Thiết lập phiên",
+      "retryLabel": "Hãy thử tải xuống lại {game}",
+      "progressLabel": "{game}: {stage}",
+      "failed": "Thất bại: {error}",
+      "failedUnknown": "Không thành công: quá trình cài đặt không hoàn tất.",
+      "notInLibrary": "Đã cài đặt. Trò chơi này chưa có trong thư viện của bạn.",
+      "statusWhen": "{status} <when>{ago}</when>"
+    },
+    "stage": {
+      "queued": "Đang chờ…",
+      "downloading": "Đang tải xuống…",
+      "downloadingPercent": "Đang tải xuống… {percent}",
+      "extracting": "Đang cài đặt…",
+      "done": "Đã cài đặt",
+      "failed": "thất bại",
+      "cancelled": "Đã hủy"
+    },
+    "errors": {
+      "title": "Trình xử lý có lỗi",
+      "intro": "Không thể sử dụng các tệp xử lý này như hiện tại. Sửa hoặc xóa chúng trong thư mục trình xử lý: Nucleus tự thực hiện thay đổi.",
+      "openFolder": "Mở thư mục xử lý",
+      "previousInUse": "Phiên bản trước của {game} vẫn được sử dụng",
+      "notLoaded": "Chưa tải"
+    }
+  },
+  "hub": {
+    "upToPlayers_other": "Tối đa {count} người chơi",
+    "downloadCount_other": "{downloads} lượt tải xuống",
+    "players": {
+      "any": "bất kỳ"
+    },
+    "sort": {
+      "trending": "Xu hướng",
+      "downloads": "Được tải xuống nhiều nhất",
+      "updated": "Đã cập nhật gần đây",
+      "az": "A–Z"
+    },
+    "genres": {
+      "_note": "Thể loại IGDB, rút gọn cho chip và danh sách.",
+      "adventure": "Phiêu lưu",
+      "arcade": "trò chơi điện tử",
+      "cardAndBoardGame": "Trò chơi bài & cờ bàn",
+      "fighting": "chiến đấu",
+      "hackAndSlash": "Hack và chém",
+      "indie": "Indie",
+      "moba": "MOBA",
+      "music": "Âm nhạc",
+      "pinball": "Pinball",
+      "platform": "Nền tảng",
+      "pointAndClick": "Trỏ và bấm",
+      "puzzle": "câu đố",
+      "quizTrivia": "Câu đố/Đố vui",
+      "racing": "Đua xe",
+      "realTimeStrategy": "Chiến lược thời gian thực",
+      "rolePlaying": "nhập vai",
+      "shooter": "Bắn súng",
+      "simulator": "Mô phỏng",
+      "sport": "Thể thao",
+      "strategy": "Chiến lược",
+      "tactical": "Chiến thuật",
+      "turnBasedStrategy": "Chiến lược theo lượt",
+      "visualNovel": "Tiểu thuyết trực quan"
+    },
+    "fallbacks": {
+      "_note": "Dự phòng khi Hub gửi trình xử lý hoặc nhận xét không có các trường này.",
+      "untitledHandler": "Trình xử lý không có tiêu đề",
+      "unknownAuthor": "Tác giả không xác định",
+      "unknownGame": "Trò chơi không xác định",
+      "someone": "ai đó"
+    },
+    "errors": {
+      "unreachable": "Hub không thể truy cập được. Kiểm tra kết nối của bạn.",
+      "busyRetryIn": "Hiện tại Hub đang bận. Hãy thử lại sau {seconds} giây.",
+      "busy": "Hiện tại Hub đang bận. Hãy thử lại sau giây lát.",
+      "status": "Hub đã trả lời {status}.",
+      "_note": "trạng thái: mã trạng thái HTTP, chẳng hạn như 503.",
+      "unreadable": "Hub đã gửi một câu trả lời không thể đọc được.",
+      "cspBlocked": "Chính sách bảo mật nội dung của bản dựng giao diện này không cho phép {origin} (Settings.ini [Dev] HubUrl). Xây dựng lại giao diện bằng NUCLEUS_HUB_ORIGINS={origin} hoặc tải nó từ máy chủ Vite dev."
+    }
+  },
+  "lobby": {
+    "thisGame": "trò chơi này",
+    "backToLibrary": "Back to library",
+    "breadcrumbs": {
+      "library": "Thư viện",
+      "settingUp": "Đang thiết lập"
+    },
+    "opening": "Mở phần thiết lập của {game}",
+    "openingUnnamed": "Mở cài đặt trò chơi",
+    "openError": {
+      "title": "Trò chơi này không thể được thiết lập"
+    },
+    "asideLabel": "Phiên",
+    "keys": {
+      "waiting": "Waiting for a controller: <b>{cancel}</b> cancels",
+      "help": "Keyboard: <b>{pickUp}</b> picks up a player, <b>{resize}</b> resizes, <b>{remove}</b> takes them out",
+      "helpGuests": "Keyboard: <b>{pickUp}</b> picks up a player, <b>{guest}</b> adds a controller to their copy, <b>{resize}</b> resizes, <b>{remove}</b> takes them out"
+    },
+    "hints": {
+      "join": "Tham gia",
+      "resize": "Thay đổi kích thước",
+      "arrowsKey": "Mũi tên",
+      "moveCorner": "Di chuyển góc",
+      "otherCorner": "Góc khác",
+      "addController": "Thêm bộ điều khiển"
+    },
+    "header": {
+      "label": "trò chơi",
+      "handlerVersion": "Phiên bản xử lý {version}",
+      "handlerFromFile": "Trình xử lý được cài đặt từ một tập tin",
+      "maintainer": "bởi {name}",
+      "maxPlayers_other": "Tối đa {count} người chơi",
+      "playersPerCopy_other": "{count} người chơi mỗi bản",
+      "notes": "Ghi chú xử lý"
+    },
+    "notes": {
+      "title": "Ghi chú xử lý",
+      "withVersion": "{game}, phiên bản xử lý {version}",
+      "withMaintainer": "{game} bởi {maintainer}",
+      "withVersionAndMaintainer": "{game}, phiên bản xử lý {version} của {maintainer}",
+      "empty": "Trình xử lý này không có ghi chú."
+    },
+    "screen": {
+      "name": "Hiển thị {number}"
+    },
+    "where": {
+      "screenAndSlot": "{screen}, {slot}",
+      "unknownScreen": "một màn hình"
+    },
+    "slots": {
+      "fullScreen": "toàn màn hình",
+      "left": "trái",
+      "right": "đúng",
+      "top": "hàng đầu",
+      "bottom": "đáy",
+      "topLeft": "trên cùng bên trái",
+      "topRight": "trên cùng bên phải",
+      "bottomLeft": "phía dưới bên trái",
+      "bottomRight": "dưới cùng bên phải",
+      "grid": "hàng {row}, cột {column}"
+    },
+    "layouts": {
+      "fullScreen": {
+        "label": "Một người chơi, toàn màn hình"
+      },
+      "dualHorizontal": {
+        "label": "Hai người chơi trên và dưới"
+      },
+      "dualVertical": {
+        "label": "Hai người chơi sát cánh bên nhau"
+      },
+      "fourPlayers": {
+        "label": "Bốn người chơi, 2 × 2"
+      },
+      "sixPlayers": {
+        "label": "Sáu người chơi",
+        "short": "6 người chơi",
+        "description": "2 hàng, 3 cột"
+      },
+      "eightPlayers": {
+        "label": "Tám người chơi",
+        "short": "8 người chơi",
+        "description": "2 hàng, 4 cột"
+      },
+      "sixteenPlayers": {
+        "label": "Mười sáu người chơi",
+        "short": "16 người chơi",
+        "description": "4 hàng, 4 cột"
+      },
+      "custom": {
+        "label": "Lưới tùy chỉnh",
+        "short": "tùy chỉnh",
+        "description": "Hàng và cột từ Cài đặt, Bố cục"
+      },
+      "manual": {
+        "label": "Hướng dẫn sử dụng",
+        "short": "Hướng dẫn sử dụng",
+        "description": "Thả người chơi ở bất cứ đâu trên màn hình"
+      },
+      "groupLabel": "{screen} bố cục",
+      "moreMenu": "Nhiều bố cục hơn cho {screen}",
+      "setByProfile": "Đặt theo hồ sơ",
+      "lockedIcon": "Bố cục do hồ sơ thiết lập",
+      "lockedNote": "Hồ sơ được tải sẽ đặt bố cục này. Dỡ bỏ hồ sơ để thay đổi nó.",
+      "changed": "{screen} được đặt thành {layout}."
+    },
+    "monitor": {
+      "label": "{screen}, {width} bởi {height}",
+      "labelPrimary": "{screen}, {width} bởi {height}, tiểu học",
+      "primary": "Chính"
+    },
+    "canvas": {
+      "title": "Màn hình",
+      "description": "Kéo người chơi vào một nơi khác để trao đổi hoặc vào khay để đưa họ ra ngoài.",
+      "descriptionGuests": "Kéo người chơi vào một nơi khác để trao đổi hoặc vào khay để đưa họ ra ngoài. Thả bộ điều khiển miễn phí vào người chơi để chia sẻ bản sao của họ.",
+      "seats_other": "<b>{seats}</b> of {count} players"
+    },
+    "manual": {
+      "hint": "Bố cục thủ công: thả người chơi vào bất kỳ đâu trên màn hình này hoặc nhấp vào một vị trí và nhấn nút trên bộ điều khiển.",
+      "label": "{screen}, bố cục thủ công: thả người chơi vào bất cứ đâu hoặc kích hoạt và nhấn nút trên bộ điều khiển miễn phí.",
+      "labelMoving": "{screen}, bố cục thủ công: thả người chơi vào bất cứ đâu, Enter đặt người chơi ở giữa."
+    },
+    "slot": {
+      "label": "{place}: trống rỗng. Nhấn Bắt đầu trên bộ điều khiển miễn phí để tham gia hoặc kích hoạt để đợi bộ điều khiển tại đây.",
+      "labelMoving": "{place}: trống rỗng. Enter di chuyển người chơi đến đây.",
+      "labelExpected": "{place}: hồ sơ mong đợi một người chơi ở đây. Nhấn Bắt đầu trên bộ điều khiển miễn phí để tham gia hoặc kích hoạt để đợi bộ điều khiển tại đây.",
+      "labelExpectedMoving": "{place}: hồ sơ mong đợi một người chơi ở đây. Enter di chuyển người chơi đến đây.",
+      "moveHere": "Di chuyển đến đây",
+      "expected": "Đang chờ người chơi",
+      "expectedNote": "Đặt theo hồ sơ",
+      "join": "Nhấn Bắt đầu để tham gia",
+      "joinNote": "Hoặc chọn nó rồi nhấn nút bất kỳ"
+    },
+    "spot": {
+      "pressButton": "Nhấn một nút trên bộ điều khiển",
+      "cancelHint": "B hoặc Esc hủy bỏ",
+      "label": "{place}: đang chờ bộ điều khiển. Nhấn nút trên bộ điều khiển miễn phí để đặt nó ở đây. Cuộc trốn thoát bị hủy bỏ.",
+      "waiting": "Đang chờ bộ điều khiển trên {place}: nhấn nút trên đó. Cuộc trốn thoát bị hủy bỏ.",
+      "waitingHere": "Đang chờ người điều khiển ở nơi này: nhấn nút trên đó. Cuộc trốn thoát bị hủy bỏ.",
+      "cancelled": "Không còn chờ đợi một bộ điều khiển."
+    },
+    "guestWait": {
+      "pressButton": "Nhấn nút trên bộ điều khiển miễn phí",
+      "note": "Nó chơi trong bản sao này. B hoặc Esc hủy bỏ",
+      "label": "Người chơi {number}, {name}: đang chờ bộ điều khiển chơi ở bản sao này. Nhấn một nút trên bộ điều khiển miễn phí. Cuộc trốn thoát bị hủy bỏ.",
+      "waiting": "Đang chờ bộ điều khiển phát trong bản sao của {player}: nhấn một nút trên đó. Cuộc trốn thoát bị hủy bỏ."
+    },
+    "move": {
+      "pickedUp": "Đã nhặt được {player}. Di chuyển đến nơi khác và nhấn Enter. Cuộc trốn thoát bị hủy bỏ.",
+      "putBack": "Đặt lại.",
+      "cancelled": "Di chuyển bị hủy bỏ.",
+      "swapped": "{first} và {second} đổi chỗ cho nhau.",
+      "moved": "{player} chuyển đến {place}."
+    },
+    "resize": {
+      "size": "{player}: {width} bởi {height}.",
+      "started": "Đang thay đổi kích thước {player}, {width} theo {height}. Mũi tên di chuyển góc dưới bên phải, X chuyển góc, Enter khi hoàn tất.",
+      "cornerBottomRight": "Mũi tên di chuyển góc dưới bên phải.",
+      "cornerTopLeft": "Mũi tên di chuyển góc trên bên trái.",
+      "done": "Đã thay đổi kích thước xong {player}."
+    },
+    "region": {
+      "label": "Người chơi {number}, {name}, {devices}, {place}. Enter để di chuyển, Xóa để lấy ra.",
+      "labelResizable": "Người chơi {number}, {name}, {devices}, {place}. Enter để di chuyển, R để thay đổi kích thước, Xóa để xóa.",
+      "labelGuests": "Người chơi {number}, {name}, {devices}, {place}. Enter để di chuyển, G để thêm bộ điều khiển vào bản sao này, Xóa để xóa.",
+      "labelResizableGuests": "Người chơi {number}, {name}, {devices}, {place}. Enter để di chuyển, R để thay đổi kích thước, G để thêm bộ điều khiển vào bản sao này, Xóa để xóa.",
+      "resizingBottomRight": "Đang thay đổi kích thước trình phát {number}, {name}: {width} theo {height}. Mũi tên di chuyển góc dưới bên phải, X chuyển góc, Enter khi hoàn tất.",
+      "resizingTopLeft": "Đang thay đổi kích thước trình phát {number}, {name}: {width} theo {height}. Mũi tên di chuyển góc trên cùng bên trái, X chuyển góc, Enter khi hoàn tất.",
+      "dropGuest": "Chơi ở bản này",
+      "dropGuestNote": "Thả bộ điều khiển để chia sẻ bản sao của trình phát này",
+      "deviceChip": "{device}: kéo nó để tự di chuyển"
+    },
+    "tray": {
+      "title": "Đang chờ tham gia",
+      "dropToRemove": "Thả vào đây để đưa người chơi này ra ngoài",
+      "joinPadsAndKeyboards": "Nhấn Bắt đầu trên bộ điều khiển hoặc bất kỳ phím nào trên bàn phím để tham gia. Hoặc kéo một thiết bị lên màn hình.",
+      "joinPads": "Nhấn Bắt đầu trên một trong những cái này để tham gia hoặc kéo nó lên màn hình.",
+      "joinKeyboards": "Nhấn bất kỳ phím nào trên một trong các phím này để tham gia hoặc kéo phím đó lên màn hình.",
+      "joinDrag": "Kéo một trong những thứ này lên màn hình.",
+      "hiddenInputs": "Bàn phím và chuột xuất hiện ở đây khi bạn sử dụng chúng.",
+      "hiddenInputsShort": "Bàn phím và chuột xuất hiện khi bạn sử dụng chúng.",
+      "allJoined": "Mọi thiết bị đã tham gia. Cắm bộ điều khiển khác để thêm trình phát.",
+      "rescan": "Quét lại",
+      "rescanned": "Thiết bị được quét lại",
+      "placeEveryone": "Đặt mọi người",
+      "clear": "Xóa",
+      "clearConfirm": {
+        "title": "Đưa mọi người ra ngoài?",
+        "message": "Mọi người chơi quay trở lại khay.",
+        "messageProfile": "Mọi người chơi quay trở lại khay và hồ sơ sẽ được tải xuống.",
+        "confirm": "Đưa mọi người ra ngoài"
+      },
+      "cleared": "Mọi người chơi đều rời đi.",
+      "device": {
+        "identifyLabel": "{device}: nhấn nút trên đó để xác định.",
+        "joinLabel": "{device}: đang chờ. Kích hoạt để tham gia hoặc kéo nó lên màn hình.",
+        "identify": "Nhấn một nút để xác định nó",
+        "pressKey": "Nhấn phím bất kỳ để tham gia",
+        "dragMouse": "Kéo vào trình phát bàn phím",
+        "pressStart": "Nhấn Bắt đầu để tham gia",
+        "vibrateLabel": "Làm cho {device} rung",
+        "vibrateHint": "Rung để tìm xem đó là cái nào"
+      },
+      "dropDeviceToRemove": "Thả vào đây để đưa {device} ra ngoài"
+    },
+    "players": {
+      "title": "Người chơi",
+      "count": "{seats} của {max}",
+      "full_other": "Đầy đủ. {game} hỗ trợ tối đa {count} người chơi.",
+      "moreCanJoinFree_other": "{count} nhiều người hơn có thể tham gia. Press Start on a free controller, or any key on a free keyboard.",
+      "moreCanJoin_other": "{count} nhiều người hơn có thể tham gia. Cắm bộ điều khiển, sau đó nhấn Bắt đầu trên đó.",
+      "apiIndex": {
+        "label": "Nhận dạng gamepad theo slot",
+        "description": "Places gamepads by their controller number, without a button press. Một số người xử lý bỏ qua nó."
+      }
+    },
+    "player": {
+      "name": "Người chơi {number}",
+      "short": "P{number}",
+      "noDevice": "Không có thiết bị",
+      "dragHint": "Kéo vào màn hình để di chuyển trình phát này",
+      "nicknameLabel": "Biệt danh của người chơi {number}",
+      "expandLabel": "Tăng hoặc thu nhỏ người chơi {number}",
+      "expandHint": "Grow over the free neighbouring places, or shrink back",
+      "removeLabel": "Hạ gục người chơi {number}",
+      "remove": "Lấy ra",
+      "removeDeviceLabel": "Xóa {device} khỏi người chơi {number}",
+      "removeDevice": "Xóa thiết bị này",
+      "guest": "Khách: {device}",
+      "removeGuestLabel": "Xóa khách {device}",
+      "removeGuest": "Loại bỏ khách",
+      "audioLabel": "Đầu ra âm thanh {number}",
+      "audioHint": "Đầu ra âm thanh của máy nghe nhạc này",
+      "audioHintOff": "Audio output (choosing one turns per-player audio on)",
+      "defaultAudio": "Đầu ra mặc định",
+      "steamIdLabel": "Người chơi {number} ID hơi nước",
+      "steamIdHint": "Steam ID được sử dụng trong trò chơi (17 chữ số)",
+      "addGuestHint": "Một vị khách chơi trong bản sao trò chơi của người chơi này",
+      "addController": "Thêm bộ điều khiển",
+      "addControllerLabel": "Thêm bộ điều khiển vào bản sao của trình phát {number}",
+      "waitingController": "Đang chờ bộ điều khiển…",
+      "waitingControllerLabel": "Đừng chờ đợi bộ điều khiển cho người chơi {number}"
+    },
+    "announce": {
+      "playerLeft": "{player} còn lại. Thiết bị của họ đã trở lại khay.",
+      "playersLeft_other": "{names} còn lại.",
+      "joined": "{device} đã tham gia: {player}, người chơi {number}.",
+      "controllerJoined": "Người điều khiển đã tham gia: {player}, người chơi {number}.",
+      "guestJoined": "{device} đã tham gia bản sao của {player}.",
+      "controllerJoinedCopy": "Một bộ điều khiển đã tham gia vào bản sao của {player}.",
+      "deviceLeft": "{device} đã trở lại khay."
+    },
+    "deviceLost": {
+      "namedPlayer": "{nickname} (người chơi {number})",
+      "gamepad": "{player} bị mất tay cầm chơi game. Cắm lại hoặc nhấn Bắt đầu trên một cái khác.",
+      "keyboard": "{player} bị mất bàn phím. Cắm lại hoặc sử dụng cái khác.",
+      "mouse": "{player} bị mất chuột. Cắm lại hoặc sử dụng cái khác.",
+      "keyboardMouse": "{player} bị mất bàn phím và chuột. Cắm lại hoặc sử dụng cái khác.",
+      "unknownPlayer": {
+        "gamepad": "Một người chơi bị mất gamepad của họ. Cắm lại hoặc nhấn Bắt đầu trên một cái khác.",
+        "keyboard": "Một người chơi bị mất bàn phím. Cắm lại hoặc sử dụng cái khác.",
+        "mouse": "Một người chơi bị mất chuột. Cắm lại hoặc sử dụng cái khác.",
+        "keyboardMouse": "Một người chơi bị mất bàn phím và chuột. Cắm lại hoặc sử dụng cái khác."
+      }
+    }
+  },
+  "setup": {
+    "hints": {
+      "pressButtonToIdentify": "Nhấn một nút trên mỗi gamepad để Nucleus có thể phân biệt chúng.",
+      "dragPlayersToScreens": "Nhấn Bắt đầu trên bộ điều khiển để tham gia hoặc kéo thiết bị lên màn hình.",
+      "profileWaitingForPlayer": {
+        "gamepad": "Người chơi {number} của hồ sơ: nhấn nút trên gamepad.",
+        "keyboard": "Người chơi {number} của hồ sơ: nhấn một nút trên bàn phím.",
+        "mouse": "Người chơi {number} của hồ sơ: nhấn nút trên chuột.",
+        "keyboardMouse": "Người chơi {number} của hồ sơ: nhấn nút trên bàn phím và chuột."
+      },
+      "profileReady": "Mọi người chơi trong hồ sơ đều ở đây. Khởi động khi bạn đã sẵn sàng.",
+      "readyToPlay": "Mọi người đều đã vào cuộc. Hãy khởi động khi bạn đã sẵn sàng."
+    },
+    "options": {
+      "title": "Tùy chọn xử lý",
+      "intro": "Tác giả xử lý đưa ra những lựa chọn này. Chúng áp dụng cho mọi bản sao của {game}.",
+      "introFromProfile": "Tác giả xử lý đưa ra những lựa chọn này. Chúng áp dụng cho mọi bản sao của {game} và đến từ hồ sơ đã tải.",
+      "empty": "Trình xử lý này không có tùy chọn nào bạn có thể thay đổi ở đây.",
+      "choose": "Chọn…",
+      "unsupported": "Sử dụng giá trị mặc định của trình xử lý",
+      "outdated": "Hồ sơ này đã được lưu với các tùy chọn xử lý khác. Các tùy chọn mới có giá trị mặc định; kiểm tra chúng trước khi chơi."
+    },
+    "customStep": {
+      "required": "Chọn một để tiếp tục.",
+      "requiredFromProfile": "Chọn một để tiếp tục. Hồ sơ được tải đã được chọn cho bạn.",
+      "optional": "Tùy chọn: chọn một hoặc tiếp tục mà không cần.",
+      "optionalFromProfile": "Tùy chọn: chọn một hoặc tiếp tục mà không cần. Hồ sơ được tải đã được chọn cho bạn.",
+      "chosenByProfile": "Được chọn theo hồ sơ"
+    },
+    "checks": {
+      "title": "Trước khi bạn khởi chạy",
+      "state": {
+        "ok": "Xong",
+        "warning": "Cảnh báo",
+        "blocking": "Chặn",
+        "info": "Lưu ý",
+        "busy": "Đang tiến hành"
+      },
+      "howToFix": "Cách khắc phục",
+      "howToFixLabel": "Cách khắc phục: {check}. Mở trong trình duyệt của bạn."
+    },
+    "flow": {
+      "stepsLabel": "bước",
+      "step": "{number}. {title}",
+      "backTo": "Quay lại {step}",
+      "backToPlayers": "Quay lại với người chơi",
+      "backToOptions": "Quay lại tùy chọn",
+      "backToPrevious": "Quay lại bước trước",
+      "next": "Tiếp theo",
+      "currentStep": "Bước hiện tại: {step}"
+    },
+    "launch": {
+      "label": "Khởi chạy",
+      "starting": "Đang bắt đầu sao chép…",
+      "blocking": "{check}. Sửa nó trong \"{section}\".",
+      "busy": "{check}: đang làm việc đó…",
+      "nextStep": "Tiếp theo: {step}. Sau đó khởi động.",
+      "nextPlayers": "Tiếp theo: người chơi. Sau đó khởi động.",
+      "nextOptions": "Tiếp theo: tùy chọn. Sau đó khởi động.",
+      "noPlayers": "Nhấn Bắt đầu trên bộ điều khiển để tham gia.",
+      "finishStep": "Hoàn tất bước này để khởi chạy.",
+      "warning": "{check}. Bạn vẫn có thể khởi chạy.",
+      "ready_other": "{count} bản sao của {game}.",
+      "launching": "Đang khởi chạy…",
+      "button_other": "Ra mắt người chơi {count}",
+      "saveProfile": "Lưu hồ sơ khi phiên bắt đầu"
+    }
+  },
+  "profiles": {
+    "defaultTitle": "Hồ sơ {number}",
+    "picker": {
+      "label": "Hồ sơ",
+      "menuLabel": "Hồ sơ",
+      "unknown": "Hồ sơ",
+      "none": "Không có hồ sơ",
+      "noneSaved": "Không có hồ sơ nào được lưu",
+      "noneDescription": "Đặt người chơi một cách tự do",
+      "manage": "Quản lý hồ sơ",
+      "manageHint": "Cài đặt hồ sơ, xóa hồ sơ",
+      "disabled": "Hồ sơ đã tắt cho trò chơi này"
+    },
+    "summary": {
+      "players_other": "{count} người chơi",
+      "gamepads_other": "{count} tay cầm chơi game",
+      "keyboardMice_other": "{count} bàn phím và chuột",
+      "autoPlay": "tự nó bắt đầu",
+      "withNotes": "{summary}. {notes}"
+    },
+    "status": {
+      "assigned": "{assigned} trong số {total} trong",
+      "assignedAutoPlay": "{assigned} trong số {total} trong, tự khởi động"
+    },
+    "toasts": {
+      "loaded": "Đã tải {profile}. Người chơi tham gia khi họ nhấn một nút.",
+      "loadedUnnamed": "Đã tải hồ sơ. Người chơi tham gia khi họ nhấn một nút.",
+      "unloaded": "Đã dỡ hồ sơ. Đặt người chơi một cách tự do."
+    },
+    "manager": {
+      "title": "Hồ sơ của {game}",
+      "intro": "Hồ sơ giữ lại bố cục, các tùy chọn và ai chơi ở đâu. Đang tải một cái sẽ khôi phục chúng; người chơi của nó tham gia khi họ nhấn một nút.",
+      "empty": "Chưa có hồ sơ nào được lưu.",
+      "listLabel": "Hồ sơ đã lưu",
+      "nextProfileSaveOn": "<b>Hồ sơ tiếp theo.</b> Phiên tiếp theo sẽ lưu thiết lập này dưới dạng hồ sơ mới với các cài đặt này.",
+      "nextProfileSaveOff": "<b>Hồ sơ tiếp theo.</b> Bật “{setting}” để lưu thiết lập này làm hồ sơ mới.",
+      "loaded": "Đã tải",
+      "autoPlay": "Tự nó bắt đầu",
+      "playersLabel": "Người chơi của {profile}",
+      "load": "Tải",
+      "unload": "Dỡ bỏ",
+      "settingsLabel": "Cài đặt của {profile}",
+      "settingsHint": "Tải nó và mở cài đặt của nó",
+      "shortcutLabel": "Tạo lối tắt trên màn hình cho {profile}",
+      "shortcutTitle": "Tạo lối tắt trên màn hình",
+      "shortcutCreated": "Đã tạo lối tắt trên màn hình: {name}",
+      "deleteLabel": "Xóa {profile}"
+    },
+    "delete": {
+      "title": "Xóa {profile}?",
+      "toRecycleBin": "{profile} vào Thùng rác.",
+      "permanent": "{profile} đã bị xóa vĩnh viễn: ổ đĩa của nó không có Thùng rác.",
+      "renumbered": "Các hồ sơ sau đó được đánh số lại.",
+      "reset": "Quá trình thiết lập bắt đầu lại: mọi người chơi quay trở lại khay.",
+      "done": "{profile} đã xóa"
+    },
+    "settings": {
+      "title": "Cài đặt của {profile}",
+      "titleUnnamed": "Cài đặt của hồ sơ",
+      "titleNext": "Cài đặt của hồ sơ tiếp theo",
+      "intro": "{game}: những cài đặt này được lưu trong hồ sơ.",
+      "introNext": "{game}: hồ sơ tiếp theo mà phiên lưu sẽ nhận được các cài đặt này. Cài đặt cho mỗi người chơi tuân theo những người chơi được đặt ngay bây giờ.",
+      "loading": "Đang đọc cài đặt hồ sơ…",
+      "loadError": "Không thể đọc được cài đặt hồ sơ.",
+      "fixErrors": "Sửa các trường màu đỏ rồi lưu lại.",
+      "footer": "Lưu tải lại hồ sơ.",
+      "footerNext": "Được sử dụng khi một phiên lưu thiết lập này dưới dạng hồ sơ mới.",
+      "saved": "{profile} đã lưu. Người chơi của nó tham gia lại khi họ nhấn nút.",
+      "savedUnnamed": "Đã lưu hồ sơ. Người chơi của nó tham gia lại khi họ nhấn nút.",
+      "savedNext": "Cài đặt được giữ cho hồ sơ tiếp theo",
+      "discard": {
+        "title": "Hủy thay đổi của bạn?",
+        "message": "Hồ sơ giữ các cài đặt đã lưu của nó.",
+        "messageNext": "Hồ sơ tiếp theo giữ các cài đặt mà nó có."
+      },
+      "notSet": "Chưa đặt",
+      "range": "{min} đến {max}.",
+      "units": {
+        "milliseconds": "cô",
+        "seconds": "s"
+      },
+      "sections": {
+        "profile": "Hồ sơ",
+        "players": "Người chơi",
+        "windows": "cửa sổ",
+        "customLayout": "Bố cục tùy chỉnh",
+        "customLayoutNote": "Được sử dụng khi màn hình có bố cục tùy chỉnh.",
+        "mergedWindow": "Cửa sổ đã hợp nhất",
+        "cutscenes": "Chế độ cắt cảnh",
+        "network": "Mạng"
+      },
+      "fields": {
+        "title": {
+          "label": "Tiêu đề",
+          "help": "Hiển thị trong danh sách hồ sơ. Trống có nghĩa là “Hồ sơ” và số của nó.",
+          "placeholder": "Hồ sơ"
+        },
+        "notes": {
+          "label": "Ghi chú",
+          "placeholder": "Ai chơi ở đâu, người điều khiển nào đến tay ai…"
+        },
+        "autoPlay": {
+          "label": "Tự mình bắt đầu",
+          "help": "Ra mắt ngay khi mọi người chơi trong hồ sơ đã tham gia."
+        },
+        "useNicknames": {
+          "label": "Sử dụng biệt danh trong trò chơi"
+        },
+        "customAudio": {
+          "label": "Âm thanh của mỗi người chơi",
+          "help": "Mỗi bản sao của trò chơi sẽ phát trên đầu ra được chọn cho người chơi của nó."
+        },
+        "windowSetupDelay": {
+          "label": "Độ trễ thiết lập cửa sổ",
+          "help": "Thời gian để mỗi cửa sổ ổn định trước khi thiết lập cửa sổ tiếp theo."
+        },
+        "pauseBetweenCopies": {
+          "label": "Tạm dừng giữa các bản sao",
+          "help": "Chờ giữa hai lần ra mắt của trò chơi."
+        },
+        "autoDesktopScaling": {
+          "label": "Điều chỉnh tỷ lệ Windows",
+          "help": "Đặt tỷ lệ hiển thị mà cửa sổ trò chơi cần trong phiên."
+        },
+        "splitDivider": {
+          "label": "Bối cảnh phía sau cửa sổ",
+          "help": "Lấp đầy không gian xung quanh cửa sổ trò chơi."
+        },
+        "splitDividerHideDesktopOnly": {
+          "label": "Chỉ ẩn máy tính để bàn",
+          "help": "Ẩn màn hình nền thay vì vẽ màu nền."
+        },
+        "splitDividerColor": {
+          "label": "Màu nền"
+        },
+        "customLayoutHorizontalLines": {
+          "label": "Đường ngang"
+        },
+        "customLayoutVerticalLines": {
+          "label": "Đường dọc"
+        },
+        "customLayoutMaxPlayers": {
+          "label": "Người chơi",
+          "help": "Hầu hết người chơi đều có bố cục tùy chỉnh."
+        },
+        "windowsMerger": {
+          "label": "Hợp nhất các cửa sổ trò chơi",
+          "help": "Hiển thị mọi bản sao của trò chơi trong một cửa sổ."
+        },
+        "losslessHook": {
+          "label": "Móc không mất dữ liệu",
+          "help": "Sử dụng hook lossless với cửa sổ đã hợp nhất."
+        },
+        "mergerResolution": {
+          "label": "Độ phân giải",
+          "help": "Kích thước của cửa sổ được hợp nhất."
+        },
+        "cutscenesKeepAspectRatio": {
+          "label": "Giữ tỷ lệ khung hình"
+        },
+        "cutscenesMuteAudioOnly": {
+          "label": "Chỉ tắt âm thanh",
+          "help": "Các cửa sổ khác giữ nguyên kích thước và chỉ bị tắt tiếng."
+        },
+        "cutscenesUnfocus": {
+          "label": "Làm mất tập trung các cửa sổ khác"
+        },
+        "network": {
+          "label": "Giao diện mạng",
+          "help": "Kết nối các bản sao của trò chơi sử dụng."
+        }
+      },
+      "slots": {
+        "empty": "Đặt người chơi vào sảnh để đặt biệt danh, ID Steam và đầu ra âm thanh.",
+        "nickname": "Biệt danh",
+        "steamId": "ID hơi nước",
+        "audio": "Đầu ra âm thanh",
+        "steamIdLocked": "Trình xử lý đặt ID Steam của trò chơi này.",
+        "steamIdLockedLabel": "Người chơi {number} ID Steam, do người xử lý đặt",
+        "advanced": "Bộ xử lý và mức độ ưu tiên",
+        "priority": "Ưu tiên",
+        "idealProcessor": "Bộ xử lý lý tưởng",
+        "idealProcessorHint": "* để Windows chọn",
+        "affinity": "Mối quan hệ",
+        "affinityHint": "Số bộ xử lý được phân tách bằng dấu phẩy, trống cho tất cả",
+        "priorityLabel": "Mức độ ưu tiên xử lý của người chơi {number}",
+        "idealProcessorLabel": "Trình phát {number} bộ xử lý lý tưởng, * cho mọi",
+        "affinityLabel": "Mối quan hệ của người chơi {number} bộ xử lý, các số được phân tách bằng dấu phẩy",
+        "affinityPlaceholder": "Tất cả bộ xử lý",
+        "coresDetected": "{count} lõi CPU logic được phát hiện",
+        "autoSplitCores": "Tự động chia lõi",
+        "clearAffinity": "Tất cả các lõi"
+      },
+      "priority": {
+        "normal": "Bình thường",
+        "aboveNormal": "Trên mức bình thường",
+        "high": "Cao",
+        "realTime": "thời gian thực"
+      }
+    }
+  },
+  "session": {
+    "loading": "Đang tải phiên",
+    "player": "Người chơi {number}",
+    "chrome": {
+      "library": "Thư viện",
+      "gameSession": "{game} phiên",
+      "unknownGameSession": "Phiên trò chơi",
+      "session": "Phiên"
+    },
+    "hints": {
+      "backToLibrary": "Back to library",
+      "lockInputs": "Khóa đầu vào",
+      "unlockInputs": "Mở khóa đầu vào",
+      "stop": "Dừng phiên",
+      "restartInstance": "Khởi động lại bản sao này"
+    },
+    "links": {
+      "lobby": "Trở lại sảnh",
+      "gameLobby": "Quay lại sảnh {game}",
+      "setUpGame": "Thiết lập {game}",
+      "openLobby": "Mở sảnh",
+      "playAgain": "Chơi lại",
+      "library": "Thư viện",
+      "goToLibrary": "Đi đến thư viện"
+    },
+    "outcome": {
+      "failed": "Phiên không thể bắt đầu",
+      "stoppedEarly": "Phiên đã dừng trong quá trình khởi chạy",
+      "ended": "Phiên kết thúc"
+    },
+    "ended": {
+      "copiesClosed_other": "Tất cả {count} bản sao của {game} đều bị đóng. Thiết lập vẫn mở: chơi lại với cùng những người chơi.",
+      "copiesClosedUnknownGame_other": "Tất cả {count} bản sao của trò chơi đã bị đóng. Thiết lập vẫn mở: chơi lại với cùng những người chơi."
+    },
+    "idle": {
+      "title": "Không có phiên nào đang chạy",
+      "lastLaunchFailed": "<b>Lần phóng cuối cùng thất bại.</b> {error}",
+      "hint": "Chọn một trò chơi trong thư viện của bạn, cho phép mọi người nhấn Bắt đầu trên bộ điều khiển của họ để tham gia, sau đó khởi chạy. Mọi bản sao của trò chơi và tiến trình của nó đều hiển thị ở đây."
+    },
+    "header": {
+      "untitled": "Phiên",
+      "elapsed": "Thời gian đã trôi qua {time}",
+      "inputsLocked": "Đầu vào bị khóa",
+      "inputsUnlocked": "Đã mở khóa đầu vào",
+      "stopKeys": "Dừng lại: {keys}",
+      "status": {
+        "failed": "Khởi chạy không thành công",
+        "ended": "Phiên kết thúc",
+        "launching_other": "Ra mắt {count} người chơi",
+        "running_other": "{count} người chơi đang chạy",
+        "ending": "Dừng phiên",
+        "setup": "Đang thiết lập"
+      },
+      "note": {
+        "failed": "Quá trình khởi chạy đã dừng lại trước khi mọi bản sao sẵn sàng.",
+        "ended": "Mọi bản sao đều được đóng lại.",
+        "locked": "Đầu vào bị khóa trong cửa sổ trò chơi. Nhấn {key} để mở khóa chúng.",
+        "lockedNoKey": "Đầu vào bị khóa trong cửa sổ trò chơi. Bấm phím khóa để mở khóa chúng.",
+        "lockHint": "Nhấn {key} khi mọi cửa sổ đã sẵn sàng để cung cấp từng bàn phím và chuột cho trình phát của nó.",
+        "lockHintNoKey": "Nhấn phím khóa khi mọi cửa sổ đã sẵn sàng để cung cấp từng bàn phím và chuột cho trình phát của nó.",
+        "pads": "Cửa sổ trò chơi giữ bộ điều khiển.",
+        "padsStopKey": "Cửa sổ trò chơi giữ bộ điều khiển. {key} cũng dừng phiên."
+      }
+    },
+    "stop": {
+      "hold": "Giữ để dừng",
+      "holding": "Tiếp tục giữ",
+      "blocked": "Mở khóa để dừng",
+      "stopping": "Đang dừng…",
+      "stopped": "Đã dừng",
+      "hint": "Giữ một giây để đóng mọi bản sao của trò chơi.",
+      "blockedHint": "Đầu vào bị khóa: trước tiên hãy mở khóa chúng bằng phím khóa."
+    },
+    "preview": {
+      "screenCount_other": "{count} màn hình",
+      "display": "Hiển thị {number}",
+      "windowsTitle": "Cửa sổ trò chơi",
+      "resolution": "{width} × {height}",
+      "resolutionPrimary": "{resolution}, tiểu học",
+      "caption": "<b>Display {number}</b> {resolution}",
+      "captionPrimary": "<b>Display {number}</b> {resolution}, primary",
+      "displayLabel": "Hiển thị {number}, {resolution}",
+      "displayLabelPrimary": "Hiển thị {number}, {resolution}, chính",
+      "windowCount_other": "{count} cửa sổ",
+      "displayUnused": "Hiển thị {number}: không sử dụng",
+      "unused": "Không được sử dụng",
+      "noWindowOpened": "Không có cửa sổ trò chơi nào được mở.",
+      "preparing": "Đang chuẩn bị các trường hợp…"
+    },
+    "instance": {
+      "label": "Người chơi {number}, {name}: {stage}",
+      "pid": "PID {pid}",
+      "noDevice": "Không có thiết bị",
+      "progress": "Tiến trình khởi chạy",
+      "_noteSteps": "stepDone và stepPending: phần <sr> chỉ được đọc bởi trình đọc màn hình, sau tên bước hiển thị.",
+      "stepDone": "{step}<sr>, done</sr>",
+      "stepPending": "{step}<sr>, pending</sr>",
+      "steps": {
+        "waiting": "Đang chờ",
+        "starting": "Bắt đầu",
+        "ready": "Sẵn sàng"
+      },
+      "stage": {
+        "closed": "Đã đóng",
+        "waiting": "Đang chờ bắt đầu…",
+        "starting": "Bắt đầu, đặt cửa sổ…",
+        "ready": "Sẵn sàng",
+        "crashed": "Bị hỏng",
+        "restarting": "Đang khởi động lại…",
+        "restartFailed": "Không thể khởi động lại"
+      },
+      "restart": "Khởi động lại",
+      "restartLabel": "Khởi động lại bản sao của trình phát {number}, {name}",
+      "restartHint": "Bắt đầu lại bản sao này của trò chơi",
+      "restartBusy": "Một bản sao khác đang được khởi động lại.",
+      "restartUnsupported": "Trình xử lý này không thể khởi động lại bản sao của trò chơi."
+    },
+    "log": {
+      "title": "Nhật ký sự kiện",
+      "count_other": "{count} sự kiện",
+      "copy": "Sao chép nhật ký",
+      "listLabel": "Sự kiện phiên",
+      "empty": "Chưa có gì được ghi lại. Mỗi bước của mỗi bản sao đều hiển thị ở đây.",
+      "playerPrefix": "Người chơi {number}:",
+      "levels": {
+        "info": "Thông tin",
+        "success": "Xong",
+        "warning": "Cảnh báo",
+        "error": "Lỗi"
+      }
+    },
+    "summary": {
+      "game": "trò chơi",
+      "duration": "Thời lượng",
+      "played": "Đã chơi",
+      "timeRange": "{start} đến {end}",
+      "players": "Người chơi",
+      "guest": "Khách: {device}",
+      "noDevice": "Không có thiết bị nào được ghi lại",
+      "noErrors": "Không có lỗi trong nhật ký phiên.",
+      "logErrors_other": "{count} lỗi trong nhật ký phiên",
+      "errors": "Lỗi",
+      "moreErrors_other": "Và {count} thêm: nhật ký đầy đủ ở bên dưới.",
+      "playerShort": "P{number}"
+    },
+    "errorDetails": {
+      "show": "Hiển thị chi tiết",
+      "hide": "Ẩn chi tiết"
+    },
+    "notes": {
+      "title": "Ghi chú xử lý",
+      "byMaintainer": "Cách kết nối các bản sao, bởi {name}",
+      "byAuthor": "Cách kết nối các bản sao, từ tác giả xử lý",
+      "textLabel": "Văn bản ghi chú xử lý",
+      "loading": "Đọc ghi chú…",
+      "error": "Các ghi chú không thể được đọc.",
+      "empty": "Tác giả xử lý không để lại ghi chú. Thông thường, một người chơi tổ chức trò chơi co-op và những người khác tham gia trò chơi đó từ menu trong trò chơi."
+    },
+    "controls": {
+      "title": "Điều khiển",
+      "lockKey": "Khóa hoặc mở khóa bàn phím và chuột",
+      "stopKey": "Dừng phiên",
+      "empty": "Không có điều khiển cho phiên này.",
+      "keysHint": "Các phím cũng hoạt động khi cửa sổ trò chơi có tiêu điểm.",
+      "unavailable": {
+        "ended": "Phiên đã kết thúc.",
+        "notRunning": "Có sẵn khi mọi bản sao đang chạy.",
+        "notApplicable": "Không áp dụng cho phiên này.",
+        "locked": "Đầu vào bị khóa: nhấn {key} trước.",
+        "lockedNoKey": "Đầu vào bị khóa: nhấn phím khóa trước."
+      }
+    },
+    "capacity": {
+      "title": "Máy tính tách",
+      "maxPhysicalBadge": "Nắp an toàn: {count}",
+      "perInstance": "Phiên bản 1 sử dụng {instance} (khoảng trống tăng vọt 1,7 lần: {headroom}).",
+      "idleRam": "RAM vật lý trống trước khi ra mắt: {free} / {total}.",
+      "virtualWarning": "Tối đa {count} phiên bản có thể chạy bằng bộ nhớ ảo (tệp trang), kém tin cậy hơn và có thể bị giật."
+    },
+    "commands": {
+      "locked": "Đầu vào bị khóa trong cửa sổ trò chơi. Nhấn {key} để mở khóa chúng trước.",
+      "lockedNoKey": "Đầu vào bị khóa trong cửa sổ trò chơi. Bấm phím khóa để mở khóa trước."
+    }
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "loading": "Đang tải cài đặt",
+    "nav": "Phần cài đặt",
+    "error": {
+      "title": "Không thể đọc cài đặt",
+      "message": "Nucleus Co-op không trả lại cài đặt của nó. Khởi động lại ứng dụng; nếu nó tiếp tục xảy ra, hãy kiểm tra nhật ký ứng dụng."
+    },
+    "fields": {
+      "notSet": "Chưa đặt",
+      "restartBadge": "Áp dụng sau khi khởi động lại",
+      "showPassword": "Hiển thị mật khẩu",
+      "hidePassword": "Ẩn mật khẩu",
+      "hotkey": {
+        "label": "{label}: {value}. Thay đổi",
+        "labelNotSet": "{label}: chưa đặt. Thay đổi",
+        "listeningLabel": "{label}: nhấn phím tắt, Escape hủy",
+        "listening": "Nhấn phím tắt…",
+        "cancelHint": "{key} hủy"
+      },
+      "combo": {
+        "pressOne": "Nhấn một nút trên bộ điều khiển…",
+        "pressTwo": "Nhấn hai nút cùng nhau trên bộ điều khiển…"
+      },
+      "path": {
+        "pickFile": "{label}: chọn một tập tin",
+        "pickFolder": "{label}: chọn thư mục"
+      }
+    },
+    "players": {
+      "title": "Người chơi",
+      "description": "Biệt hiệu và ID Steam mà mỗi số người chơi sử dụng trong trò chơi.",
+      "loading": "Đọc các vị trí của người chơi…",
+      "error": "Không thể đọc được khe cắm của người chơi.",
+      "editorTitle": "Biệt hiệu và ID Steam",
+      "editorHint": "Người chơi 1 luôn nhận được ô đầu tiên, người chơi 2 luôn nhận được ô thứ hai, v.v. Trống có nghĩa là mặc định.",
+      "nickname": "Biệt danh",
+      "steamId": "ID hơi nước",
+      "nicknameLabel": "Biệt danh của người chơi {number}",
+      "steamIdLabel": "Người chơi {number} ID hơi nước",
+      "showFirst_other": "Hiển thị {count} đầu tiên",
+      "showAll_other": "Hiển thị tất cả {count}",
+      "hiddenErrors_other": "({count} có lỗi)",
+      "undo": "Hoàn tác các thay đổi",
+      "save": "Lưu người chơi",
+      "saved": "Người chơi đã lưu"
+    },
+    "gameFolders": {
+      "loading": "Đang tải thư mục trò chơi…",
+      "error": "Các thư mục trò chơi không thể đọc được.",
+      "editorTitle": "Thư mục trò chơi của bạn",
+      "editorHint": "Các thư mục con của chúng cũng được tìm kiếm.",
+      "empty": "Chưa có thư mục trò chơi nào. Thêm các thư mục nơi bạn cài đặt trò chơi, ví dụ: D:\\Games hoặc thư viện Steam.",
+      "missing": "Không tìm thấy",
+      "missingHint": "Hiện không thể tìm thấy thư mục này (ổ đĩa đã được rút phích cắm?). Nó vẫn ở trong danh sách và được tìm kiếm lại sau khi quay trở lại.",
+      "remove": "Xóa",
+      "removeLabel": "Xóa {folder} khỏi thư mục trò chơi của bạn",
+      "removed": "{folder} đã bị xóa khỏi thư mục trò chơi của bạn",
+      "add": "Thêm một thư mục",
+      "searchNow": "Tìm kiếm ngay bây giờ"
+    },
+    "backup": {
+      "title": "Sao lưu và chuyển giao",
+      "description": "Xuất cài đặt, trình xử lý, hồ sơ đã lưu, bản lưu của người chơi (thư mục NucleusCoop) và danh sách trò chơi sang kho lưu trữ zip hoặc khôi phục chúng trên PC mới.",
+      "export": "Xuất bản sao lưu",
+      "import": "Nhập bản sao lưu",
+      "exported": "Đã xuất bản sao lưu (tệp {count}): {path}",
+      "imported": "Đã khôi phục bản sao lưu (tệp {count}).",
+      "missingExecutablesTitle": "Một số trò chơi từ bản sao lưu này không được tìm thấy ở đường dẫn cũ:",
+      "missingExecutablesHint": "Sử dụng “Tìm kiếm trò chơi của tôi” trong Thư viện hoặc Thư mục trò chơi để ánh xạ lại chúng trên PC này.",
+      "exportingTitle": "Đang tạo bản sao lưu…",
+      "exportingMessage": "Cài đặt đóng gói, xử lý, hồ sơ và lưu. Vui lòng chờ.",
+      "importingTitle": "Đang nhập bản sao lưu…",
+      "importingMessage": "Khôi phục cài đặt, trình xử lý, hồ sơ và lưu. Vui lòng chờ."
+    },
+    "savesFolder": {
+      "title": "Thư mục lưu Nucleus",
+      "description": "Nơi Nucleus lưu trữ các bản lưu, AppData và Tài liệu của mỗi người chơi (mặc định là %USERPROFILE%\\NucleusCoop).",
+      "change": "Thay đổi thư mục",
+      "reset": "Đặt lại về mặc định",
+      "pickTitle": "Chọn thư mục lưu Nucleus mới",
+      "movingTitle": "Đang di chuyển thư mục lưu…",
+      "phaseScanning": "Đang quét các bản lưu hiện có…",
+      "phaseCopying": "Đang sao chép lưu vào thư mục mới…",
+      "phaseVerifying": "Đang xác minh tính toàn vẹn của tệp…",
+      "movedToast": "Lưu thư mục đã được di chuyển và xác minh (tệp {count}): {path}",
+      "deleteConfirmTitle": "Xóa thư mục lưu cũ?",
+      "deleteConfirmBody": "Tất cả các tệp {count} đã được sao chép và xác minh khớp 100% SHA-256 trong {newPath}. Bạn có muốn xóa thư mục cũ ({oldPath}) không?",
+      "keepOld": "Tôi sẽ xóa nó sau",
+      "deleteOld": "Xóa thư mục cũ",
+      "deletedOldToast": "Thư mục lưu cũ đã bị xóa.",
+      "deletedOldPartialToast": "Thư mục lưu cũ đã được dọn sạch (các tệp {skipped} đang sử dụng đã bị bỏ qua)."
+    },
+    "infoTools": {
+      "title": "Thông tin & Công cụ",
+      "description": "Chi tiết về môi trường, thư mục Nucleus và các hoạt động bảo trì."
+    },
+    "about": {
+      "title": "Giới thiệu",
+      "tagline": "Màn hình chia nhỏ mã nguồn mở miễn phí dành cho trò chơi trên PC. Do người chơi tạo ra, dành cho ghế dài ở khắp mọi nơi.",
+      "overview": "Nucleus Co-op khởi chạy nhiều phiên bản riêng biệt của cùng một trò chơi trên một PC duy nhất để bạn có thể chơi ở chế độ chia đôi màn hình và chia đôi màn hình + mạng LAN hoặc trên nhiều màn hình. Sử dụng các trình xử lý do cộng đồng tạo ra, nó quản lý vị trí cửa sổ, vá lỗi, thay đổi cấu hình, lưu trò chơi, định tuyến âm thanh và bộ điều khiển, bàn phím và chuột độc lập cho mỗi người chơi.",
+      "facts": {
+        "version": "Phiên bản",
+        "hub": "trung tâm",
+        "admin": "Quản trị viên"
+      },
+      "hubOnline": "trực tuyến",
+      "hubOffline": "Ngoại tuyến",
+      "folders": {
+        "install": "Được cài đặt trong",
+        "openInstall": "Mở thư mục cài đặt trong File Explorer",
+        "handlers": "Thư mục xử lý",
+        "openHandlers": "Mở thư mục trình xử lý trong File Explorer"
+      },
+      "updates": {
+        "label": "Cập nhật trình xử lý",
+        "description": "Yêu cầu Hub cung cấp các phiên bản mới hơn của trình xử lý trò chơi của bạn. Sau đó, các bản cập nhật sẽ hiển thị trong thư viện và trong phần Tải xuống.",
+        "button": "Kiểm tra ngay",
+        "done": "Đã kiểm tra cập nhật xong"
+      },
+      "reload": {
+        "label": "Tải lại trình xử lý",
+        "description": "Đọc lại mọi tệp xử lý, chẳng hạn như sau khi chỉnh sửa một tệp.",
+        "button": "Tải lại",
+        "done": "Đã tải lại trình xử lý"
+      },
+      "artwork": {
+        "label": "Bìa và ảnh chụp màn hình",
+        "description": "Tải xuống hình ảnh còn thiếu của mọi trò chơi trong thư viện của bạn từ Hub. Các tập tin bạn đã có sẽ được lưu giữ.",
+        "button": "Tải xuống cho mọi trò chơi",
+        "starting": "Bắt đầu…",
+        "progress_other": "{done} trong số {count} trận đấu",
+        "done": "Đã tải xuống bìa và ảnh chụp màn hình"
+      },
+      "admin": {
+        "label": "Quyền quản trị viên",
+        "description": "Một số trình xử lý chỉ hoạt động khi Nucleus Co-op chạy với tư cách quản trị viên.",
+        "button": "Khởi động lại với tư cách quản trị viên",
+        "confirmTitle": "Khởi động lại với tư cách quản trị viên?",
+        "confirmMessage": "Nucleus Co-op đóng và mở lại với quyền quản trị viên. Một số người xử lý cần chúng. Windows yêu cầu bạn cho phép nó."
+      },
+      "links": {
+        "docs": "Tài liệu",
+        "faq": "Câu hỏi thường gặp",
+        "hub": "Trung tâm"
+      },
+      "supporters": {
+        "label": "Người ủng hộ Patreon",
+        "description": "Nucleus Co-op vẫn miễn phí nhờ những người ủng hộ nó trên Patreon.",
+        "button": "Cuộn các khoản tín dụng"
+      }
+    },
+    "supporters": {
+      "crumb": "Người ủng hộ",
+      "title": "Người ủng hộ Patreon",
+      "intro": "Nucleus Co-op là nguồn mở và miễn phí. Những người này giúp giữ nó theo cách đó.",
+      "count_other": "{count} ủng hộ",
+      "thanks": "♥♥ CẢM ƠN BẠN ♥♥",
+      "patreon": "Hỗ trợ Nucleus Co-op trên Patreon",
+      "musicCredit": "Âm nhạc: {link}",
+      "replay": "Cuộn lại",
+      "mute": "Tắt tiếng nhạc",
+      "unmute": "Chơi nhạc",
+      "muteShort": "Tắt tiếng",
+      "unmuteShort": "Âm nhạc",
+      "paused": "Đã tạm dừng",
+      "savedCopy": "Ngoại tuyến: danh sách được lưu vào {date}",
+      "loading": "Đang tải những người ủng hộ…",
+      "errorTitle": "Danh sách ủng hộ không có sẵn",
+      "keys": "Keyboard: <b>{pause}</b> pauses, <b>{mute}</b> mutes, <b>{back}</b> goes back",
+      "keysStill": "Keyboard: <b>{mute}</b> mutes, <b>{back}</b> goes back"
+    }
+  },
+  "host": {
+    "settings": {
+      "sections": {
+        "general": {
+          "title": "chung",
+          "description": "Tài khoản người dùng ngôn ngữ, mạng và Windows được các phiên bản trò chơi sử dụng."
+        },
+        "players": {
+          "title": "Người chơi",
+          "description": "Cách chỉ định gamepad cho người chơi. Biệt hiệu và ID Steam được chỉnh sửa cùng với danh sách người chơi."
+        },
+        "gameFolders": {
+          "title": "Game folders",
+          "description": "Các thư mục nơi bạn cài đặt trò chơi. Nucleus tìm trong đó các trò chơi của các trình xử lý đã cài đặt của bạn, do đó bạn không cần phải chọn từng tệp thực thi. Nó hoạt động ngoại tuyến."
+        },
+        "hotkeys": {
+          "title": "Phím tắt",
+          "description": "Các phím tắt có sẵn trong phiên trò chơi. Những thay đổi được áp dụng từ phiên tiếp theo."
+        },
+        "gamepad": {
+          "title": "Phím tắt gamepad",
+          "description": "Các tổ hợp nút có sẵn trong phiên trò chơi (gamepad XInput). Đầu vào hơi nước có thể gây trở ngại cho chúng. Bản thân cửa sổ Nucleus hoạt động với bất kỳ gamepad nào: D-pad hoặc cần trái để di chuyển, A để chọn, B để quay lại, cần phải để cuộn."
+        },
+        "audio": {
+          "title": "Âm thanh",
+          "description": "Thiết bị phát lại của từng phiên bản trò chơi. Điều này có thể không hoạt động với mọi trò chơi.",
+          "descriptionWithDefault": "Thiết bị phát lại của từng phiên bản trò chơi. Điều này có thể không hoạt động với mọi trò chơi. Thiết bị phát lại mặc định: {device}."
+        },
+        "layout": {
+          "title": "Bố cục",
+          "description": "Mặc định về bố cục màn hình tùy chỉnh, nền chia đôi màn hình, chế độ cắt cảnh và hợp nhất Windows. Hồ sơ giữ bản sao của riêng họ."
+        }
+      },
+      "fields": {
+        "misc": {
+          "appLanguage": {
+            "label": "Ngôn ngữ",
+            "description": "Ngôn ngữ của cửa sổ và tin nhắn của Nucleus Co-op. Ghi chú của người xử lý và tên trò chơi vẫn giữ nguyên như tác giả đã viết."
+          },
+          "gameLanguage": {
+            "label": "Ngôn ngữ trò chơi",
+            "description": "Ngôn ngữ được báo cáo cho trò chơi. Nếu trò chơi không kiểm tra ngôn ngữ hệ thống của bạn thì đây sẽ là ngôn ngữ được sử dụng.",
+            "automatic": "Tự động (Ngôn ngữ máy khách Steam)"
+          },
+          "network": {
+            "label": "Bộ điều hợp mạng",
+            "description": "Bộ điều hợp được các trình xử lý sử dụng để thay đổi địa chỉ IP của từng phiên bản."
+          },
+          "useNicknames": {
+            "label": "Sử dụng biệt hiệu trong trò chơi",
+            "description": "Biệt hiệu của người chơi sẽ được chuyển vào trò chơi khi người xử lý hỗ trợ nó."
+          },
+          "keepAccounts": {
+            "label": "Giữ tài khoản người dùng Nucleus",
+            "description": "Giữ các tài khoản người dùng Windows mà Nucleus tạo cho một số trò chơi. Khi tắt, trò chơi tiếp theo sử dụng chúng sẽ xóa chúng cùng với các tệp của chúng và lưu lại.",
+            "confirm": {
+              "title": "Tắt tài khoản người dùng Keep Nucleus?",
+              "message": "Lần tới khi bạn chạy trò chơi sử dụng các tài khoản người dùng Windows riêng biệt, Nucleus sẽ xóa mọi tài khoản mà nó đã tạo cùng với các tệp và nội dung lưu của chúng.",
+              "confirmLabel": "Tắt"
+            }
+          },
+          "nucleusAccountPassword": {
+            "label": "Mật khẩu tài khoản người dùng Nucleus",
+            "description": "Mật khẩu của tài khoản Windows mà Nucleus tạo. Được lưu trữ ở dạng văn bản thuần túy trong Cài đặt.ini. 12345 hoặc trống sử dụng mật khẩu tích hợp."
+          },
+          "autoDesktopScaling": {
+            "label": "Đặt tỷ lệ máy tính để bàn thành 100% trong các phiên",
+            "description": "Một số trò chơi cần tỷ lệ hiển thị 100% để đặt cửa sổ chính xác."
+          },
+          "fastLaunch": {
+            "label": "Khởi động nhanh",
+            "description": "Bắt đầu mỗi phiên bản ngay khi phiên bản trước sẵn sàng thay vì luôn chờ trình xử lý tạm dừng hoàn toàn. Tắt nó đi nếu trò chơi ngừng khởi chạy đúng cách."
+          },
+          "ignoreInputLockReminder": {
+            "label": "Đừng nhắc tôi khóa đầu vào",
+            "description": "Khi tắt, thông báo khi khởi chạy sẽ giải thích cách khóa thao tác nhập bằng bàn phím và chuột."
+          },
+          "disableGameProfiles": {
+            "label": "Vô hiệu hóa hồ sơ trò chơi",
+            "description": "Nucleus sử dụng các cài đặt chung này thay vì hồ sơ mỗi trò chơi."
+          },
+          "autoSearchGame": {
+            "label": "Tìm kiếm các thư mục này sau khi cài đặt trình xử lý",
+            "description": "Khi bạn cài đặt một trình xử lý, Nucleus sẽ tìm kiếm trò chơi của nó trong các thư mục bên dưới trước khi hỏi bạn tệp thực thi ở đâu."
+          }
+        },
+        "players": {
+          "assignGamepadsByIndex": {
+            "label": "Chỉ định gamepad theo chỉ mục",
+            "description": "Mặc định cho trò chơi mới: cấu hình lưu trữ chỉ mục API gamepad thay vì id phần cứng (một số trình xử lý tắt tính năng này). Việc chuyển đổi chế độ có thể ngăn tải các cấu hình cũ hơn."
+          },
+          "assignGamepadsOnButtonPress": {
+            "label": "Chỉ định gamepad khi nhấn nút",
+            "description": "Mặc định cho trò chơi mới: cấu hình chỉ định gamepad khi người chơi nhấn nút thay vì sử dụng lại những cái đã lưu. Hoạt động tốt với biệt danh tùy chỉnh."
+          }
+        },
+        "hotkeys": {
+          "closeApp": {
+            "label": "Đóng hạt nhân"
+          },
+          "stopSession": {
+            "label": "Dừng phiên"
+          },
+          "topMost": {
+            "label": "Chuyển đổi trên cùng"
+          },
+          "setFocus": {
+            "label": "Chuyển đổi không tập trung"
+          },
+          "resetWindows": {
+            "label": "Đặt lại cửa sổ"
+          },
+          "cutscenesMode": {
+            "label": "Chế độ cắt cảnh"
+          },
+          "switchLayout": {
+            "label": "Chuyển đổi bố cục"
+          },
+          "shortcutsReminder": {
+            "label": "Hiển thị lời nhắc phím tắt"
+          },
+          "switchMergerWindow": {
+            "label": "Chuyển đổi cửa sổ đã hợp nhất",
+            "description": "Với việc sáp nhập Windows: mỗi lần nhấn sẽ đưa một cửa sổ trò chơi khác lên phía trước (như Alt+Tab)."
+          },
+          "lockInputs": {
+            "label": "Khóa phím đầu vào",
+            "description": "Khóa và mở khóa đầu vào bàn phím và chuột trong một phiên (không có công cụ sửa đổi)."
+          }
+        },
+        "gamepad": {
+          "setFocus": {
+            "label": "Chuyển đổi không tập trung"
+          },
+          "close": {
+            "label": "Đóng hạt nhân"
+          },
+          "stopSession": {
+            "label": "Dừng phiên"
+          },
+          "topMost": {
+            "label": "Chuyển đổi trên cùng"
+          },
+          "resetWindows": {
+            "label": "Đặt lại cửa sổ"
+          },
+          "cutscenesMode": {
+            "label": "Chế độ cắt cảnh"
+          },
+          "switchLayout": {
+            "label": "Chuyển đổi bố cục"
+          },
+          "lockInputs": {
+            "label": "Khóa/mở khóa đầu vào"
+          },
+          "releaseCursor": {
+            "description": "Gửi Alt+Tab để đưa con trỏ ra khỏi cửa sổ trò chơi."
+          },
+          "type": {
+            "label": "Loại tay cầm chơi game",
+            "description": "Tên nút và hình ảnh hiển thị cho các phím tắt."
+          }
+        },
+        "audio": {
+          "mode": {
+            "label": "Thiết bị phát lại",
+            "choices": {
+              "sameDevice": "Sử dụng thiết bị phát lại mặc định cho mọi trường hợp",
+              "perInstance": "Chọn một thiết bị cho mỗi trường hợp"
+            }
+          },
+          "instance": {
+            "label": "Ví dụ {number}",
+            "description": "Được sử dụng khi \"Chọn thiết bị cho từng phiên bản\" được chọn."
+          }
+        },
+        "layout": {
+          "verticalLines": {
+            "label": "Phân chia theo chiều dọc",
+            "description": "Các cột của lưới bố cục tùy chỉnh, trừ một."
+          },
+          "horizontalLines": {
+            "label": "Phân chia theo chiều ngang",
+            "description": "Các hàng của lưới bố cục tùy chỉnh, trừ đi một. Số người chơi tối đa = (ngang + 1) × (dọc + 1)."
+          },
+          "splitDiv": {
+            "label": "Phân chia màn hình",
+            "description": "Lấp đầy màn hình phía sau cửa sổ trò chơi bằng một màu. Có thể không hoạt động cho tất cả các trò chơi."
+          },
+          "splitDivColor": {
+            "label": "Màu nền"
+          },
+          "hideDesktopOnly": {
+            "label": "Chỉ ẩn máy tính để bàn",
+            "description": "Chỉ hiển thị cửa sổ nền mà không thay đổi kích thước hoặc di chuyển các cửa sổ trò chơi."
+          },
+          "cutscenesMuteAudioOnly": {
+            "label": "Chế độ cắt cảnh: chỉ tắt âm thanh",
+            "description": "Không thể kết hợp với hai tùy chọn bên dưới."
+          },
+          "cutscenesKeepAspectRatio": {
+            "label": "Chế độ cắt cảnh: giữ nguyên kích thước cửa sổ ban đầu"
+          },
+          "cutscenesUnfocus": {
+            "label": "Chế độ cắt cảnh: cửa sổ không tập trung"
+          },
+          "windowsMerger": {
+            "label": "Sáp nhập Windows",
+            "description": "Hợp nhất các cửa sổ trò chơi thành một cửa sổ để có thể sử dụng Chia tỷ lệ không mất dữ liệu. Nhiều màn hình chưa được hỗ trợ."
+          },
+          "losslessHook": {
+            "label": "Móc không mất dữ liệu",
+            "description": "Lossless Scaling tiếp tục nâng cấp khi một cửa sổ khác lấy tiêu điểm (đối với các trò chơi cần tiêu điểm thực sự để nhận đầu vào)."
+          },
+          "mergerResolution": {
+            "label": "Giải pháp sáp nhập Windows",
+            "description": "Kích thước của cửa sổ được hợp nhất. Mặc định cho màn hình chính.",
+            "choice": "{width} × {height} ({screens})"
+          }
+        }
+      },
+      "colors": {
+        "black": "Đen",
+        "gray": "Màu xám",
+        "white": "trắng",
+        "darkBlue": "Xanh đậm",
+        "blue": "Màu xanh",
+        "purple": "Màu tím",
+        "pink": "Hồng",
+        "red": "màu đỏ",
+        "orange": "trái cam",
+        "yellow": "màu vàng",
+        "green": "màu xanh lá cây"
+      },
+      "gamepadButtons": {
+        "dpadUp": "D-pad Lên",
+        "dpadDown": "D-pad xuống",
+        "dpadLeft": "D-pad trái",
+        "dpadRight": "D-pad phải",
+        "leftStick": "Thanh trái",
+        "rightStick": "Thanh bên phải",
+        "cross": "chéo",
+        "circle": "vòng tròn",
+        "square": "hình vuông",
+        "triangle": "Tam giác"
+      },
+      "rules": {
+        "gamepadAssignment": "Không thể bật cả \"Gán gamepad theo chỉ mục\" và \"Gán gamepad khi nhấn nút\".",
+        "cutscenesMuteAudioOnly": "Không thể kết hợp \"Chỉ tắt âm thanh\" với các tùy chọn chế độ cắt cảnh khác."
+      },
+      "reminderImage": {
+        "keyboardTitle": "Phím tắt",
+        "gamepadTitle": "Phím tắt gamepad",
+        "rows": {
+          "closeApp": "Đóng hạt nhân",
+          "stopSession": "Dừng phiên",
+          "topMost": "Chuyển đổi trên cùng",
+          "setFocus": "Chuyển đổi không tập trung",
+          "resetWindows": "Đặt lại cửa sổ",
+          "cutscenesMode": "Chế độ cắt cảnh",
+          "switchLayout": "Chuyển đổi bố cục",
+          "shortcutsReminder": "Lời nhắc phím tắt",
+          "switchMergerWindow": "Chuyển đổi cửa sổ đã hợp nhất",
+          "lockInputs": "Khóa/mở khóa đầu vào"
+        }
+      },
+      "errors": {
+        "unknownSetting": "Cài đặt không xác định.",
+        "invalidValue": "Giá trị không hợp lệ.",
+        "alreadyUsed": "Đã được sử dụng bởi \"{label}\".",
+        "toggle": "Sử dụng đúng hoặc sai.",
+        "wholeNumber": "Nhập một số nguyên.",
+        "numberRange": "Nhập một số từ {min} đến {max}.",
+        "choice": "Chọn một trong các giá trị được liệt kê.",
+        "maxLength_other": "Sử dụng tối đa {count} ký tự.",
+        "lineBreaks": "Ngắt dòng không được phép.",
+        "codePage": "Không thể lưu một số ký tự trong Cài đặt.ini trên PC này (nó sử dụng trang mã hệ thống).",
+        "hotkeyFormat": "Sử dụng một công cụ sửa đổi và một phím, ví dụ Ctrl+Q.",
+        "hotkeyModifier": "Công cụ sửa đổi phải là Ctrl, Alt hoặc Shift.",
+        "hotkeyKey": "Khóa phải là một chữ cái hoặc một chữ số.",
+        "singleButton": "Sử dụng một nút duy nhất.",
+        "twoButtons": "Sử dụng kết hợp hai nút, ví dụ Hướng dẫn + Y.",
+        "unknownButton": "'{code}' không phải là mã nút gamepad.",
+        "differentButtons": "Sử dụng hai nút khác nhau.",
+        "bothTriggers": "Không thể kết hợp cả hai trình kích hoạt: hãy sử dụng trình kích hoạt bằng một nút.",
+        "noGamepad": "Không có gamepad XInput nào được kết nối.",
+        "noButtonPressed": "Không có nút gamepad nào được nhấn."
+      },
+      "players": {
+        "errors": {
+          "numberRange": "Số người chơi đi từ 1 đến {max}.",
+          "listedTwice": "Người chơi {number} được liệt kê hai lần.",
+          "steamIdFormat": "ID Steam có 17 chữ số, ví dụ 76561199075562883.",
+          "nicknameInUse": "Biệt danh này đã được người chơi {number} sử dụng.",
+          "steamIdInUse": "ID Steam này đã được người chơi {number} sử dụng.",
+          "nicknameCharacters": "Biệt hiệu được sử dụng làm tên thư mục: tránh \\ / : * ? \" < > |."
+        }
+      }
+    },
+    "errors": {
+      "gameNotFound": "Không tìm thấy trò chơi.",
+      "fileNotFound": "Tập tin không tồn tại.",
+      "folderNotFound": "Thư mục không tồn tại."
+    },
+    "library": {
+      "gameMenu": {
+        "notes": {
+          "label": "Ghi chú của tác giả xử lý",
+          "description": "Hiển thị các ghi chú được viết bởi tác giả của trình xử lý."
+        },
+        "details": {
+          "label": "Chi tiết trò chơi Nucleus",
+          "description": "Có thể thực thi, kiến trúc, tệp xử lý, thư mục nội dung và đầu vào được hỗ trợ."
+        },
+        "openHandler": {
+          "label": "Mở Trình xử lý trò chơi",
+          "description": "Mở tập lệnh xử lý trong trình soạn thảo văn bản của bạn."
+        },
+        "openExeFolder": {
+          "label": "Mở đường dẫn exe gốc",
+          "description": "Mở thư mục chứa file thực thi của trò chơi."
+        },
+        "openContentFolder": {
+          "label": "Mở thư mục nội dung Nucleus",
+          "description": "Mở thư mục chứa các phiên bản trò chơi."
+        },
+        "deleteContentFolder": {
+          "label": "Xóa thư mục nội dung trò chơi",
+          "description": "Đóng các tiến trình trò chơi còn sót lại và xóa các phiên bản trò chơi.",
+          "confirmRecycle": "Xóa '{folder}' và tất cả nội dung của nó? Thư mục sẽ chuyển đến Thùng rác. Quá trình đang chạy {game} được đóng trước tiên.",
+          "confirmPermanent": "Xóa vĩnh viễn '{folder}' và tất cả nội dung của nó? Ổ đĩa này không có Thùng rác. Quá trình đang chạy {game} được đóng trước tiên."
+        },
+        "openUserConfig": {
+          "label": "Mở đường dẫn cấu hình UserProfile"
+        },
+        "deleteUserConfig": {
+          "label": "Xóa đường dẫn cấu hình UserProfile"
+        },
+        "openUserSave": {
+          "label": "Mở đường dẫn lưu hồ sơ người dùng"
+        },
+        "deleteUserSave": {
+          "label": "Xóa đường dẫn lưu hồ sơ người dùng"
+        },
+        "openDocumentsConfig": {
+          "label": "Mở đường dẫn cấu hình tài liệu"
+        },
+        "deleteDocumentsConfig": {
+          "label": "Xóa đường dẫn cấu hình tài liệu"
+        },
+        "openDocumentsSave": {
+          "label": "Mở đường dẫn lưu tài liệu"
+        },
+        "deleteDocumentsSave": {
+          "label": "Xóa đường dẫn lưu tài liệu"
+        },
+        "deleteFolder": {
+          "confirmRecycle": "Xóa '{folder}' và tất cả nội dung của nó? Thư mục sẽ chuyển đến Thùng rác.",
+          "confirmPermanent": "Xóa vĩnh viễn '{folder}' và tất cả nội dung của nó? Ổ đĩa này không có Thùng rác."
+        },
+        "nucleusFolder": "Hạt nhân: {name}",
+        "openBackup": {
+          "label": "Mở thư mục sao lưu",
+          "description": "Tập tin mà trình xử lý sao lưu cho mỗi người chơi giữa các phiên."
+        },
+        "deleteBackup": {
+          "label": "Xóa thư mục sao lưu",
+          "confirmRecycle": "Xóa thư mục sao lưu của {nickname} của {game}? Nó đi vào Thùng rác.",
+          "confirmPermanent": "Xóa vĩnh viễn thư mục sao lưu của {nickname} của {game}? Ổ đĩa này không có Thùng rác."
+        },
+        "useApiIndex": {
+          "label": "Chỉ định tay cầm chơi game theo chỉ mục",
+          "description": "Cấu hình lưu trữ chỉ mục API gamepad thay vì id phần cứng. Tắt chức năng gán khi nhấn nút."
+        },
+        "useGamepadButtonPress": {
+          "label": "Gán tay cầm chơi game khi nhấn nút (hồ sơ)",
+          "description": "Cấu hình chỉ định gamepad bằng cách nhấn nút thay vì sử dụng lại những cái đã lưu. Tắt gán theo chỉ mục."
+        },
+        "useApiIndexForGuests": {
+          "label": "Chỉ định tay cầm chơi game theo chỉ mục cho khách",
+          "description": "Chỉ những người chơi khách (một số người chơi trên mỗi phiên bản) mới được chỉ định theo chỉ mục API."
+        },
+        "keepInstancesFolder": {
+          "label": "Giữ thư mục nội dung của phiên bản",
+          "description": "Giữ lại các phiên bản trò chơi khi trò chơi được chọn lại hoặc phiên kết thúc, thay vì xây dựng lại chúng."
+        },
+        "disableProfiles": {
+          "label": "Tắt hồ sơ",
+          "description": "Tắt cấu hình cho trò chơi này: thay vào đó, cài đặt chung sẽ được sử dụng."
+        },
+        "disableHandlerUpdate": {
+          "label": "Tắt cập nhật trình xử lý",
+          "description": "Dừng kiểm tra trung tâm để tìm phiên bản mới hơn của trình xử lý này."
+        },
+        "changeIcon": {
+          "label": "Thay đổi biểu tượng trò chơi",
+          "description": "Chọn một hình ảnh hoặc tệp thực thi để sử dụng làm biểu tượng trò chơi.",
+          "filters": {
+            "imagesAndExecutables": "Hình ảnh và tệp thực thi",
+            "images": "Hình ảnh",
+            "executables": "Thực thi"
+          }
+        },
+        "gameAssets": {
+          "label": "Tài sản trò chơi",
+          "description": "Đã tải xuống bìa và ảnh chụp màn hình."
+        },
+        "openCoverFolder": {
+          "label": "Mở thư mục bìa"
+        },
+        "openScreenshotsFolder": {
+          "label": "Mở thư mục ảnh chụp màn hình"
+        },
+        "steamLanguage": {
+          "label": "Ngôn ngữ hơi nước",
+          "description": "Ngôn ngữ do trình mô phỏng Steam báo cáo cho trò chơi này. \"{appSetting}\" sử dụng cài đặt chung.",
+          "appSetting": "Cài đặt ứng dụng"
+        },
+        "remove": {
+          "label": "Xóa trò chơi khỏi danh sách",
+          "description": "Xóa trò chơi khỏi thư viện. Trình xử lý vẫn được cài đặt.",
+          "confirm": "Bạn có chắc chắn muốn xóa {game} khỏi thư viện của mình không? Trình xử lý vẫn được cài đặt."
+        }
+      },
+      "errors": {
+        "itemUnavailable": "Mục menu này không có sẵn cho trò chơi này.",
+        "exeFolderMissing": "Không thể mở đường dẫn thực thi ban đầu của trò chơi này: thư mục không tồn tại.",
+        "contentFilesLocked": "Một số tệp trong thư mục nội dung bị khóa bởi chương trình khác và Nucleus không thể xóa chúng. Đóng chương trình đó hoặc khởi động lại máy tính của bạn, sau đó thử lại.",
+        "invalidSteamLanguage": "Chọn một trong các ngôn ngữ Steam được liệt kê.",
+        "handlerFileMissing": "Tệp xử lý không tồn tại.",
+        "folderGone": "Thư mục không tồn tại nữa.",
+        "fileGone": "Tập tin không tồn tại nữa.",
+        "sessionRunning": "Dừng phiên trò chơi đang chạy trước.",
+        "sessionRunningReload": "Dừng phiên trò chơi đang chạy trước khi tải lại trình xử lý.",
+        "deleteFailed": "'{folder}' không thể xóa được: {error}",
+        "unsupportedIcon": "Sử dụng hình ảnh (png, jpg, gif, bmp, tif, ico) hoặc tệp thực thi.",
+        "contextMissing": "Trình xử lý {game} mong đợi {files} bên cạnh {executable}. Chọn tệp thực thi trong thư mục cài đặt của trò chơi.",
+        "noHandler": "Không có trình xử lý được cài đặt nào hỗ trợ {executable}. Trước tiên hãy cài đặt trình xử lý của trò chơi.",
+        "alreadyInLibrary": "Tệp thực thi này đã được {game} sử dụng trong thư viện của bạn.",
+        "noHubHandler": "Trình xử lý trò chơi này không đến từ trung tâm: không có tác phẩm nghệ thuật nào để tải xuống.",
+        "executableNotFound": "Tệp thực thi không tồn tại.",
+        "exFat": "\"exFAT\" không phải là định dạng ổ đĩa được hỗ trợ: nó không hỗ trợ các liên kết tượng trưng. Di chuyển trò chơi sang ổ đĩa NTFS hoặc định dạng ổ đĩa thành NTFS.",
+        "handlerNotFound": "Không tìm thấy trình xử lý.",
+        "handlerMismatch": "{executable} không khớp với trình xử lý {game} (nó mong đợi {expected}, với các tệp mà trình xử lý kiểm tra bên cạnh nó).",
+        "artworkFailed": "Không thể tải xuống tác phẩm nghệ thuật: {error}",
+        "contextExcluded": "Trình xử lý {game} không chấp nhận {executable} khi {files} ở bên cạnh nó (phiên bản hoặc phiên bản khác của trò chơi). Chọn tệp thực thi của phiên bản mà trình xử lý này dành cho."
+      }
+    },
+    "handlers": {
+      "errors": {
+        "unsupportedFile": "Tệp không được hỗ trợ: sử dụng kho lưu trữ trình xử lý (.nc, .zip) hoặc tập lệnh xử lý (.js).",
+        "notAHandler": "Tệp này không phải là trình xử lý Nucleus (không có Game.GameName hoặc Game.ExecutableName).",
+        "notFromHub": "Trình xử lý này không đến từ trung tâm nên không thể cập nhật nó từ đó.",
+        "unknownToHub": "Hub không biết trình xử lý này.",
+        "noPackage": "Trình xử lý này không có gói được xuất bản trên trung tâm.",
+        "noChecksum": "Trung tâm không cung cấp tổng kiểm tra gói của trình xử lý này nên không thể xác minh được. Hãy thử lại sau.",
+        "installFailed": "Không thể cài đặt trình xử lý: {error}",
+        "alreadyInstalled": "Trình xử lý {game} đã được cài đặt.",
+        "invalidHandler": "Trình xử lý đã được cài đặt nhưng không thể tải được: nó có lỗi.",
+        "sessionRunning": "Dừng phiên trò chơi đang chạy trước khi cài đặt trình xử lý."
+      },
+      "package": {
+        "unsafePath": "Kho lưu trữ chứa đường dẫn không an toàn: {path}",
+        "invalidArchive": "Tệp này không phải là kho lưu trữ xử lý hợp lệ (.nc hoặc .zip).",
+        "noScript": "Kho lưu trữ không có handler.js: hãy đảm bảo đó là gói xử lý Nucleus.",
+        "notAHandler": "Tập lệnh của kho lưu trữ không khai báo Game.GameName hoặc Game.ExecutableName: nó không phải là trình xử lý Nucleus.",
+        "noGameName": "Trình xử lý không có tên trò chơi có thể sử dụng được."
+      },
+      "reload": {
+        "keptPrevious": "{file} chưa được tải lại: những thay đổi mới nhất của nó có lỗi. Phiên bản trước vẫn được sử dụng cho đến khi tệp được sửa.\n\n{details}"
+      }
+    },
+    "hub": {
+      "errors": {
+        "offline": "{hub} không liên lạc được.",
+        "offlineBecause": "{hub} không liên lạc được: {error}",
+        "unexpectedAnswer": "Trung tâm đã gửi một câu trả lời bất ngờ.",
+        "busy": "Trung tâm đang bận (quá nhiều yêu cầu từ địa chỉ này), hãy thử lại sau.",
+        "busyRetryIn_other": "Trung tâm đang bận (quá nhiều yêu cầu từ địa chỉ này), hãy thử lại sau {count} giây.",
+        "httpStatus": "Máy chủ đã trả lời {status} {reason}.",
+        "downloadBusy": "Tải xuống không thành công: trung tâm đang bận (quá nhiều yêu cầu từ địa chỉ này), hãy thử lại sau.",
+        "downloadBusyRetryIn_other": "Tải xuống không thành công: trung tâm đang bận (quá nhiều yêu cầu từ địa chỉ này), hãy thử lại sau {count} giây.",
+        "downloadHttpStatus": "Tải xuống không thành công: máy chủ trả lời {status} {reason}.",
+        "timeout": "Máy chủ không trả lời kịp thời.",
+        "unreachable": "Không thể kết nối được với máy chủ: {error}",
+        "checksumMismatch": "Gói đã tải xuống không khớp với gói được xuất bản trên trung tâm (SHA-256 {actual}, dự kiến ​​{expected}). Nó chưa được cài đặt."
+      }
+    },
+    "setup": {
+      "steps": {
+        "players": "Vị trí cầu thủ",
+        "options": "Tùy chọn"
+      },
+      "checks": {
+        "gameFound": {
+          "ok": "Đã tìm thấy trò chơi",
+          "missing": "Không tìm thấy trò chơi",
+          "action": "Xác định vị trí"
+        },
+        "handler": {
+          "updating": "Cập nhật trình xử lý",
+          "updateAvailable": "Đã có bản cập nhật trình xử lý",
+          "version": "Phiên bản {version}",
+          "action": "cập nhật",
+          "upToDate": "Trình xử lý được cập nhật"
+        },
+        "oneDrive": {
+          "title": "Thư mục tài liệu trong OneDrive",
+          "detail": "Trình xử lý này không thể chạy khi thư mục Tài liệu nằm trong OneDrive ({folder})."
+        },
+        "gameLocation": {
+          "title": "Vị trí trò chơi không được hỗ trợ",
+          "detail": "Trình xử lý này không hỗ trợ các trò chơi được cài đặt trong C:\\Users (Documents, Desktop, Downloads…) hoặc C:\\Windows."
+        },
+        "admin": {
+          "ok": "Quyền quản trị viên",
+          "needed": "Cần có quyền quản trị viên",
+          "detail": "Trình xử lý này yêu cầu Nucleus Co-op chạy với tư cách quản trị viên.",
+          "action": "Khởi động lại với tư cách quản trị viên"
+        },
+        "nucleusLocation": {
+          "title": "Vị trí hợp tác Nucleus không được hỗ trợ",
+          "detail": "Cài đặt Nucleus Co-op bên ngoài các thư mục trò chơi, C:\\Users và các thư mục được bảo vệ, ví dụ C:\\Nucleus."
+        },
+        "devices": {
+          "none": "Không có thiết bị đầu vào",
+          "noneDetail": "Cắm bộ điều khiển.",
+          "count_other": "{count} thiết bị đầu vào"
+        },
+        "players": {
+          "count_other": "{count} người chơi",
+          "waitingForProfile": "Đang chờ người chơi hồ sơ",
+          "profileMatched": "{matched} trong số {total} khớp.",
+          "none": "Không có người chơi nào được đặt",
+          "noneDetail": "Đặt ít nhất một người chơi trên một màn hình."
+        },
+        "inputLock": {
+          "title": "Nhấn {key} để khóa đầu vào",
+          "detail": "Một số trình xử lý cần khóa bàn phím và chuột vào cửa sổ trò chơi. Nhấn {key} lần nữa khi bạn chơi xong.",
+          "action": "Không hiển thị lại"
+        }
+      },
+      "hints": {
+        "pickStepItem": "Chọn một: {step}",
+        "profileWaitingForPlayer": "Người chơi {number}: nhấn một nút hoặc một phím trên thiết bị để sử dụng.",
+        "noDevices": "Cắm bộ điều khiển.",
+        "padNotIdentified": "Một gamepad đã được nhấn nhưng Nucleus không thể biết đó là thiết bị nào. Nhấn Start trên gamepad đó một mình. Nếu vẫn bị lỗi, hãy đóng các công cụ sao chép gamepad (DS4Windows không có HidHide, Steam input).",
+        "padNotIdentifiedSlotMode": "Một gamepad đã được nhấn nhưng Nucleus không thể biết đó là thiết bị nào. Nhấn Start trên gamepad đó một mình. Nếu vẫn bị lỗi, hãy đóng các công cụ sao chép gamepad (DS4Windows không có HidHide, Steam input) hoặc bật \"Xác định gamepad theo khe cắm\".",
+        "dragPlayersToScreens": "Kéo thiết bị vào màn hình để thêm người chơi.",
+        "pressButtonToIdentify": "Nhấn một nút trên bộ điều khiển (hoặc sử dụng bàn phím) để hiển thị nút đó."
+      },
+      "devices": {
+        "xinput": "Bộ điều khiển đầu vào {number}",
+        "controllerNumber": "Bộ điều khiển {number}",
+        "controller": "Bộ điều khiển",
+        "dinput": "Bộ điều khiển đầu vào trực tiếp {number}",
+        "keyboardMouse": "Bàn phím và chuột",
+        "virtualMouse": "Chuột ảo",
+        "mouse": "Chuột",
+        "keyboard": "Bàn phím",
+        "virtualKeyboard": "Bàn phím ảo",
+        "withIds": "{device} ({vid}:{pid})"
+      },
+      "refusals": {
+        "invalidScreen": "Không có màn hình với chỉ số này.",
+        "invalidSlot": "Không có vị trí nào với chỉ mục này.",
+        "manualLayout": "Bố cục thủ công không có khe cắm: đặt người chơi tại một điểm.",
+        "profileLocked": "Hồ sơ được tải sẽ quyết định nơi người chơi sẽ đến.",
+        "deviceNotRevealed": "Trước tiên hãy nhấn một nút trên thiết bị này.",
+        "slotOccupied": "Nơi này được thực hiện.",
+        "notAssigned": "Thiết bị này không được đặt.",
+        "notAGamepad": "Khách phải là gamepad và chủ nhà của họ cũng vậy.",
+        "guestsNotSupported": "Trò chơi này không hỗ trợ nhiều người chơi trên mỗi phiên bản.",
+        "guestLimitReached": "Trường hợp này không thể nhận thêm khách.",
+        "alreadyGuest": "Gamepad này đã là khách.",
+        "notAGuest": "Gamepad này không phải là khách.",
+        "cannotExpand": "Người chơi này không thể phát triển hoặc thu nhỏ ở đây.",
+        "cannotResize": "Không thể thay đổi kích thước trình phát này theo cách đó.",
+        "noFreeSlot": "Không có khe cắm miễn phí.",
+        "nothingToPlace": "Không có thiết bị tiết lộ nào đang chờ để được đặt.",
+        "full": "Mọi vị trí đều được sử dụng và không màn hình nào có thể được chia thêm."
+      },
+      "errors": {
+        "noSetup": "Không có thiết lập trò chơi nào được mở.",
+        "sessionRunning": "Một phiên đang chạy.",
+        "libraryNotLoaded": "Thư viện trò chơi chưa được tải.",
+        "cannotGoNext": "Bước này chưa hoàn tất hoặc là bước cuối cùng.",
+        "firstStep": "Đây là bước đầu tiên.",
+        "notAChoice": "Tùy chọn này không phải là danh sách các giá trị.",
+        "noValue": "Không có giá trị tại chỉ mục này.",
+        "notAText": "Tùy chọn này không phải là một văn bản.",
+        "customStepNotFound": "Không tìm thấy bước tùy chỉnh.",
+        "noItem": "Không có mục nào tại chỉ mục này.",
+        "noIdentitySlot": "Người chơi này không có khe nhận dạng.",
+        "emptyNickname": "Biệt hiệu không được để trống.",
+        "steamIdLocked": "Trình xử lý này đặt ID Steam.",
+        "steamIdFormat": "ID Steam phải có 17 chữ số, ví dụ 76561199075562883.",
+        "steamIdInUse": "Một vị trí người chơi khác sử dụng ID Steam này.",
+        "noAudioSlot_other": "Âm thanh cho mỗi người chơi có sẵn cho những người chơi {count} đầu tiên.",
+        "audioOutputNotFound": "Không tìm thấy đầu ra âm thanh.",
+        "checkNotFound": "Kiểm tra không tìm thấy.",
+        "noFix": "Kiểm tra này không có sửa chữa.",
+        "needsPicker": "Chọn trò chơi thực thi.",
+        "adminCancelled": "Khởi động lại với tư cách quản trị viên đã bị hủy.",
+        "updatesUnavailable": "Cập nhật trình xử lý không có sẵn.",
+        "updateBusy": "Trình xử lý đã được cập nhật.",
+        "cannotVibrate": "Thiết bị này không thể rung.",
+        "deviceNotFound": "Không tìm thấy thiết bị.",
+        "playerNotFound": "Không tìm thấy người chơi.",
+        "optionNotFound": "Tùy chọn không tìm thấy."
+      }
+    },
+    "profiles": {
+      "unreadable": "Hồ sơ này không thể đọc được.",
+      "errors": {
+        "disabled": "Hồ sơ bị tắt cho trò chơi này.",
+        "notFound": "Không tìm thấy hồ sơ.",
+        "cannotLoad": "Không thể tải hồ sơ.",
+        "audioUnavailable": "Đầu ra âm thanh này không có sẵn."
+      }
+    },
+    "session": {
+      "actions": {
+        "toggleTopmost": "Chuyển đổi luôn ở trên cùng",
+        "setFocus": "Làm mất tập trung các cửa sổ trò chơi",
+        "resetWindows": "Đặt lại cửa sổ",
+        "cutscenesMode": "Chế độ cắt cảnh",
+        "switchLayout": "Chuyển đổi bố cục",
+        "shortcutsReminder": "Lời nhắc phím tắt",
+        "switchMergerForeground": "Cửa sổ hợp nhất tiếp theo"
+      },
+      "errors": {
+        "alreadyRunning": "Một phiên đang chạy.",
+        "notReady": "Thiết lập chưa sẵn sàng để chơi.",
+        "startFailed": "Phiên không thể bắt đầu: {error}",
+        "notRunning": "Không có phiên nào đang chạy.",
+        "inputsLocked": "Trước tiên hãy mở khóa đầu vào (nhấn {key}).",
+        "stopLocked": "Phiên không thể dừng: đầu vào bị khóa.",
+        "launchFailed": "Việc phóng không thành công.",
+        "actionUnavailable": "{action} hiện không có sẵn."
+      },
+      "restart": {
+        "noSession": "Không có phiên nào đang chạy: không có bản sao để khởi động lại.",
+        "notReady": "Các bản sao vẫn đang bắt đầu. Đợi cho đến khi mọi cửa sổ ở đúng vị trí, sau đó thử lại.",
+        "busy": "Một bản sao khác đang được khởi động lại. Đợi nó chạy xong rồi thử lại.",
+        "notSupported": "Trình xử lý này không thể khởi động lại bản sao của trò chơi. Dừng phiên và chơi lại.",
+        "unknownPlayer": "Người chơi này không có bản sao của trò chơi để khởi động lại.",
+        "failed": "Không thể khởi động lại bản sao."
+      }
+    },
+    "notices": {
+      "handlerError": "Lỗi xử lý",
+      "setupError": "Lỗi thiết lập"
+    },
+    "i18n": {
+      "errors": {
+        "notAvailable": "Ngôn ngữ này không có sẵn."
+      }
+    },
+    "app": {
+      "errors": {
+        "sessionRunning": "Dừng phiên đang chạy trước khi khởi động lại Nucleus Co-op.",
+        "adminDeclined": "Quyền quản trị viên không được cấp.",
+        "adminFailed": "Không thể khởi động lại Nucleus Co-op với tư cách quản trị viên.",
+        "invalidUrl": "Chỉ có thể mở các URL http và https tuyệt đối.",
+        "browserFailed": "Không thể khởi động trình duyệt mặc định.",
+        "invalidPath": "Đường dẫn phải là đường dẫn cục bộ tuyệt đối.",
+        "pathNotFound": "Tập tin hoặc thư mục này không tồn tại.",
+        "explorerFailed": "Không thể khởi động File Explorer."
+      },
+      "dialogs": {
+        "selectFile": "Chọn một tập tin",
+        "selectFolder": "Chọn một thư mục",
+        "allFiles": "Tất cả các tập tin"
+      },
+      "envChecks": {
+        "learnMore": "Tìm hiểu thêm",
+        "download": "Tải xuống",
+        "installLocation": {
+          "title": "Thư mục hạt nhân",
+          "problem": "Di chuyển Nucleus Co-op sang một thư mục ngắn, không được bảo vệ, chẳng hạn như C:\\NucleusCoop (hiện tại là {path})."
+        },
+        "writeAccess": {
+          "title": "Quyền thư mục",
+          "ok": "Nucleus Co-op có thể ghi vào thư mục của nó.",
+          "problem": "Nucleus Co-op không thể ghi vào thư mục của nó. Di chuyển nó ra khỏi các thư mục được bảo vệ hoặc kiểm tra quyền."
+        },
+        "oneDrive": {
+          "title": "Thư mục tài liệu",
+          "ok": "Thư mục Tài liệu của bạn là cục bộ.",
+          "problem": "Tài liệu nằm trong OneDrive, điều này có thể phá vỡ môi trường xử lý và lưu trò chơi."
+        },
+        "antivirus": {
+          "title": "Loại trừ phần mềm chống vi-rút",
+          "ok": "Thư mục Nucleus Co-op bị loại trừ trong Windows Defender.",
+          "warning": "Thêm thư mục Nucleus Co-op vào phần loại trừ phần mềm chống vi-rút của bạn để các tệp hook và trình mô phỏng không bị xóa."
+        },
+        "vcRedist": {
+          "title": "Thời gian chạy Visual C++",
+          "ok": "Đã cài đặt Visual C++ 2015-2022 (x86 và x64).",
+          "problem": "Cài đặt cả x86 và x64 Visual C++ 2015-2022 Redistributables."
+        },
+        "directX": {
+          "title": "Thời gian chạy DirectX của người dùng cuối",
+          "ok": "Hiện có các DLL thời gian chạy DirectX kế thừa.",
+          "warning": "Các trò chơi cũ hơn có thể cần DirectX End-User Runtime (tháng 6 năm 2010)."
+        },
+        "overlays": {
+          "title": "Lớp phủ & móc DirectX",
+          "ok": "Không phát hiện thấy ứng dụng hook hoặc lớp phủ xung đột nào.",
+          "warning": "Đã phát hiện thấy phần mềm lớp phủ/móc đang chạy ({apps}). Nếu trò chơi gặp sự cố hoặc không phân chia được, hãy tắt các lớp phủ này (và Lớp phủ Discord) trước khi khởi chạy."
+        },
+        "devMode": {
+          "title": "Chế độ nhà phát triển Windows",
+          "ok": "Đã bật - Nucleus có thể tạo liên kết tượng trưng mà không cần lời nhắc của Quản trị viên.",
+          "warning": "Tàn tật. Kích hoạt nó một lần để hầu hết các trình xử lý và khởi chạy CLI đều chạy mà không cần lời nhắc UAC của quản trị viên.",
+          "info": "Tại sao nên bật nó: Cho phép Windows 10/11 tạo liên kết tượng trưng cho tệp trò chơi mà không cần quyền quản trị viên (giữ CLI và các lần khởi chạy thông thường liền mạch). Hậu quả: Windows cho phép tải các gói UWP/MSIX chưa được ký và nới lỏng các chính sách gỡ lỗi dành cho nhà phát triển cục bộ.",
+          "enable": "Kích hoạt"
+        }
+      }
+    },
+    "supporters": {
+      "errors": {
+        "unavailable": "Không thể tải xuống danh sách người ủng hộ ngay bây giờ. Hãy kiểm tra kết nối Internet của bạn và thử lại."
+      }
+    }
+  },
+  "engine": {
+    "titles": {
+      "error": "Lỗi",
+      "warning": "Cảnh báo",
+      "info": "Thông tin"
+    },
+    "startChecks": {
+      "alreadyRunning": {
+        "title": "Nucleus Co-op đang chạy",
+        "message": "Nucleus Co-op đã chạy. Nếu bạn không nhìn thấy cửa sổ của nó thì có thể nó đang chạy ẩn: hãy đóng tiến trình bằng Trình quản lý tác vụ."
+      },
+      "missingFile": {
+        "title": "Thiếu tập tin",
+        "message": "{file} bị thiếu trong thư mục Nucleus Co-op của bạn. Kiểm tra xem chương trình chống vi-rút của bạn không xóa hoặc chặn các tệp Nucleus Co-op: thêm thư mục Nucleus Co-op vào các ngoại lệ của nó và giải nén lại Nucleus Co-op. Bấm vào OK để biết thêm thông tin."
+      },
+      "environmentError": {
+        "title": "Lỗi khi kiểm tra môi trường người dùng."
+      },
+      "installPathUnknown": {
+        "message": "Không thể kiểm tra đường dẫn cài đặt Nucleus."
+      },
+      "oneDrive": {
+        "title": "OneDrive phải bị vô hiệu hóa",
+        "messageHelp": "Việc sử dụng OneDrive làm đường dẫn tài liệu mặc định sẽ làm hỏng nhiều trình xử lý vì Nucleus không thể truy cập vào bộ lưu trữ của nó. Để thay đổi đường dẫn tài liệu của bạn, hãy đăng xuất khỏi ứng dụng OneDrive và bấm chuột phải vào thư mục Tài liệu của bạn trong trình khám phá tệp, đi tới thuộc tính, chọn đường dẫn hoặc vị trí và đặt nó thành Windows mặc định.\n\nMở trang trợ giúp trong trình duyệt của bạn để biết chi tiết?"
+      },
+      "installFolder": {
+        "message": "Nucleus Co-op không nên được cài đặt ở đây.\n\nKHÔNG cài đặt nó trong bất kỳ thư mục nào sau đây:\n- Một thư mục chứa file game bất kỳ\n- {programFiles} hoặc {programFilesX86}\n- {users} (bao gồm Tài liệu, Máy tính để bàn hoặc Tải xuống)\n- Bất kỳ thư mục nào có cài đặt bảo mật như {windows}\n\nMột nơi tốt là {example}"
+      },
+      "vcRedist": {
+        "message": "Vui lòng cài đặt Microsoft Visual C++ 2015 - 2022 Redistributable {architecture}\n\nBạn có muốn tải xuống và cài đặt phiên bản Microsoft Visual C++ 2015 - 2022 Redistributable {architecture} ngay bây giờ không?",
+        "downloading": "Đang tải xuống phiên bản Microsoft Visual C++ 2015 - 2022 Redistributable {architecture}"
+      },
+      "webView2": {
+        "title": "Microsoft WebView2 Runtime chưa được cài đặt.",
+        "message": "Bạn có muốn tải xuống và cài đặt Microsoft WebView2 Runtime ngay bây giờ không?\n\nNếu không có nó, bạn sẽ không thể tải xuống trình xử lý từ ứng dụng.",
+        "downloading": "Đang tải xuống thời gian chạy Microsoft WebView2"
+      }
+    },
+    "downloader": {
+      "windowTitle": "Đang tải xuống {file}."
+    },
+    "startGame": {
+      "launchFailed": "Nucleus không thể khởi chạy và/hoặc tìm ra quy trình thích hợp cho trường hợp này. Vui lòng đóng Nucleus và thử lại."
+    },
+    "host": {
+      "fatalError": {
+        "title": "Lỗi nghiêm trọng",
+        "message": "Đã xảy ra lỗi nghiêm trọng:\n{message} {stackTrace}"
+      },
+      "interface": {
+        "startFailed": "Không thể khởi động giao diện Nucleus Co-op.\n\n{error}\n\nĐóng mọi cửa sổ Nucleus Co-op khác, sau đó nhấp vào Thử lại.",
+        "keepsCrashing": "Giao diện Nucleus Co-op liên tục dừng đột ngột và sẽ đóng lại.\n\nChi tiết có trong {logFile}. Nếu điều này tiếp tục xảy ra, hãy sửa chữa hoặc cài đặt lại Microsoft Edge WebView2 Runtime.",
+        "crashed": "Giao diện Nucleus Co-op dừng đột ngột. Nó sẽ được tải lại.",
+        "notResponding": "Giao diện Nucleus Co-op không phản hồi.\n\nTải lại bây giờ? Nhấn No để tiếp tục chờ đợi.",
+        "runtimeMissing": "Nucleus Co-op cần Microsoft Edge WebView2 Runtime để hiển thị giao diện của nó và nó chưa được cài đặt.\n\nMở trang tải xuống bây giờ?"
+      }
+    },
+    "settingsLoad": {
+      "title": "Lỗi tải cài đặt Nucleus! Lỗi: {error}\nStackTrace:\n{stackTrace}",
+      "message": "Nucleus không thể tải cài đặt của nó.\nKhông chỉnh sửa settings.ini theo cách thủ công.\nHãy thử giải nén lại Nucleus bằng 7-Zip.\nNếu sự cố vẫn tiếp diễn, hãy yêu cầu hỗ trợ trên máy chủ Discord của chúng tôi."
+    },
+    "handlers": {
+      "errorTitle": "Lỗi với trình xử lý {file}",
+      "reloadFailed": "{file} bị lỗi và không thể tải lại được.",
+      "scriptError": {
+        "title": "Lỗi trong trình xử lý",
+        "atLine": "Lỗi ở dòng {line} {message}",
+        "messageReload": "Có lỗi trong trình xử lý trò chơi {file}.\n\nTrò chơi mà trình xử lý này dành cho sẽ không xuất hiện trong danh sách cho đến khi lỗi được khắc phục. Nucleus tải lại trình xử lý ngay sau khi tệp được lưu: sau đó trò chơi sẽ tự quay trở lại mà không cần khởi động lại. Nếu trình xử lý vừa được cập nhật từ trung tâm, vui lòng báo cáo sự cố cho tác giả của nó.\n\nCác lỗi phổ biến bao gồm:\n- Lỗi cú pháp (chẳng hạn như thiếu ',' ';' hoặc ']')\n- Một trình xử lý khác có GUID này (phải là duy nhất!)\n- Mã không đúng vị trí hoặc định dạng\n(ví dụ: các phương thức sử dụng Context phải nằm trong hàm Game.Play)\n\n{details}"
+      },
+      "invalid": {
+        "unreadable": "Không thể đọc được tệp xử lý.",
+        "noGameName": "Trình xử lý không đặt \"Game.GameName\".",
+        "noGuid": "Trình xử lý không đặt \"Game.GUID\"."
+      }
+    },
+    "launch": {
+      "inputLockReminder": "Một số trình xử lý sẽ yêu cầu bạn nhấn phím {key} để khóa đầu vào. Hãy nhớ mở khóa đầu vào bằng cách nhấn lại {key} khi bạn chơi xong. Bạn có thể tắt thông báo này trong Cài đặt.",
+      "pickLauncher": {
+        "messageNamed": "Nhấn OK sau khi chọn chương trình thực thi của trình khởi chạy trò chơi ({file}) và bạn đã sẵn sàng tiếp tục.",
+        "message": "Nhấn OK sau khi chọn chương trình thực thi của trình khởi chạy trò chơi và bạn đã sẵn sàng tiếp tục.",
+        "dialogTitleNamed": "Chọn tệp thực thi, {file}, làm trình khởi chạy",
+        "dialogTitle": "Chọn tệp thực thi làm trình khởi chạy",
+        "fileType": "Tệp thực thi của Trình khởi chạy trò chơi"
+      },
+      "waitForOk": {
+        "gameLaunched": "Nhấn OK khi trò chơi đã khởi chạy.",
+        "processChanges": "Nhấn OK khi sẵn sàng thực hiện các thay đổi đối với quy trình trò chơi.",
+        "launchRest": "Nhấn OK khi sẵn sàng khởi chạy các phiên bản còn lại.",
+        "launchInstance": "Nhấn OK khi sẵn sàng khởi chạy phiên bản {number}.",
+        "searchProcess": "Nhấn OK khi Nucleus đã sẵn sàng tìm kiếm tiến trình trò chơi.",
+        "installHooks": "Nhấn OK khi đã sẵn sàng cài đặt hook và/hoặc bắt đầu gửi tin nhắn giả mạo.",
+        "instanceLaunched": "Nhấn OK khi phiên bản trò chơi {number} đã được khởi chạy và/hoặc bạn muốn tiếp tục.",
+        "launchFile": "Nhấn OK khi sẵn sàng khởi chạy {file}",
+        "launchGameAfterFile": "Nhấn OK khi đã sẵn sàng để tiến hành khởi chạy phiên bản trò chơi {file}",
+        "handlerTextWithPath": "{text} Đường dẫn tập tin: {path}"
+      },
+      "windowNotFound": {
+        "idInWindowTitle": "IdInWindowTitle: Không thể tìm thấy tay cầm cửa sổ chính cho {process} (pid:{pid})",
+        "changeWindowTitle": "ChangeWindowTitle: Không thể tìm thấy tay cầm cửa sổ chính cho {process} (pid:{pid})"
+      },
+      "invalidZip": "Tệp zip không tồn tại, bị hỏng hoặc ở định dạng không được hỗ trợ.",
+      "errorReportFailed": "Chúng ta đã thất bại nặng nề khi cố gắng ghi lại lý do thất bại ban đầu. Lấy làm tiếc.",
+      "processNotFound": "Không thể tìm thấy quá trình trò chơi."
+    },
+    "crashReport": {
+      "title": "Có gì đó không ổn :(",
+      "release": "-Phiên bản hạt nhân: {version}\n-Vị trí lắp đặt: {installPath}\n-OneDrive: {oneDrive}\n\nNucleus không thiết lập được trình xử lý. Một nỗ lực để làm sạch sẽ được thực hiện.\n\n[Loại]\n\n{type}\n\n[Tin nhắn]\n\n{message}\n\n{help}",
+      "debug": "Phiên bản hạt nhân: {version}\n\nNucleus không thiết lập được trình xử lý. Một nỗ lực để làm sạch sẽ được thực hiện.\n\n[Loại]\n\n{type}\n\n[Tin nhắn]\n\n{message}\n{help}\n\n[Dấu vết ngăn xếp]\n\n{stackTrace}",
+      "help": {
+        "fileNotFound": "Nucleus Co-op không thể tìm thấy tệp cấu hình của trò chơi, hãy đảm bảo bạn đã chạy trò chơi chính của mình ít nhất một lần mà không có Nucleus và bạn đã thay đổi một số cài đặt đồ họa cũng như áp dụng chúng, bằng cách đó, bạn đảm bảo rằng các tệp cấu hình phù hợp đã được tạo.\nNếu bạn vẫn gặp lỗi này sau khi thực hiện điều đó, hãy chọn trò chơi trong giao diện người dùng Nucleus Co-op, nhấp vào Tùy chọn trò chơi và chọn Xóa đường dẫn cấu hình hồ sơ người dùng cho tất cả người chơi. Bạn cũng có thể thử xóa thư mục nội dung Nucleus Co-op và thêm lại trò chơi.",
+        "access": "Nucleus Co-op không có các quyền cần thiết hoặc đang cố truy cập vào tệp đã được sử dụng,\nmột tệp có thể bị thiếu (Đối với người trợ giúp: trong trường hợp \"IOException\", hãy kiểm tra xem tất cả các tệp được yêu cầu từ \"Game.Play = function()\" có tồn tại hay không.)\nvui lòng đảm bảo Nucleus Co-op nằm ngoài mọi tệp trò chơi hoặc thư mục được bảo vệ,\nBạn nên đặt thư mục ứng dụng Nucleus Co-op vào thư mục gốc của ổ đĩa chính để tránh các vấn đề về quyền: {suggestedFolder}.\nĐảm bảo các ứng dụng khác không sử dụng bất kỳ tệp nào mà Nucleus đang cố truy cập. Nếu vẫn thất bại, hãy chạy Nucleus Co-op với quyền quản trị viên."
+      }
+    },
+    "debugLog": {
+      "enable": {
+        "title": "Bật nhật ký gỡ lỗi",
+        "message": "Nhấp vào \"Có\" nếu bạn muốn bật ghi nhật ký gỡ lỗi. Bắt đầu trò chơi một lần nữa để tạo nhật ký gỡ lỗi.\nNhấp vào \"Không\" để tắt lời nhắc này."
+      }
+    },
+    "hotkeys": {
+      "registerFailed": "Lỗi đăng ký phím nóng {error}",
+      "unregisterFailed": "Lỗi hủy đăng ký phím nóng {error}"
+    },
+    "protoInput": {
+      "startupInjectFailed": "ProtoInput không khởi động được",
+      "runtimeInjectFailed": "ProtoInput không thể chèn vào thời gian chạy"
+    },
+    "gameContent": {
+      "lockedFiles": {
+        "title": "Nguy cơ va chạm!",
+        "message": "Một hoặc nhiều tệp trong {path} bị hệ thống khóa hoặc được chương trình khác sử dụng và Nucleus không thể mở khóa chúng. Điều này có thể khiến trò chơi bị treo khi khởi động.\n\nĐóng chương trình sử dụng chúng, xóa hoặc mở khóa các tệp theo cách thủ công hoặc khởi động lại máy tính của bạn. Bạn cũng có thể bỏ qua thông báo này và có nguy cơ xảy ra sự cố hoặc các hành vi không mong muốn."
+      }
+    },
+    "gameFiles": {
+      "directoryNotFound": "Không tìm thấy thư mục:\n{path}",
+      "pathTooLong": {
+        "_note": "{limit} luôn là 256.",
+        "title": "Đường dẫn tệp quá dài!",
+        "message_other": "Đường dẫn tệp quá dài.\n{path}\nGiới hạn là {limit} ký tự và đường dẫn tệp dài {count} ký tự.\nBạn có thể thử di chuyển trò chơi vào thư mục gốc của ổ đĩa để giảm độ dài của trò chơi."
+      }
+    },
+    "flawlessWidescreen": {
+      "pluginMissing": {
+        "title": "Nucleus - Sử dụng màn hình rộng hoàn hảo",
+        "message": "Nucleus không thể tìm thấy plugin đã cài đặt cho \"{plugin}\" trong FlawlessWidescreen. FlawlessWidescreen bây giờ sẽ mở. Hãy đảm bảo cài đặt plugin và thực hiện bất kỳ thay đổi cần thiết nào. Khi bạn đóng FlawlessWidescreen, Nucleus sẽ tiếp tục. Nhấn OK để mở FlawlessWidescreen"
+      }
+    },
+    "network": {
+      "interfaceNotFound": "Không thể giải quyết giao diện mạng",
+      "defaultSettingsError": "Nhận lỗi cài đặt IP mặc định. {error}",
+      "changeIp": {
+        "title": "Nucleus - Thay đổi IP mỗi phiên bản",
+        "message": "CẢNH BÁO: Tính năng này mang tính thử nghiệm cao!\n\nIP máy tính của bạn sắp được thay đổi. Bạn có thể nhận được lời nhắc ngay sau đó để hoàn thành hành động này. Cài đặt IP của bạn sẽ được hoàn nguyên về trạng thái bình thường khi thoát khỏi Nucleus một cách bình thường. Tuy nhiên, nếu Nucleus gặp sự cố, không đảm bảo rằng cài đặt của bạn sẽ được đặt lại.\n\nNhấn OK khi đã sẵn sàng để thay đổi IP của bạn.\n\nCài đặt gốc:\nGiao diện mạng: {networkInterface}\nIP: {ip}\nMặt nạ mạng con: {subnetMask}\nCổng mặc định: {gateway}\nDHCP: {dhcp}\nDNS động: {dynamicDns}\nĐịa chỉ: {dns}"
+      },
+      "reverting": "Hoàn nguyên cài đặt IP trở lại bình thường. Bạn có thể nhận được một lời nhắc khác để thực hiện hành động đó."
+    },
+    "deleteFiles": {
+      "configPathTitle": "Nucleus - Xóa tập tin trong đường dẫn cấu hình",
+      "savePathTitle": "Nucleus - Xóa tập tin trong đường dẫn lưu",
+      "confirm": "Bạn có chắc chắn muốn xóa '{file}' không?"
+    },
+    "goldberg": {
+      "interfacesMissing": "Goldberg không thể định vị hoặc tạo steam_interfaces.txt. Quá trình sẽ tiếp tục mà không cần sử dụng tập tin này.",
+      "customDllPathMissing": "Không có đường dẫn tệp nào được thêm vào \"{option}\"",
+      "steamApiMissing": "Goldberg không thể định vị tệp steam_api(64).dll.\nGoldberg tích hợp sẽ không được sử dụng.",
+      "lobbyConnect": {
+        "waitForHost": "Goldberg Lobby Connect: Nhấn OK sau khi bạn tổ chức một trò chơi.",
+        "lobbyNotFound": "Goldberg Lobby Connect: Không thể tìm thấy ID sảnh.",
+        "outputError": "Lỗi dữ liệu đầu ra Goldberg Lobby Connect. {error}"
+      }
+    },
+    "drives": {
+      "exFat": {
+        "title": "Định dạng ổ đĩa không tương thích!",
+        "message": "\"exFat\" không phải là định dạng ổ đĩa được hỗ trợ.\n\nDi chuyển thư mục cài đặt Nucleus của bạn sang ổ đĩa có định dạng NTFS hoặc định dạng ổ đĩa sang định dạng NTFS.\n\nLý do:\n\nexFat không hỗ trợ chức năng liên kết tượng trưng."
+      },
+      "checkFailed": "Lỗi: {error}\nĐã xảy ra lỗi trong quá trình kiểm tra tính tương thích của ổ đĩa!"
+    },
+    "profiles": {
+      "loaded": "Đã tải hồ sơ người xử lý \"{title}\"",
+      "loadedNumber": "Hồ sơ người xử lý N°{number} Đã tải",
+      "updated": "Hồ sơ người xử lý \"{title}\" Đã cập nhật",
+      "updatedNumber": "Hồ sơ người xử lý N°{number} Đã cập nhật",
+      "setupFinished": "Thiết lập đã hoàn tất",
+      "savedSetupFinished": "Đã lưu hồ sơ người xử lý. Thiết lập đã hoàn tất",
+      "notEnoughScreens": "Không đủ màn hình hoạt động",
+      "loadFailed": "Không thể tải hồ sơ.\n\nNếu lỗi vẫn còn, hãy xóa hồ sơ và tạo một hồ sơ mới.\n\n[Lỗi]\n\n{error}",
+      "unloaded": {
+        "title": "Đã dỡ hồ sơ",
+        "message": "Rất tiếc!\nĐã xảy ra lỗi, hồ sơ đã bị hủy tải."
+      }
+    },
+    "profileSettings": {
+      "errors": {
+        "_note": "Bình thường, Trên mức bình thường, Cao, Thời gian thực và * của các trường bộ xử lý là các giá trị cần nhập: giữ nguyên chúng.",
+        "nicknameEmpty": "Biệt hiệu không được để trống.",
+        "steamIdFormat": "ID Steam phải có 17 chữ số, ví dụ {example}.",
+        "steamIdDuplicate": "Mỗi người chơi cần một Steam ID khác nhau.",
+        "idealProcessor_other": "PC này có lõi {count}: sử dụng * hoặc một số lên tới {count}.",
+        "affinity_other": "PC này có lõi {count}: sử dụng các số lên tới {count}, phân tách bằng dấu phẩy.",
+        "priorityClass": "Mức độ ưu tiên phải là Bình thường, Trên mức bình thường, Cao hoặc Thời gian thực.",
+        "horizontalLines": "Sử dụng từ 0 đến 5 dòng ngang.",
+        "verticalLines": "Sử dụng từ 0 đến 5 dòng dọc.",
+        "maxPlayers": "Bố cục tùy chỉnh cần ít nhất 1 người chơi.",
+        "delayNegative": "Độ trễ không thể âm.",
+        "pauseNegative": "Việc tạm dừng không thể tiêu cực.",
+        "unknownColor": "Màu sắc không rõ.",
+        "mergerResolution": "Độ phân giải phải giống như {example}."
+      }
+    },
+    "osd": {
+      "playerStarting": "Bắt đầu phiên bản {game} cho {nickname} với tư cách Người chơi #{number}",
+      "inputsLocked": "Đầu vào bị khóa",
+      "inputsUnlocked": "Đầu vào đã được mở khóa",
+      "unlockInputsFirst": "Mở khóa đầu vào trước",
+      "unlockInputsFirstKey": "Mở khóa đầu vào trước (Nhấn phím {key})",
+      "windowsUnfocused": "Trò chơi Windows không tập trung",
+      "sessionEnded": "Phiên đã kết thúc",
+      "customHotkey": "Phím nóng tùy chỉnh {number}",
+      "windowFocused": "{nickname} Tập trung vào cửa sổ",
+      "cantBeUsedNow": "Không thể sử dụng bây giờ",
+      "switchingLayouts": "Chuyển đổi bố cục",
+      "cutscenesModeOn": "Chế độ cắt cảnh đang bật",
+      "cutscenesModeOff": "Tắt chế độ cắt cảnh",
+      "resettingWindows": "Đặt lại cửa sổ trò chơi. Xin vui lòng chờ...",
+      "windowsReset": "Đặt lại Windows trò chơi",
+      "waitForReset": "Đợi Windows của trò chơi được thiết lập lại",
+      "windowsMinimized": "Trò chơi Windows được thu nhỏ",
+      "windowsRestored": "Đã khôi phục Windows trò chơi",
+      "lostProcessSearching": "Đã đóng phiên bản: chờ trò chơi bắt đầu lại…",
+      "instanceHookedAgain": "Phiên bản được nối lại",
+      "lostProcessRestarting": "Đang khởi động lại phiên bản…",
+      "instanceRestartFailed": "Không thể khởi động lại phiên bản"
+    },
+    "overlay": {
+      "device": {
+        "controller": "Bộ điều khiển",
+        "keyboard": "Bàn phím",
+        "mouse": "Chuột",
+        "keyboardMouse": "Bàn phím và chuột",
+        "withGuests_other": "{device} + {count} thêm"
+      },
+      "playerFallback": "Người chơi {number}",
+      "badge": "P{number}",
+      "starting": "Bắt đầu…",
+      "ready": "Sẵn sàng",
+      "windowTitle": "Người chơi Co-op Nucleus {number}"
+    },
+    "dialogs": {
+      "prompt": {
+        "windowTitle": "NucleusCoop - Nhắc"
+      },
+      "customPrompt": {
+        "windowTitle": "NucleusCoop - Lời nhắc tùy chỉnh"
+      },
+      "processPicker": {
+        "windowTitle": "Bộ chọn quy trình",
+        "description": "Chọn một quy trình để Nucleus sử dụng để thao tác quy trình.",
+        "refresh": "Làm mới",
+        "noSelection": "Không có quá trình nào được chọn.",
+        "alreadyAssigned": "(KHÔNG SỬ DỤNG - Đã được gán trong Nucleus) {process}"
+      }
+    }
+  },
+  "splitCalculator": {
+    "launcher": {
+      "button": "SplitCalculator: Kiểm tra PC của bạn trên trình xử lý này"
+    },
+    "setup": {
+      "title": "SplitCalculator - Kiểm tra dung lượng PC",
+      "intro": "SplitCalculator là một mô phỏng để kiểm tra xem PC của bạn có thể đi được bao xa với trình xử lý này. Nucleus giám sát mức sử dụng CPU, RAM và GPU trung bình khi không hoạt động và sau khi mỗi phiên bản mở ra, sau đó tóm tắt cách PC xử lý thiết lập bạn đã chọn. Trước khi khởi chạy phiên bản tiếp theo, bạn nên vào trò chơi để kiểm tra chính xác hơn.",
+      "description": "Chọn bố cục phân chia mục tiêu cho {game}.",
+      "slots": "{count} khe cắm",
+      "horizontal": "ngang",
+      "vertical": "Dọc",
+      "custom": "tùy chỉnh",
+      "customCount": "Trường hợp:",
+      "customHint": "{count} phiên bản trên lưới {grid} ({empty} trống)",
+      "monitor": "Màn hình",
+      "monitorItem": "Giám sát {number} ({width}×{height})",
+      "monitorPrimary": "Chính",
+      "devices": "Bộ điều khiển và/hoặc Bàn phím/Chuột (điều khiển tất cả các phiên bản) - Nhấn bất cứ thứ gì để thiết bị sáng lên",
+      "noDevices": "Không phát hiện thấy thiết bị kết nối nào; một bộ điều khiển ảo sẽ được sử dụng.",
+      "start": "Bắt đầu kiểm tra"
+    },
+    "disclaimer": "Cảnh báo: Mô phỏng này không hoàn hảo và không hoạt động cho mọi trò chơi do cách xây dựng từng trình xử lý. Có thể có vấn đề khi kiểm soát tất cả các phiên bản hoặc với tiêu điểm cửa sổ.",
+    "live": {
+      "title": "SplitCalculator — phiên bản {current} / {max}",
+      "launching": "Đang khởi chạy phiên bản {number}…",
+      "warnLoadWarning": "Cảnh báo: Mức sử dụng hệ thống trung bình đạt 85%+. PC của bạn đang tiến gần đến giới hạn của nó.",
+      "highLoadWarning": "Nguy hiểm: Mức sử dụng hệ thống trung bình đạt hơn 95%. Việc thêm nhiều phiên bản hơn có thể sẽ gây mất ổn định, treo máy hoặc giật hình nghiêm trọng — bạn vẫn có thể tiếp tục nếu muốn.",
+      "noInstances": "Không có phiên bản nào đang chạy",
+      "instanceRow": "Ví dụ {count}",
+      "finish": "Kết thúc và xem tóm tắt",
+      "nextInstance": "Khởi chạy phiên bản {number}",
+      "minimize": "Giảm thiểu hạt nhân"
+    },
+    "summary": {
+      "safeResult": "Giới hạn an toàn ước tính: {safe} trường hợp ({unsafe}+ có thể gây ra sự cố).",
+      "avgIncrease": "Mức tăng trung bình trên mỗi phiên bản: CPU {cpu} · RAM {ram} · GPU {gpu}",
+      "stopAndClose": "Dừng và đóng các phiên bản thử nghiệm"
+    }
+  }
+}

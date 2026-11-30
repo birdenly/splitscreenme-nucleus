@@ -1,0 +1,3137 @@
+{
+  "_meta": {
+    "locale": "pl",
+    "englishName": "Polish",
+    "nativeName": "Polski",
+    "direction": "ltr"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Anuluj",
+    "close": "Zamknij",
+    "back": "Powrót",
+    "save": "Zapisz",
+    "delete": "Usuń",
+    "retry": "Spróbuj ponownie",
+    "tryAgain": "Spróbuj ponownie",
+    "loading": "Ładowanie",
+    "edit": "Edytuj",
+    "add": "Dodaj",
+    "remove": "Usuń",
+    "rename": "Zmień nazwę",
+    "search": "Szukaj",
+    "select": "Wybierz",
+    "change": "Zmień",
+    "browse": "Przeglądaj",
+    "open": "Otwórz",
+    "openMenu": "Otwórz menu",
+    "more": "Więcej",
+    "showMore": "Pokaż więcej",
+    "showLess": "Pokaż mniej",
+    "yes": "Tak",
+    "no": "Nie",
+    "continue": "Kontynuuj",
+    "done": "Gotowe",
+    "apply": "Zastosuj",
+    "reset": "Zresetuj",
+    "restart": "Uruchom ponownie",
+    "discard": "Odrzuć",
+    "skip": "Pomiń",
+    "install": "Zainstaluj",
+    "update": "Aktualizacja",
+    "download": "Pobierz",
+    "launch": "Uruchom",
+    "stop": "Zatrzymaj się",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "details": "Szczegóły",
+    "settings": "Ustawienia",
+    "learnMore": "Dowiedz się więcej",
+    "on": "Włączone",
+    "off": "Wyłączone",
+    "none": "Żadne",
+    "unknown": "Nieznany",
+    "default": "Domyślne",
+    "automatic": "Automatyczny",
+    "notAvailable": "{value} (niedostępne)",
+    "time": {
+      "justNow": "właśnie teraz",
+      "inMonth": "w {month}"
+    },
+    "errors": {
+      "timeout": "Nucleus Co-op nie odpowiedział na czas. Spróbuj ponownie.",
+      "internal": "Coś poszło nie tak w Nucleus Co-op. Szczegóły znajdują się w dzienniku aplikacji.",
+      "methodNotFound": "Ta wersja Nucleus Co-op jeszcze tego nie umożliwia.",
+      "serviceFailed": "Ta część Nucleus Co-op nie rozpoczęła się. Uruchom ponownie aplikację. Szczegóły znajdują się w dzienniku aplikacji.",
+      "unreachable": "Interfejs nie mógł połączyć się z Nucleus Co-op. Spróbuj ponownie.",
+      "cancelled": "Odwołany.",
+      "failed": "To nie zadziałało. Spróbuj ponownie.",
+      "unknown": "Coś poszło nie tak. Spróbuj ponownie."
+    },
+    "inputs": {
+      "_note": "Dane wejściowe obsługiwane przez procedurę obsługi jako etykiety (filtry, ikony, tabele).",
+      "controllers": "Kontrolery",
+      "keyboardMouse": "Klawiatura i mysz",
+      "multiKeyboardMouse": "Kilka klawiatur i myszy",
+      "unknown": "Obsługa wejścia nieznana"
+    },
+    "devices": {
+      "_note": "Rodzaje urządzeń wejściowych podczas czytania wewnątrz zdania (małe litery w języku angielskim).",
+      "gamepad": "gamepad",
+      "keyboard": "klawiatura",
+      "mouse": "mysz",
+      "keyboardMouse": "klawiatura i mysz"
+    }
+  },
+  "shell": {
+    "startup": {
+      "starting": "Rozpoczęcie współpracy w Nucleus",
+      "mismatchTitle": "Wersje interfejsu użytkownika i aplikacji nie są zgodne",
+      "mismatchMessage": "Pliki interfejsu tej instalacji nie zostały zbudowane dla Nucleus Co-op {version}. Zainstaluj ponownie Nucleus Co-op, aby uzyskać pasujące pliki.",
+      "mismatchDetails": "Umowa interfejsu użytkownika {uiContract} (protokół {uiProtocol}), umowa aplikacji {appContract} (protokół {appProtocol})",
+      "hostDownTitle": "Nucleus Co-op nie odpowiedział",
+      "hostDownMessage": "Interfejs nie mógł połączyć się z aplikacją. Zamknij tryb współpracy w Nucleus i rozpocznij go ponownie.",
+      "hostDownTimeout": "Aplikacja nie odpowiedziała na czas na interfejs. Zamknij tryb współpracy w Nucleus i rozpocznij go ponownie.",
+      "hostDownDetails": "Szczegóły: {error}",
+      "_noteHostDownDetails": "{error} to komunikat techniczny w języku angielskim, zawierający raport o błędzie."
+    },
+    "titleBar": {
+      "home": "Nucleus Co-op, idź do biblioteki",
+      "breadcrumb": "Bułka tarta",
+      "documentTitle": "{screen} – Nucleus w trybie współpracy",
+      "search": "Wyszukaj gry, programy obsługi, ustawienia",
+      "setupDevices": "Odtwarzacze i urządzenia w tej konfiguracji",
+      "player": "Gracz {number}: {devices}",
+      "playerNamed": "Gracz {number} ({nickname}): {devices}",
+      "playerShort": "P{number}",
+      "noDevice": "żadnego urządzenia",
+      "vibrateHint": "{label}. Kliknij, aby gamepad wibrował.",
+      "vibrateLabel": "{label}. Wibracje",
+      "freeDevicesHint": "Bezpłatne: {names}",
+      "freeDevicesLabel_one": "{count} wolne: {names}",
+      "freeDevicesLabel_few": "{count} wolne: {names}",
+      "freeDevicesLabel_many": "{count} wolne: {names}",
+      "freeDevicesLabel_other": "{count} wolne: {names}",
+      "freeDevices_one": "{count} bezpłatnie",
+      "freeDevices_few": "{count} bezpłatnie",
+      "freeDevices_many": "{count} bezpłatnie",
+      "freeDevices_other": "{count} bezpłatnie",
+      "controllers": "Podłączone kontrolery",
+      "controllerFallback": "Kontroler {number}",
+      "controllerConnected": "{name}, podłączony",
+      "controllerShort": "Podkładka {number}",
+      "noController": "Brak kontrolera",
+      "noControllerHint": "Nie widać jeszcze żadnego kontrolera. Naciśnij przycisk na kontrolerze, aby wyświetlić go tutaj."
+    },
+    "window": {
+      "minimize": "Minimalizuj",
+      "maximize": "Maksymalizuj",
+      "restore": "Przywróć"
+    },
+    "skipToContent": "Przejdź do treści",
+    "offlineBanner": {
+      "title": "Hub jest offline.",
+      "message": "Twoje gry nadal działają; instalowanie i aktualizowanie programów obsługi czeka, aż powróci.",
+      "retry": "Spróbuj ponownie teraz",
+      "checking": "Sprawdzam…",
+      "stillOffline": "Nadal offline. Nucleus próbuje ponownie sam co 30 sekund.",
+      "backOnline": "Hub powrócił do trybu online."
+    },
+    "hintBar": {
+      "label": "Sterowanie",
+      "hintsLabel": "Wskazówki dotyczące przycisków",
+      "version": "Nucleus w trybie współpracy {version}"
+    },
+    "rail": {
+      "label": "Główny",
+      "library": "Biblioteka",
+      "games": "Zdobądź gry",
+      "downloads": "Pliki do pobrania",
+      "logs": "Dzienniki",
+      "settings": "Ustawienia",
+      "inProgress_one": "{label}, {count} w toku",
+      "inProgress_few": "{label}, {count} w toku",
+      "inProgress_many": "{label}, {count} w toku",
+      "inProgress_other": "{label}, {count} w toku"
+    },
+    "palette": {
+      "label": "Szukaj",
+      "search": "Wyszukaj gry, programy obsługi, ustawienia",
+      "results": "Wyniki",
+      "noMatch": "Nic nie pasuje do „{query}”.",
+      "groups": {
+        "goTo": "Idź do",
+        "yourGames": "Twoje gry",
+        "getGames": "Zdobądź gry",
+        "settings": "Ustawienia"
+      },
+      "screens": {
+        "library": "Biblioteka",
+        "games": "Zdobądź gry",
+        "gamesHint": "Przeglądaj wszystkie moduły obsługi w Hubie",
+        "downloads": "Pliki do pobrania",
+        "settings": "Ustawienia",
+        "session": "Sesja {game}",
+        "sessionUnnamed": "Sesja gry",
+        "sessionHint": "Biegnę teraz"
+      },
+      "gameHint_one": "Skonfiguruj sesję, aż do {count} gracza",
+      "gameHint_few": "Skonfiguruj sesję dla maksymalnie {count} graczy",
+      "gameHint_many": "Skonfiguruj sesję dla maksymalnie {count} graczy",
+      "gameHint_other": "Skonfiguruj sesję dla maksymalnie {count} graczy",
+      "handlerHint": "Opiekun przez {author}",
+      "settings": {
+        "general": "Ogólne: języki, sieć, pseudonimy, dziennik debugowania",
+        "players": "Gracze: pseudonimy i identyfikatory Steam",
+        "gameFolders": "Foldery gier",
+        "hotkeys": "Skróty klawiaturowe i klawisz blokady wprowadzania",
+        "gamepad": "Skróty gamepada i typ kontrolera",
+        "audio": "Audio: urządzenie odtwarzające każdą instancję",
+        "layout": "Układ: niestandardowa siatka, tło, połączenie okien",
+        "about": "Informacje, folder obsługi, aktualizacje",
+        "supporters": "Zwolennicy Patreona: napisy końcowe"
+      }
+    },
+    "notFound": {
+      "crumb": "Nie znaleziono",
+      "title": "Ten ekran nie istnieje",
+      "message": "Link może pochodzić ze starszej wersji Nucleus Co-op.",
+      "backToLibrary": "Powrót do biblioteki"
+    },
+    "crashed": {
+      "title": "Coś się popsuło na tym ekranie",
+      "message": "Nucleus Co-op nadal działa. Wróć do biblioteki i spróbuj ponownie; jeśli to się powtórzy, skopiuj poniższe szczegóły do ​​raportu o błędzie.",
+      "unknownError": "Nieznany błąd",
+      "backToLibrary": "Powrót do biblioteki"
+    },
+    "news": {
+      "label": "Wiadomości ze SplitScreen.Me",
+      "announcement": "Wiadomości ze SplitScreen.Me: {messages}",
+      "severity": {
+        "warning": "Ostrzeżenie",
+        "critical": "Ważne"
+      },
+      "position": "{index}/{count}",
+      "learnMoreLabel": "Dowiedz się więcej: {message}",
+      "dismiss_one": "Ukryj tę wiadomość do czasu opublikowania czegoś nowego",
+      "dismiss_few": "Ukryj te wiadomości {count} do czasu opublikowania czegoś nowego",
+      "dismiss_many": "Ukryj te wiadomości {count} do czasu opublikowania czegoś nowego",
+      "dismiss_other": "Ukryj te wiadomości {count} do czasu opublikowania czegoś nowego"
+    }
+  },
+  "ui": {
+    "compat": {
+      "playersUnknown": "Gracze nieznani",
+      "maxPlayers_one": "Do {count} gracza",
+      "maxPlayers_few": "Do {count} graczy",
+      "maxPlayers_many": "Do {count} graczy",
+      "maxPlayers_other": "Do {count} graczy",
+      "playsWith": "Gra z: {inputs}",
+      "_note": "playWith: {inputs} to lista tekstów inputsInList.",
+      "inputsInList": {
+        "_note": "Dane wejściowe odczytywane z listy playWith (małe litery w języku angielskim).",
+        "controllers": "kontrolery",
+        "keyboardMouse": "klawiatura i mysz",
+        "multiKeyboardMouse": "kilka klawiatur i myszy"
+      },
+      "notSupported": "{input} (nieobsługiwane)"
+    },
+    "playerTag": "P{number}",
+    "verified": "Zweryfikowano",
+    "markdown": {
+      "image": "Obraz"
+    },
+    "glyph": {
+      "_note": "Nazwy przycisków gamepada odczytywane przez czytniki ekranu. Litery przycisków i L1 / R1 to klawisze.",
+      "xbox": {
+        "a": "Przycisk",
+        "b": "Przycisk B",
+        "x": "Przycisk X",
+        "y": "Przycisk Y",
+        "lb": "Lewy zderzak",
+        "rb": "Prawy zderzak",
+        "menu": "Przycisk menu",
+        "view": "Przycisk Wyświetl"
+      },
+      "playstation": {
+        "a": "Przycisk krzyżowy",
+        "b": "Przycisk kółko",
+        "x": "Przycisk kwadratowy",
+        "y": "Przycisk trójkąt",
+        "menu": "Przycisk Opcje",
+        "view": "Utwórz przycisk"
+      }
+    },
+    "cover": {
+      "notVerified": "Nie zweryfikowano"
+    }
+  },
+  "features": {
+    "addGame": {
+      "picker": {
+        "title": "Wybierz plik wykonywalny gry",
+        "titleNamed": "Gdzie jest {game}? Wybierz jego plik wykonywalny",
+        "titleWithFile": "Gdzie jest {game}? Wybierz {file}",
+        "filter": "Plik wykonywalny gry",
+        "filterFiles": "Plik wykonywalny gry ({files})",
+        "filterNamed": "{game} plik wykonywalny ({files})"
+      },
+      "added": "{game} jest w Twojej bibliotece",
+      "located": "Znaleziono {game}. Gotowy do gry.",
+      "chooser": {
+        "title": "Która to gra?",
+        "message": "Kilka zainstalowanych programów obsługi uruchamia <b>{file}</b>. Wybierz grę, do której należy ten plik wykonywalny."
+      },
+      "context": {
+        "title": "Nie można dodać tego pliku wykonywalnego",
+        "introOne": "Procedura obsługi {game} uruchamia <b>{file}</b>, ale nie akceptuje folderu, w którym znajduje się ta kopia:",
+        "introMany": "Kilka programów obsługi uruchamia <b>{file}</b>, ale żaden nie akceptuje folderu, w którym znajduje się ta kopia:",
+        "handlerFile": "Opiekun: {file}",
+        "missing": "Brak obok pliku wykonywalnego",
+        "excluded": "Obok pliku wykonywalnego, ale odrzucony przez tę procedurę obsługi",
+        "excludedHint": "Zwykle znak innej edycji lub wersji gry.",
+        "hintMissing": "Wybierz plik wykonywalny z głównego folderu gry: ten, obok którego znajdują się te pliki.",
+        "hintExcluded": "Wybierz plik wykonywalny edycji, dla której przeznaczony jest ten moduł obsługi.",
+        "pickAgain": "Wybierz inny plik"
+      },
+      "autoSearch": {
+        "ask": {
+          "title": "Wyszukaj swoje gry automatycznie?",
+          "text": "Nucleus może szukać {game} w folderach, w których instalujesz gry, zamiast pytać, gdzie znajduje się plik wykonywalny. Robi to samo po każdej instalacji modułu obsługi i działa w trybie offline.",
+          "hint": "Możesz to zmienić w dowolnym momencie w Ustawieniach, folderach gier.",
+          "noThanks": "Nie, dziękuję",
+          "turnOnSearch": "Włącz i szukaj",
+          "turnOnFolders": "Włącz i wybierz folder"
+        },
+        "find": {
+          "title": "Szukam {game}",
+          "text": "Przeszukiwanie folderów z grami…",
+          "skip": "Wybierz sam"
+        },
+        "found": {
+          "title": "Znaleziono {game}",
+          "text": "Ta kopia {game} znajduje się w twoich folderach z grą:",
+          "add": "Dodaj tę grę",
+          "other": "Wybierz inny plik"
+        },
+        "notFound": "{game} nie znajduje się w folderach z grą: wybierz jego plik wykonywalny."
+      }
+    },
+    "fileDrop": {
+      "replace": {
+        "title": "Wymienić zainstalowany moduł obsługi?",
+        "message": "{game} ma już procedurę obsługi. Zastąpić go {file}? Twoje profile i ustawienia pozostają.",
+        "messageUnknownGame": "Program obsługi tej gry jest już zainstalowany. Zastąpić go {file}? Twoje profile i ustawienia pozostają.",
+        "oldToRecycleBin": "Zainstalowana wersja trafia do Kosza.",
+        "confirm": "Wymień"
+      },
+      "installed": "Zainstalowano moduł obsługi {game}",
+      "wrongType": "Upuść plik obsługi: .nc, .zip lub .js.",
+      "noPath": "Nucleus Co-op nie mógł odczytać, gdzie znajduje się ten plik. Zapisz go w folderze, a następnie upuść z Eksploratora plików.",
+      "overlay": {
+        "title": "Upuść, aby zainstalować moduł obsługi",
+        "hint": "Pliki .nc, .zip lub .js. Nucleus pyta później, gdzie jest gra."
+      }
+    },
+    "notices": {
+      "position": "{current} z {total}"
+    },
+    "gameFolders": {
+      "pickTitle": "Wybierz folder, w którym instalujesz gry",
+      "added": "{folder} dodany do folderów z grami",
+      "already": "{folder} jest już jednym z Twoich folderów z grami"
+    },
+    "gameSearch": {
+      "title": "Przeszukaj moje foldery z grami",
+      "loading": "Czytanie folderów z grami…",
+      "noFolders": {
+        "title": "Gdzie są twoje gry?",
+        "text": "Dodaj foldery, w których instalujesz gry, na przykład D:\\Games lub bibliotekę Steam. Nucleus szuka w nich gier zainstalowanych modułów obsługi.",
+        "allMissing": "Nie można teraz znaleźć żadnego folderu z grą: podłącz ponownie dysk lub dodaj kolejny folder.",
+        "add": "Dodaj folder"
+      },
+      "editFolders": "Edytuj foldery",
+      "searching": {
+        "title_one": "Przeszukiwanie folderu z grą {count}…",
+        "title_few": "Przeszukiwanie folderów gier {count}…",
+        "title_many": "Przeszukiwanie folderów gier {count}…",
+        "title_other": "Przeszukiwanie folderów gier {count}…",
+        "progressLabel": "Postęp wyszukiwania",
+        "found_one": "{percent} · {count} znaleziona gra",
+        "found_few": "{percent} · {count} znalezione gry",
+        "found_many": "{percent} · {count} znalezione gry",
+        "found_other": "{percent} · {count} znalezione gry",
+        "stop": "Zatrzymaj się"
+      },
+      "stopped": "Wyszukiwanie zatrzymane. Nic nie zostało dodane.",
+      "searchAgain": "Wyszukaj ponownie",
+      "nothing": {
+        "title": "Nie znaleziono nowych gier",
+        "text": "Żadna gra w folderach gier nie pasuje do zainstalowanego modułu obsługi. Można znaleźć tylko gry, których moduł obsługi jest zainstalowany: pobierz programy obsługi z opcji Pobierz gry, a następnie wyszukaj ponownie.",
+        "allInLibrary_one": "Znaleziona gra jest już w Twojej bibliotece.",
+        "allInLibrary_few": "Znalezione gry {count} są już w Twojej bibliotece.",
+        "allInLibrary_many": "Znalezione gry {count} są już w Twojej bibliotece.",
+        "allInLibrary_other": "Znalezione gry {count} są już w Twojej bibliotece.",
+        "getGames": "Zdobądź gry"
+      },
+      "results": {
+        "found_one": "{count} Znaleziono nową grę. Wybierz, co dodać do swojej biblioteki.",
+        "found_few": "Znaleziono {count} nowe gry. Wybierz, co dodać do swojej biblioteki.",
+        "found_many": "Znaleziono {count} nowe gry. Wybierz, co dodać do swojej biblioteki.",
+        "found_other": "Znaleziono {count} nowe gry. Wybierz, co dodać do swojej biblioteki.",
+        "finished": "Zrobione. Dodane gry znajdują się w Twojej bibliotece.",
+        "selectAll": "Zaznacz wszystko",
+        "selectNone": "Wybierz brak",
+        "addCount_one": "Dodaj grę {count}",
+        "addCount_few": "Dodaj gry {count}",
+        "addCount_many": "Dodaj gry {count}",
+        "addCount_other": "Dodaj gry {count}",
+        "selectToAdd": "Wybierz gry do dodania",
+        "adding": "Dodawanie gier…",
+        "duplicates": "Niektóre gry znaleziono w kilku miejscach. W Twojej bibliotece przechowywana jest jedna kopia każdej gry: wybierz tę, w którą grasz."
+      },
+      "row": {
+        "addLabel": "Dodaj {game} ({path})",
+        "inLibrary": "W Twojej bibliotece",
+        "adding": "Dodawanie…",
+        "added": "Dodano",
+        "failed": "Nie dodano",
+        "anotherCopy": "Kilka egzemplarzy"
+      },
+      "toasts": {
+        "added_one": "Gra {count} dodana do Twojej biblioteki",
+        "added_few": "{count} gry dodane do Twojej biblioteki",
+        "added_many": "{count} gry dodane do Twojej biblioteki",
+        "added_other": "{count} gry dodane do Twojej biblioteki",
+        "noneAdded": "Nie dodano żadnej gry"
+      }
+    },
+    "handlerReload": {
+      "added": "Dodano procedurę obsługi {game}",
+      "updated": "Przeładowano moduł obsługi {game}",
+      "fixed": "Procedura obsługi {game} naprawiona i załadowana ponownie",
+      "removed": "Procedura obsługi {game} została usunięta",
+      "several_one": "Przeładowano procedury obsługi {count}",
+      "several_few": "Przeładowano procedury obsługi {count}",
+      "several_many": "Przeładowano procedury obsługi {count}",
+      "several_other": "Przeładowano procedury obsługi {count}"
+    }
+  },
+  "initialChecks": {
+    "title": "Kontrola systemu",
+    "description": "Sprawdzanie konfiguracji komputera przed dodaniem pierwszej gry.",
+    "running": "Sprawdzam system...",
+    "recheck": "Sprawdź ponownie",
+    "continue": "Kontynuuj",
+    "learnMore": "Dowiedz się więcej"
+  },
+  "language": {
+    "firstRun": {
+      "title": "Wybierz swój język",
+      "description": "Nucleus Coop wyświetla swoje okna i komunikaty w tym języku. Możesz to zmienić w dowolnym momencie w Ustawieniach. Jeśli chcesz poprawić tłumaczenie lub dodać nowy język, skontaktuj się z zespołem Nucleus Co-op.",
+      "listLabel": "Języki",
+      "detected": "Twój język Windowsa",
+      "completion": "{percent} przetłumaczone",
+      "confirm": "Kontynuuj w {language}"
+    }
+  },
+  "library": {
+    "title": "Biblioteka",
+    "hints": {
+      "gameOptions": "Opcje gry",
+      "favourite": "Ulubiony",
+      "updateHandler": "Aktualizuj program obsługi"
+    },
+    "loading": "Ładowanie biblioteki",
+    "loadError": "Nie można odczytać Twojej biblioteki",
+    "toasts": {
+      "handlerUpdated": "Zaktualizowano procedurę obsługi {game}",
+      "handlerUpdatedTo": "Procedura obsługi {game} zaktualizowana do wersji v{version}",
+      "favouriteAdded": "{game} dodano do ulubionych",
+      "favouriteRemoved": "{game} usunięty z ulubionych",
+      "gameRemoved": "{game} został usunięty z Twojej biblioteki"
+    },
+    "attention": {
+      "_note": "Czytaj tylko przez czytniki ekranu. {item}, {missing} i {updates} to teksty gamesNotFound i handlerUpdates.",
+      "gamesNotFound_one": "Nie znaleziono gry {count}",
+      "gamesNotFound_few": "Nie znaleziono gier {count}",
+      "gamesNotFound_many": "Nie znaleziono gier {count}",
+      "gamesNotFound_other": "Nie znaleziono gier {count}",
+      "handlerUpdates_one": "Aktualizacja obsługi {count}",
+      "handlerUpdates_few": "Aktualizacje obsługi {count}",
+      "handlerUpdates_many": "Aktualizacje obsługi {count}",
+      "handlerUpdates_other": "Aktualizacje obsługi {count}",
+      "one": "{item}.",
+      "both": "{missing}, {updates}."
+    },
+    "empty": {
+      "title": "Twoja biblioteka jest pusta",
+      "text": "Dodaj gry znalezione przez Nucleus na tym komputerze, wybierz program obsługi w Hubie lub skieruj Nucleus na grę, którą posiadasz. Każda gra otrzymuje gotową konfigurację podzielonego ekranu.",
+      "getGames": "Zdobądź gry",
+      "addGame": "Dodaj grę",
+      "searchGames": "Przeszukaj moje foldery z grami"
+    },
+    "upToPlayers_one": "Do {count} gracza",
+    "upToPlayers_few": "Do {count} graczy",
+    "upToPlayers_many": "Do {count} graczy",
+    "upToPlayers_other": "Do {count} graczy",
+    "handlerLine": {
+      "hub": "Obsługa piasty",
+      "fromFile": "Program obsługi instalowany z pliku",
+      "version": "Wersja obsługi {version}",
+      "versionWithLatest": "Wersja obsługi {version}, wersja {latest} na koncentratorze"
+    },
+    "inputs": {
+      "controllersKeyboardsMice": "Kontrolery, klawiatury i myszy",
+      "controllersKeyboardMouse": "Kontrolery, klawiatura i mysz",
+      "controllers": "Kontrolery",
+      "keyboardsMice": "Klawiatury i myszy",
+      "keyboardMouse": "Klawiatura i mysz"
+    },
+    "featured": {
+      "setUpSession": "Skonfiguruj sesję",
+      "gameOptions": "Opcje gry",
+      "locateGame": "Znajdź grę",
+      "updating": "Aktualizowanie {percent}",
+      "updateTo": "Zaktualizuj do wersji v{version}",
+      "missing": "Nucleus nie może znaleźć pliku wykonywalnego tej gry. Być może został przeniesiony: zlokalizuj go, aby odtworzyć ponownie.",
+      "yourPlay": "Twoja gra",
+      "lastPlayed": "Ostatnio odtwarzane",
+      "notRecorded": "Nie nagrano",
+      "playTime": "Czas gry",
+      "underAMinute": "Niecałą minutę",
+      "notPlayed": "Jeszcze nie grane. Rozdaj kontrolery: wszyscy naciskają przycisk Start, aby dołączyć."
+    },
+    "options": {
+      "title": "Opcje {game}",
+      "defaultTitle": "Opcje gry",
+      "summary_one": "{handler}. Do {count} gracza.",
+      "summary_few": "{handler}. Do {count} graczy.",
+      "summary_many": "{handler}. Do {count} graczy.",
+      "summary_other": "{handler}. Do {count} graczy.",
+      "executableMissing": "Brak pliku wykonywalnego gry.",
+      "setUpSession": "Skonfiguruj sesję",
+      "locateGame": "Znajdź grę",
+      "updating": "Aktualizowanie {percent}",
+      "updateTo": "Zaktualizuj program obsługi do v{version}",
+      "handlerPage": "Strona obsługi",
+      "loading": "Ładowanie opcji {game}",
+      "loadError": "Nie można odczytać opcji tej gry."
+    },
+    "gameMenu": {
+      "pickFileTitle": "{action}: {game}",
+      "done": "{action}: gotowe"
+    },
+    "lockedFolder": {
+      "title": "Folder jest zablokowany przez uruchomione procesy",
+      "description": "Jedna lub więcej aplikacji nadal przechowuje otwarte pliki w tym folderze. Zamknij je lub zakończ i spróbuj ponownie lub zaplanuj usunięcie przy następnym uruchomieniu.",
+      "noneFound": "Menedżer ponownego uruchomienia systemu Windows nie zgłosił żadnego procesu blokowania.",
+      "killProcess": "Zabij proces",
+      "processDetail": "{name} (PID {pid})",
+      "terminated": "Zakończony",
+      "killed": "Proces {pid} został zakończony.",
+      "retryDelete": "Spróbuj ponownie usunąć",
+      "deleteOnReboot": "Usuń przy ponownym uruchomieniu",
+      "scheduledReboot": "Zaplanowane elementy {count} do usunięcia przy następnym ponownym uruchomieniu systemu Windows."
+    },
+    "createHandler": {
+      "button": "Utwórz procedurę obsługi",
+      "title": "Utwórz procedurę obsługi na podstawie szablonu",
+      "description": "Generuje starter Unity lub Unreal Engine 4/5 z dynamicznymi tytułami okien i dodaje grę do Twojej biblioteki.",
+      "engine": "Silnik gry",
+      "engines": {
+        "unity": "Jedność",
+        "unreal": "Unreal Engine 4 / 5"
+      },
+      "executable": "Plik wykonywalny gry",
+      "executablePlaceholder": "Wybierz plik .exe gry...",
+      "pickExeTitle": "Wybierz plik wykonywalny gry",
+      "exeFilter": "Pliki wykonywalne (*.exe)",
+      "browse": "Przeglądaj",
+      "gameName": "Nazwa gry",
+      "gameNamePlaceholder": "Moja gra",
+      "maxPlayers": "Maksymalna liczba graczy",
+      "create": "Utwórz procedurę obsługi",
+      "created": "Utworzono program obsługi startowej dla {game}"
+    },
+    "gameInfo": {
+      "readError": "Nucleus Co-op nie mógł odczytać tej gry."
+    },
+    "notes": {
+      "title": "{game}: notatki obsługi",
+      "defaultTitle": "Notatki obsługi",
+      "metaBy": "{file}, przez {maintainer}",
+      "metaVersion": "{file}, wersja {version}",
+      "metaByVersion": "{file}, autor: {maintainer}, wersja {version}",
+      "none": "Ten program obsługi nie ma żadnych notatek."
+    },
+    "details": {
+      "title": "{game}: szczegóły",
+      "defaultTitle": "Szczegóły gry",
+      "executable": "Wykonywalny",
+      "architecture": "Architektura",
+      "handlerFile": "Plik obsługi",
+      "handlerVersion": "Wersja obsługi",
+      "versionWithLatest": "{version} (wersja {latest} na koncentratorze)",
+      "maintainer": "Konserwator",
+      "steamApp": "Aplikacja Steam",
+      "players": "Gracze",
+      "playersValue_one": "Do {count}",
+      "playersValue_few": "Do {count}",
+      "playersValue_many": "Do {count}",
+      "playersValue_other": "Do {count}",
+      "inputs": "Wejścia",
+      "profiles": "Profile",
+      "profileCount_one": "{count} zapisany profil",
+      "profileCount_few": "{count} zapisane profile",
+      "profileCount_many": "{count} zapisane profile",
+      "profileCount_other": "{count} zapisane profile",
+      "noProfiles": "Żadne nie zostało jeszcze zapisane",
+      "profilesOff": "Wyłączony",
+      "options": "Opcje",
+      "hasOptions": "Program obsługi ma opcje lub kroki konfiguracji",
+      "instancesFolder": "Folder instancji",
+      "notSet": "Nie ustawiono",
+      "showInExplorer": "Pokaż w Eksploratorze plików"
+    },
+    "hubStrip": {
+      "title_one": "Popularny dla graczy {count} i więcej w Hubie",
+      "title_few": "Popularny dla graczy {count} i więcej w Hubie",
+      "title_many": "Popularny dla graczy {count} i więcej w Hubie",
+      "title_other": "Popularny dla graczy {count} i więcej w Hubie",
+      "openGetGames": "Otwórz Pobierz gry",
+      "tileLabel": "{game} na koncentratorze",
+      "tileMeta": "{players}, {downloads}"
+    },
+    "games": {
+      "title": "Twoje gry",
+      "count_one": "{count} gra",
+      "count_few": "{count} gry",
+      "count_many": "{count} gry",
+      "count_other": "{count} gry",
+      "countFiltered": "{shown} z {total}",
+      "sort": "Sortuj",
+      "sortLabel": "Sortuj gry",
+      "addGame": "Dodaj grę",
+      "searchGames": "Przeszukaj moje gry",
+      "filtersLabel": "Filtruj gry",
+      "favourites": "Ulubione",
+      "needsAttention": "Potrzebuje uwagi",
+      "allReady": "Każda gra jest gotowa do gry. Nic nie potrzebuje twojej uwagi.",
+      "noMatch": "Żadna gra w Twojej bibliotece nie pasuje do tych filtrów.",
+      "showAll": "Pokaż każdą grę"
+    },
+    "sort": {
+      "lastPlayed": "Ostatnio odtwarzane",
+      "name": "Imię i nazwisko, od A do Z",
+      "nameDescending": "Imię, Z do A",
+      "maxPlayers": "Większość graczy",
+      "playtime": "Najczęściej grane"
+    },
+    "filters": {
+      "controllers": "Kontrolery",
+      "keyboard": "Klawiatura i mysz",
+      "multipleKeyboards": "Kilka klawiatur"
+    },
+    "card": {
+      "addFavourite": "Dodaj {game} do ulubionych",
+      "removeFavourite": "Usuń {game} z ulubionych",
+      "favouriteTitle": "Ulubiony",
+      "addFavouriteTitle": "Dodaj do ulubionych",
+      "missingLabel": "{game}: nie znaleziono pliku wykonywalnego gry. Znajdź to",
+      "notFound": "Nie znaleziono gry",
+      "locate": "Zlokalizuj",
+      "executableMissing": "Brak pliku wykonywalnego",
+      "labelFavourite": "{game}, ulubiony",
+      "labelUpdate": "{game}, dostępna jest aktualizacja modułu obsługi",
+      "labelNew": "{game}, nowy",
+      "labelFavouriteUpdate": "{game}, ulubione, dostępna aktualizacja programu obsługi",
+      "labelFavouriteNew": "{game}, ulubione, nowe",
+      "versionBadge": "v{version}",
+      "new": "Nowy",
+      "updatingHandler": "Aktualizacja procedury obsługi, {percent}",
+      "handlerUpdate": "Procedura obsługi v{from} do v{to}",
+      "updateLabel": "Zaktualizuj procedurę obsługi {game} do wersji {version}",
+      "updateTo": "Zaktualizuj do wersji v{version}"
+    },
+    "found": {
+      "title": "Znaleziono na tym komputerze",
+      "addFolder": "Dodaj nowy folder do skanowania",
+      "selectNone": "Wybierz brak",
+      "selectAll": "Zaznacz wszystko",
+      "readingLibraries": "Czytanie bibliotek gier…",
+      "matching": "Pasujące do katalogu Hub…",
+      "readError": "Nie można odczytać bibliotek gier",
+      "running": "Instalowanie handlerów i dodawanie gier. Trzymaj Nucleus otwarty.",
+      "finished": "Zrobione. Gry, które Cię potrzebują, są wymienione wraz z instrukcjami, co należy zrobić.",
+      "_noteScanned": "{stores} to lista sklepów („Steam i Epic”), {count} ile; {ago} to czas względny („3 dni temu”).",
+      "scannedStores_one": "Przeskanowano Twoją bibliotekę {stores} {ago}. Te gry mają gotowy moduł obsługi w Hubie.",
+      "scannedStores_few": "Przeskanowano biblioteki {stores} {ago}. Te gry mają gotowy moduł obsługi w Hubie.",
+      "scannedStores_many": "Przeskanowano biblioteki {stores} {ago}. Te gry mają gotowy moduł obsługi w Hubie.",
+      "scannedStores_other": "Przeskanowano biblioteki {stores} {ago}. Te gry mają gotowy moduł obsługi w Hubie.",
+      "scanned": "Zeskanowano {ago}. Te gry mają gotowy moduł obsługi w Hubie.",
+      "offline": "Centrum jest w trybie offline: nie można teraz pobrać programów obsługi.",
+      "addingGames": "Dodawanie gier…",
+      "addCount_one": "Dodaj grę {count}",
+      "addCount_few": "Dodaj gry {count}",
+      "addCount_many": "Dodaj gry {count}",
+      "addCount_other": "Dodaj gry {count}",
+      "selectToAdd": "Wybierz gry do dodania",
+      "scanAgain": "Zeskanuj ponownie",
+      "emptyTitle": "Nic nowego na tym komputerze",
+      "noneNew_one": "Żadna z gier {count} zainstalowanych za pośrednictwem {stores} nie ma modułu obsługi, którego jeszcze nie masz.",
+      "noneNew_few": "Żadna z gier {count} zainstalowanych za pośrednictwem {stores} nie ma modułu obsługi, którego jeszcze nie masz.",
+      "noneNew_many": "Żadna z gier {count} zainstalowanych za pośrednictwem {stores} nie ma modułu obsługi, którego jeszcze nie masz.",
+      "noneNew_other": "Żadna z gier {count} zainstalowanych za pośrednictwem {stores} nie ma modułu obsługi, którego jeszcze nie masz.",
+      "noneNewAnyStore_one": "Żadna z gier {count} zainstalowanych w twoich sklepach nie ma modułu obsługi, którego jeszcze nie masz.",
+      "noneNewAnyStore_few": "Żadna z gier {count} zainstalowanych w Twoich sklepach nie ma modułu obsługi, którego jeszcze nie masz.",
+      "noneNewAnyStore_many": "Żadna z gier {count} zainstalowanych w Twoich sklepach nie ma modułu obsługi, którego jeszcze nie masz.",
+      "noneNewAnyStore_other": "Żadna z gier {count} zainstalowanych w Twoich sklepach nie ma modułu obsługi, którego jeszcze nie masz.",
+      "noGames": "Nucleus wyszukuje gry zainstalowane za pośrednictwem Steam, Epic, GOG, Ubisoft, EA i folderów z grami. Zainstaluj grę lub dodaj folder, a następnie przeskanuj ponownie.",
+      "steps": {
+        "waiting": "Czekam",
+        "installing": "Instalowanie modułu obsługi",
+        "installingProgress": "Instalowanie modułu obsługi, {percent}",
+        "searching": "Szukam gry",
+        "picking": "Wybierz plik wykonywalny",
+        "adding": "Dodawanie",
+        "added": "Dodano do Twojej biblioteki",
+        "installed": "Zainstalowano moduł obsługi, gra nie została dodana",
+        "failed": "Nie udało się",
+        "cancelled": "Anulowano",
+        "addLater": "Dodaj grę później ze swoich gier",
+        "addFailed": "Nie udało się dodać gry",
+        "needsDependencies": "Wymaga zależności"
+      },
+      "dependenciesDialog": {
+        "title": "Wymagane zależności",
+        "message_one": "Ta gra nie mogła zostać dodana automatycznie, ponieważ jej obsługa wymaga dodatkowych plików lub wymaganych modów:",
+        "message_few": "Te gry {count} nie mogły zostać dodane automatycznie, ponieważ ich programy obsługi wymagają dodatkowych plików lub wymaganych modów:",
+        "message_many": "Te gry {count} nie mogły zostać dodane automatycznie, ponieważ ich programy obsługi wymagają dodatkowych plików lub wymaganych modów:",
+        "message_other": "Te gry {count} nie mogły zostać dodane automatycznie, ponieważ ich programy obsługi wymagają dodatkowych plików lub wymaganych modów:",
+        "missing": "Brakuje:",
+        "excluded": "Niekompatybilne:",
+        "hint": "Zainstaluj ręcznie wymagane zależności, a następnie dodaj grę ze swoich gier."
+      },
+      "toasts": {
+        "added_one": "Gra {count} dodana do Twojej biblioteki",
+        "added_few": "{count} gry dodane do Twojej biblioteki",
+        "added_many": "{count} gry dodane do Twojej biblioteki",
+        "added_other": "{count} gry dodane do Twojej biblioteki",
+        "noneAdded": "Nie dodano żadnej gry",
+        "found_one": "Znaleziono grę {count} z programem obsługi w Hubie",
+        "found_few": "Znaleziono gry {count} za pomocą modułu obsługi w Hubie",
+        "found_many": "Znaleziono gry {count} za pomocą modułu obsługi w Hubie",
+        "found_other": "Znaleziono gry {count} za pomocą modułu obsługi w Hubie",
+        "nothingNew": "Nic nowego na tym komputerze"
+      },
+      "item": {
+        "upToPlayers_one": "do {count} gracza",
+        "upToPlayers_few": "do {count} graczy",
+        "upToPlayers_many": "do {count} graczy",
+        "upToPlayers_other": "do {count} graczy",
+        "playersUnknown": "gracze nieznani",
+        "meta": "{store}, {players}",
+        "metaVerified": "{store}, {players}, zweryfikowane",
+        "addLabel": "Dodaj {game}",
+        "localSource": "Lokalny"
+      }
+    }
+  },
+  "catalog": {
+    "title": "Zdobądź gry",
+    "hints": {
+      "previousSection": "Poprzednia sekcja",
+      "nextSection": "Następna sekcja"
+    },
+    "heading": "Znajdź grę, w którą będziecie grać razem",
+    "intro": "Każda gra tutaj ma obsługę społeczności. Wybierz jeden, zainstaluj jednym kliknięciem i rozdaj kontrolery.",
+    "search": {
+      "placeholder": "Szukaj według autora gry lub handlera",
+      "label": "Wyszukaj gry",
+      "total_one": "{count} gra",
+      "total_few": "{count} gry",
+      "total_many": "{count} gry",
+      "total_other": "{count} gry",
+      "filtered": "{shown} z {total}"
+    },
+    "genres": {
+      "label": "Gatunki",
+      "gameCount_one": "{count} gra",
+      "gameCount_few": "{count} gry",
+      "gameCount_many": "{count} gry",
+      "gameCount_other": "{count} gry"
+    },
+    "filters": {
+      "label": "Filtry",
+      "maxPlayers": "Maksymalna liczba graczy",
+      "playersRange": "{range} graczy",
+      "anyPlayers": "Dowolna liczba graczy",
+      "maxPlayersHint": "Najwięcej graczy, których przewodnik obsługuje jednocześnie.",
+      "worksWith": "Współpracuje z",
+      "verifiedOnly": "Tylko zweryfikowane",
+      "verifiedHint": "Sprawdzone przez moderatorów Hubu",
+      "genres": "Gatunki",
+      "clearAll": "Wyczyść wszystkie filtry",
+      "queryToken": "„{query}”",
+      "verifiedToken": "Zweryfikowano",
+      "remove": "Usuń filtr {filter}"
+    },
+    "offlineCopy": "Hub jest nieosiągalny. Wyświetlanie katalogu zapisanego w dniu <b>{date}</b>.",
+    "results": {
+      "loading": "Ładowanie katalogu…",
+      "all_one": "Wszystkie gry {count}",
+      "all_few": "Wszystkie gry {count}",
+      "all_many": "Wszystkie gry {count}",
+      "all_other": "Wszystkie gry {count}",
+      "count_one": "{count} gra",
+      "count_few": "{count} gry",
+      "count_many": "{count} gry",
+      "count_other": "{count} gry",
+      "sortBy": "Sortuj według",
+      "sortLabel": "Sortuj gry",
+      "showMore_one": "Pokaż {count} więcej",
+      "showMore_few": "Pokaż {count} więcej",
+      "showMore_many": "Pokaż {count} więcej",
+      "showMore_other": "Pokaż {count} więcej",
+      "showing": "Wyświetlanie {shown} z {total}"
+    },
+    "noMatch": {
+      "title": "Brak dopasowań obsługi",
+      "withQuery": "Z tymi filtrami nie ma nic dla „{query}”. Sprawdź pisownię, wypróbuj mniej filtrów lub zapytaj społeczność: autorzy programów obsługi wybierają żądania z Discorda.",
+      "text": "Wypróbuj mniej filtrów lub zapytaj społeczność o żądaną grę: autorzy obsługi wybierają prośby z Discorda.",
+      "clear": "Wyczyść filtry",
+      "request": "Poproś o to na Discordzie"
+    },
+    "unreachable": {
+      "title": "Hub jest poza zasięgiem",
+      "withMessage": "{message} Twoja biblioteka nadal działa w trybie offline. Katalog pojawia się tutaj, gdy tylko tryb współpracy Nucleus dotrze do Hubu.",
+      "text": "Nie można załadować katalogu. Twoja biblioteka nadal działa w trybie offline. Katalog pojawia się tutaj, gdy tylko tryb współpracy Nucleus dotrze do Hubu."
+    },
+    "card": {
+      "verified": "Sprawdzony handler",
+      "inLibrary": "W bibliotece",
+      "inLibraryTitle": "Po zainstalowaniu gra znajduje się w Twojej bibliotece",
+      "installed": "Zainstalowany",
+      "installedTitle": "Zainstalowano moduł obsługi, gra nie znajduje się jeszcze w Twojej bibliotece",
+      "updateTitle": "Nowsza wersja tego modułu obsługi znajduje się w Hub"
+    }
+  },
+  "handler": {
+    "defaultTitle": "Opiekun",
+    "hints": {
+      "install": "Zainstaluj moduł obsługi",
+      "update": "Aktualizuj program obsługi",
+      "addGame": "Dodaj grę"
+    },
+    "loading": "Ładowanie modułu obsługi",
+    "unavailable": {
+      "offlineTitle": "Hub jest poza zasięgiem",
+      "offlineText": "Nucleus Co-op nie mógł załadować tego modułu obsługi. Sprawdź połączenie i spróbuj ponownie.",
+      "goneTitle": "Tego modułu obsługi nie ma już w Hubie",
+      "goneText": "Autor mógł go usunąć lub ustawić jako prywatny. Mogą istnieć inne procedury obsługi tej samej gry.",
+      "back": "Wróć do sekcji Pobierz gry"
+    },
+    "hero": {
+      "allGames": "Wszystkie gry",
+      "summary": {
+        "_note": "Zdanie pod nazwą gry: ilu graczy i dane wejściowe obsługiwane przez moduł obsługi. upTo podaje maksymalną liczbę graczy ({count}); splitScreen jest używany, gdy program obsługi nie mówi.",
+        "upTo": {
+          "none_one": "Do {count} odtwarzacza na jednym komputerze.",
+          "none_few": "Do {count} graczy na jednym komputerze.",
+          "none_many": "Do {count} graczy na jednym komputerze.",
+          "none_other": "Do {count} graczy na jednym komputerze.",
+          "controllers_one": "Do {count} odtwarzacza na jednym komputerze PC z kontrolerami.",
+          "controllers_few": "Do {count} graczy na jednym komputerze z kontrolerami.",
+          "controllers_many": "Do {count} graczy na jednym komputerze z kontrolerami.",
+          "controllers_other": "Do {count} graczy na jednym komputerze z kontrolerami.",
+          "keyboardMouse_one": "Do {count} odtwarzacza na jednym komputerze, z klawiaturą i myszą.",
+          "keyboardMouse_few": "Do {count} graczy na jednym komputerze, z klawiaturą i myszą.",
+          "keyboardMouse_many": "Do {count} graczy na jednym komputerze, z klawiaturą i myszą.",
+          "keyboardMouse_other": "Do {count} graczy na jednym komputerze, z klawiaturą i myszą.",
+          "multiKeyboardMouse_one": "Do {count} odtwarzacza na jednym komputerze, z kilkoma klawiaturami i myszami.",
+          "multiKeyboardMouse_few": "Do {count} graczy na jednym komputerze, z kilkoma klawiaturami i myszami.",
+          "multiKeyboardMouse_many": "Do {count} graczy na jednym komputerze, z kilkoma klawiaturami i myszami.",
+          "multiKeyboardMouse_other": "Do {count} graczy na jednym komputerze, z kilkoma klawiaturami i myszami.",
+          "controllersKeyboardMouse_one": "Do {count} odtwarzacza na jednym komputerze PC, z kontrolerami lub klawiaturą i myszą.",
+          "controllersKeyboardMouse_few": "Do {count} graczy na jednym komputerze, z kontrolerami lub klawiaturą i myszą.",
+          "controllersKeyboardMouse_many": "Do {count} graczy na jednym komputerze, z kontrolerami lub klawiaturą i myszą.",
+          "controllersKeyboardMouse_other": "Do {count} graczy na jednym komputerze, z kontrolerami lub klawiaturą i myszą.",
+          "controllersMultiKeyboardMouse_one": "Do {count} odtwarzacza na jednym komputerze, z kontrolerami lub kilkoma klawiaturami i myszami.",
+          "controllersMultiKeyboardMouse_few": "Do {count} graczy na jednym komputerze, z kontrolerami lub kilkoma klawiaturami i myszami.",
+          "controllersMultiKeyboardMouse_many": "Do {count} graczy na jednym komputerze, z kontrolerami lub kilkoma klawiaturami i myszami.",
+          "controllersMultiKeyboardMouse_other": "Do {count} graczy na jednym komputerze, z kontrolerami lub kilkoma klawiaturami i myszami.",
+          "keyboardMouseMultiKeyboardMouse_one": "Do {count} odtwarzacza na jednym komputerze, z klawiaturą i myszą lub kilkoma klawiaturami i myszami.",
+          "keyboardMouseMultiKeyboardMouse_few": "Do {count} graczy na jednym komputerze, z klawiaturą i myszą lub kilkoma klawiaturami i myszami.",
+          "keyboardMouseMultiKeyboardMouse_many": "Do {count} graczy na jednym komputerze, z klawiaturą i myszą lub kilkoma klawiaturami i myszami.",
+          "keyboardMouseMultiKeyboardMouse_other": "Do {count} graczy na jednym komputerze, z klawiaturą i myszą lub kilkoma klawiaturami i myszami.",
+          "all_one": "Do {count} odtwarzacza na jednym komputerze PC, z kontrolerami, klawiaturą i myszą lub kilkoma klawiaturami i myszami.",
+          "all_few": "Do {count} graczy na jednym komputerze PC, z kontrolerami, klawiaturą i myszą lub kilkoma klawiaturami i myszami.",
+          "all_many": "Do {count} graczy na jednym komputerze PC, z kontrolerami, klawiaturą i myszą lub kilkoma klawiaturami i myszami.",
+          "all_other": "Do {count} graczy na jednym komputerze PC, z kontrolerami, klawiaturą i myszą lub kilkoma klawiaturami i myszami."
+        },
+        "splitScreen": {
+          "none": "Podzielony ekran na jednym komputerze.",
+          "controllers": "Podzielony ekran na jednym komputerze z kontrolerami.",
+          "keyboardMouse": "Podzielony ekran na jednym komputerze, z klawiaturą i myszą.",
+          "multiKeyboardMouse": "Podzielony ekran na jednym komputerze, z kilkoma klawiaturami i myszami.",
+          "controllersKeyboardMouse": "Podzielony ekran na jednym komputerze PC, z kontrolerami lub klawiaturą i myszą.",
+          "controllersMultiKeyboardMouse": "Podzielony ekran na jednym komputerze, z kontrolerami lub kilkoma klawiaturami i myszami.",
+          "keyboardMouseMultiKeyboardMouse": "Podzielony ekran na jednym komputerze, z klawiaturą i myszą lub kilkoma klawiaturami i myszami.",
+          "all": "Podzielony ekran na jednym komputerze, z kontrolerami, klawiaturą i myszą lub kilkoma klawiaturami i myszami."
+        }
+      },
+      "verified": "Sprawdzony handler",
+      "byline": "Procedura obsługi „{title}” autorstwa {author}, wersja {version}",
+      "previewLabel_one": "{game} podzielony na widok gracza {count}, sposób, w jaki Nucleus Co-op rozmieszcza okna",
+      "previewLabel_few": "{game} podzielony na widoki graczy {count}, sposób, w jaki Nucleus Co-op rozmieszcza okna",
+      "previewLabel_many": "{game} podzielony na widoki graczy {count}, sposób, w jaki Nucleus Co-op rozmieszcza okna",
+      "previewLabel_other": "{game} podzielony na widoki graczy {count}, sposób, w jaki Nucleus Co-op rozmieszcza okna",
+      "moreSeats_one": "{count} więcej miejsca",
+      "moreSeats_few": "{count} więcej miejsc",
+      "moreSeats_many": "{count} więcej miejsc",
+      "moreSeats_other": "{count} więcej miejsc"
+    },
+    "compat": {
+      "title": "Kompatybilność",
+      "players": "Gracze",
+      "moderators": "Moderatorzy centrum",
+      "supported": "Obsługiwane",
+      "notSupported": "Nieobsługiwane",
+      "onePerPlayer": "Jeden na gracza",
+      "verified": "Zweryfikowano",
+      "notVerified": "Jeszcze nie zweryfikowane",
+      "notStated": "Nie podano"
+    },
+    "notes": {
+      "title": "Notatki obsługi",
+      "loading": "Ładowanie notatek…",
+      "none": "{author} nie napisał jeszcze notatek dla tego modułu obsługi. Nucleus wyświetla wszelkie notatki autora przed uruchomieniem, a komentarze poniżej często zawierają wskazówki od innych graczy.",
+      "about": "O {game}"
+    },
+    "steps": {
+      "title": "Zagrajcie razem w {game}",
+      "installTitle": "Zainstaluj moduł obsługi",
+      "installBody": "Jedno kliknięcie. Nucleus pobiera go z Hubu i dodaje {game} do Twojej biblioteki.",
+      "locateTitle": "Wskaż grę",
+      "locateBody": "Za pierwszym razem Nucleus znajduje {game} na tym komputerze lub pyta, gdzie jest on zainstalowany.",
+      "seatTitle": "Usiądź",
+      "seatBody": "Aby dołączyć, każdy gracz naciska przycisk Start na swoim kontrolerze. Nucleus otwiera jedno okno na gracza i układa je sąsiadująco.",
+      "seatTip": "Używasz klawiatur i myszy? Naciśnij <kbd>{key}</kbd>, gdy wszystko będzie na swoim miejscu, aby każde okno miało własny kursor.",
+      "connectTitle": "Połącz się w grze",
+      "connectBody": "Postępuj zgodnie z instrukcjami obsługi, aby połączyć okna: zwykle jeden gracz jest gospodarzem, a pozostali dołączają."
+    },
+    "installPane": "Zainstaluj ten moduł obsługi",
+    "related": {
+      "title": "Zagraj w nie dalej",
+      "browseAll": "Przeglądaj wszystkie gry"
+    },
+    "comments": {
+      "title": "Komentarze <count>{number}</count>",
+      "commentOnHub": "Skomentuj Hub",
+      "loading": "Ładowanie komentarzy…",
+      "loadError": "Nie udało się wczytać komentarzy.",
+      "none": "Nie ma jeszcze żadnych komentarzy. Grałeś? Podziel się w Hubie tym, co sprawdziło się w przypadku Twojej grupy.",
+      "showMore_one": "Pokaż {count} więcej wątków",
+      "showMore_few": "Pokaż {count} więcej wątków",
+      "showMore_many": "Pokaż {count} więcej wątków",
+      "showMore_other": "Pokaż {count} więcej wątków"
+    },
+    "action": {
+      "toasts": {
+        "updated": "Zaktualizowano procedurę obsługi {game} do wersji {version}",
+        "installed": "Zainstalowano moduł obsługi {game}",
+        "showGame": "Zainstalowano moduł obsługi. Pokaż Nucleusowi, gdzie znajduje się {game}."
+      },
+      "facts": {
+        "version": "Wersja",
+        "updated": "Zaktualizowano",
+        "downloads": "Pliki do pobrania",
+        "stars": "Gwiazdy",
+        "comments": "Komentarze"
+      },
+      "cancelLabel": "Anuluj pobieranie {game}",
+      "updatingNote": "Aktualizowanie modułu obsługi. W międzyczasie gra pozostaje grywalna.",
+      "installingNote": "Instalowanie procedury obsługi {game} z koncentratora.",
+      "waitingForFile": "Czekam na plik gry…",
+      "pickNote": "Wybierz plik wykonywalny {game} w otwartym oknie Nucleus.",
+      "locate": "Znajdź grę",
+      "missingNote": "Zainstalowano, wersja {version}. Nucleus nie może już znaleźć {game}: pokaż mu, gdzie jest gra.",
+      "setUpSession": "Skonfiguruj sesję",
+      "inLibraryNote": "Zainstalowano, wersja {version}. {game} jest w Twojej bibliotece.",
+      "addGame": "Dodaj grę",
+      "notInLibraryNote": "Procedura obsługi jest zainstalowana, ale {game} nie znajduje się jeszcze w Twojej bibliotece. Pokaż Nucleusowi, gdzie jest gra.",
+      "notInLibraryNoteVersion": "Program obsługi jest zainstalowany (wersja {version}), ale {game} nie znajduje się jeszcze w Twojej bibliotece. Pokaż Nucleusowi, gdzie jest gra.",
+      "updateTo": "Aktualizacja do wersji {version}",
+      "install": "Zainstaluj moduł obsługi",
+      "offline": "Hub jest offline. Instalacja działa ponownie, gdy tylko Nucleus dotrze do tego miejsca.",
+      "updateNote": "Wersja {version} jest zainstalowana. Aktualizacja zachowuje Twoje profile i ustawienia.",
+      "installNote": "Pobiera moduł obsługi z centrum i dodaje {game} do twojej biblioteki. Nucleus pyta raz, gdzie jest zainstalowana gra.",
+      "openOnHub": "Otwórz w Hubie",
+      "authorHandlers_one": "Osoba obsługująca {count}",
+      "authorHandlers_few": "{count} procedury obsługi",
+      "authorHandlers_many": "{count} procedury obsługi",
+      "authorHandlers_other": "{count} procedury obsługi",
+      "authorStats": "{handlers}, {downloads}",
+      "reportProblem": "Handler nie działa po aktualizacji gry? <link>Powiedz autorowi w komentarzach</link>."
+    }
+  },
+  "downloads": {
+    "title": "Pliki do pobrania",
+    "intro": "Programy obsługi, które instalujesz lub aktualizujesz z Hub. W gry można grać, dopóki ich obsługa nie zostanie zaktualizowana.",
+    "hints": {
+      "updateAll": "Zaktualizuj wszystko"
+    },
+    "toasts": {
+      "handlerUpdated": "Zaktualizowano procedurę obsługi {game}",
+      "handlerUpdatedTo": "Zaktualizowano procedurę obsługi {game} do wersji {version}",
+      "checked": "Sprawdziłem Hub pod kątem aktualizacji modułu obsługi"
+    },
+    "hubOffline": "Hub jest offline",
+    "checkUpdates": "Sprawdź aktualizacje",
+    "clearFinished": "Jasne, gotowe",
+    "updates": {
+      "title": "Dostępne aktualizacje",
+      "updating": "Aktualizuję…",
+      "updateAll": "Zaktualizuj wszystko",
+      "offline": "Hub jest offline. Aktualizacje działają ponownie, gdy tylko Nucleus dotrze do tego miejsca.",
+      "fromTo": "Aktualizacja procedury obsługi v{from} do v{to}",
+      "to": "Aktualizacja procedury obsługi do v{to}",
+      "updateLabel": "Zaktualizuj procedurę obsługi {game}"
+    },
+    "list": {
+      "inProgress": "W toku",
+      "recent": "Najnowsze pliki do pobrania",
+      "count_one": "{count} pozycja",
+      "count_few": "{count} elementów",
+      "count_many": "{count} elementów",
+      "count_other": "{count} elementów",
+      "empty": "Nic nie zostało pobrane od czasu uruchomienia Nucleus Co-op. Programy obsługi, które instalujesz z Pobierz gry lub upuszczasz w oknie jako pliki .nc, pojawiają się tutaj wraz z ich postępem.",
+      "getGames": "Zdobądź gry"
+    },
+    "row": {
+      "defaultName": "Opiekun",
+      "update": "Aktualizacja modułu obsługi",
+      "updateTo": "Aktualizacja modułu obsługi do wersji {version}",
+      "file": "Z pliku",
+      "install": "Opiekun",
+      "installVersion": "Program obsługi, wersja {version}",
+      "cancelLabel": "Anuluj pobieranie {game}",
+      "addGame": "Dodaj grę",
+      "setUpSession": "Skonfiguruj sesję",
+      "retryLabel": "Spróbuj ponownie pobrać {game}",
+      "progressLabel": "{game}: {stage}",
+      "failed": "Niepowodzenie: {error}",
+      "failedUnknown": "Niepowodzenie: instalacja nie została ukończona.",
+      "notInLibrary": "Zainstalowany. Gra nie jest jeszcze dostępna w Twojej bibliotece.",
+      "statusWhen": "{status} <when>{ago}</when>"
+    },
+    "stage": {
+      "queued": "Czekam…",
+      "downloading": "Pobieram…",
+      "downloadingPercent": "Pobieram… {percent}",
+      "extracting": "Instaluję…",
+      "done": "Zainstalowany",
+      "failed": "Nie udało się",
+      "cancelled": "Anulowano"
+    },
+    "errors": {
+      "title": "Programy obsługi z błędami",
+      "intro": "Tych plików obsługi nie można używać w obecnej postaci. Napraw lub usuń je w folderze handlers: Nucleus sam wybiera zmianę.",
+      "openFolder": "Otwórz folder obsługi",
+      "previousInUse": "Poprzednia wersja {game} jest nadal używana",
+      "notLoaded": "Nie załadowano"
+    }
+  },
+  "hub": {
+    "upToPlayers_one": "Do {count} gracza",
+    "upToPlayers_few": "Do {count} graczy",
+    "upToPlayers_many": "Do {count} graczy",
+    "upToPlayers_other": "Do {count} graczy",
+    "downloadCount_one": "{downloads} pobierz",
+    "downloadCount_few": "{downloads} pobrań",
+    "downloadCount_many": "{downloads} pobrań",
+    "downloadCount_other": "{downloads} pobrań",
+    "players": {
+      "any": "Dowolny"
+    },
+    "sort": {
+      "trending": "Trendy",
+      "downloads": "Najczęściej pobierane",
+      "updated": "Niedawno zaktualizowany",
+      "az": "A–Z"
+    },
+    "genres": {
+      "_note": "Gatunki IGDB, w skrócie chipy i listy.",
+      "adventure": "Przygoda",
+      "arcade": "Arkada",
+      "cardAndBoardGame": "Gra karciana i planszowa",
+      "fighting": "Walka",
+      "hackAndSlash": "Hakuj i tnij",
+      "indie": "Niezależne",
+      "moba": "MOBA",
+      "music": "Muzyka",
+      "pinball": "Pinball",
+      "platform": "Platformówka",
+      "pointAndClick": "Wskaż i kliknij",
+      "puzzle": "Zagadka",
+      "quizTrivia": "Quiz/Ciekawostki",
+      "racing": "Wyścigi",
+      "realTimeStrategy": "Strategia czasu rzeczywistego",
+      "rolePlaying": "Odgrywanie ról",
+      "shooter": "Strzelec",
+      "simulator": "Symulacja",
+      "sport": "Sport",
+      "strategy": "Strategia",
+      "tactical": "Taktyczne",
+      "turnBasedStrategy": "Strategia turowa",
+      "visualNovel": "Powieść wizualna"
+    },
+    "fallbacks": {
+      "_note": "Zastępuje, gdy Hub wysyła procedurę obsługi lub komentarz bez tych pól.",
+      "untitledHandler": "Opiekun bez tytułu",
+      "unknownAuthor": "Nieznany autor",
+      "unknownGame": "Nieznana gra",
+      "someone": "Ktoś"
+    },
+    "errors": {
+      "unreachable": "Hub jest nieosiągalny. Sprawdź swoje połączenie.",
+      "busyRetryIn": "Hub jest teraz zajęty. Spróbuj ponownie za {seconds} s.",
+      "busy": "Hub jest teraz zajęty. Spróbuj ponownie za chwilę.",
+      "status": "Centrum odpowiedziało {status}.",
+      "_note": "status: kod stanu HTTP, taki jak 503.",
+      "unreadable": "Hub wysłał nieczytelną odpowiedź.",
+      "cspBlocked": "Polityka bezpieczeństwa treści tej kompilacji interfejsu nie pozwala na {origin} (Settings.ini [Dev] HubUrl). Odbuduj interfejs za pomocą NUCLEUS_HUB_ORIGINS={origin} lub załaduj go z serwera deweloperskiego Vite."
+    }
+  },
+  "lobby": {
+    "thisGame": "ta gra",
+    "backToLibrary": "Powrót do biblioteki",
+    "breadcrumbs": {
+      "library": "Biblioteka",
+      "settingUp": "Konfigurowanie"
+    },
+    "opening": "Otwieranie konfiguracji {game}",
+    "openingUnnamed": "Otwieranie ustawień gry",
+    "openError": {
+      "title": "Nie można skonfigurować tej gry"
+    },
+    "asideLabel": "Sesja",
+    "keys": {
+      "waiting": "Oczekiwanie na kontroler: <b>{cancel}</b> anuluje",
+      "help": "Klawiatura: <b>{pickUp}</b> podnosi gracza, <b>{resize}</b> zmienia rozmiar, <b>{remove}</b> eliminuje go",
+      "helpGuests": "Klawiatura: <b>{pickUp}</b> podnosi gracza, <b>{guest}</b> dodaje kontroler do jego kopii, <b>{resize}</b> zmienia rozmiar, <b>{remove}</b> usuwa go"
+    },
+    "hints": {
+      "join": "Dołącz",
+      "resize": "Zmień rozmiar",
+      "arrowsKey": "Strzałki",
+      "moveCorner": "Przesuń róg",
+      "otherCorner": "Inny kącik",
+      "addController": "Dodaj kontroler"
+    },
+    "header": {
+      "label": "Gra",
+      "handlerVersion": "Wersja obsługi {version}",
+      "handlerFromFile": "Program obsługi instalowany z pliku",
+      "maintainer": "przez {name}",
+      "maxPlayers_one": "Do {count} gracza",
+      "maxPlayers_few": "Do {count} graczy",
+      "maxPlayers_many": "Do {count} graczy",
+      "maxPlayers_other": "Do {count} graczy",
+      "playersPerCopy_one": "{count} gracza na kopię",
+      "playersPerCopy_few": "{count} graczy na kopię",
+      "playersPerCopy_many": "{count} graczy na kopię",
+      "playersPerCopy_other": "{count} graczy na kopię",
+      "notes": "Notatki obsługi"
+    },
+    "notes": {
+      "title": "Notatki obsługi",
+      "withVersion": "{game}, wersja obsługi {version}",
+      "withMaintainer": "{game} przez {maintainer}",
+      "withVersionAndMaintainer": "{game}, wersja obsługi {version} autorstwa {maintainer}",
+      "empty": "Ten program obsługi nie ma żadnych notatek."
+    },
+    "screen": {
+      "name": "Wyświetlacz {number}"
+    },
+    "where": {
+      "screenAndSlot": "{screen}, {slot}",
+      "unknownScreen": "ekran"
+    },
+    "slots": {
+      "fullScreen": "pełny ekran",
+      "left": "lewo",
+      "right": "prawda",
+      "top": "góra",
+      "bottom": "dół",
+      "topLeft": "lewy górny róg",
+      "topRight": "prawy górny róg",
+      "bottomLeft": "lewy dolny róg",
+      "bottomRight": "prawy dolny róg",
+      "grid": "wiersz {row}, kolumna {column}"
+    },
+    "layouts": {
+      "fullScreen": {
+        "label": "Jeden gracz, pełny ekran"
+      },
+      "dualHorizontal": {
+        "label": "Dwóch graczy, góra i dół"
+      },
+      "dualVertical": {
+        "label": "Dwóch graczy obok siebie"
+      },
+      "fourPlayers": {
+        "label": "Czterech graczy, 2 × 2"
+      },
+      "sixPlayers": {
+        "label": "Sześciu graczy",
+        "short": "6 graczy",
+        "description": "2 rzędy, 3 kolumny"
+      },
+      "eightPlayers": {
+        "label": "Ośmiu graczy",
+        "short": "8 graczy",
+        "description": "2 rzędy, 4 kolumny"
+      },
+      "sixteenPlayers": {
+        "label": "Szesnastu graczy",
+        "short": "16 graczy",
+        "description": "4 rzędy, 4 kolumny"
+      },
+      "custom": {
+        "label": "Niestandardowa siatka",
+        "short": "Niestandardowe",
+        "description": "Wiersze i kolumny z Ustawień, Układ"
+      },
+      "manual": {
+        "label": "Instrukcja",
+        "short": "Instrukcja",
+        "description": "Upuść graczy w dowolne miejsce na ekranie"
+      },
+      "groupLabel": "Układ {screen}",
+      "moreMenu": "Więcej układów dla {screen}",
+      "setByProfile": "Ustawiane w profilu",
+      "lockedIcon": "Układ ustawiony przez profil",
+      "lockedNote": "Załadowany profil ustawia ten układ. Wyładuj profil, aby go zmienić.",
+      "changed": "{screen} ustawione na {layout}."
+    },
+    "monitor": {
+      "label": "{screen}, {width} autorstwa {height}",
+      "labelPrimary": "{screen}, {width} przez {height}, podstawowy",
+      "primary": "Podstawowy"
+    },
+    "canvas": {
+      "title": "Ekrany",
+      "description": "Przeciągnij gracza w inne miejsce, aby go zamienić, lub na tacę, aby go zdjąć.",
+      "descriptionGuests": "Przeciągnij gracza w inne miejsce, aby go zamienić, lub na tacę, aby go zdjąć. Upuść darmowy kontroler na odtwarzaczu, aby udostępnić jego kopię.",
+      "seats_one": "<b>{seats}</b> gracza {count}",
+      "seats_few": "<b>{seats}</b> z {count} graczy",
+      "seats_many": "<b>{seats}</b> z {count} graczy",
+      "seats_other": "<b>{seats}</b> z {count} graczy"
+    },
+    "manual": {
+      "hint": "Układ ręczny: upuść gracza w dowolnym miejscu na ekranie lub kliknij miejsce i naciśnij przycisk na kontrolerze.",
+      "label": "{screen}, układ ręczny: upuść gracza w dowolnym miejscu lub aktywuj i naciśnij przycisk na wolnym kontrolerze.",
+      "labelMoving": "{screen}, układ ręczny: upuść gracza w dowolnym miejscu, Enter umieści gracza na środku."
+    },
+    "slot": {
+      "label": "{place}: pusty. Naciśnij Start na wolnym kontrolerze, aby dołączyć, lub aktywuj, aby poczekać na kontroler tutaj.",
+      "labelMoving": "{place}: pusty. Enter przenosi gracza tutaj.",
+      "labelExpected": "{place}: profil oczekuje tutaj gracza. Naciśnij Start na wolnym kontrolerze, aby dołączyć, lub aktywuj, aby poczekać na kontroler tutaj.",
+      "labelExpectedMoving": "{place}: profil oczekuje tutaj gracza. Enter przenosi gracza tutaj.",
+      "moveHere": "Przenieś się tutaj",
+      "expected": "Czekam na gracza",
+      "expectedNote": "Ustawiane w profilu",
+      "join": "Naciśnij Start, aby dołączyć",
+      "joinNote": "Możesz też wybrać tę opcję i nacisnąć dowolny przycisk"
+    },
+    "spot": {
+      "pressButton": "Naciśnij przycisk na kontrolerze",
+      "cancelHint": "B lub Esc anuluje",
+      "label": "{place}: oczekiwanie na kontroler. Naciśnij przycisk na wolnym kontrolerze, aby umieścić go w tym miejscu. Ucieczka zostaje anulowana.",
+      "waiting": "Oczekiwanie na kontroler na {place}: naciśnij na nim przycisk. Ucieczka zostaje anulowana.",
+      "waitingHere": "Czekam na kontroler w tym miejscu: naciśnij na nim przycisk. Ucieczka zostaje anulowana.",
+      "cancelled": "Nie trzeba już czekać na kontroler."
+    },
+    "guestWait": {
+      "pressButton": "Naciśnij przycisk na wolnym kontrolerze",
+      "note": "Gra w tym egzemplarzu. B lub Esc anuluje",
+      "label": "Gracz {number}, {name}: czeka na kontroler, który będzie mógł zagrać w tej kopii. Naciśnij przycisk na wolnym kontrolerze. Ucieczka zostaje anulowana.",
+      "waiting": "Oczekiwanie na zagranie kontrolera w kopii {player}: naciśnij na nim przycisk. Ucieczka zostaje anulowana."
+    },
+    "move": {
+      "pickedUp": "Odebrano {player}. Przejdź w inne miejsce i naciśnij Enter. Ucieczka zostaje anulowana.",
+      "putBack": "Odłóż.",
+      "cancelled": "Przeniesienie anulowane.",
+      "swapped": "{first} i {second} zamienione.",
+      "moved": "{player} został przeniesiony do {place}."
+    },
+    "resize": {
+      "size": "{player}: {width} przez {height}.",
+      "started": "Zmiana rozmiaru {player}, {width} przez {height}. Strzałki przesuwają prawy dolny róg, X przełącza rogi, Enter po zakończeniu.",
+      "cornerBottomRight": "Strzałki przesuwają prawy dolny róg.",
+      "cornerTopLeft": "Strzałki przesuwają lewy górny róg.",
+      "done": "Zakończono zmianę rozmiaru {player}."
+    },
+    "region": {
+      "label": "Gracz {number}, {name}, {devices}, {place}. Wprowadź, aby przenieść, Usuń, aby wyjąć.",
+      "labelResizable": "Gracz {number}, {name}, {devices}, {place}. Enter, aby przenieść, R, aby zmienić rozmiar, Delete, aby wyjąć.",
+      "labelGuests": "Gracz {number}, {name}, {devices}, {place}. Enter, aby przenieść, G, aby dodać kontroler do tej kopii, Usuń, aby usunąć.",
+      "labelResizableGuests": "Gracz {number}, {name}, {devices}, {place}. Enter, aby przenieść, R, aby zmienić rozmiar, G, aby dodać kontroler do tej kopii, Usuń, aby usunąć.",
+      "resizingBottomRight": "Zmiana rozmiaru odtwarzacza {number}, {name}: {width} przez {height}. Strzałki przesuwają prawy dolny róg, X przełącza rogi, Enter po zakończeniu.",
+      "resizingTopLeft": "Zmiana rozmiaru odtwarzacza {number}, {name}: {width} przez {height}. Strzałki przesuwają lewy górny róg, X przełącza rogi, Enter po zakończeniu.",
+      "dropGuest": "Zagraj w tym egzemplarzu",
+      "dropGuestNote": "Upuść kontroler, aby udostępnić kopię tego odtwarzacza",
+      "deviceChip": "{device}: przeciągnij, aby przenieść go samodzielnie"
+    },
+    "tray": {
+      "title": "Czekam na dołączenie",
+      "dropToRemove": "Upuść tutaj, aby wyeliminować tego gracza",
+      "joinPadsAndKeyboards": "Aby dołączyć, naciśnij Start na kontrolerze lub dowolny klawisz na klawiaturze. Możesz też przeciągnąć urządzenie na ekran.",
+      "joinPads": "Naciśnij Start na jednym z nich, aby dołączyć, lub przeciągnij go na ekran.",
+      "joinKeyboards": "Naciśnij dowolny klawisz na jednym z nich, aby dołączyć, lub przeciągnij go na ekran.",
+      "joinDrag": "Przeciągnij jeden z nich na ekran.",
+      "hiddenInputs": "Klawiatury i myszy pojawiają się tutaj, gdy z nich skorzystasz.",
+      "hiddenInputsShort": "Klawiatury i myszy pojawiają się, gdy z nich korzystasz.",
+      "allJoined": "Każde urządzenie dołączyło. Podłącz inny kontroler, aby dodać odtwarzacz.",
+      "rescan": "Skanuj ponownie",
+      "rescanned": "Urządzenia przeskanowano ponownie",
+      "placeEveryone": "Umieść wszystkich",
+      "clear": "Jasne",
+      "clearConfirm": {
+        "title": "Wyprowadzić wszystkich?",
+        "message": "Każdy gracz wraca na tacę.",
+        "messageProfile": "Każdy zawodnik wraca na tacę i profil zostaje wyładowany.",
+        "confirm": "Wyprowadź wszystkich"
+      },
+      "cleared": "Każdy gracz odszedł.",
+      "device": {
+        "identifyLabel": "{device}: naciśnij przycisk, aby go zidentyfikować.",
+        "joinLabel": "{device}: czekam. Aktywuj, aby dołączyć, lub przeciągnij na ekran.",
+        "identify": "Naciśnij przycisk, aby go zidentyfikować",
+        "pressKey": "Naciśnij dowolny klawisz, aby dołączyć",
+        "dragMouse": "Przeciągnij na klawiszowca",
+        "pressStart": "Naciśnij Start, aby dołączyć",
+        "vibrateLabel": "Spraw, aby {device} wibrował",
+        "vibrateHint": "Wibruj, aby dowiedzieć się, który to jest"
+      },
+      "dropDeviceToRemove": "Upuść tutaj, aby pozbyć się {device}"
+    },
+    "players": {
+      "title": "Gracze",
+      "count": "{seats} z {max}",
+      "full_one": "Pełny. {game} obsługuje do {count} odtwarzacza.",
+      "full_few": "Pełny. {game} obsługuje do {count} graczy.",
+      "full_many": "Pełny. {game} obsługuje do {count} graczy.",
+      "full_other": "Pełny. {game} obsługuje do {count} graczy.",
+      "moreCanJoinFree_one": "{count} więcej może dołączyć. Naciśnij Start na wolnym kontrolerze lub dowolny klawisz na wolnej klawiaturze.",
+      "moreCanJoinFree_few": "{count} więcej może dołączyć. Naciśnij Start na wolnym kontrolerze lub dowolny klawisz na wolnej klawiaturze.",
+      "moreCanJoinFree_many": "{count} więcej może dołączyć. Naciśnij Start na wolnym kontrolerze lub dowolny klawisz na wolnej klawiaturze.",
+      "moreCanJoinFree_other": "{count} więcej może dołączyć. Naciśnij Start na wolnym kontrolerze lub dowolny klawisz na wolnej klawiaturze.",
+      "moreCanJoin_one": "{count} więcej może dołączyć. Podłącz kontroler, a następnie naciśnij na nim Start.",
+      "moreCanJoin_few": "{count} więcej może dołączyć. Podłącz kontroler, a następnie naciśnij na nim Start.",
+      "moreCanJoin_many": "{count} więcej może dołączyć. Podłącz kontroler, a następnie naciśnij na nim Start.",
+      "moreCanJoin_other": "{count} więcej może dołączyć. Podłącz kontroler, a następnie naciśnij na nim Start.",
+      "apiIndex": {
+        "label": "Identyfikuj gamepady według gniazd",
+        "description": "Umieszcza gamepady według numeru kontrolera, bez konieczności naciskania przycisku. Niektórzy opiekunowie to ignorują."
+      }
+    },
+    "player": {
+      "name": "Gracz {number}",
+      "short": "P{number}",
+      "noDevice": "Brak urządzenia",
+      "dragHint": "Przeciągnij na ekran, aby przenieść tego gracza",
+      "nicknameLabel": "Pseudonim gracza {number}",
+      "expandLabel": "Rozwijaj lub zmniejszaj gracza {number}",
+      "expandHint": "Rosnij nad wolnymi sąsiednimi miejscami lub cofaj się",
+      "removeLabel": "Wyeliminuj gracza {number}",
+      "remove": "Wyjmij",
+      "removeDeviceLabel": "Usuń {device} z gracza {number}",
+      "removeDevice": "Usuń to urządzenie",
+      "guest": "Gość: {device}",
+      "removeGuestLabel": "Usuń gościa {device}",
+      "removeGuest": "Usuń gościa",
+      "audioLabel": "Wyjście audio odtwarzacza {number}",
+      "audioHint": "Wyjście audio tego odtwarzacza",
+      "audioHintOff": "Wyjście audio (wybranie jednego włącza dźwięk dla każdego gracza)",
+      "defaultAudio": "Domyślne wyjście",
+      "steamIdLabel": "Gracz {number} Identyfikator Steam",
+      "steamIdHint": "Identyfikator Steam używany w grze (17 cyfr)",
+      "addGuestHint": "Gość gra w kopii gry należącej do tego gracza",
+      "addController": "Dodaj kontroler",
+      "addControllerLabel": "Dodaj kontroler do kopii gracza {number}",
+      "waitingController": "Oczekiwanie na kontroler…",
+      "waitingControllerLabel": "Przestań czekać na kontroler dla gracza {number}"
+    },
+    "announce": {
+      "playerLeft": "{player} wyszedł. Ich urządzenia wróciły na tacę.",
+      "playersLeft_one": "{names} wyszedł.",
+      "playersLeft_few": "{names} wyszedł.",
+      "playersLeft_many": "{names} wyszedł.",
+      "playersLeft_other": "{names} wyszedł.",
+      "joined": "{device} dołączył: {player}, gracz {number}.",
+      "controllerJoined": "Dołączył kontroler: {player}, gracz {number}.",
+      "guestJoined": "{device} dołączył do kopii {player}.",
+      "controllerJoinedCopy": "Kontroler dołączył do kopii {player}.",
+      "deviceLeft": "{device} wrócił na tacę."
+    },
+    "deviceLost": {
+      "namedPlayer": "{nickname} (gracz {number})",
+      "gamepad": "{player} zgubił gamepad. Podłącz go ponownie lub naciśnij Start na innym.",
+      "keyboard": "{player} zgubił klawiaturę. Podłącz go ponownie lub użyj innego.",
+      "mouse": "{player} zgubił mysz. Podłącz go ponownie lub użyj innego.",
+      "keyboardMouse": "{player} zgubił klawiaturę i mysz. Podłącz go ponownie lub użyj innego.",
+      "unknownPlayer": {
+        "gamepad": "Gracz zgubił gamepad. Podłącz go ponownie lub naciśnij Start na innym.",
+        "keyboard": "Gracz zgubił klawiaturę. Podłącz go ponownie lub użyj innego.",
+        "mouse": "Gracz zgubił mysz. Podłącz go ponownie lub użyj innego.",
+        "keyboardMouse": "Gracz zgubił klawiaturę i mysz. Podłącz go ponownie lub użyj innego."
+      }
+    }
+  },
+  "setup": {
+    "hints": {
+      "pressButtonToIdentify": "Naciśnij przycisk na każdym gamepadzie, aby Nucleus mógł je rozróżnić.",
+      "dragPlayersToScreens": "Naciśnij Start na kontrolerze, aby dołączyć, lub przeciągnij urządzenie na ekran.",
+      "profileWaitingForPlayer": {
+        "gamepad": "Gracz {number} profilu: naciśnij przycisk na gamepadzie.",
+        "keyboard": "Gracz {number} profilu: naciśnij przycisk na klawiaturze.",
+        "mouse": "Gracz {number} profilu: naciśnij przycisk myszy.",
+        "keyboardMouse": "Gracz {number} profilu: naciśnij przycisk na klawiaturze i myszy."
+      },
+      "profileReady": "Każdy gracz tego profilu jest tutaj. Uruchom, gdy będziesz gotowy.",
+      "readyToPlay": "Wszyscy są w środku. Uruchom, gdy będziesz gotowy."
+    },
+    "options": {
+      "title": "Opcje obsługi",
+      "intro": "Autor procedury obsługi oferuje te możliwości. Dotyczą one każdej kopii {game}.",
+      "introFromProfile": "Autor procedury obsługi oferuje te możliwości. Dotyczą one każdej kopii {game} i pochodzą z załadowanego profilu.",
+      "empty": "Ten moduł obsługi nie ma opcji, którą możesz tutaj zmienić.",
+      "choose": "Wybierz…",
+      "unsupported": "Używa wartości domyślnej procedury obsługi",
+      "outdated": "Ten profil został zapisany z innymi opcjami obsługi. Nowe opcje otrzymały wartość domyślną; sprawdź je przed rozpoczęciem gry."
+    },
+    "customStep": {
+      "required": "Wybierz jeden, aby kontynuować.",
+      "requiredFromProfile": "Wybierz jeden, aby kontynuować. Załadowany profil został już wybrany dla Ciebie.",
+      "optional": "Opcjonalnie: wybierz jedną lub kontynuuj bez.",
+      "optionalFromProfile": "Opcjonalnie: wybierz jedną lub kontynuuj bez. Załadowany profil został już wybrany dla Ciebie.",
+      "chosenByProfile": "Wybrany przez profil"
+    },
+    "checks": {
+      "title": "Zanim uruchomisz",
+      "state": {
+        "ok": "Gotowe",
+        "warning": "Ostrzeżenie",
+        "blocking": "Blokowanie",
+        "info": "Uwaga",
+        "busy": "W toku"
+      },
+      "howToFix": "Jak naprawić",
+      "howToFixLabel": "Jak naprawić: {check}. Otwiera się w przeglądarce."
+    },
+    "flow": {
+      "stepsLabel": "Kroki",
+      "step": "{number}. {title}",
+      "backTo": "Powrót do {step}",
+      "backToPlayers": "Wracając do graczy",
+      "backToOptions": "Powrót do opcji",
+      "backToPrevious": "Powrót do poprzedniego kroku",
+      "next": "Następny",
+      "currentStep": "Bieżący krok: {step}"
+    },
+    "launch": {
+      "label": "Uruchom",
+      "starting": "Rozpoczynanie kopiowania…",
+      "blocking": "{check}. Napraw to w „{section}”.",
+      "busy": "{check}: pracuję nad tym…",
+      "nextStep": "Dalej: {step}. Następnie uruchom.",
+      "nextPlayers": "Dalej: gracze. Następnie uruchom.",
+      "nextOptions": "Dalej: opcje. Następnie uruchom.",
+      "noPlayers": "Naciśnij Start na kontrolerze, aby dołączyć.",
+      "finishStep": "Zakończ ten krok, aby uruchomić.",
+      "warning": "{check}. Nadal możesz uruchomić.",
+      "ready_one": "{count} kopia {game}.",
+      "ready_few": "{count} kopie {game}.",
+      "ready_many": "{count} kopie {game}.",
+      "ready_other": "{count} kopie {game}.",
+      "launching": "Uruchamiam…",
+      "button_one": "Uruchom odtwarzacz {count}",
+      "button_few": "Uruchom odtwarzacze {count}",
+      "button_many": "Uruchom odtwarzacze {count}",
+      "button_other": "Uruchom odtwarzacze {count}",
+      "saveProfile": "Zapisz profil po rozpoczęciu sesji"
+    }
+  },
+  "profiles": {
+    "defaultTitle": "Profil {number}",
+    "picker": {
+      "label": "Profil",
+      "menuLabel": "Profile",
+      "unknown": "Profil",
+      "none": "Brak profilu",
+      "noneSaved": "Brak zapisanego profilu",
+      "noneDescription": "Rozmieszczaj graczy swobodnie",
+      "manage": "Zarządzaj profilami",
+      "manageHint": "Ustawienia profilu, usuń profil",
+      "disabled": "Profile w tej grze są wyłączone"
+    },
+    "summary": {
+      "players_one": "Gracz {count}",
+      "players_few": "{count} graczy",
+      "players_many": "{count} graczy",
+      "players_other": "{count} graczy",
+      "gamepads_one": "{count} gamepad",
+      "gamepads_few": "{count} gamepady",
+      "gamepads_many": "{count} gamepady",
+      "gamepads_other": "{count} gamepady",
+      "keyboardMice_one": "{count} klawiatura i mysz",
+      "keyboardMice_few": "{count} klawiatury i myszy",
+      "keyboardMice_many": "{count} klawiatury i myszy",
+      "keyboardMice_other": "{count} klawiatury i myszy",
+      "autoPlay": "zaczyna się samo",
+      "withNotes": "{summary}. {notes}"
+    },
+    "status": {
+      "assigned": "{assigned} z {total} cali",
+      "assignedAutoPlay": "{assigned} z {total} in, zaczyna się od siebie"
+    },
+    "toasts": {
+      "loaded": "Załadowano {profile}. Gracze dołączają po naciśnięciu przycisku.",
+      "loadedUnnamed": "Załadowano profil. Gracze dołączają po naciśnięciu przycisku.",
+      "unloaded": "Profil został rozładowany. Rozmieszczaj graczy swobodnie."
+    },
+    "manager": {
+      "title": "Profile {game}",
+      "intro": "W profilu przechowywane są układy, opcje i informacje o tym, kto i gdzie gra. Załadowanie jednego przywraca je; gracze dołączają po naciśnięciu przycisku.",
+      "empty": "Nie zapisano jeszcze profilu.",
+      "listLabel": "Zapisane profile",
+      "nextProfileSaveOn": "<b>Następny profil.</b> Następna sesja zapisuje tę konfigurację jako nowy profil z tymi ustawieniami.",
+      "nextProfileSaveOff": "<b>Następny profil.</b> Włącz „{setting}”, aby zapisać tę konfigurację jako nowy profil.",
+      "loaded": "Załadowano",
+      "autoPlay": "Zaczyna się samo",
+      "playersLabel": "Gracze {profile}",
+      "load": "Załaduj",
+      "unload": "Rozładuj",
+      "settingsLabel": "Ustawienia {profile}",
+      "settingsHint": "Załaduj go i otwórz jego ustawienia",
+      "shortcutLabel": "Utwórz skrót na pulpicie dla {profile}",
+      "shortcutTitle": "Utwórz skrót na pulpicie",
+      "shortcutCreated": "Utworzono skrót na pulpicie: {name}",
+      "deleteLabel": "Usuń {profile}"
+    },
+    "delete": {
+      "title": "Usunąć {profile}?",
+      "toRecycleBin": "{profile} trafia do Kosza.",
+      "permanent": "{profile} został usunięty na zawsze: na jego dysku nie ma Kosza.",
+      "renumbered": "Profile znajdujące się po nim zostaną ponownie ponumerowane.",
+      "reset": "Konfiguracja zaczyna się od nowa: każdy gracz wraca na tacę.",
+      "done": "{profile} usunięty"
+    },
+    "settings": {
+      "title": "Ustawienia {profile}",
+      "titleUnnamed": "Ustawienia profilu",
+      "titleNext": "Ustawienia następnego profilu",
+      "intro": "{game}: te ustawienia są zapisywane w profilu.",
+      "introNext": "{game}: następny profil zapisany w sesji otrzyma te ustawienia. Ustawienia poszczególnych graczy odpowiadają graczom umieszczonym obecnie.",
+      "loading": "Czytanie ustawień profilu…",
+      "loadError": "Nie można odczytać ustawień profilu.",
+      "fixErrors": "Napraw pola zaznaczone na czerwono, a następnie zapisz ponownie.",
+      "footer": "Zapisanie powoduje ponowne załadowanie profilu.",
+      "footerNext": "Używane, gdy sesja zapisuje tę konfigurację jako nowy profil.",
+      "saved": "{profile} zapisane. Gracze dołączają ponownie po naciśnięciu przycisku.",
+      "savedUnnamed": "Profil został zapisany. Gracze dołączają ponownie po naciśnięciu przycisku.",
+      "savedNext": "Ustawienia zachowane dla następnego profilu",
+      "discard": {
+        "title": "Odrzucić zmiany?",
+        "message": "Profil zachowuje zapisane ustawienia.",
+        "messageNext": "Następny profil zachowuje dotychczasowe ustawienia."
+      },
+      "notSet": "Nie ustawiono",
+      "range": "{min} do {max}.",
+      "units": {
+        "milliseconds": "pani",
+        "seconds": "s"
+      },
+      "sections": {
+        "profile": "Profil",
+        "players": "Gracze",
+        "windows": "Okna",
+        "customLayout": "Układ niestandardowy",
+        "customLayoutNote": "Używane, gdy ekran ma niestandardowy układ.",
+        "mergedWindow": "Połączone okno",
+        "cutscenes": "Tryb przerywnika filmowego",
+        "network": "Sieć"
+      },
+      "fields": {
+        "title": {
+          "label": "Tytuł",
+          "help": "Wyświetlane na liście profili. Pusty oznacza „Profil” i jego numer.",
+          "placeholder": "Profil"
+        },
+        "notes": {
+          "label": "Notatki",
+          "placeholder": "Kto gdzie gra, który kontroler do kogo trafia…"
+        },
+        "autoPlay": {
+          "label": "Zacznij od siebie",
+          "help": "Uruchamia się, gdy tylko dołączy każdy gracz z profilu."
+        },
+        "useNicknames": {
+          "label": "Używaj pseudonimów w grze"
+        },
+        "customAudio": {
+          "label": "Dźwięk dla każdego gracza",
+          "help": "Każda kopia gry odtwarza na wyjściu wybranym dla swojego gracza."
+        },
+        "windowSetupDelay": {
+          "label": "Opóźnienie konfiguracji okna",
+          "help": "Czas, w którym każde okno się ustala, zanim zostanie skonfigurowane następne."
+        },
+        "pauseBetweenCopies": {
+          "label": "Wstrzymaj się między kopiami",
+          "help": "Poczekaj pomiędzy premierami dwóch kopii gry."
+        },
+        "autoDesktopScaling": {
+          "label": "Dostosuj skalowanie systemu Windows",
+          "help": "Ustawia skalowanie wyświetlania wymagane przez okna gry podczas sesji."
+        },
+        "splitDivider": {
+          "label": "Tło za oknami",
+          "help": "Wypełnia przestrzeń wokół okien gry."
+        },
+        "splitDividerHideDesktopOnly": {
+          "label": "Ukryj tylko pulpit",
+          "help": "Ukrywa pulpit zamiast rysować kolor tła."
+        },
+        "splitDividerColor": {
+          "label": "Kolor tła"
+        },
+        "customLayoutHorizontalLines": {
+          "label": "Linie poziome"
+        },
+        "customLayoutVerticalLines": {
+          "label": "Linie pionowe"
+        },
+        "customLayoutMaxPlayers": {
+          "label": "Gracze",
+          "help": "Większość graczy zachowuje niestandardowy układ."
+        },
+        "windowsMerger": {
+          "label": "Połącz okna gry",
+          "help": "Pokazuje każdą kopię gry w jednym oknie."
+        },
+        "losslessHook": {
+          "label": "Bezstratny hak",
+          "help": "Używa bezstratnego haka z połączonym oknem."
+        },
+        "mergerResolution": {
+          "label": "Rozdzielczość",
+          "help": "Rozmiar scalonego okna."
+        },
+        "cutscenesKeepAspectRatio": {
+          "label": "Zachowaj proporcje"
+        },
+        "cutscenesMuteAudioOnly": {
+          "label": "Wycisz tylko dźwięk",
+          "help": "Pozostałe okna zachowują swój rozmiar i są jedynie wyciszone."
+        },
+        "cutscenesUnfocus": {
+          "label": "Usuń ostrość pozostałych okien"
+        },
+        "network": {
+          "label": "Interfejs sieciowy",
+          "help": "Połączenie, z którego korzystają kopie gry."
+        }
+      },
+      "slots": {
+        "empty": "Umieść graczy w lobby, aby ustawić ich pseudonim, Steam ID i wyjście audio.",
+        "nickname": "Pseudonim",
+        "steamId": "Identyfikator Steam",
+        "audio": "Wyjście audio",
+        "steamIdLocked": "Osoba obsługująca ustawia identyfikatory Steam tej gry.",
+        "steamIdLockedLabel": "Gracz {number} Identyfikator Steam, ustawiony przez handlera",
+        "advanced": "Procesor i priorytet",
+        "priority": "Priorytet",
+        "idealProcessor": "Idealny procesor",
+        "idealProcessorHint": "* pozwala systemowi Windows wybrać",
+        "affinity": "Powinowactwo",
+        "affinityHint": "Numery procesorów oddzielone przecinkami, puste dla wszystkich",
+        "priorityLabel": "Priorytet procesu gracza {number}",
+        "idealProcessorLabel": "Gracz {number} idealny procesor, * dla dowolnego",
+        "affinityLabel": "Gracz {number} powinowactwo procesora, liczby oddzielone przecinkami",
+        "affinityPlaceholder": "Wszystkie procesory",
+        "coresDetected": "{count} Wykryto logiczne rdzenie procesora",
+        "autoSplitCores": "Rdzenie z automatycznym podziałem",
+        "clearAffinity": "Wszystkie rdzenie"
+      },
+      "priority": {
+        "normal": "Normalne",
+        "aboveNormal": "Powyżej normy",
+        "high": "Wysoka",
+        "realTime": "Czas rzeczywisty"
+      }
+    }
+  },
+  "session": {
+    "loading": "Ładowanie sesji",
+    "player": "Gracz {number}",
+    "chrome": {
+      "library": "Biblioteka",
+      "gameSession": "Sesja {game}",
+      "unknownGameSession": "Sesja gry",
+      "session": "Sesja"
+    },
+    "hints": {
+      "backToLibrary": "Powrót do biblioteki",
+      "lockInputs": "Zablokuj wejścia",
+      "unlockInputs": "Odblokuj wejścia",
+      "stop": "Zatrzymaj sesję",
+      "restartInstance": "Uruchom ponownie tę kopię"
+    },
+    "links": {
+      "lobby": "Powrót do holu",
+      "gameLobby": "Powrót do lobby {game}",
+      "setUpGame": "Skonfiguruj {game}",
+      "openLobby": "Otwórz lobby",
+      "playAgain": "Zagraj ponownie",
+      "library": "Biblioteka",
+      "goToLibrary": "Idź do biblioteki"
+    },
+    "outcome": {
+      "failed": "Nie można rozpocząć sesji",
+      "stoppedEarly": "Sesja została zatrzymana podczas uruchamiania",
+      "ended": "Sesja zakończona"
+    },
+    "ended": {
+      "copiesClosed_one": "Kopia {game} jest zamknięta. Konfiguracja jest nadal otwarta: zagraj ponownie z tymi samymi graczami.",
+      "copiesClosed_few": "Wszystkie kopie {count} {game} są zamknięte. Konfiguracja jest nadal otwarta: zagraj ponownie z tymi samymi graczami.",
+      "copiesClosed_many": "Wszystkie kopie {count} {game} są zamknięte. Konfiguracja jest nadal otwarta: zagraj ponownie z tymi samymi graczami.",
+      "copiesClosed_other": "Wszystkie kopie {count} {game} są zamknięte. Konfiguracja jest nadal otwarta: zagraj ponownie z tymi samymi graczami.",
+      "copiesClosedUnknownGame_one": "Kopia gry jest zamknięta. Konfiguracja jest nadal otwarta: zagraj ponownie z tymi samymi graczami.",
+      "copiesClosedUnknownGame_few": "Wszystkie {count} kopie gry są zamknięte. Konfiguracja jest nadal otwarta: zagraj ponownie z tymi samymi graczami.",
+      "copiesClosedUnknownGame_many": "Wszystkie {count} kopie gry są zamknięte. Konfiguracja jest nadal otwarta: zagraj ponownie z tymi samymi graczami.",
+      "copiesClosedUnknownGame_other": "Wszystkie {count} kopie gry są zamknięte. Konfiguracja jest nadal otwarta: zagraj ponownie z tymi samymi graczami."
+    },
+    "idle": {
+      "title": "Żadna sesja nie jest uruchomiona",
+      "lastLaunchFailed": "<b>Ostatnie uruchomienie nie powiodło się.</b> {error}",
+      "hint": "Wybierz grę ze swojej biblioteki, pozwól wszystkim nacisnąć Start na kontrolerze, aby dołączyć, a następnie uruchom grę. Tutaj pojawia się każda kopia gry i jej postęp."
+    },
+    "header": {
+      "untitled": "Sesja",
+      "elapsed": "Czas, który upłynął {time}",
+      "inputsLocked": "Wejścia zablokowane",
+      "inputsUnlocked": "Wejścia odblokowane",
+      "stopKeys": "Przystanek: {keys}",
+      "status": {
+        "failed": "Uruchomienie nie powiodło się",
+        "ended": "Sesja zakończona",
+        "launching_one": "Uruchamiam odtwarzacz {count}",
+        "launching_few": "Uruchamianie odtwarzaczy {count}",
+        "launching_many": "Uruchamianie odtwarzaczy {count}",
+        "launching_other": "Uruchamianie odtwarzaczy {count}",
+        "running_one": "{count} gracz działa",
+        "running_few": "{count} graczy biegających",
+        "running_many": "{count} graczy biegających",
+        "running_other": "{count} graczy biegających",
+        "ending": "Zatrzymywanie sesji",
+        "setup": "Konfigurowanie"
+      },
+      "note": {
+        "failed": "Uruchomienie zatrzymano, zanim każdy egzemplarz był gotowy.",
+        "ended": "Każdy egzemplarz jest zamknięty.",
+        "locked": "Dane wejściowe są zablokowane w oknach gry. Naciśnij {key}, aby je odblokować.",
+        "lockedNoKey": "Dane wejściowe są zablokowane w oknach gry. Naciśnij klawisz blokady, aby je odblokować.",
+        "lockHint": "Naciśnij {key}, gdy każde okno będzie już na swoim miejscu, aby udostępnić każdą klawiaturę i mysz swojemu odtwarzaczowi.",
+        "lockHintNoKey": "Naciśnij klawisz blokady, gdy każde okno będzie na swoim miejscu, aby udostępnić każdą klawiaturę i mysz swojemu graczowi.",
+        "pads": "Okna gry przechowują kontrolery.",
+        "padsStopKey": "Okna gry przechowują kontrolery. {key} również zatrzymuje sesję."
+      }
+    },
+    "stop": {
+      "hold": "Przytrzymaj, aby zatrzymać",
+      "holding": "Trzymaj dalej",
+      "blocked": "Odblokuj, aby zatrzymać",
+      "stopping": "Zatrzymywanie…",
+      "stopped": "Zatrzymany",
+      "hint": "Przytrzymaj przez jedną sekundę, aby zamknąć każdą kopię gry.",
+      "blockedHint": "Wejścia są zablokowane: najpierw odblokuj je kluczem blokady."
+    },
+    "preview": {
+      "screenCount_one": "{count} ekran",
+      "screenCount_few": "{count} ekrany",
+      "screenCount_many": "{count} ekrany",
+      "screenCount_other": "{count} ekrany",
+      "display": "Wyświetlacz {number}",
+      "windowsTitle": "Okna gier",
+      "resolution": "{width} × {height}",
+      "resolutionPrimary": "{resolution}, podstawowy",
+      "caption": "<b>Wyświetlacz {number}</b> {resolution}",
+      "captionPrimary": "<b>Wyświetlacz {number}</b> {resolution}, główny",
+      "displayLabel": "Wyświetlacz {number}, {resolution}",
+      "displayLabelPrimary": "Wyświetlacz {number}, {resolution}, główny",
+      "windowCount_one": "{count} okno",
+      "windowCount_few": "{count} okna",
+      "windowCount_many": "{count} okna",
+      "windowCount_other": "{count} okna",
+      "displayUnused": "Wyświetlacz {number}: nieużywany",
+      "unused": "Nieużywany",
+      "noWindowOpened": "Żadne okno gry nie zostało otwarte.",
+      "preparing": "Przygotowanie instancji…"
+    },
+    "instance": {
+      "label": "Gracz {number}, {name}: {stage}",
+      "pid": "PID {pid}",
+      "noDevice": "Brak urządzenia",
+      "progress": "Uruchom postęp",
+      "_noteSteps": "stepDone i stepPending: część <sr> jest czytana tylko przez czytniki ekranu, po widocznej nazwie kroku.",
+      "stepDone": "{step}<sr>, gotowe</sr>",
+      "stepPending": "{step}<sr>, w toku</sr>",
+      "steps": {
+        "waiting": "Czekam",
+        "starting": "Rozpoczęcie",
+        "ready": "Gotowy"
+      },
+      "stage": {
+        "closed": "Zamknięte",
+        "waiting": "Oczekiwanie na rozpoczęcie…",
+        "starting": "Rozpoczęcie, ustawienie okna…",
+        "ready": "Gotowy",
+        "crashed": "Rozbił się",
+        "restarting": "Uruchamiam ponownie…",
+        "restartFailed": "Nie udało się uruchomić ponownie"
+      },
+      "restart": "Uruchom ponownie",
+      "restartLabel": "Uruchom ponownie kopię odtwarzacza {number}, {name}",
+      "restartHint": "Uruchom ponownie tę kopię gry",
+      "restartBusy": "Inna kopia jest uruchamiana ponownie.",
+      "restartUnsupported": "Ten moduł obsługi nie może zrestartować kopii gry."
+    },
+    "log": {
+      "title": "Dziennik zdarzeń",
+      "count_one": "{count} wydarzenie",
+      "count_few": "{count} zdarzenia",
+      "count_many": "{count} zdarzenia",
+      "count_other": "{count} zdarzenia",
+      "copy": "Skopiuj dziennik",
+      "listLabel": "Wydarzenia sesyjne",
+      "empty": "Jeszcze nic nie zostało zarejestrowane. Tutaj pojawia się każdy krok każdej kopii.",
+      "playerPrefix": "Gracz {number}:",
+      "levels": {
+        "info": "Informacje",
+        "success": "Gotowe",
+        "warning": "Ostrzeżenie",
+        "error": "Błąd"
+      }
+    },
+    "summary": {
+      "game": "Gra",
+      "duration": "Czas trwania",
+      "played": "Zagrał",
+      "timeRange": "{start} do {end}",
+      "players": "Gracze",
+      "guest": "Gość: {device}",
+      "noDevice": "Żadne urządzenie nie zostało zapisane",
+      "noErrors": "Brak błędów w dzienniku sesji.",
+      "logErrors_one": "{count} błąd w dzienniku sesji",
+      "logErrors_few": "{count} błędy w dzienniku sesji",
+      "logErrors_many": "{count} błędy w dzienniku sesji",
+      "logErrors_other": "{count} błędy w dzienniku sesji",
+      "errors": "Błędy",
+      "moreErrors_one": "I {count} więcej: pełny dziennik znajduje się poniżej.",
+      "moreErrors_few": "I {count} więcej: pełny dziennik znajduje się poniżej.",
+      "moreErrors_many": "I {count} więcej: pełny dziennik znajduje się poniżej.",
+      "moreErrors_other": "I {count} więcej: pełny dziennik znajduje się poniżej.",
+      "playerShort": "P{number}"
+    },
+    "errorDetails": {
+      "show": "Pokaż szczegóły",
+      "hide": "Ukryj szczegóły"
+    },
+    "notes": {
+      "title": "Notatki obsługi",
+      "byMaintainer": "Jak połączyć kopie, autor: {name}",
+      "byAuthor": "Jak połączyć kopie, od autora modułu obsługi",
+      "textLabel": "Treść notatek obsługi",
+      "loading": "Czytając notatki…",
+      "error": "Notatek nie udało się odczytać.",
+      "empty": "Autor programu obsługi nie pozostawił żadnych notatek. Zwykle jeden gracz organizuje grę w trybie współpracy, a pozostali dołączają do niej z poziomu menu gry."
+    },
+    "controls": {
+      "title": "Sterowanie",
+      "lockKey": "Zablokuj lub odblokuj klawiatury i myszy",
+      "stopKey": "Zatrzymaj sesję",
+      "empty": "Brak elementów sterujących dla tej sesji.",
+      "keysHint": "Klawisze działają również, gdy okno gry jest aktywne.",
+      "unavailable": {
+        "ended": "Sesja dobiegła końca.",
+        "notRunning": "Dostępne po uruchomieniu każdej kopii.",
+        "notApplicable": "Nie dotyczy tej sesji.",
+        "locked": "Wejścia są zablokowane: najpierw naciśnij {key}.",
+        "lockedNoKey": "Wejścia są zablokowane: najpierw naciśnij klawisz blokady."
+      }
+    },
+    "capacity": {
+      "title": "SplitKalkulator",
+      "maxPhysicalBadge": "Bezpieczna czapka: {count}",
+      "perInstance": "Instancja 1 wykorzystuje {instance} (1,7x zapas kolców: {headroom}).",
+      "idleRam": "Wolna fizyczna pamięć RAM przed uruchomieniem: {free} / {total}.",
+      "virtualWarning": "Do {count} instancji może działać przy użyciu pamięci wirtualnej (pliku stronicowania), która jest mniej niezawodna i może się zacinać."
+    },
+    "commands": {
+      "locked": "Dane wejściowe są zablokowane w oknach gry. Naciśnij {key}, aby je najpierw odblokować.",
+      "lockedNoKey": "Dane wejściowe są zablokowane w oknach gry. Naciśnij klawisz blokady, aby najpierw je odblokować."
+    }
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "loading": "Ładowanie ustawień",
+    "nav": "Sekcje ustawień",
+    "error": {
+      "title": "Nie udało się odczytać ustawień",
+      "message": "Nucleus Co-op nie zwrócił swoich ustawień. Uruchom ponownie aplikację; jeśli to się powtarza, sprawdź dziennik aplikacji."
+    },
+    "fields": {
+      "notSet": "Nie ustawiono",
+      "restartBadge": "Obowiązuje po ponownym uruchomieniu",
+      "showPassword": "Pokaż hasło",
+      "hidePassword": "Ukryj hasło",
+      "hotkey": {
+        "label": "{label}: {value}. Zmień",
+        "labelNotSet": "{label}: nie ustawiono. Zmień",
+        "listeningLabel": "{label}: naciśnij skrót, Escape anuluje",
+        "listening": "Naciśnij skrót…",
+        "cancelHint": "{key} anuluje"
+      },
+      "combo": {
+        "pressOne": "Naciśnij przycisk na kontrolerze…",
+        "pressTwo": "Naciśnij jednocześnie dwa przyciski na kontrolerze…"
+      },
+      "path": {
+        "pickFile": "{label}: wybierz plik",
+        "pickFolder": "{label}: wybierz folder"
+      }
+    },
+    "players": {
+      "title": "Gracze",
+      "description": "Pseudonim i identyfikator Steam, którego używa każdy numer gracza w grze.",
+      "loading": "Czytanie slotów gracza…",
+      "error": "Nie można odczytać miejsc gracza.",
+      "editorTitle": "Pseudonimy i identyfikatory Steam",
+      "editorHint": "Gracz 1 zawsze otrzymuje pierwsze miejsce, gracz 2 drugie i tak dalej. Pusty oznacza wartość domyślną.",
+      "nickname": "Pseudonim",
+      "steamId": "Identyfikator Steam",
+      "nicknameLabel": "Pseudonim gracza {number}",
+      "steamIdLabel": "Gracz {number} Identyfikator Steam",
+      "showFirst_one": "Pokaż pierwszy {count}",
+      "showFirst_few": "Pokaż pierwszy {count}",
+      "showFirst_many": "Pokaż pierwszy {count}",
+      "showFirst_other": "Pokaż pierwszy {count}",
+      "showAll_one": "Pokaż wszystkie {count}",
+      "showAll_few": "Pokaż wszystkie {count}",
+      "showAll_many": "Pokaż wszystkie {count}",
+      "showAll_other": "Pokaż wszystkie {count}",
+      "hiddenErrors_one": "({count} z błędami)",
+      "hiddenErrors_few": "({count} z błędami)",
+      "hiddenErrors_many": "({count} z błędami)",
+      "hiddenErrors_other": "({count} z błędami)",
+      "undo": "Cofnij zmiany",
+      "save": "Ratuj graczy",
+      "saved": "Gracze uratowani"
+    },
+    "gameFolders": {
+      "loading": "Ładowanie folderów gier…",
+      "error": "Nie można odczytać folderów z grą.",
+      "editorTitle": "Twoje foldery z grami",
+      "editorHint": "Przeszukiwane są także ich podfoldery.",
+      "empty": "Nie ma jeszcze folderów z grami. Dodaj foldery, w których instalujesz gry, na przykład D:\\Games lub bibliotekę Steam.",
+      "missing": "Nie znaleziono",
+      "missingHint": "Nie można teraz znaleźć tego folderu (odłączony dysk?). Pozostanie na liście, a po jej powrocie zostanie przeszukany ponownie.",
+      "remove": "Usuń",
+      "removeLabel": "Usuń {folder} ze swoich folderów z grami",
+      "removed": "{folder} został usunięty z folderów z grami",
+      "add": "Dodaj folder",
+      "searchNow": "Wyszukaj teraz"
+    },
+    "backup": {
+      "title": "Kopia zapasowa i transfer",
+      "description": "Eksportuj swoje ustawienia, programy obsługi, zapisane profile, zapisane stany graczy (folder NucleusCoop) i listę gier do archiwum zip lub przywróć je na nowym komputerze.",
+      "export": "Eksportuj kopię zapasową",
+      "import": "Importuj kopię zapasową",
+      "exported": "Wyeksportowana kopia zapasowa (pliki {count}): {path}",
+      "imported": "Przywrócono kopię zapasową (pliki {count}).",
+      "missingExecutablesTitle": "Niektóre gry z tej kopii zapasowej nie zostały znalezione w swoich starych ścieżkach:",
+      "missingExecutablesHint": "Użyj opcji „Wyszukaj moje gry” w bibliotece lub folderach gier, aby ponownie przypisać je na tym komputerze.",
+      "exportingTitle": "Tworzę kopię zapasową…",
+      "exportingMessage": "Ustawienia opakowań, procedury obsługi, profile i zapisy. Proszę czekać.",
+      "importingTitle": "Importuję kopię zapasową…",
+      "importingMessage": "Przywracanie ustawień, programów obsługi, profili i zapisów. Proszę czekać."
+    },
+    "savesFolder": {
+      "title": "Nucleus zapisuje folder",
+      "description": "Gdzie Nucleus przechowuje zapisy zapisane na gracza, dane aplikacji i dokumenty (domyślnie jest to %USERPROFILE%\\NucleusCoop).",
+      "change": "Zmień folder",
+      "reset": "Przywróć ustawienia domyślne",
+      "pickTitle": "Wybierz nowy folder z zapisami Nucleus",
+      "movingTitle": "Przenoszenie folderu zapisywania…",
+      "phaseScanning": "Skanuję istniejące zapisy…",
+      "phaseCopying": "Kopiowanie zapisuje do nowego folderu…",
+      "phaseVerifying": "Sprawdzam integralność plików…",
+      "movedToast": "Zapisuje przeniesiony i zweryfikowany folder (pliki {count}): {path}",
+      "deleteConfirmTitle": "Usunąć stary folder z zapisami?",
+      "deleteConfirmBody": "Wszystkie pliki {count} zostały skopiowane i zweryfikowane ze 100% zgodnością SHA-256 w {newPath}. Czy chcesz usunąć stary folder ({oldPath})?",
+      "keepOld": "Usunę to później",
+      "deleteOld": "Usuń stary folder",
+      "deletedOldToast": "Usunięto stary folder z zapisami.",
+      "deletedOldPartialToast": "Wyczyszczono stary folder z zapisami (używane pliki {skipped} zostały pominięte)."
+    },
+    "infoTools": {
+      "title": "Informacje i narzędzia",
+      "description": "Szczegóły środowiska, foldery Nucleus i działania konserwacyjne."
+    },
+    "about": {
+      "title": "O",
+      "tagline": "Bezpłatny, podzielony ekran typu open source do gier komputerowych. Stworzone przez graczy, na kanapy wszędzie.",
+      "overview": "Nucleus Co-op uruchamia wiele oddzielnych instancji tej samej gry na jednym komputerze, dzięki czemu możesz grać na podzielonym ekranie, na podzielonym ekranie + sieć LAN lub na wielu monitorach. Korzystając z programów obsługi stworzonych przez społeczność, zarządza rozmieszczeniem okien, instalowaniem poprawek, zmianami konfiguracji, zapisywaniem gier, routingiem audio i niezależnymi kontrolerami, klawiaturami i myszami dla każdego gracza.",
+      "facts": {
+        "version": "Wersja",
+        "hub": "Centrum",
+        "admin": "Administrator"
+      },
+      "hubOnline": "W Internecie",
+      "hubOffline": "Nieaktywny",
+      "folders": {
+        "install": "Zainstalowany w",
+        "openInstall": "Otwórz folder instalacyjny w Eksploratorze plików",
+        "handlers": "Folder obsługi",
+        "openHandlers": "Otwórz folder handlers w Eksploratorze plików"
+      },
+      "updates": {
+        "label": "Aktualizacje obsługi",
+        "description": "Prosi Hub o nowsze wersje programów obsługi Twoich gier. Aktualizacje będą następnie wyświetlane w bibliotece i w sekcji Pobrane.",
+        "button": "Sprawdź teraz",
+        "done": "Sprawdzenie aktualizacji zakończone"
+      },
+      "reload": {
+        "label": "Przeładuj programy obsługi",
+        "description": "Czyta ponownie każdy plik obsługi, na przykład po jego edycji.",
+        "button": "Załaduj ponownie",
+        "done": "Przeładowano moduły obsługi"
+      },
+      "artwork": {
+        "label": "Okładki i zrzuty ekranu",
+        "description": "Pobiera z Hub brakującą grafikę każdej gry w Twojej bibliotece. Pliki, które już posiadasz, zostaną zachowane.",
+        "button": "Pobierz dla każdej gry",
+        "starting": "Zaczynam…",
+        "progress_one": "{done} z {count} gry",
+        "progress_few": "{done} z {count} gier",
+        "progress_many": "{done} z {count} gier",
+        "progress_other": "{done} z {count} gier",
+        "done": "Pobrano okładki i zrzuty ekranu"
+      },
+      "admin": {
+        "label": "Prawa administratora",
+        "description": "Niektóre moduły obsługi działają tylko wtedy, gdy Nucleus Co-op działa jako administrator.",
+        "button": "Uruchom ponownie jako administrator",
+        "confirmTitle": "Uruchomić ponownie jako administrator?",
+        "confirmMessage": "Nucleus Co-op zamyka się i otwiera ponownie z uprawnieniami administratora. Niektórzy handlarze ich potrzebują. System Windows poprosi o pozwolenie."
+      },
+      "links": {
+        "docs": "Dokumentacja",
+        "faq": "Często zadawane pytania",
+        "hub": "Centrum"
+      },
+      "supporters": {
+        "label": "zwolenników Patreona",
+        "description": "Nucleus Co-op pozostaje darmowy dzięki ludziom, którzy wspierają go na Patreonie.",
+        "button": "Rzuć kredyty"
+      }
+    },
+    "supporters": {
+      "crumb": "Zwolennicy",
+      "title": "Osoby wspierające Patreona",
+      "intro": "Nucleus Co-op jest darmowym oprogramowaniem typu open source. Ci ludzie pomagają to utrzymać.",
+      "count_one": "{count} zwolennik",
+      "count_few": "{count} zwolenników",
+      "count_many": "{count} zwolenników",
+      "count_other": "{count} zwolenników",
+      "thanks": "♥♥ DZIĘKUJĘ ♥♥",
+      "patreon": "Wesprzyj Nucleus Co-op na Patreonie",
+      "musicCredit": "Muzyka: {link}",
+      "replay": "Rzuć ponownie",
+      "mute": "Wycisz muzykę",
+      "unmute": "Odtwórz muzykę",
+      "muteShort": "Wycisz",
+      "unmuteShort": "Muzyka",
+      "paused": "Wstrzymano",
+      "savedCopy": "Offline: lista zapisana w dniu {date}",
+      "loading": "Ładowanie zwolenników…",
+      "errorTitle": "Lista zwolenników nie jest dostępna",
+      "keys": "Klawiatura: <b>{pause}</b> pauza, <b>{mute}</b> wycisza, <b>{back}</b> wraca",
+      "keysStill": "Klawiatura: <b>{mute}</b> wycisza, <b>{back}</b> wraca"
+    }
+  },
+  "host": {
+    "settings": {
+      "sections": {
+        "general": {
+          "title": "Generał",
+          "description": "Konta użytkowników języka, sieci i systemu Windows używane przez instancje gier."
+        },
+        "players": {
+          "title": "Gracze",
+          "description": "Jak gamepady są przypisywane graczom. Pseudonimy i identyfikatory Steam są edytowane wraz z listą graczy."
+        },
+        "gameFolders": {
+          "title": "Foldery gier",
+          "description": "Foldery, w których instalujesz gry. Nucleus szuka w nich gier z zainstalowanych programów obsługi, więc nie musisz wybierać każdego pliku wykonywalnego. Działa w trybie offline."
+        },
+        "hotkeys": {
+          "title": "Skróty klawiaturowe",
+          "description": "Skróty dostępne podczas sesji gry. Zmiany obowiązują od następnej sesji."
+        },
+        "gamepad": {
+          "title": "Skróty gamepada",
+          "description": "Kombinacje przycisków dostępne podczas sesji gry (gamepady XInput). Wejście pary może je zakłócać. Samo okno Nucleusa współpracuje z dowolnym gamepadem: D-pad lub lewy drążek do poruszania się, A do wybierania, B do powrotu, prawy drążek do przewijania."
+        },
+        "audio": {
+          "title": "Dźwięk",
+          "description": "Urządzenie odtwarzające każdą instancję gry. Może to nie działać w przypadku każdej gry.",
+          "descriptionWithDefault": "Urządzenie odtwarzające każdą instancję gry. Może to nie działać w przypadku każdej gry. Domyślne urządzenie odtwarzające: {device}."
+        },
+        "layout": {
+          "title": "Układ",
+          "description": "Domyślne ustawienia niestandardowego układu ekranu, tła podzielonego ekranu, trybu przerywników filmowych i połączenia systemu Windows. Profile zachowują własną kopię."
+        }
+      },
+      "fields": {
+        "misc": {
+          "appLanguage": {
+            "label": "Język",
+            "description": "Język okien i komunikatów Nucleus Co-op. Notatki obsługi i nazwy gier pozostają takie, jakie napisali ich autorzy."
+          },
+          "gameLanguage": {
+            "label": "Język gry",
+            "description": "Język zgłoszony do gry. Jeśli gra nie sprawdzi języka Twojego systemu, zostanie użyty ten język.",
+            "automatic": "Automatyczny (język klienta Steam)"
+          },
+          "network": {
+            "label": "Adapter sieciowy",
+            "description": "Adapter używany przez programy obsługi zmieniające adres IP każdej instancji."
+          },
+          "useNicknames": {
+            "label": "Używaj pseudonimów w grze",
+            "description": "Pseudonimy graczy są przekazywane do gry, gdy obsługuje ją osoba obsługująca."
+          },
+          "keepAccounts": {
+            "label": "Zachowaj konta użytkowników Nucleus",
+            "description": "Przechowuje konta użytkowników systemu Windows, które Nucleus tworzy dla niektórych gier. Kiedy jest wyłączone, następna gra, która ich używa, usuwa je wraz z plikami i zapisuje.",
+            "confirm": {
+              "title": "Wyłączyć konta użytkowników Keep Nucleus?",
+              "message": "Gdy następnym razem uruchomisz grę korzystającą z oddzielnych kont użytkowników systemu Windows, Nucleus usunie każde utworzone przez siebie konto wraz z plikami i zapisanymi stanami gry.",
+              "confirmLabel": "Wyłącz"
+            }
+          },
+          "nucleusAccountPassword": {
+            "label": "Hasło do konta użytkownika Nucleus",
+            "description": "Hasło do kont Windows tworzonych przez Nucleus. Przechowywane w postaci zwykłego tekstu w pliku Settings.ini. 12345 lub pusty używa wbudowanego hasła."
+          },
+          "autoDesktopScaling": {
+            "label": "Podczas sesji ustaw skalę pulpitu na 100%.",
+            "description": "Niektóre gry wymagają 100% skalowania ekranu, aby poprawnie umieścić okna."
+          },
+          "fastLaunch": {
+            "label": "Szybkie uruchomienie",
+            "description": "Uruchamia każdą instancję, gdy tylko poprzednia będzie gotowa, zamiast zawsze czekać na pełne pauzy procedury obsługi. Wyłącz tę opcję, jeśli gra przestanie się poprawnie uruchamiać."
+          },
+          "ignoreInputLockReminder": {
+            "label": "Nie przypominaj mi o blokowaniu wejść",
+            "description": "Gdy opcja jest wyłączona, przy uruchomieniu pojawia się komunikat wyjaśniający, jak zablokować wprowadzanie danych za pomocą klawiatury i myszy."
+          },
+          "disableGameProfiles": {
+            "label": "Wyłącz profile gier",
+            "description": "Nucleus używa tych ustawień globalnych zamiast profili dla poszczególnych gier."
+          },
+          "autoSearchGame": {
+            "label": "Przeszukaj te foldery po zainstalowaniu modułu obsługi",
+            "description": "Kiedy instalujesz moduł obsługi, Nucleus szuka swojej gry w poniższych folderach, zanim zapyta Cię, gdzie znajduje się plik wykonywalny."
+          }
+        },
+        "players": {
+          "assignGamepadsByIndex": {
+            "label": "Przypisz gamepady według indeksu",
+            "description": "Domyślnie dla nowych gier: profile przechowują indeksy API gamepada zamiast identyfikatorów sprzętu (niektóre programy obsługi to wyłączają). Przełączanie trybów może uniemożliwić ładowanie starszych profili."
+          },
+          "assignGamepadsOnButtonPress": {
+            "label": "Przypisz gamepady po naciśnięciu przycisku",
+            "description": "Domyślne dla nowych gier: profile przypisują gamepady, gdy gracze nacisną przycisk, zamiast ponownie używać zapisanych. Działa dobrze z niestandardowymi pseudonimami."
+          }
+        },
+        "hotkeys": {
+          "closeApp": {
+            "label": "Zamknij jądro"
+          },
+          "stopSession": {
+            "label": "Zatrzymaj sesję"
+          },
+          "topMost": {
+            "label": "Przełącz na górę"
+          },
+          "setFocus": {
+            "label": "Przełącz nieostrość"
+          },
+          "resetWindows": {
+            "label": "Zresetuj okna"
+          },
+          "cutscenesMode": {
+            "label": "Tryb przerywników filmowych"
+          },
+          "switchLayout": {
+            "label": "Zmień układ"
+          },
+          "shortcutsReminder": {
+            "label": "Pokaż przypomnienie o skrótach"
+          },
+          "switchMergerWindow": {
+            "label": "Przełącz scalone okno",
+            "description": "Dzięki fuzji z systemem Windows: każde naciśnięcie powoduje wyświetlenie innego okna gry (np. Alt+Tab)."
+          },
+          "lockInputs": {
+            "label": "Zablokuj klawisz wejść",
+            "description": "Blokuje i odblokowuje klawiaturę i mysz podczas sesji (bez modyfikatora)."
+          }
+        },
+        "gamepad": {
+          "setFocus": {
+            "label": "Przełącz nieostrość"
+          },
+          "close": {
+            "label": "Zamknij jądro"
+          },
+          "stopSession": {
+            "label": "Zatrzymaj sesję"
+          },
+          "topMost": {
+            "label": "Przełącz na górę"
+          },
+          "resetWindows": {
+            "label": "Zresetuj okna"
+          },
+          "cutscenesMode": {
+            "label": "Tryb przerywników filmowych"
+          },
+          "switchLayout": {
+            "label": "Zmień układ"
+          },
+          "lockInputs": {
+            "label": "Zablokuj/odblokuj wejścia"
+          },
+          "releaseCursor": {
+            "description": "Wysyła Alt+Tab, aby usunąć kursor z okna gry."
+          },
+          "type": {
+            "label": "Typ gamepada",
+            "description": "Nazwy przycisków i obrazy wyświetlane dla skrótów."
+          }
+        },
+        "audio": {
+          "mode": {
+            "label": "Urządzenia odtwarzające",
+            "choices": {
+              "sameDevice": "Użyj domyślnego urządzenia odtwarzającego dla każdej instancji",
+              "perInstance": "Wybierz urządzenie dla każdej instancji"
+            }
+          },
+          "instance": {
+            "label": "Instancja {number}",
+            "description": "Używane, gdy wybrana jest opcja „Wybierz urządzenie dla każdej instancji”."
+          }
+        },
+        "layout": {
+          "verticalLines": {
+            "label": "Podziały pionowe",
+            "description": "Kolumny siatki układu niestandardowego minus jeden."
+          },
+          "horizontalLines": {
+            "label": "Podziały poziome",
+            "description": "Wiersze siatki układu niestandardowego minus jeden. Maksymalna liczba graczy = (poziomo + 1) × (pionowo + 1)."
+          },
+          "splitDiv": {
+            "label": "Podział na podzielony ekran",
+            "description": "Wypełnia kolorem ekran za oknami gry. Może nie działać we wszystkich grach."
+          },
+          "splitDivColor": {
+            "label": "Kolor tła"
+          },
+          "hideDesktopOnly": {
+            "label": "Ukryj tylko pulpit",
+            "description": "Pokazuje tylko okno w tle, bez zmiany rozmiaru i przesuwania okien gry."
+          },
+          "cutscenesMuteAudioOnly": {
+            "label": "Tryb przerywników filmowych: wyciszenie tylko dźwięku",
+            "description": "Nie można łączyć z dwiema poniższymi opcjami."
+          },
+          "cutscenesKeepAspectRatio": {
+            "label": "Tryb przerywników filmowych: zachowaj oryginalny rozmiar okna"
+          },
+          "cutscenesUnfocus": {
+            "label": "Tryb przerywników filmowych: usuń fokus okien"
+          },
+          "windowsMerger": {
+            "label": "Fuzja Windowsa",
+            "description": "Łączy okna gry w jedno okno, dzięki czemu można zastosować skalowanie bezstratne. Wiele monitorów nie jest jeszcze obsługiwanych."
+          },
+          "losslessHook": {
+            "label": "Bezstratny hak",
+            "description": "Skalowanie bezstratne zwiększa skalowanie, gdy inne okno staje się aktywne (w przypadku gier, które wymagają rzeczywistej ostrości, aby odbierać dane wejściowe)."
+          },
+          "mergerResolution": {
+            "label": "Rozwiązanie fuzji systemu Windows",
+            "description": "Rozmiar scalonego okna. Domyślnie ekran główny.",
+            "choice": "{width} × {height} ({screens})"
+          }
+        }
+      },
+      "colors": {
+        "black": "Czarny",
+        "gray": "Szary",
+        "white": "Biały",
+        "darkBlue": "Ciemnoniebieski",
+        "blue": "Niebieski",
+        "purple": "Fioletowy",
+        "pink": "Różowy",
+        "red": "Czerwony",
+        "orange": "Pomarańczowy",
+        "yellow": "Żółty",
+        "green": "Zielony"
+      },
+      "gamepadButtons": {
+        "dpadUp": "Pad kierunkowy w górę",
+        "dpadDown": "Pad kierunkowy w dół",
+        "dpadLeft": "Pad kierunkowy w lewo",
+        "dpadRight": "Pad kierunkowy Prawo",
+        "leftStick": "Lewy drążek",
+        "rightStick": "Prawy drążek",
+        "cross": "Krzyż",
+        "circle": "Okrąg",
+        "square": "Kwadrat",
+        "triangle": "Trójkąt"
+      },
+      "rules": {
+        "gamepadAssignment": "Nie można włączyć obu opcji „Przypisz gamepady według indeksu” i „Przypisz gamepady po naciśnięciu przycisku”.",
+        "cutscenesMuteAudioOnly": "Opcji „Wycisz tylko dźwięk” nie można łączyć z innymi opcjami trybu przerywników filmowych."
+      },
+      "reminderImage": {
+        "keyboardTitle": "Skróty klawiaturowe",
+        "gamepadTitle": "Skróty gamepada",
+        "rows": {
+          "closeApp": "Zamknij jądro",
+          "stopSession": "Zatrzymaj sesję",
+          "topMost": "Przełącz na górę",
+          "setFocus": "Przełącz nieostrość",
+          "resetWindows": "Zresetuj okna",
+          "cutscenesMode": "Tryb przerywników filmowych",
+          "switchLayout": "Zmień układ",
+          "shortcutsReminder": "Przypomnienie o skrótach",
+          "switchMergerWindow": "Przełącz scalone okno",
+          "lockInputs": "Zablokuj/odblokuj wejścia"
+        }
+      },
+      "errors": {
+        "unknownSetting": "Nieznane ustawienie.",
+        "invalidValue": "Nieprawidłowa wartość.",
+        "alreadyUsed": "Już używany przez „{label}”.",
+        "toggle": "Użyj prawdy lub fałszu.",
+        "wholeNumber": "Wprowadź liczbę całkowitą.",
+        "numberRange": "Wprowadź liczbę z zakresu od {min} do {max}.",
+        "choice": "Wybierz jedną z podanych wartości.",
+        "maxLength_one": "Użyj maksymalnie znaku {count}.",
+        "maxLength_few": "Użyj maksymalnie {count} znaków.",
+        "maxLength_many": "Użyj maksymalnie {count} znaków.",
+        "maxLength_other": "Użyj maksymalnie {count} znaków.",
+        "lineBreaks": "Podziały wierszy są niedozwolone.",
+        "codePage": "Niektórych znaków nie można zapisać w pliku Settings.ini na tym komputerze (wykorzystuje on systemową stronę kodową).",
+        "hotkeyFormat": "Użyj jednego modyfikatora i jednego klawisza, na przykład Ctrl+Q.",
+        "hotkeyModifier": "Modyfikatorem musi być Ctrl, Alt lub Shift.",
+        "hotkeyKey": "Klucz musi składać się z pojedynczej litery lub cyfry.",
+        "singleButton": "Użyj jednego przycisku.",
+        "twoButtons": "Użyj kombinacji dwóch przycisków, na przykład Guide + Y.",
+        "unknownButton": "„{code}” nie jest kodem przycisku gamepada.",
+        "differentButtons": "Użyj dwóch różnych przycisków.",
+        "bothTriggers": "Obu wyzwalaczy nie można łączyć: użyj wyzwalacza z przyciskiem.",
+        "noGamepad": "Nie jest podłączony żaden gamepad XInput.",
+        "noButtonPressed": "Nie naciśnięto żadnego przycisku gamepada."
+      },
+      "players": {
+        "errors": {
+          "numberRange": "Numery graczy wahają się od 1 do {max}.",
+          "listedTwice": "Gracz {number} jest wymieniony dwukrotnie.",
+          "steamIdFormat": "Identyfikator Steam składa się z 17 cyfr, na przykład 76561199075562883.",
+          "nicknameInUse": "Ten pseudonim jest już używany przez gracza {number}.",
+          "steamIdInUse": "Ten identyfikator Steam jest już używany przez gracza {number}.",
+          "nicknameCharacters": "Pseudonimy są używane jako nazwy folderów: unikaj \\ / : * ? \" < > |."
+        }
+      }
+    },
+    "errors": {
+      "gameNotFound": "Nie znaleziono gry.",
+      "fileNotFound": "Plik nie istnieje.",
+      "folderNotFound": "Folder nie istnieje."
+    },
+    "library": {
+      "gameMenu": {
+        "notes": {
+          "label": "Notatki autora Handlera",
+          "description": "Pokazuje notatki napisane przez autora handlera."
+        },
+        "details": {
+          "label": "Szczegóły gry Nucleus",
+          "description": "Plik wykonywalny, architektura, plik obsługi, folder zawartości i obsługiwane dane wejściowe."
+        },
+        "openHandler": {
+          "label": "Otwórz moduł obsługi gry",
+          "description": "Otwiera skrypt obsługi w edytorze tekstu."
+        },
+        "openExeFolder": {
+          "label": "Otwórz oryginalną ścieżkę exe",
+          "description": "Otwiera folder pliku wykonywalnego gry."
+        },
+        "openContentFolder": {
+          "label": "Otwórz folder zawartości Nucleus",
+          "description": "Otwiera folder zawierający instancje gry."
+        },
+        "deleteContentFolder": {
+          "label": "Usuń folder zawartości gry",
+          "description": "Zamyka pozostałe procesy gry i usuwa instancje gry.",
+          "confirmRecycle": "Usunąć „{folder}” i całą jego zawartość? Folder trafia do Kosza. Uruchomione procesy {game} są zamykane jako pierwsze.",
+          "confirmPermanent": "Usunąć na dobre „{folder}” i całą jego zawartość? Ten dysk nie ma Kosza. Uruchomione procesy {game} są zamykane jako pierwsze."
+        },
+        "openUserConfig": {
+          "label": "Otwórz ścieżkę konfiguracji profilu użytkownika"
+        },
+        "deleteUserConfig": {
+          "label": "Usuń ścieżkę konfiguracji profilu użytkownika"
+        },
+        "openUserSave": {
+          "label": "Otwórz ścieżkę zapisu profilu użytkownika"
+        },
+        "deleteUserSave": {
+          "label": "Usuń ścieżkę zapisu profilu użytkownika"
+        },
+        "openDocumentsConfig": {
+          "label": "Otwórz ścieżkę konfiguracji dokumentu"
+        },
+        "deleteDocumentsConfig": {
+          "label": "Usuń ścieżkę konfiguracji dokumentu"
+        },
+        "openDocumentsSave": {
+          "label": "Otwórz ścieżkę zapisu dokumentu"
+        },
+        "deleteDocumentsSave": {
+          "label": "Usuń ścieżkę zapisu dokumentu"
+        },
+        "deleteFolder": {
+          "confirmRecycle": "Usunąć „{folder}” i całą jego zawartość? Folder trafia do Kosza.",
+          "confirmPermanent": "Usunąć na dobre „{folder}” i całą jego zawartość? Ten dysk nie ma Kosza."
+        },
+        "nucleusFolder": "Jądro: {name}",
+        "openBackup": {
+          "label": "Otwórz folder kopii zapasowej",
+          "description": "Pliki, które program obsługi tworzy dla każdego gracza pomiędzy sesjami."
+        },
+        "deleteBackup": {
+          "label": "Usuń folder kopii zapasowej",
+          "confirmRecycle": "Usunąć folder kopii zapasowej {game} {nickname}? Trafia do Kosza.",
+          "confirmPermanent": "Usunąć na dobre folder kopii zapasowej {nickname} {game}? Ten dysk nie ma Kosza."
+        },
+        "useApiIndex": {
+          "label": "Przypisz gamepady według indeksu",
+          "description": "Profile przechowują indeksy API gamepada zamiast identyfikatorów sprzętu. Wyłącza przypisanie po naciśnięciu przycisku."
+        },
+        "useGamepadButtonPress": {
+          "label": "Przypisz gamepady po naciśnięciu przycisku (profil)",
+          "description": "Profile przypisują gamepady poprzez naciśnięcie przycisku, zamiast ponownie wykorzystywać zapisane. Wyłącza przypisanie według indeksu."
+        },
+        "useApiIndexForGuests": {
+          "label": "Przypisz gamepady według indeksu tylko dla gości",
+          "description": "Tylko gracze-goście (kilku graczy na instancję) są przypisani przez indeks API."
+        },
+        "keepInstancesFolder": {
+          "label": "Zachowaj folder zawartości instancji",
+          "description": "Zachowuje instancje gry po ponownym wybraniu gry lub zakończeniu sesji, zamiast je odbudowywać."
+        },
+        "disableProfiles": {
+          "label": "Wyłącz profil",
+          "description": "Wyłącza profile dla tej gry: zamiast nich używane są ustawienia globalne."
+        },
+        "disableHandlerUpdate": {
+          "label": "Wyłącz aktualizację modułu obsługi",
+          "description": "Zatrzymuje sprawdzanie koncentratora pod kątem nowszych wersji tego modułu obsługi."
+        },
+        "changeIcon": {
+          "label": "Zmień ikonę gry",
+          "description": "Wybierz obraz lub plik wykonywalny, który ma zostać użyty jako ikona gry.",
+          "filters": {
+            "imagesAndExecutables": "Obrazy i pliki wykonywalne",
+            "images": "Obrazy",
+            "executables": "Pliki wykonywalne"
+          }
+        },
+        "gameAssets": {
+          "label": "Zasoby gry",
+          "description": "Pobrano okładkę i zrzuty ekranu."
+        },
+        "openCoverFolder": {
+          "label": "Otwórz folder z okładką"
+        },
+        "openScreenshotsFolder": {
+          "label": "Otwórz folder ze zrzutami ekranu"
+        },
+        "steamLanguage": {
+          "label": "Język Steam",
+          "description": "Język zgłoszony przez emulator Steam dla tej gry. „{appSetting}” używa ustawienia globalnego.",
+          "appSetting": "Ustawienia aplikacji"
+        },
+        "remove": {
+          "label": "Usuń grę z listy",
+          "description": "Usuwa grę z biblioteki. Program obsługi pozostaje zainstalowany.",
+          "confirm": "Czy na pewno chcesz usunąć {game} ze swojej biblioteki? Program obsługi pozostaje zainstalowany."
+        }
+      },
+      "errors": {
+        "itemUnavailable": "Ta pozycja menu nie jest dostępna w tej grze.",
+        "exeFolderMissing": "Nie można otworzyć oryginalnej ścieżki pliku wykonywalnego dla tej gry: folder nie istnieje.",
+        "contentFilesLocked": "Niektóre pliki w folderze zawartości są zablokowane przez inny program i Nucleus nie może ich usunąć. Zamknij ten program lub uruchom ponownie komputer, a następnie spróbuj ponownie.",
+        "invalidSteamLanguage": "Wybierz jeden z wymienionych języków Steam.",
+        "handlerFileMissing": "Plik obsługi nie istnieje.",
+        "folderGone": "Folder już nie istnieje.",
+        "fileGone": "Plik już nie istnieje.",
+        "sessionRunning": "Najpierw zatrzymaj uruchomioną sesję gry.",
+        "sessionRunningReload": "Zatrzymaj uruchomioną sesję gry przed ponownym załadowaniem programów obsługi.",
+        "deleteFailed": "Nie można usunąć „{folder}”: {error}",
+        "unsupportedIcon": "Użyj obrazu (png, jpg, gif, bmp, tif, ico) lub pliku wykonywalnego.",
+        "contextMissing": "Procedura obsługi {game} oczekuje {files} obok {executable}. Wybierz plik wykonywalny znajdujący się w folderze instalacyjnym gry.",
+        "noHandler": "Żaden zainstalowany program obsługi nie obsługuje {executable}. Najpierw zainstaluj moduł obsługi gry.",
+        "alreadyInLibrary": "Ten plik wykonywalny jest już używany przez {game} w Twojej bibliotece.",
+        "noHubHandler": "Program obsługi tej gry nie pochodzi z centrum: nie ma grafiki do pobrania.",
+        "executableNotFound": "Plik wykonywalny nie istnieje.",
+        "exFat": "„exFAT” nie jest obsługiwanym formatem dysku: nie obsługuje dowiązań symbolicznych. Przenieś grę na dysk NTFS lub sformatuj dysk w systemie NTFS.",
+        "handlerNotFound": "Nie znaleziono modułu obsługi.",
+        "handlerMismatch": "{executable} nie pasuje do procedury obsługi {game} (oczekuje {expected}, z plikami, które procedura obsługi sprawdza obok).",
+        "artworkFailed": "Nie można pobrać grafiki: {error}",
+        "contextExcluded": "Procedura obsługi {game} nie akceptuje {executable}, gdy obok niej znajduje się {files} (inna edycja lub wersja gry). Wybierz plik wykonywalny edycji, dla której przeznaczony jest ten moduł obsługi."
+      }
+    },
+    "handlers": {
+      "errors": {
+        "unsupportedFile": "Nieobsługiwany plik: użyj archiwum modułu obsługi (.nc, .zip) lub skryptu obsługi (.js).",
+        "notAHandler": "Ten plik nie jest programem obsługi Nucleusa (nie ma Game.GameName ani Game.ExecutableName).",
+        "notFromHub": "Ten moduł obsługi nie pochodzi z koncentratora, więc nie można go stamtąd zaktualizować.",
+        "unknownToHub": "Hub nie zna tego modułu obsługi.",
+        "noPackage": "Ta procedura obsługi nie ma opublikowanego pakietu w centrum.",
+        "noChecksum": "Hub nie podał sumy kontrolnej pakietu tego modułu obsługi, więc nie można jej zweryfikować. Spróbuj ponownie później.",
+        "installFailed": "Nie można zainstalować modułu obsługi: {error}",
+        "alreadyInstalled": "Procedura obsługi dla {game} jest już zainstalowana.",
+        "invalidHandler": "Program obsługi został zainstalowany, ale nie można go załadować: zawiera błędy.",
+        "sessionRunning": "Zatrzymaj uruchomioną sesję gry przed zainstalowaniem programów obsługi."
+      },
+      "package": {
+        "unsafePath": "Archiwum zawiera niebezpieczną ścieżkę: {path}",
+        "invalidArchive": "Plik nie jest prawidłowym archiwum obsługi (.nc lub .zip).",
+        "noScript": "W archiwum nie ma pliku handler.js: upewnij się, że jest to pakiet obsługi Nucleus.",
+        "notAHandler": "Skrypt archiwum nie deklaruje Game.GameName ani Game.ExecutableName: nie jest to procedura obsługi Nucleusa.",
+        "noGameName": "Procedura obsługi nie ma użytecznej nazwy gry."
+      },
+      "reload": {
+        "keptPrevious": "{file} nie został ponownie załadowany: najnowsze zmiany zawierają błąd. Poprzednia wersja pozostaje w użyciu do czasu naprawienia pliku.\n\n{details}"
+      }
+    },
+    "hub": {
+      "errors": {
+        "offline": "{hub} jest nieosiągalny.",
+        "offlineBecause": "{hub} nieosiągalny: {error}",
+        "unexpectedAnswer": "Hub wysłał nieoczekiwaną odpowiedź.",
+        "busy": "Hub jest zajęty (zbyt wiele żądań z tego adresu), spróbuj ponownie później.",
+        "busyRetryIn_one": "Koncentrator jest zajęty (zbyt wiele żądań z tego adresu), spróbuj ponownie za {count} s.",
+        "busyRetryIn_few": "Koncentrator jest zajęty (zbyt wiele żądań z tego adresu), spróbuj ponownie za {count} s.",
+        "busyRetryIn_many": "Koncentrator jest zajęty (zbyt wiele żądań z tego adresu), spróbuj ponownie za {count} s.",
+        "busyRetryIn_other": "Koncentrator jest zajęty (zbyt wiele żądań z tego adresu), spróbuj ponownie za {count} s.",
+        "httpStatus": "Serwer odpowiedział {status} {reason}.",
+        "downloadBusy": "Pobieranie nie powiodło się: hub jest zajęty (zbyt wiele żądań z tego adresu), spróbuj ponownie później.",
+        "downloadBusyRetryIn_one": "Pobieranie nie powiodło się: koncentrator jest zajęty (zbyt wiele żądań z tego adresu), spróbuj ponownie za {count} s.",
+        "downloadBusyRetryIn_few": "Pobieranie nie powiodło się: koncentrator jest zajęty (zbyt wiele żądań z tego adresu), spróbuj ponownie za {count} s.",
+        "downloadBusyRetryIn_many": "Pobieranie nie powiodło się: koncentrator jest zajęty (zbyt wiele żądań z tego adresu), spróbuj ponownie za {count} s.",
+        "downloadBusyRetryIn_other": "Pobieranie nie powiodło się: koncentrator jest zajęty (zbyt wiele żądań z tego adresu), spróbuj ponownie za {count} s.",
+        "downloadHttpStatus": "Pobieranie nie powiodło się: serwer odpowiedział {status} {reason}.",
+        "timeout": "Serwer nie odpowiedział na czas.",
+        "unreachable": "Serwer nie był osiągalny: {error}",
+        "checksumMismatch": "Pobrany pakiet nie jest zgodny z pakietem opublikowanym w koncentratorze (SHA-256 {actual}, oczekiwany {expected}). Nie został zainstalowany."
+      }
+    },
+    "setup": {
+      "steps": {
+        "players": "Pozycjonuj graczy",
+        "options": "Opcje"
+      },
+      "checks": {
+        "gameFound": {
+          "ok": "Znaleziono grę",
+          "missing": "Nie znaleziono gry",
+          "action": "Zlokalizuj"
+        },
+        "handler": {
+          "updating": "Aktualizowanie modułu obsługi",
+          "updateAvailable": "Dostępna aktualizacja modułu obsługi",
+          "version": "Wersja {version}",
+          "action": "Aktualizacja",
+          "upToDate": "Handel aktualny"
+        },
+        "oneDrive": {
+          "title": "Folder Dokumenty w OneDrive",
+          "detail": "Nie można uruchomić tej procedury obsługi, gdy folder Dokumenty znajduje się w usłudze OneDrive ({folder})."
+        },
+        "gameLocation": {
+          "title": "Nieobsługiwana lokalizacja gry",
+          "detail": "Ten moduł obsługi nie obsługuje gier zainstalowanych w C:\\Users (Documents, Desktop, Downloads…) lub C:\\Windows."
+        },
+        "admin": {
+          "ok": "Prawa administratora",
+          "needed": "Potrzebne uprawnienia administratora",
+          "detail": "Ten moduł obsługi wymaga działania Nucleus Co-op jako administrator.",
+          "action": "Uruchom ponownie jako administrator"
+        },
+        "nucleusLocation": {
+          "title": "Nieobsługiwana lokalizacja w trybie współpracy w Nucleus",
+          "detail": "Zainstaluj Nucleus Co-op poza folderami gry, C:\\Users i folderami chronionymi, na przykład C:\\Nucleus."
+        },
+        "devices": {
+          "none": "Brak urządzenia wejściowego",
+          "noneDetail": "Podłącz kontroler.",
+          "count_one": "{count} urządzenie wejściowe",
+          "count_few": "{count} urządzenia wejściowe",
+          "count_many": "{count} urządzenia wejściowe",
+          "count_other": "{count} urządzenia wejściowe"
+        },
+        "players": {
+          "count_one": "Gracz {count}",
+          "count_few": "{count} graczy",
+          "count_many": "{count} graczy",
+          "count_other": "{count} graczy",
+          "waitingForProfile": "Czekam na graczy profilu",
+          "profileMatched": "{matched} z {total} dopasowane.",
+          "none": "Żaden gracz nie został umieszczony",
+          "noneDetail": "Umieść co najmniej jednego gracza na ekranie."
+        },
+        "inputLock": {
+          "title": "Naciśnij {key}, aby zablokować wejścia",
+          "detail": "Niektóre programy obsługi wymagają, aby klawiatura i mysz były połączone z oknami gry. Po zakończeniu odtwarzania naciśnij ponownie {key}.",
+          "action": "Nie pokazuj więcej"
+        }
+      },
+      "hints": {
+        "pickStepItem": "Wybierz jedno: {step}",
+        "profileWaitingForPlayer": "Gracz {number}: naciśnij przycisk lub klawisz na urządzeniu, którego chcesz użyć.",
+        "noDevices": "Podłącz kontroler.",
+        "padNotIdentified": "Naciśnięto gamepad, ale Nucleus nie mógł stwierdzić, które to urządzenie. Naciśnij Start na samym gamepadzie. Jeśli nadal się nie udaje, zamknij narzędzia duplikujące gamepady (DS4Windows bez HidHide, Steam Wejście).",
+        "padNotIdentifiedSlotMode": "Naciśnięto gamepad, ale Nucleus nie mógł stwierdzić, które to urządzenie. Naciśnij Start na samym gamepadzie. Jeśli nadal nie działa, zamknij narzędzia duplikujące gamepady (DS4Windows bez HidHide, Steam Wejście) lub włącz „Identyfikuj gamepady według slotu”.",
+        "dragPlayersToScreens": "Przeciągnij urządzenie na ekran, aby dodać gracza.",
+        "pressButtonToIdentify": "Naciśnij przycisk na kontrolerze (lub użyj klawiatury), aby go wyświetlić."
+      },
+      "devices": {
+        "xinput": "XKontroler wejściowy {number}",
+        "controllerNumber": "Kontroler {number}",
+        "controller": "Kontroler",
+        "dinput": "Kontroler DirectInput {number}",
+        "keyboardMouse": "Klawiatura i mysz",
+        "virtualMouse": "Wirtualna mysz",
+        "mouse": "Mysz",
+        "keyboard": "Klawiatura",
+        "virtualKeyboard": "Wirtualna klawiatura",
+        "withIds": "{device} ({vid}:{pid})"
+      },
+      "refusals": {
+        "invalidScreen": "Nie ma monitora z tym indeksem.",
+        "invalidSlot": "Nie ma miejsca z tym indeksem.",
+        "manualLayout": "Układ ręczny nie ma miejsc: umieść gracza w punkcie.",
+        "profileLocked": "Załadowany profil decyduje, dokąd zmierzają gracze.",
+        "deviceNotRevealed": "Najpierw naciśnij przycisk na tym urządzeniu.",
+        "slotOccupied": "To miejsce jest zajęte.",
+        "notAssigned": "To urządzenie nie jest umieszczone.",
+        "notAGamepad": "Goście muszą być gamepadami, podobnie jak ich gospodarz.",
+        "guestsNotSupported": "Ta gra nie obsługuje kilku graczy na instancję.",
+        "guestLimitReached": "Ta instancja nie może przyjąć większej liczby gości.",
+        "alreadyGuest": "Ten gamepad jest już gościem.",
+        "notAGuest": "Ten gamepad nie jest gościem.",
+        "cannotExpand": "Ten gracz nie może się tutaj rozwijać ani kurczyć.",
+        "cannotResize": "Nie można w ten sposób zmienić rozmiaru tego odtwarzacza.",
+        "noFreeSlot": "Brak wolnego slotu.",
+        "nothingToPlace": "Żadne ujawnione urządzenie nie oczekuje na umieszczenie.",
+        "full": "Każde miejsce jest zajęte i żaden monitor nie może być dalej dzielony."
+      },
+      "errors": {
+        "noSetup": "Żadna konfiguracja gry nie jest otwarta.",
+        "sessionRunning": "Trwa sesja.",
+        "libraryNotLoaded": "Biblioteka gier nie jest jeszcze załadowana.",
+        "cannotGoNext": "Ten krok nie został ukończony lub jest ostatnim.",
+        "firstStep": "To jest pierwszy krok.",
+        "notAChoice": "Ta opcja nie jest listą wartości.",
+        "noValue": "Brak wartości w tym indeksie.",
+        "notAText": "Ta opcja nie jest tekstem.",
+        "customStepNotFound": "Nie znaleziono kroku niestandardowego.",
+        "noItem": "Brak pozycji w tym indeksie.",
+        "noIdentitySlot": "Ten gracz nie ma miejsca na tożsamość.",
+        "emptyNickname": "Pseudonimy nie mogą być puste.",
+        "steamIdLocked": "Ten moduł obsługi ustawia identyfikatory Steam.",
+        "steamIdFormat": "Identyfikator Steam musi składać się z 17 cyfr, na przykład 76561199075562883.",
+        "steamIdInUse": "Inny automat gracza używa tego identyfikatora Steam.",
+        "noAudioSlot_one": "Dźwięk dla każdego gracza jest dostępny dla pierwszego gracza.",
+        "noAudioSlot_few": "Dźwięk dla każdego gracza jest dostępny dla pierwszych graczy {count}.",
+        "noAudioSlot_many": "Dźwięk dla każdego gracza jest dostępny dla pierwszych graczy {count}.",
+        "noAudioSlot_other": "Dźwięk dla każdego gracza jest dostępny dla pierwszych graczy {count}.",
+        "audioOutputNotFound": "Nie znaleziono wyjścia audio.",
+        "checkNotFound": "Nie znaleziono czeku.",
+        "noFix": "Ta kontrola nie ma rozwiązania.",
+        "needsPicker": "Wybierz plik wykonywalny gry.",
+        "adminCancelled": "Uruchom ponownie, ponieważ administrator został anulowany.",
+        "updatesUnavailable": "Aktualizacje modułu obsługi nie są dostępne.",
+        "updateBusy": "Program obsługi jest już aktualizowany.",
+        "cannotVibrate": "To urządzenie nie może wibrować.",
+        "deviceNotFound": "Nie znaleziono urządzenia.",
+        "playerNotFound": "Nie znaleziono gracza.",
+        "optionNotFound": "Nie znaleziono opcji."
+      }
+    },
+    "profiles": {
+      "unreadable": "Nie można odczytać tego profilu.",
+      "errors": {
+        "disabled": "Profile w tej grze są wyłączone.",
+        "notFound": "Nie znaleziono profilu.",
+        "cannotLoad": "Nie można załadować profilu.",
+        "audioUnavailable": "To wyjście audio nie jest dostępne."
+      }
+    },
+    "session": {
+      "actions": {
+        "toggleTopmost": "Przełącz zawsze na wierzchu",
+        "setFocus": "Usuń ostrość okien gry",
+        "resetWindows": "Zresetuj okna",
+        "cutscenesMode": "Tryb przerywników filmowych",
+        "switchLayout": "Zmień układ",
+        "shortcutsReminder": "Przypomnienie o skrótach",
+        "switchMergerForeground": "Następne połączone okno"
+      },
+      "errors": {
+        "alreadyRunning": "Sesja już trwa.",
+        "notReady": "Konfiguracja nie jest gotowa do gry.",
+        "startFailed": "Sesja nie mogła się rozpocząć: {error}",
+        "notRunning": "Żadna sesja nie jest uruchomiona.",
+        "inputsLocked": "Najpierw odblokuj wejścia (naciśnij {key}).",
+        "stopLocked": "Sesja nie mogła zostać zatrzymana: wejścia są zablokowane.",
+        "launchFailed": "Uruchomienie nie powiodło się.",
+        "actionUnavailable": "{action} nie jest teraz dostępny."
+      },
+      "restart": {
+        "noSession": "Żadna sesja nie jest uruchomiona: nie ma kopii do ponownego uruchomienia.",
+        "notReady": "Kopie nadal się rozpoczynają. Poczekaj, aż wszystkie okna znajdą się na swoim miejscu, a następnie spróbuj ponownie.",
+        "busy": "Inna kopia jest uruchamiana ponownie. Poczekaj, aż się zakończy, a następnie spróbuj ponownie.",
+        "notSupported": "Ten moduł obsługi nie może zrestartować kopii gry. Zatrzymaj sesję i zagraj ponownie.",
+        "unknownPlayer": "Ten gracz nie ma kopii gry, którą mógłby uruchomić ponownie.",
+        "failed": "Nie można ponownie uruchomić kopii."
+      }
+    },
+    "notices": {
+      "handlerError": "Błąd obsługi",
+      "setupError": "Błąd konfiguracji"
+    },
+    "i18n": {
+      "errors": {
+        "notAvailable": "Ten język nie jest dostępny."
+      }
+    },
+    "app": {
+      "errors": {
+        "sessionRunning": "Zatrzymaj uruchomioną sesję przed ponownym uruchomieniem Nucleus Co-op.",
+        "adminDeclined": "Nie nadano uprawnień administratora.",
+        "adminFailed": "Nie można ponownie uruchomić Nucleus Co-op jako administrator.",
+        "invalidUrl": "Można otwierać tylko bezwzględne adresy URL http i https.",
+        "browserFailed": "Nie można uruchomić domyślnej przeglądarki.",
+        "invalidPath": "Ścieżka musi być bezwzględną ścieżką lokalną.",
+        "pathNotFound": "Ten plik lub folder nie istnieje.",
+        "explorerFailed": "Nie można uruchomić Eksploratora plików."
+      },
+      "dialogs": {
+        "selectFile": "Wybierz plik",
+        "selectFolder": "Wybierz folder",
+        "allFiles": "Wszystkie pliki"
+      },
+      "envChecks": {
+        "learnMore": "Dowiedz się więcej",
+        "download": "Pobierz",
+        "installLocation": {
+          "title": "Folder jądra",
+          "problem": "Przenieś Nucleus Co-op do krótkiego, niechronionego folderu, takiego jak C:\\NucleusCoop (obecnie {path})."
+        },
+        "writeAccess": {
+          "title": "Uprawnienia do folderów",
+          "ok": "Nucleus Co-op może zapisywać dane w swoim folderze.",
+          "problem": "Nucleus Co-op nie może zapisywać danych w swoim folderze. Przenieś go z chronionych folderów lub sprawdź uprawnienia."
+        },
+        "oneDrive": {
+          "title": "Folder Dokumenty",
+          "ok": "Twój folder Dokumenty jest lokalny.",
+          "problem": "Dokumenty znajdują się w OneDrive, co może przerwać zapisywanie gier i środowisko obsługi."
+        },
+        "antivirus": {
+          "title": "Wyłączenie antywirusa",
+          "ok": "Folder Nucleus Co-op jest wykluczony w programie Windows Defender.",
+          "warning": "Dodaj folder Nucleus Co-op do wykluczeń programu antywirusowego, aby pliki przechwytujące i emulatory nie zostały usunięte."
+        },
+        "vcRedist": {
+          "title": "Środowiska wykonawcze Visual C++",
+          "ok": "Zainstalowany Visual C++ 2015-2022 (x86 i x64).",
+          "problem": "Zainstaluj pakiety redystrybucyjne x86 i x64 Visual C++ 2015–2022."
+        },
+        "directX": {
+          "title": "Środowisko wykonawcze DirectX dla użytkownika końcowego",
+          "ok": "Obecne są starsze biblioteki DLL środowiska uruchomieniowego DirectX.",
+          "warning": "Starsze gry mogą wymagać środowiska wykonawczego DirectX End-User Runtime (czerwiec 2010)."
+        },
+        "overlays": {
+          "title": "Nakładki i zaczepy DirectX",
+          "ok": "Nie wykryto żadnych sprzecznych aplikacji nakładkowych ani przechwytujących.",
+          "warning": "Wykryto uruchomione oprogramowanie nakładki/przekaźnika ({apps}). Jeśli gry zawieszają się lub nie można ich podzielić, wyłącz te nakładki (i nakładkę Discord) przed uruchomieniem."
+        },
+        "devMode": {
+          "title": "Tryb programisty systemu Windows",
+          "ok": "Włączone — Nucleus może tworzyć dowiązania symboliczne bez konieczności monitowania administratora.",
+          "warning": "Wyłączony. Włącz tę opcję raz, aby większość programów obsługi i uruchomień CLI działała bez monitów administratora UAC.",
+          "info": "Po co to włączać: Umożliwia systemowi Windows 10/11 tworzenie dowiązań symbolicznych do plików gier bez uprawnień administratora (zachowując bezproblemowe uruchamianie CLI i normalnego uruchamiania). Konsekwencje: system Windows umożliwia boczne ładowanie niepodpisanych pakietów UWP/MSIX i łagodzi zasady debugowania lokalnych programistów.",
+          "enable": "Włącz"
+        }
+      }
+    },
+    "supporters": {
+      "errors": {
+        "unavailable": "W tej chwili nie można pobrać listy wspierających. Sprawdź swoje połączenie internetowe i spróbuj ponownie."
+      }
+    }
+  },
+  "engine": {
+    "titles": {
+      "error": "Błąd",
+      "warning": "Ostrzeżenie",
+      "info": "Informacje"
+    },
+    "startChecks": {
+      "alreadyRunning": {
+        "title": "Nucleus Co-op już działa",
+        "message": "Nucleus Co-op już działa. Jeśli nie widzisz jego okna, może on działać w tle: zamknij proces za pomocą Menedżera zadań."
+      },
+      "missingFile": {
+        "title": "Brakujący plik",
+        "message": "W folderze trybu współpracy Nucleus brakuje {file}. Sprawdź, czy Twój program antywirusowy nie usuwa ani nie blokuje plików Nucleus Co-op: dodaj folder Nucleus Coop do wyjątków i ponownie wyodrębnij Nucleus Co-op. Kliknij OK, aby uzyskać więcej informacji."
+      },
+      "environmentError": {
+        "title": "Błąd podczas sprawdzania środowiska użytkownika."
+      },
+      "installPathUnknown": {
+        "message": "Nie można sprawdzić ścieżki instalacji Nucleusa."
+      },
+      "oneDrive": {
+        "title": "Usługa OneDrive musi być wyłączona",
+        "messageHelp": "Używanie OneDrive jako domyślnej ścieżki dokumentów spowoduje uszkodzenie wielu procedur obsługi, ponieważ Nucleus nie będzie mógł uzyskać dostępu do swojej pamięci. Aby zmienić ścieżkę dokumentów, wyloguj się z aplikacji OneDrive i kliknij prawym przyciskiem myszy folder Dokumenty w Eksploratorze plików, przejdź do właściwości, wybierz ścieżkę lub lokalizację i ustaw ją na domyślną ścieżkę systemu Windows.\n\nOtworzyć stronę pomocy w przeglądarce, aby uzyskać szczegółowe informacje?"
+      },
+      "installFolder": {
+        "message": "Nie należy tutaj instalować Nucleus Co-op.\n\nNIE instaluj go w żadnym z tych folderów:\n- Folder zawierający wszelkie pliki gry\n- {programFiles} lub {programFilesX86}\n- {users} (w tym dokumenty, pulpit i pliki do pobrania)\n- Dowolny folder z ustawieniami zabezpieczeń, takimi jak {windows}\n\nDobre miejsce to {example}"
+      },
+      "vcRedist": {
+        "message": "Zainstaluj pakiet redystrybucyjny Microsoft Visual C++ 2015–2022 {architecture}\n\nCzy chcesz teraz pobrać i zainstalować wersję redystrybucyjną Microsoft Visual C++ 2015–2022 {architecture}?",
+        "downloading": "Pobieranie wersji redystrybucyjnej Microsoft Visual C++ 2015–2022 {architecture}"
+      },
+      "webView2": {
+        "title": "Środowisko wykonawcze Microsoft WebView2 nie jest zainstalowane.",
+        "message": "Czy chcesz teraz pobrać i zainstalować środowisko wykonawcze Microsoft WebView2?\n\nBez tego nie będzie można pobrać programów obsługi z aplikacji.",
+        "downloading": "Pobieranie środowiska wykonawczego Microsoft WebView2"
+      }
+    },
+    "downloader": {
+      "windowTitle": "Pobieranie {file}."
+    },
+    "startGame": {
+      "launchFailed": "Nucleus nie mógł uruchomić i/lub znaleźć odpowiedniego procesu dla tej instancji. Zamknij Nucleus i spróbuj ponownie."
+    },
+    "host": {
+      "fatalError": {
+        "title": "Fatalny błąd",
+        "message": "Wystąpił błąd krytyczny:\n{message} {stackTrace}"
+      },
+      "interface": {
+        "startFailed": "Nie można uruchomić interfejsu Nucleus Co-op.\n\n{error}\n\nZamknij dowolne inne okno trybu współpracy w Nucleus, a następnie kliknij opcję Spróbuj ponownie.",
+        "keepsCrashing": "Interfejs Nucleus Co-op nieoczekiwanie zatrzymuje się i zamyka.\n\nSzczegóły znajdują się w {logFile}. Jeśli problem będzie się powtarzał, napraw lub zainstaluj ponownie środowisko wykonawcze Microsoft Edge WebView2.",
+        "crashed": "Interfejs Nucleus Co-op nieoczekiwanie przestał działać. Zostanie ponownie załadowany.",
+        "notResponding": "Interfejs trybu współpracy Nucleus nie odpowiada.\n\nZaładuj ponownie teraz? Kliknij Nie, aby czekać dalej.",
+        "runtimeMissing": "Nucleus Co-op potrzebuje środowiska wykonawczego Microsoft Edge WebView2 do wyświetlenia swojego interfejsu, a nie jest ono zainstalowane.\n\nOtworzyć teraz stronę pobierania?"
+      }
+    },
+    "settingsLoad": {
+      "title": "Błąd podczas ładowania ustawień Nucleusa! Błąd: {error}\nŚledzenie stosu:\n{stackTrace}",
+      "message": "Nucleus nie może załadować swoich ustawień.\nNie edytuj pliku settings.ini ręcznie.\nSpróbuj ponownie wyodrębnić Nucleus za pomocą 7-Zip.\nJeśli problem będzie się powtarzał, poproś o pomoc na naszym serwerze Discord."
+    },
+    "handlers": {
+      "errorTitle": "Błąd procedury obsługi {file}",
+      "reloadFailed": "{file} zawiera błędy i nie można go ponownie załadować.",
+      "scriptError": {
+        "title": "Błąd w obsłudze",
+        "atLine": "Błąd na linii {line} {message}",
+        "messageReload": "Wystąpił błąd w procedurze obsługi gry {file}.\n\nGra, dla której przeznaczony jest ten moduł obsługi, nie pojawi się na liście, dopóki błąd nie zostanie naprawiony. Nucleus ponownie ładuje moduł obsługi natychmiast po zapisaniu pliku: gra następnie wraca sama, bez konieczności ponownego uruchamiania. Jeśli moduł obsługi został właśnie zaktualizowany z centrum, zgłoś problem jego autorowi.\n\nTypowe błędy obejmują:\n- Błąd składniowy (taki jak brak ',' ';' lub ']')\n- Inny program obsługi ma ten identyfikator GUID (musi być unikalny!)\n- Kod jest w niewłaściwym miejscu lub formacie\n(na przykład: metody korzystające z kontekstu muszą znajdować się w funkcji Game.Play)\n\n{details}"
+      },
+      "invalid": {
+        "unreadable": "Nie można odczytać pliku obsługi.",
+        "noGameName": "Procedura obsługi nie ustawia „Game.GameName”.",
+        "noGuid": "Procedura obsługi nie ustawia „Game.GUID”."
+      }
+    },
+    "launch": {
+      "inputLockReminder": "Niektóre procedury obsługi będą wymagały naciśnięcia klawisza {key}, aby zablokować wejście. Pamiętaj, aby odblokować wejście, naciskając ponownie {key} po zakończeniu gry. Możesz wyłączyć tę wiadomość w Ustawieniach.",
+      "pickLauncher": {
+        "messageNamed": "Naciśnij OK po wybraniu pliku wykonywalnego uruchamiającego grę ({file}) i możesz kontynuować.",
+        "message": "Naciśnij OK po wybraniu pliku wykonywalnego uruchamiającego grę i możesz kontynuować.",
+        "dialogTitleNamed": "Wybierz plik wykonywalny {file} jako program uruchamiający",
+        "dialogTitle": "Wybierz plik wykonywalny, który będzie programem uruchamiającym",
+        "fileType": "Pliki wykonywalne programu uruchamiającego grę"
+      },
+      "waitForOk": {
+        "gameLaunched": "Naciśnij OK po uruchomieniu gry.",
+        "processChanges": "Naciśnij OK, gdy będziesz gotowy, aby wprowadzić zmiany w procesach gry.",
+        "launchRest": "Gdy będziesz gotowy, naciśnij OK, aby uruchomić pozostałe instancje.",
+        "launchInstance": "Naciśnij OK, gdy będziesz gotowy do uruchomienia instancji {number}.",
+        "searchProcess": "Naciśnij OK, gdy wszystko będzie gotowe, aby Nucleus wyszukał proces gry.",
+        "installHooks": "Naciśnij OK, gdy będziesz gotowy do zainstalowania hooków i/lub rozpoczęcia wysyłania fałszywych wiadomości.",
+        "instanceLaunched": "Naciśnij OK, gdy instancja gry {number} została uruchomiona i/lub chcesz kontynuować.",
+        "launchFile": "Naciśnij OK, gdy będziesz gotowy do uruchomienia {file}",
+        "launchGameAfterFile": "Naciśnij OK, gdy będziesz gotowy, aby kontynuować uruchamianie instancji gry {file}",
+        "handlerTextWithPath": "{text} Ścieżka pliku: {path}"
+      },
+      "windowNotFound": {
+        "idInWindowTitle": "IdInWindowTitle: Nie można znaleźć uchwytu okna głównego dla {process} (pid:{pid})",
+        "changeWindowTitle": "ChangeWindowTitle: Nie można znaleźć uchwytu okna głównego dla {process} (pid:{pid})"
+      },
+      "invalidZip": "Plik ZIP nie istnieje, jest uszkodzony lub ma nieobsługiwany format.",
+      "errorReportFailed": "Ponieśliśmy porażkę tak bardzo, że ponieśliśmy porażkę, próbując zapisać przyczynę początkowej porażki. Przepraszam.",
+      "processNotFound": "Nie udało się znaleźć procesu gry."
+    },
+    "crashReport": {
+      "title": "Coś poszło nie tak :(",
+      "release": "-Wersja jądra: {version}\n-Miejsce instalacji: {installPath}\n-OneDrive: {oneDrive}\n\nKonfigurowanie procedury obsługi przez Nucleus nie powiodło się. Zostanie podjęta próba oczyszczenia.\n\n[Typ]\n\n{type}\n\n[Wiadomość]\n\n{message}\n\n{help}",
+      "debug": "Wersja jądra: {version}\n\nKonfigurowanie procedury obsługi przez Nucleus nie powiodło się. Zostanie podjęta próba oczyszczenia.\n\n[Typ]\n\n{type}\n\n[Wiadomość]\n\n{message}\n{help}\n\n[Ślad stosu]\n\n{stackTrace}",
+      "help": {
+        "fileNotFound": "Nucleus Co-op nie może znaleźć pliku konfiguracyjnego gry. Upewnij się, że przynajmniej raz uruchomiłeś główną grę bez Nucleus oraz że zmieniłeś i zastosowałeś niektóre ustawienia graficzne, dzięki czemu będziesz mieć pewność, że wygenerowane zostały odpowiednie pliki konfiguracyjne.\nJeśli po wykonaniu tej czynności nadal pojawia się ten błąd, wybierz grę w interfejsie użytkownika Nucleus Co-op, kliknij Opcje gry i wybierz opcję Usuń ścieżkę konfiguracji profilu użytkownika dla wszystkich graczy. Możesz także spróbować usunąć folder z zawartością Nucleus Co-op i dodać grę ponownie.",
+        "access": "Nucleus Co-op nie ma niezbędnych uprawnień lub próbuje uzyskać dostęp do pliku, który jest już używany,\nmoże brakować pliku (Dla pomocników: w przypadku „IOException” sprawdź, czy istnieją wszystkie wymagane pliki z „Game.Play =function()”.)\nupewnij się, że Nucleus Co-op znajduje się poza plikami gry lub chronionymi folderami,\nZaleca się umieszczenie folderu aplikacji Nucleus Co-op w katalogu głównym dysku głównego, aby uniknąć problemów z uprawnieniami: {suggestedFolder}.\nUpewnij się, że inne aplikacje nie korzystają z żadnego z plików, do których Nucleus próbuje uzyskać dostęp. Jeśli wszystko inne zawiedzie, uruchom Nucleus Co-op z uprawnieniami administratora."
+      }
+    },
+    "debugLog": {
+      "enable": {
+        "title": "Włącz dziennik debugowania",
+        "message": "Kliknij „Tak”, jeśli chcesz włączyć rejestrowanie debugowania. Uruchom grę ponownie, aby wygenerować dziennik debugowania.\nKliknij „Nie”, aby wyłączyć ten monit."
+      }
+    },
+    "hotkeys": {
+      "registerFailed": "Błąd podczas rejestracji skrótów klawiszowych {error}",
+      "unregisterFailed": "Błąd podczas wyrejestrowywania skrótów klawiszowych {error}"
+    },
+    "protoInput": {
+      "startupInjectFailed": "Nie udało się uruchomić wstrzykiwania ProtoInput",
+      "runtimeInjectFailed": "Nie udało się wstrzyknąć środowiska wykonawczego ProtoInput"
+    },
+    "gameContent": {
+      "lockedFiles": {
+        "title": "Ryzyko wypadku!",
+        "message": "Jeden lub więcej plików w {path} jest zablokowanych przez system lub używanych przez inny program i Nucleus nie mógł ich odblokować. Może to spowodować awarię gry podczas uruchamiania.\n\nZamknij program, który ich używa, usuń lub odblokuj pliki ręcznie lub uruchom ponownie komputer. Możesz także zignorować tę wiadomość i ryzykować awarię lub nieoczekiwane zachowanie."
+      }
+    },
+    "gameFiles": {
+      "directoryNotFound": "Nie znaleziono katalogu:\n{path}",
+      "pathTooLong": {
+        "_note": "{limit} wynosi zawsze 256.",
+        "title": "Ścieżka pliku jest za długa!",
+        "message_one": "Ścieżka pliku jest za długa.\n{path}\nLimit wynosi {limit} znaków, a ścieżka pliku ma długość {count} znaków.\nMożesz spróbować przenieść grę do katalogu głównego dysku, aby zmniejszyć jej długość.",
+        "message_few": "Ścieżka pliku jest za długa.\n{path}\nLimit wynosi {limit} znaków, a ścieżka pliku ma długość {count} znaków.\nMożesz spróbować przenieść grę do katalogu głównego dysku, aby zmniejszyć jej długość.",
+        "message_many": "Ścieżka pliku jest za długa.\n{path}\nLimit wynosi {limit} znaków, a ścieżka pliku ma długość {count} znaków.\nMożesz spróbować przenieść grę do katalogu głównego dysku, aby zmniejszyć jej długość.",
+        "message_other": "Ścieżka pliku jest za długa.\n{path}\nLimit wynosi {limit} znaków, a ścieżka pliku ma długość {count} znaków.\nMożesz spróbować przenieść grę do katalogu głównego dysku, aby zmniejszyć jej długość."
+      }
+    },
+    "flawlessWidescreen": {
+      "pluginMissing": {
+        "title": "Nucleus — korzystaj z doskonałego ekranu panoramicznego",
+        "message": "Nucleus nie mógł znaleźć zainstalowanej wtyczki dla „{plugin}” w FlawlessWidescreen. FlawlessWidescreen zostanie teraz otwarty. Pamiętaj, aby zainstalować wtyczkę i wprowadzić wymagane zmiany. Po zamknięciu FlawlessWidescreen Nucleus będzie kontynuował pracę. Naciśnij OK, aby otworzyć FlawlessWidescreen"
+      }
+    },
+    "network": {
+      "interfaceNotFound": "Nie można rozwiązać interfejsu sieciowego",
+      "defaultSettingsError": "Błąd uzyskiwania domyślnych ustawień IP. {error}",
+      "changeIp": {
+        "title": "Nucleus — zmień adres IP na instancję",
+        "message": "OSTRZEŻENIE: ta funkcja jest wysoce eksperymentalna!\n\nIP Twojego komputera wkrótce zostanie zmienione. Natychmiast po wykonaniu tej czynności możesz otrzymać monit o wykonanie tej czynności. Twoje ustawienia IP zostaną przywrócone do normalnego stanu po normalnym wyjściu z Nucleusa. Jeśli jednak Nucleus ulegnie awarii, nie ma gwarancji, że ustawienia zostaną cofnięte.\n\nNaciśnij OK, gdy będziesz gotowy do zmiany adresu IP.\n\nUstawienia oryginalne:\nInterfejs sieciowy: {networkInterface}\nAdres IP: {ip}\nMaska podsieci: {subnetMask}\nBrama domyślna: {gateway}\nDHCP: {dhcp}\nDynamiczny DNS: {dynamicDns}\nDNS: {dns}"
+      },
+      "reverting": "Przywracanie ustawień IP do normalnego stanu. Możesz otrzymać kolejny monit o podjęcie działań."
+    },
+    "deleteFiles": {
+      "configPathTitle": "Nucleus - Usuń pliki ze ścieżki konfiguracyjnej",
+      "savePathTitle": "Nucleus - Usuń pliki ze ścieżki zapisu",
+      "confirm": "Czy na pewno chcesz usunąć „{file}”?"
+    },
+    "goldberg": {
+      "interfacesMissing": "Goldberg nie był w stanie zlokalizować pliku steam_interfaces.txt ani go utworzyć. Proces będzie kontynuowany bez użycia tego pliku.",
+      "customDllPathMissing": "Nie dodano ścieżki pliku do „{option}”",
+      "steamApiMissing": "Goldberg nie mógł zlokalizować pliku steam_api(64).dll.\nWbudowany moduł Goldberg nie będzie używany.",
+      "lobbyConnect": {
+        "waitForHost": "Goldberg Lobby Connect: Naciśnij OK po zorganizowaniu gry.",
+        "lobbyNotFound": "Goldberg Lobby Connect: Nie można znaleźć identyfikatora lobby.",
+        "outputError": "Błąd danych wyjściowych Goldberg Lobby Connect. {error}"
+      }
+    },
+    "drives": {
+      "exFat": {
+        "title": "Niekompatybilny format dysku!",
+        "message": "„exFat” nie jest obsługiwanym formatem dysku.\n\nPrzenieś folder instalacyjny Nucleus na dysk w formacie NTFS lub sformatuj dysk w formacie NTFS.\n\nPowody:\n\nexFat nie obsługuje funkcji dowiązań symbolicznych."
+      },
+      "checkFailed": "Błąd: {error}\nCoś poszło nie tak podczas sprawdzania zgodności dysków!"
+    },
+    "profiles": {
+      "loaded": "Załadowano profil obsługi „{title}”.",
+      "loadedNumber": "Profil obsługi nr {number} Załadowany",
+      "updated": "Zaktualizowano profil obsługi „{title}”.",
+      "updatedNumber": "Profil opiekuna nr {number} Zaktualizowano",
+      "setupFinished": "Konfiguracja zakończona",
+      "savedSetupFinished": "Profil opiekuna został zapisany. Konfiguracja zakończona",
+      "notEnoughScreens": "Za mało aktywnych ekranów",
+      "loadFailed": "Nie można załadować profilu.\n\nJeśli błąd będzie się powtarzał, usuń profil i utwórz nowy.\n\n[Błąd]\n\n{error}",
+      "unloaded": {
+        "title": "Profil został rozładowany",
+        "message": "Ups!\nCoś poszło nie tak, profil został rozładowany."
+      }
+    },
+    "profileSettings": {
+      "errors": {
+        "_note": "Normal, AboveNormal, High, RealTime i * w polach procesora to wartości do wpisania: zachowaj je bez zmian.",
+        "nicknameEmpty": "Pseudonimy nie mogą być puste.",
+        "steamIdFormat": "Identyfikator Steam musi składać się z 17 cyfr, na przykład {example}.",
+        "steamIdDuplicate": "Każdy gracz potrzebuje innego identyfikatora Steam.",
+        "idealProcessor_one": "Ten komputer ma rdzeń {count}: użyj * lub liczby do {count}.",
+        "idealProcessor_few": "Ten komputer ma rdzenie {count}: użyj * lub liczby do {count}.",
+        "idealProcessor_many": "Ten komputer ma rdzenie {count}: użyj * lub liczby do {count}.",
+        "idealProcessor_other": "Ten komputer ma rdzenie {count}: użyj * lub liczby do {count}.",
+        "affinity_one": "Ten komputer ma rdzeń {count}: użyj liczb do {count}, oddzielonych przecinkami.",
+        "affinity_few": "Ten komputer ma rdzenie {count}: użyj liczb do {count}, oddzielonych przecinkami.",
+        "affinity_many": "Ten komputer ma rdzenie {count}: użyj liczb do {count}, oddzielonych przecinkami.",
+        "affinity_other": "Ten komputer ma rdzenie {count}: użyj liczb do {count}, oddzielonych przecinkami.",
+        "priorityClass": "Priorytet musi mieć wartość Normalny, PowyżejNormal, Wysoki lub RealTime.",
+        "horizontalLines": "Użyj od 0 do 5 poziomych linii.",
+        "verticalLines": "Użyj od 0 do 5 pionowych linii.",
+        "maxPlayers": "Układ niestandardowy wymaga co najmniej 1 gracza.",
+        "delayNegative": "Opóźnienie nie może być ujemne.",
+        "pauseNegative": "Pauza nie może być ujemna.",
+        "unknownColor": "Nieznany kolor.",
+        "mergerResolution": "Rozdzielczość musi wyglądać jak {example}."
+      }
+    },
+    "osd": {
+      "playerStarting": "Uruchamianie instancji {game} dla {nickname} jako Gracz #{number}",
+      "inputsLocked": "Wejścia zablokowane",
+      "inputsUnlocked": "Wejścia odblokowane",
+      "unlockInputsFirst": "Najpierw odblokuj wejścia",
+      "unlockInputsFirstKey": "Najpierw odblokuj wejścia (naciśnij klawisz {key})",
+      "windowsUnfocused": "Gra Windows Nieskoncentrowana",
+      "sessionEnded": "Sesja zakończona",
+      "customHotkey": "Niestandardowy klawisz skrótu {number}",
+      "windowFocused": "{nickname} Okno skupione",
+      "cantBeUsedNow": "Nie można teraz używać",
+      "switchingLayouts": "Przełączanie układów",
+      "cutscenesModeOn": "Włączony tryb przerywników filmowych",
+      "cutscenesModeOff": "Tryb przerywników filmowych wyłączony",
+      "resettingWindows": "Resetowanie okien gry. Proszę czekać...",
+      "windowsReset": "Reset systemu Windows do gry",
+      "waitForReset": "Poczekaj, aż system Windows gry zostanie zresetowany",
+      "windowsMinimized": "Zminimalizowana gra w systemie Windows",
+      "windowsRestored": "Przywrócono system Windows gry",
+      "lostProcessSearching": "Instancja zamknięta: oczekiwanie na ponowne rozpoczęcie gry…",
+      "instanceHookedAgain": "Instancja znów się zahaczyła",
+      "lostProcessRestarting": "Ponowne uruchamianie instancji…",
+      "instanceRestartFailed": "Nie można ponownie uruchomić instancji"
+    },
+    "overlay": {
+      "device": {
+        "controller": "Kontroler",
+        "keyboard": "Klawiatura",
+        "mouse": "Mysz",
+        "keyboardMouse": "Klawiatura i mysz",
+        "withGuests_one": "{device} + {count} więcej",
+        "withGuests_few": "{device} + {count} więcej",
+        "withGuests_many": "{device} + {count} więcej",
+        "withGuests_other": "{device} + {count} więcej"
+      },
+      "playerFallback": "Gracz {number}",
+      "badge": "P{number}",
+      "starting": "Zaczynam…",
+      "ready": "Gotowy",
+      "windowTitle": "Gracz Nucleus w trybie współpracy {number}"
+    },
+    "dialogs": {
+      "prompt": {
+        "windowTitle": "NucleusCoop – podpowiedź"
+      },
+      "customPrompt": {
+        "windowTitle": "NucleusCoop — niestandardowy monit"
+      },
+      "processPicker": {
+        "windowTitle": "Selektor procesów",
+        "description": "Wybierz proces, którego Nucleus będzie używał do manipulacji procesami.",
+        "refresh": "Odśwież",
+        "noSelection": "Nie wybrano żadnego procesu.",
+        "alreadyAssigned": "(NIE UŻYWAĆ – już przypisane w Nucleusie) {process}"
+      }
+    }
+  },
+  "splitCalculator": {
+    "launcher": {
+      "button": "SplitCalculator: Przetestuj swój komputer na tym programie obsługi"
+    },
+    "setup": {
+      "title": "SplitCalculator — test wydajności komputera",
+      "intro": "SplitCalculator to symulacja służąca do sprawdzenia, jak daleko może zajść Twój komputer dzięki temu programowi obsługi. Nucleus monitoruje średnie wykorzystanie procesora, pamięci RAM i karty graficznej w stanie bezczynności i po otwarciu każdej instancji, a następnie podsumowuje, jak Twój komputer radził sobie z wybraną konfiguracją. Przed uruchomieniem kolejnej instancji zdecydowanie zaleca się wejście do gry w celu dokładniejszego testu.",
+      "description": "Wybierz docelowy układ podziału dla {game}.",
+      "slots": "{count} sloty",
+      "horizontal": "Poziomy",
+      "vertical": "Pionowe",
+      "custom": "Niestandardowe",
+      "customCount": "Instancje:",
+      "customHint": "{count} instancje w siatce {grid} ({empty} puste)",
+      "monitor": "Monitoruj",
+      "monitorItem": "Monitor {number} ({width}×{height})",
+      "monitorPrimary": "Podstawowy",
+      "devices": "Kontroler i/lub klawiatura/mysz (kontroluje wszystkie instancje) — naciśnij cokolwiek, aby urządzenie się podświetliło",
+      "noDevices": "Nie wykryto podłączonych urządzeń; zostanie użyty kontroler wirtualny.",
+      "start": "Rozpocznij test"
+    },
+    "disclaimer": "Ostrzeżenie: ta symulacja nie jest idealna i nie działa w przypadku każdej gry ze względu na budowę każdego modułu obsługi. Mogą wystąpić problemy ze sterowaniem wszystkimi instancjami lub z fokusem okna.",
+    "live": {
+      "title": "SplitCalculator — instancje {current} / {max}",
+      "launching": "Uruchamianie instancji {number}…",
+      "warnLoadWarning": "Ostrzeżenie: średnie wykorzystanie systemu osiągnęło ponad 85%. Twój komputer zbliża się do limitu.",
+      "highLoadWarning": "Niebezpieczeństwo: średnie wykorzystanie systemu osiągnęło ponad 95%. Dodanie większej liczby instancji prawdopodobnie spowoduje niestabilność, awarie lub poważne zacinanie się — nadal możesz kontynuować, jeśli chcesz.",
+      "noInstances": "Brak uruchomionych instancji",
+      "instanceRow": "Instancja {count}",
+      "finish": "Zakończ i zobacz podsumowanie",
+      "nextInstance": "Uruchom instancję {number}",
+      "minimize": "Minimalizuj jądro"
+    },
+    "summary": {
+      "safeResult": "Szacowany bezpieczny limit: {safe} instancji ({unsafe}+ może powodować problemy).",
+      "avgIncrease": "Średni wzrost na instancję: CPU {cpu} · RAM {ram} · GPU {gpu}",
+      "stopAndClose": "Zatrzymaj i zamknij instancje testowe"
+    }
+  }
+}

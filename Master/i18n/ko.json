@@ -1,0 +1,2882 @@
+{
+  "_meta": {
+    "locale": "ko",
+    "englishName": "Korean",
+    "nativeName": "한국어",
+    "direction": "ltr"
+  },
+  "common": {
+    "ok": "알았어",
+    "cancel": "취소",
+    "close": "닫기",
+    "back": "뒤로",
+    "save": "저장",
+    "delete": "삭제",
+    "retry": "재시도",
+    "tryAgain": "다시 시도해 보세요",
+    "loading": "로드 중",
+    "edit": "편집",
+    "add": "추가",
+    "remove": "제거",
+    "rename": "이름 바꾸기",
+    "search": "검색",
+    "select": "선택",
+    "change": "변경",
+    "browse": "찾아보기",
+    "open": "열기",
+    "openMenu": "메뉴 열기",
+    "more": "더보기",
+    "showMore": "더 보기",
+    "showLess": "간략히 보기",
+    "yes": "예",
+    "no": "아니요",
+    "continue": "계속",
+    "done": "완료",
+    "apply": "적용",
+    "reset": "재설정",
+    "restart": "다시 시작",
+    "discard": "폐기",
+    "skip": "건너뛰기",
+    "install": "설치",
+    "update": "업데이트",
+    "download": "다운로드",
+    "launch": "발사",
+    "stop": "중지",
+    "copy": "복사",
+    "copied": "복사됨",
+    "details": "세부정보",
+    "settings": "설정",
+    "learnMore": "자세히 알아보기",
+    "on": "켜짐",
+    "off": "끄기",
+    "none": "없음",
+    "unknown": "알 수 없음",
+    "default": "기본값",
+    "automatic": "자동",
+    "notAvailable": "{value} (사용할 수 없음)",
+    "time": {
+      "justNow": "지금 막",
+      "inMonth": "{month}에서"
+    },
+    "errors": {
+      "timeout": "Nucleus Co-op은 제때 응답하지 않았습니다. 다시 시도해 보세요.",
+      "internal": "Nucleus Co-op에 문제가 발생했습니다. 자세한 내용은 앱 로그에 있습니다.",
+      "methodNotFound": "이 Nucleus Co-op 버전은 아직 그렇게 할 수 없습니다.",
+      "serviceFailed": "Nucleus Co-op의 이 부분이 시작되지 않았습니다. 앱을 다시 시작하세요. 자세한 내용은 앱 로그에 있습니다.",
+      "unreachable": "인터페이스가 Nucleus Co-op에 연결할 수 없습니다. 다시 시도해 보세요.",
+      "cancelled": "취소되었습니다.",
+      "failed": "그것은 작동하지 않았습니다. 다시 시도해 보세요.",
+      "unknown": "문제가 발생했습니다. 다시 시도해 보세요."
+    },
+    "inputs": {
+      "_note": "핸들러가 레이블(필터, 아이콘, 테이블)로 지원하는 입력입니다.",
+      "controllers": "컨트롤러",
+      "keyboardMouse": "키보드와 마우스",
+      "multiKeyboardMouse": "여러 개의 키보드와 마우스",
+      "unknown": "입력 지원 여부를 알 수 없음"
+    },
+    "devices": {
+      "_note": "문장 내부를 읽는 입력 장치의 종류(영어 소문자).",
+      "gamepad": "게임패드",
+      "keyboard": "키보드",
+      "mouse": "쥐",
+      "keyboardMouse": "키보드와 마우스"
+    }
+  },
+  "shell": {
+    "startup": {
+      "starting": "Nucleus 협동 시작하기",
+      "mismatchTitle": "UI와 앱 버전이 일치하지 않습니다.",
+      "mismatchMessage": "이 설치의 인터페이스 파일은 Nucleus Co-op {version}용으로 빌드되지 않았습니다. 일치하는 파일을 얻으려면 Nucleus Co-op을 다시 설치하세요.",
+      "mismatchDetails": "UI 계약 {uiContract}(프로토콜 {uiProtocol}), 앱 계약 {appContract}(프로토콜 {appProtocol})",
+      "hostDownTitle": "Nucleus Co-op은 답변하지 않았습니다.",
+      "hostDownMessage": "인터페이스가 앱에 연결할 수 없습니다. Nucleus Co-op을 닫고 다시 시작하세요.",
+      "hostDownTimeout": "앱이 제 시간에 인터페이스에 응답하지 않았습니다. Nucleus Co-op을 닫고 다시 시작하세요.",
+      "hostDownDetails": "세부정보: {error}",
+      "_noteHostDownDetails": "{error}은 버그 보고서에 대한 영어 기술 메시지입니다."
+    },
+    "titleBar": {
+      "home": "Nucleus Co-op, 도서관으로 가세요",
+      "breadcrumb": "탐색경로",
+      "documentTitle": "{screen} - Nucleus 협동조합",
+      "search": "게임, 핸들러, 설정 검색",
+      "setupDevices": "이 설정의 플레이어 및 장치",
+      "player": "플레이어 {number}: {devices}",
+      "playerNamed": "플레이어 {number} ({nickname}): {devices}",
+      "playerShort": "P{number}",
+      "noDevice": "장치 없음",
+      "vibrateHint": "{label}. 게임패드를 진동시키려면 클릭하세요.",
+      "vibrateLabel": "{label}. 진동",
+      "freeDevicesHint": "무료: {names}",
+      "freeDevicesLabel_other": "{count} 무료: {names}",
+      "freeDevices_other": "{count} 무료",
+      "controllers": "연결된 컨트롤러",
+      "controllerFallback": "컨트롤러 {number}",
+      "controllerConnected": "{name}, 연결됨",
+      "controllerShort": "패드 {number}",
+      "noController": "컨트롤러 없음",
+      "noControllerHint": "아직 컨트롤러가 표시되지 않습니다. 여기에 표시하려면 컨트롤러의 버튼을 누르세요."
+    },
+    "window": {
+      "minimize": "최소화",
+      "maximize": "최대화",
+      "restore": "복원"
+    },
+    "skipToContent": "콘텐츠로 건너뛰기",
+    "offlineBanner": {
+      "title": "허브가 오프라인 상태입니다.",
+      "message": "귀하의 게임은 여전히 작동합니다. 핸들러 설치 및 업데이트는 다시 돌아올 때까지 기다립니다.",
+      "retry": "지금 다시 시도하세요",
+      "checking": "확인 중…",
+      "stillOffline": "아직 오프라인 상태입니다. Nucleus는 30초마다 자체적으로 다시 시도합니다.",
+      "backOnline": "허브가 다시 온라인 상태가 되었습니다."
+    },
+    "hintBar": {
+      "label": "컨트롤",
+      "hintsLabel": "버튼 힌트",
+      "version": "Nucleus 협동조합 {version}"
+    },
+    "rail": {
+      "label": "메인",
+      "library": "도서관",
+      "games": "게임 받기",
+      "downloads": "다운로드",
+      "logs": "로그",
+      "settings": "설정",
+      "inProgress_other": "{label}, {count} 진행 중"
+    },
+    "palette": {
+      "label": "검색",
+      "search": "게임, 핸들러, 설정 검색",
+      "results": "결과",
+      "noMatch": "\"{query}\"과(와) 일치하는 항목이 없습니다.",
+      "groups": {
+        "goTo": "이동",
+        "yourGames": "당신의 게임",
+        "getGames": "게임 받기",
+        "settings": "설정"
+      },
+      "screens": {
+        "library": "도서관",
+        "games": "게임 받기",
+        "gamesHint": "허브의 모든 핸들러 찾아보기",
+        "downloads": "다운로드",
+        "settings": "설정",
+        "session": "{game} 세션",
+        "sessionUnnamed": "게임 세션",
+        "sessionHint": "지금 실행 중"
+      },
+      "gameHint_other": "최대 {count} 플레이어까지 세션을 설정하세요.",
+      "handlerHint": "{author}의 핸들러",
+      "settings": {
+        "general": "일반: 언어, 네트워크, 별명, 디버그 로그",
+        "players": "플레이어: 닉네임 및 Steam ID",
+        "gameFolders": "게임 폴더",
+        "hotkeys": "키보드 단축키 및 입력 잠금 키",
+        "gamepad": "게임패드 단축키 및 컨트롤러 유형",
+        "audio": "오디오: 각 인스턴스의 재생 장치",
+        "layout": "레이아웃: 사용자 정의 그리드, 배경, Windows 병합",
+        "about": "정보, 핸들러 폴더, 업데이트",
+        "supporters": "Patreon 후원자: 크레딧"
+      }
+    },
+    "notFound": {
+      "crumb": "찾을 수 없음",
+      "title": "이 화면은 존재하지 않습니다",
+      "message": "링크는 Nucleus Co-op의 이전 버전에서 가져온 것일 수 있습니다.",
+      "backToLibrary": "도서관으로 돌아가기"
+    },
+    "crashed": {
+      "title": "이 화면에서 뭔가 문제가 발생했습니다.",
+      "message": "Nucleus Co-op은 여전히 운영 중입니다. 도서관으로 돌아가서 다시 시도해 보세요. 문제가 다시 발생하면 아래 세부정보를 버그 보고서에 복사하세요.",
+      "unknownError": "알 수 없는 오류",
+      "backToLibrary": "도서관으로 돌아가기"
+    },
+    "news": {
+      "label": "SplitScreen.Me의 뉴스",
+      "announcement": "SplitScreen.Me의 뉴스: {messages}",
+      "severity": {
+        "warning": "경고",
+        "critical": "중요"
+      },
+      "position": "{index}/{count}",
+      "learnMoreLabel": "자세히 알아보기: {message}",
+      "dismiss_other": "새로운 내용이 게시될 때까지 이 {count} 메시지를 숨기세요."
+    }
+  },
+  "ui": {
+    "compat": {
+      "playersUnknown": "알 수 없는 플레이어",
+      "maxPlayers_other": "최대 {count} 플레이어",
+      "playsWith": "함께 플레이: {inputs}",
+      "_note": "playWith: {inputs}은 inputsInList 텍스트 목록입니다.",
+      "inputsInList": {
+        "_note": "playWith 목록 내에서 읽은 입력입니다(영어 소문자).",
+        "controllers": "컨트롤러",
+        "keyboardMouse": "키보드와 마우스",
+        "multiKeyboardMouse": "여러 개의 키보드와 마우스"
+      },
+      "notSupported": "{input}(지원되지 않음)"
+    },
+    "playerTag": "P{number}",
+    "verified": "확인됨",
+    "markdown": {
+      "image": "이미지"
+    },
+    "glyph": {
+      "_note": "스크린 리더가 읽는 게임패드 버튼의 이름입니다. 버튼 문자와 L1/R1은 키캡입니다.",
+      "xbox": {
+        "a": "버튼",
+        "b": "B 버튼",
+        "x": "X 버튼",
+        "y": "Y 버튼",
+        "lb": "왼쪽 범퍼",
+        "rb": "오른쪽 범퍼",
+        "menu": "메뉴 버튼",
+        "view": "보기 버튼"
+      },
+      "playstation": {
+        "a": "십자 버튼",
+        "b": "원형 버튼",
+        "x": "사각형 버튼",
+        "y": "삼각형 버튼",
+        "menu": "옵션 버튼",
+        "view": "버튼 만들기"
+      }
+    },
+    "cover": {
+      "notVerified": "확인되지 않음"
+    }
+  },
+  "features": {
+    "addGame": {
+      "picker": {
+        "title": "게임 실행 파일을 선택하세요",
+        "titleNamed": "{game}은(는) 어디에 있나요? 실행 파일을 선택하세요",
+        "titleWithFile": "{game}은(는) 어디에 있나요? {file} 선택",
+        "filter": "게임 실행 가능",
+        "filterFiles": "게임 실행 파일({files})",
+        "filterNamed": "{game} 실행 파일({files})"
+      },
+      "added": "{game}이(가) 라이브러리에 있습니다",
+      "located": "{game}을(를) 찾았습니다. 플레이할 준비가 되었습니다.",
+      "chooser": {
+        "title": "어떤 게임인가요?",
+        "message": "설치된 여러 핸들러는 <b>{file}</b>를 실행합니다. 이 실행 파일이 속한 게임을 선택하세요."
+      },
+      "context": {
+        "title": "이 실행 파일을 추가할 수 없습니다.",
+        "introOne": "{game} 처리기는 <b>{file}</b>을 실행하지만 이 복사본이 있는 폴더를 허용하지 않습니다.",
+        "introMany": "여러 핸들러가 <b>{file}</b>를 실행하지만 이 복사본이 있는 폴더를 허용하는 핸들러는 없습니다.",
+        "handlerFile": "핸들러: {file}",
+        "missing": "실행 파일 옆에 누락됨",
+        "excluded": "실행 파일 옆에 있지만 이 처리기에 의해 거부됨",
+        "excludedHint": "일반적으로 게임의 다른 버전이나 버전의 표시입니다.",
+        "hintMissing": "게임의 기본 폴더에서 실행 파일을 선택하세요. 이 파일이 옆에 있는 폴더입니다.",
+        "hintExcluded": "이 핸들러가 만들어진 에디션의 실행 파일을 선택하세요.",
+        "pickAgain": "다른 파일 선택"
+      },
+      "autoSearch": {
+        "ask": {
+          "title": "게임을 자동으로 찾으시나요?",
+          "text": "Nucleus는 실행 파일이 어디에 있는지 묻는 대신 게임을 설치한 폴더에서 {game}을 찾을 수 있습니다. 모든 핸들러 설치 후에도 동일한 작업을 수행하며 오프라인으로 작동합니다.",
+          "hint": "설정, 게임 폴더에서 언제든지 이를 변경할 수 있습니다.",
+          "noThanks": "아니요",
+          "turnOnSearch": "켜고 검색하세요",
+          "turnOnFolders": "전원을 켜고 폴더를 선택하세요"
+        },
+        "find": {
+          "title": "{game}을(를) 찾고 있습니다",
+          "text": "게임 폴더 검색 중…",
+          "skip": "직접 골라보세요"
+        },
+        "found": {
+          "title": "{game}을 찾았습니다",
+          "text": "{game}의 복사본은 게임 폴더에 있습니다:",
+          "add": "이 게임 추가",
+          "other": "다른 파일을 선택하세요"
+        },
+        "notFound": "{game}은(는) 게임 폴더에 없습니다. 실행 파일을 선택하세요."
+      }
+    },
+    "fileDrop": {
+      "replace": {
+        "title": "설치된 핸들러를 교체하시겠습니까?",
+        "message": "{game}에는 이미 처리기가 있습니다. {file}로 바꾸시겠습니까? 프로필과 설정은 그대로 유지됩니다.",
+        "messageUnknownGame": "이 게임의 핸들러가 이미 설치되어 있습니다. {file}로 바꾸시겠습니까? 프로필과 설정은 그대로 유지됩니다.",
+        "oldToRecycleBin": "설치된 버전은 휴지통으로 이동됩니다.",
+        "confirm": "바꾸기"
+      },
+      "installed": "{game} 핸들러가 설치되었습니다.",
+      "wrongType": "처리기 파일(.nc, .zip 또는 .js)을 삭제합니다.",
+      "noPath": "Nucleus Co-op은 해당 파일이 어디에 있는지 읽을 수 없습니다. 폴더에 저장한 다음 파일 탐색기에서 삭제하세요.",
+      "overlay": {
+        "title": "핸들러를 설치하려면 드롭하세요.",
+        "hint": ".nc, .zip 또는 .js 파일. Nucleus는 나중에 게임이 어디에 있는지 묻습니다."
+      }
+    },
+    "notices": {
+      "position": "{current}/{total}"
+    },
+    "gameFolders": {
+      "pickTitle": "게임을 설치할 폴더를 선택하세요",
+      "added": "{folder}이(가) 게임 폴더에 추가되었습니다",
+      "already": "{folder}은(는) 이미 게임 폴더 중 하나입니다."
+    },
+    "gameSearch": {
+      "title": "내 게임 폴더 검색",
+      "loading": "게임 폴더를 읽는 중…",
+      "noFolders": {
+        "title": "게임은 어디에 있나요?",
+        "text": "게임을 설치할 폴더(예: D:\\Games 또는 Steam 라이브러리)를 추가하세요. Nucleus는 설치된 핸들러의 게임을 검색합니다.",
+        "allMissing": "지금은 게임 폴더를 찾을 수 없습니다. 드라이브를 다시 연결하거나 다른 폴더를 추가하세요.",
+        "add": "폴더 추가"
+      },
+      "editFolders": "폴더 편집",
+      "searching": {
+        "title_other": "{count} 게임 폴더 검색 중…",
+        "progressLabel": "검색 진행",
+        "found_other": "{percent} · {count} 게임을 찾았습니다.",
+        "stop": "중지"
+      },
+      "stopped": "검색이 중지되었습니다. 아무것도 추가되지 않았습니다.",
+      "searchAgain": "다시 검색",
+      "nothing": {
+        "title": "새 게임을 찾을 수 없습니다.",
+        "text": "게임 폴더에 설치된 핸들러와 일치하는 게임이 없습니다. 핸들러가 설치된 게임만 찾을 수 있습니다. 게임 가져오기에서 핸들러를 가져온 다음 다시 검색하세요.",
+        "allInLibrary_other": "발견된 {count} 게임은 이미 라이브러리에 있습니다.",
+        "getGames": "게임 받기"
+      },
+      "results": {
+        "found_other": "{count} 새로운 게임이 발견되었습니다. 라이브러리에 추가할 항목을 선택하세요.",
+        "finished": "완료. 추가된 게임은 라이브러리에 있습니다.",
+        "selectAll": "모두 선택",
+        "selectNone": "없음을 선택하세요",
+        "addCount_other": "{count} 게임 추가",
+        "selectToAdd": "추가할 게임 선택",
+        "adding": "게임 추가 중…",
+        "duplicates": "일부 게임은 여러 곳에서 발견되었습니다. 귀하의 라이브러리는 각 게임의 복사본을 하나씩 보관합니다. 플레이하는 게임을 선택하세요."
+      },
+      "row": {
+        "addLabel": "{game}({path}) 추가",
+        "inLibrary": "라이브러리에 있음",
+        "adding": "추가 중…",
+        "added": "추가됨",
+        "failed": "추가되지 않음",
+        "anotherCopy": "여러 사본"
+      },
+      "toasts": {
+        "added_other": "{count} 게임이 라이브러리에 추가되었습니다",
+        "noneAdded": "추가된 게임이 없습니다."
+      }
+    },
+    "handlerReload": {
+      "added": "처리기 {game} 추가됨",
+      "updated": "핸들러 {game} 다시 로드됨",
+      "fixed": "핸들러 {game}이 수정되고 다시 로드되었습니다.",
+      "removed": "핸들러 {game} 삭제됨",
+      "several_other": "{count} 핸들러가 다시 로드되었습니다."
+    }
+  },
+  "initialChecks": {
+    "title": "시스템 점검",
+    "description": "첫 번째 게임을 추가하기 전에 PC 설정을 확인하세요.",
+    "running": "시스템을 확인하는 중...",
+    "recheck": "재확인",
+    "continue": "계속",
+    "learnMore": "자세히 알아보기"
+  },
+  "language": {
+    "firstRun": {
+      "title": "언어를 선택하세요",
+      "description": "Nucleus Co-op은 창과 메시지를 이 언어로 표시합니다. 언제든지 설정에서 변경할 수 있습니다. 번역을 수정하거나 새 언어를 추가하려면 Nucleus Co-op 팀에 문의하세요.",
+      "listLabel": "언어",
+      "detected": "귀하의 Windows 언어",
+      "completion": "{percent} 번역됨",
+      "confirm": "{language}에서 계속"
+    }
+  },
+  "library": {
+    "title": "도서관",
+    "hints": {
+      "gameOptions": "게임 옵션",
+      "favourite": "즐겨찾기",
+      "updateHandler": "업데이트 핸들러"
+    },
+    "loading": "라이브러리 로드 중",
+    "loadError": "라이브러리를 읽을 수 없습니다.",
+    "toasts": {
+      "handlerUpdated": "{game} 핸들러가 업데이트되었습니다.",
+      "handlerUpdatedTo": "{game} 핸들러가 v{version}로 업데이트되었습니다.",
+      "favouriteAdded": "{game} 즐겨찾기에 추가됨",
+      "favouriteRemoved": "{game}이(가) 즐겨찾기에서 제거되었습니다.",
+      "gameRemoved": "{game}이(가) 라이브러리에서 삭제되었습니다."
+    },
+    "attention": {
+      "_note": "화면 판독기로만 읽습니다. {item}, {missing} 및 {updates}는 gamesNotFound 및 handlerUpdates 텍스트입니다.",
+      "gamesNotFound_other": "{count} 게임을 찾을 수 없습니다",
+      "handlerUpdates_other": "{count} 핸들러 업데이트",
+      "one": "{item}.",
+      "both": "{missing}, {updates}."
+    },
+    "empty": {
+      "title": "라이브러리가 비어 있습니다.",
+      "text": "이 PC에 있는 Nucleus 게임을 추가하거나, 허브에서 핸들러를 선택하거나, 보유하고 있는 게임을 Nucleus에 지정하세요. 각 게임에는 미리 만들어진 분할 화면 설정이 있습니다.",
+      "getGames": "게임 받기",
+      "addGame": "게임 추가",
+      "searchGames": "내 게임 폴더 검색"
+    },
+    "upToPlayers_other": "최대 {count} 플레이어",
+    "handlerLine": {
+      "hub": "허브 핸들러",
+      "fromFile": "파일에서 설치된 핸들러",
+      "version": "핸들러 버전 {version}",
+      "versionWithLatest": "허브의 처리기 버전 {version}, 버전 {latest}"
+    },
+    "inputs": {
+      "controllersKeyboardsMice": "컨트롤러, 키보드 및 마우스",
+      "controllersKeyboardMouse": "컨트롤러, 키보드 및 마우스",
+      "controllers": "컨트롤러",
+      "keyboardsMice": "키보드 및 마우스",
+      "keyboardMouse": "키보드와 마우스"
+    },
+    "featured": {
+      "setUpSession": "세션 설정",
+      "gameOptions": "게임 옵션",
+      "locateGame": "게임 찾기",
+      "updating": "{percent} 업데이트 중",
+      "updateTo": "v{version}로 업데이트",
+      "missing": "Nucleus가 이 게임의 실행 파일을 찾을 수 없습니다. 이동되었을 수 있습니다. 다시 재생하려면 해당 항목을 찾으세요.",
+      "yourPlay": "당신의 플레이",
+      "lastPlayed": "마지막으로 플레이한",
+      "notRecorded": "녹음되지 않음",
+      "playTime": "플레이 시간",
+      "underAMinute": "1분 이내",
+      "notPlayed": "아직 재생되지 않았습니다. 컨트롤러를 나눠주세요. 모두가 시작을 눌러 참여합니다."
+    },
+    "options": {
+      "title": "{game} 옵션",
+      "defaultTitle": "게임 옵션",
+      "summary_other": "{handler}. 최대 {count} 플레이어.",
+      "executableMissing": "게임 실행 파일이 없습니다.",
+      "setUpSession": "세션 설정",
+      "locateGame": "게임 찾기",
+      "updating": "{percent} 업데이트 중",
+      "updateTo": "핸들러를 v{version}로 업데이트",
+      "handlerPage": "핸들러 페이지",
+      "loading": "{game}의 옵션 로드",
+      "loadError": "이 게임의 옵션을 읽을 수 없습니다."
+    },
+    "gameMenu": {
+      "pickFileTitle": "{action}: {game}",
+      "done": "{action}: 완료"
+    },
+    "lockedFolder": {
+      "title": "프로세스를 실행하여 폴더가 잠겼습니다.",
+      "description": "하나 이상의 응용 프로그램이 아직 이 폴더 안에 파일을 열어 두고 있습니다. 닫거나 종료한 후 다시 시도하거나 다음 재부팅 시 삭제를 예약하세요.",
+      "noneFound": "Windows 다시 시작 관리자에서 잠금 프로세스가 보고되지 않았습니다.",
+      "killProcess": "프로세스 종료",
+      "processDetail": "{name} (PID {pid})",
+      "terminated": "종료됨",
+      "killed": "{pid} 프로세스가 종료되었습니다.",
+      "retryDelete": "삭제 재시도",
+      "deleteOnReboot": "재부팅 시 삭제",
+      "scheduledReboot": "다음 Windows 재부팅 시 삭제되도록 예약된 {count} 항목입니다."
+    },
+    "createHandler": {
+      "button": "핸들러 생성",
+      "title": "템플릿에서 핸들러 생성",
+      "description": "동적 창 제목이 포함된 스타터 Unity 또는 Unreal Engine 4/5 핸들러를 생성하고 게임을 라이브러리에 추가합니다.",
+      "engine": "게임 엔진",
+      "engines": {
+        "unity": "화합",
+        "unreal": "언리얼 엔진 4/5"
+      },
+      "executable": "게임 실행 가능",
+      "executablePlaceholder": "게임의 .exe 파일을 선택하세요...",
+      "pickExeTitle": "게임 실행 파일 선택",
+      "exeFilter": "실행 파일(*.exe)",
+      "browse": "찾아보기",
+      "gameName": "게임 이름",
+      "gameNamePlaceholder": "내 게임",
+      "maxPlayers": "최대 플레이어 수",
+      "create": "핸들러 생성",
+      "created": "{game}에 대한 시작 핸들러가 생성되었습니다."
+    },
+    "gameInfo": {
+      "readError": "Nucleus Co-op은 이 게임을 읽을 수 없습니다."
+    },
+    "notes": {
+      "title": "{game}: 핸들러 노트",
+      "defaultTitle": "핸들러 메모",
+      "metaBy": "{file}, 작성자: {maintainer}",
+      "metaVersion": "{file}, 버전 {version}",
+      "metaByVersion": "{file}, 작성자: {maintainer}, 버전 {version}",
+      "none": "이 핸들러에는 메모가 없습니다."
+    },
+    "details": {
+      "title": "{game}: 세부정보",
+      "defaultTitle": "게임 세부정보",
+      "executable": "실행 가능",
+      "architecture": "건축",
+      "handlerFile": "핸들러 파일",
+      "handlerVersion": "핸들러 버전",
+      "versionWithLatest": "{version}(허브의 버전 {latest})",
+      "maintainer": "유지관리자",
+      "steamApp": "스팀 앱",
+      "players": "플레이어",
+      "playersValue_other": "최대 {count}",
+      "inputs": "입력",
+      "profiles": "프로필",
+      "profileCount_other": "{count} 저장된 프로필",
+      "noProfiles": "아직 저장된 항목이 없습니다.",
+      "profilesOff": "꺼짐",
+      "options": "옵션",
+      "hasOptions": "핸들러에는 옵션 또는 설정 단계가 있습니다.",
+      "instancesFolder": "인스턴스 폴더",
+      "notSet": "설정되지 않음",
+      "showInExplorer": "파일 탐색기에 표시"
+    },
+    "hubStrip": {
+      "title_other": "허브에서 {count} 이상의 플레이어에게 인기 있음",
+      "openGetGames": "게임 받기 열기",
+      "tileLabel": "허브의 {game}",
+      "tileMeta": "{players}, {downloads}"
+    },
+    "games": {
+      "title": "당신의 게임",
+      "count_other": "{count} 게임",
+      "countFiltered": "{shown}/{total}",
+      "sort": "정렬",
+      "sortLabel": "게임 정렬",
+      "addGame": "게임 추가",
+      "searchGames": "내 게임 검색",
+      "filtersLabel": "게임 필터링",
+      "favourites": "즐겨찾기",
+      "needsAttention": "주의가 필요함",
+      "allReady": "모든 게임을 플레이할 준비가 되어 있습니다. 주의가 필요한 것은 없습니다.",
+      "noMatch": "라이브러리에 이 필터와 일치하는 게임이 없습니다.",
+      "showAll": "모든 게임을 보여주세요"
+    },
+    "sort": {
+      "lastPlayed": "마지막으로 플레이한",
+      "name": "이름, A부터 Z까지",
+      "nameDescending": "이름, Z부터 A까지",
+      "maxPlayers": "대부분의 플레이어",
+      "playtime": "가장 많이 플레이"
+    },
+    "filters": {
+      "controllers": "컨트롤러",
+      "keyboard": "키보드와 마우스",
+      "multipleKeyboards": "여러 키보드"
+    },
+    "card": {
+      "addFavourite": "즐겨찾기에 {game} 추가",
+      "removeFavourite": "즐겨찾기에서 {game} 제거",
+      "favouriteTitle": "즐겨찾기",
+      "addFavouriteTitle": "즐겨찾기에 추가",
+      "missingLabel": "{game}: 게임 실행 파일을 찾을 수 없습니다. 찾아보세요",
+      "notFound": "게임을 찾을 수 없습니다",
+      "locate": "찾기",
+      "executableMissing": "실행 파일 누락",
+      "labelFavourite": "{game}, 좋아하는",
+      "labelUpdate": "{game}, 핸들러 업데이트 가능",
+      "labelNew": "{game}, 새로운",
+      "labelFavouriteUpdate": "{game}, 즐겨찾기, 핸들러 업데이트 가능",
+      "labelFavouriteNew": "{game}, 마음에 드는 것, 새로운 것",
+      "versionBadge": "v{version}",
+      "new": "새로운",
+      "updatingHandler": "핸들러 업데이트 중, {percent}",
+      "handlerUpdate": "v{from}에서 v{to}까지의 핸들러",
+      "updateLabel": "{game} 핸들러를 버전 {version}로 업데이트합니다.",
+      "updateTo": "v{version}로 업데이트"
+    },
+    "found": {
+      "title": "이 PC에서 발견됨",
+      "addFolder": "스캔을 위한 새 폴더 추가",
+      "selectNone": "없음을 선택하세요",
+      "selectAll": "모두 선택",
+      "readingLibraries": "게임 라이브러리를 읽는 중…",
+      "matching": "Hub 카탈로그와 매칭…",
+      "readError": "게임 라이브러리를 읽을 수 없습니다.",
+      "running": "핸들러 설치 및 게임 추가. Nucleus를 열어두세요.",
+      "finished": "완료. 당신이 필요한 게임은 무엇을 해야할지 나열되어 있습니다.",
+      "_noteScanned": "{stores}은 매장 목록(\"Steam 및 Epic\")이고, {count}은 매장 수입니다. {ago}는 상대 시간(\"3일 전\")입니다.",
+      "scannedStores_other": "{stores} 라이브러리 {ago}을 스캔했습니다. 이러한 게임에는 허브에 미리 만들어진 핸들러가 있습니다.",
+      "scanned": "{ago}을 스캔했습니다. 이러한 게임에는 허브에 미리 만들어진 핸들러가 있습니다.",
+      "offline": "허브가 오프라인 상태입니다. 지금은 핸들러를 다운로드할 수 없습니다.",
+      "addingGames": "게임 추가 중…",
+      "addCount_other": "{count} 게임 추가",
+      "selectToAdd": "추가할 게임 선택",
+      "scanAgain": "다시 스캔",
+      "emptyTitle": "이 PC에는 새로운 것이 없습니다.",
+      "noneNew_other": "{stores}을 통해 설치된 {count} 게임에는 아직 가지고 있지 않은 핸들러가 없습니다.",
+      "noneNewAnyStore_other": "매장을 통해 설치된 {count} 게임에는 아직 가지고 있지 않은 핸들러가 없습니다.",
+      "noGames": "Nucleus는 Steam, Epic, GOG, Ubisoft, EA 및 게임 폴더를 통해 설치된 게임을 찾습니다. 게임을 설치하거나 폴더를 추가한 후 다시 스캔하세요.",
+      "steps": {
+        "waiting": "대기 중",
+        "installing": "핸들러 설치",
+        "installingProgress": "핸들러 설치 {percent}",
+        "searching": "게임을 찾고 있어요",
+        "picking": "실행 파일을 선택하세요",
+        "adding": "추가",
+        "added": "라이브러리에 추가됨",
+        "installed": "핸들러가 설치되었지만 게임은 추가되지 않았습니다.",
+        "failed": "실패",
+        "cancelled": "취소됨",
+        "addLater": "나중에 게임에서 게임을 추가하세요.",
+        "addFailed": "게임을 추가할 수 없습니다.",
+        "needsDependencies": "종속성이 필요합니다."
+      },
+      "dependenciesDialog": {
+        "title": "필요한 종속성",
+        "message_other": "이러한 {count} 게임은 핸들러에 추가 파일이나 필수 모드가 필요하기 때문에 자동으로 추가할 수 없습니다.",
+        "missing": "누락:",
+        "excluded": "호환되지 않음:",
+        "hint": "필요한 종속성을 수동으로 설치한 다음 게임에서 게임을 추가하세요."
+      },
+      "toasts": {
+        "added_other": "{count} 게임이 라이브러리에 추가되었습니다",
+        "noneAdded": "추가된 게임이 없습니다.",
+        "found_other": "{count} 허브의 핸들러로 게임을 찾았습니다.",
+        "nothingNew": "이 PC에는 새로운 것이 없습니다."
+      },
+      "item": {
+        "upToPlayers_other": "최대 {count} 플레이어",
+        "playersUnknown": "알 수 없는 선수",
+        "meta": "{store}, {players}",
+        "metaVerified": "{store}, {players}, 확인됨",
+        "addLabel": "{game} 추가",
+        "localSource": "지역"
+      }
+    }
+  },
+  "catalog": {
+    "title": "게임 받기",
+    "hints": {
+      "previousSection": "이전 섹션",
+      "nextSection": "다음 섹션"
+    },
+    "heading": "함께 할 게임을 찾아보세요",
+    "intro": "여기의 모든 게임에는 커뮤니티 핸들러가 있습니다. 하나를 선택하여 한 번의 클릭으로 설치하고 컨트롤러를 나눠주세요.",
+    "search": {
+      "placeholder": "게임 또는 핸들러 작성자로 검색",
+      "label": "게임 검색",
+      "total_other": "{count} 게임",
+      "filtered": "{shown}/{total}"
+    },
+    "genres": {
+      "label": "장르",
+      "gameCount_other": "{count} 게임"
+    },
+    "filters": {
+      "label": "필터",
+      "maxPlayers": "최대 플레이어",
+      "playersRange": "{range} 플레이어",
+      "anyPlayers": "플레이어 수 제한 없음",
+      "maxPlayersHint": "핸들러가 한 번에 지원하는 최대 플레이어 수입니다.",
+      "worksWith": "함께 작동",
+      "verifiedOnly": "검증된 것만",
+      "verifiedHint": "허브 중재자가 확인함",
+      "genres": "장르",
+      "clearAll": "모든 필터 지우기",
+      "queryToken": "“{query}”",
+      "verifiedToken": "확인됨",
+      "remove": "필터 제거 {filter}"
+    },
+    "offlineCopy": "허브에 연결할 수 없습니다. <b>{date}</b>에 저장된 카탈로그를 표시합니다.",
+    "results": {
+      "loading": "카탈로그 로드 중…",
+      "all_other": "모든 {count} 게임",
+      "count_other": "{count} 게임",
+      "sortBy": "정렬 기준",
+      "sortLabel": "게임 정렬",
+      "showMore_other": "{count} 더 보기",
+      "showing": "{total} 중 {shown} 표시 중"
+    },
+    "noMatch": {
+      "title": "아직 일치하는 핸들러가 없습니다.",
+      "withQuery": "이 필터에는 \"{query}\"에 대한 내용이 없습니다. 철자를 확인하고, 필터 수를 줄이거나, 커뮤니티에 문의하세요. 처리기 작성자는 Discord에서 요청을 선택합니다.",
+      "text": "더 적은 수의 필터를 사용하거나 원하는 게임에 대해 커뮤니티에 문의하세요. 핸들러 작성자는 Discord에서 요청을 선택합니다.",
+      "clear": "필터 지우기",
+      "request": "디스코드로 요청하세요"
+    },
+    "unreachable": {
+      "title": "허브가 손이 닿지 않는 곳에 있습니다.",
+      "withMessage": "{message} 라이브러리는 여전히 오프라인으로 작동합니다. Nucleus Co-op이 허브에 한 번 도달하자마자 카탈로그가 여기에 나타납니다.",
+      "text": "카탈로그를 로드할 수 없습니다. 라이브러리는 여전히 오프라인으로 작동합니다. Nucleus Co-op이 허브에 한 번 도달하자마자 카탈로그가 여기에 나타납니다."
+    },
+    "card": {
+      "verified": "검증된 핸들러",
+      "inLibrary": "도서관에서",
+      "inLibraryTitle": "설치되었습니다. 게임이 라이브러리에 있습니다.",
+      "installed": "설치됨",
+      "installedTitle": "핸들러가 설치되었지만 게임이 아직 라이브러리에 없습니다.",
+      "updateTitle": "이 처리기의 최신 버전이 허브에 있습니다."
+    }
+  },
+  "handler": {
+    "defaultTitle": "핸들러",
+    "hints": {
+      "install": "핸들러 설치",
+      "update": "업데이트 핸들러",
+      "addGame": "게임 추가"
+    },
+    "loading": "핸들러 로드",
+    "unavailable": {
+      "offlineTitle": "허브가 손이 닿지 않는 곳에 있습니다.",
+      "offlineText": "Nucleus Co-op이 이 핸들러를 로드할 수 없습니다. 연결을 확인하고 다시 시도하세요.",
+      "goneTitle": "이 핸들러는 더 이상 허브에 없습니다.",
+      "goneText": "작성자가 해당 항목을 삭제했거나 비공개로 설정했을 수 있습니다. 동일한 게임에 대한 다른 핸들러가 존재할 수 있습니다.",
+      "back": "게임 받기로 돌아가기"
+    },
+    "hero": {
+      "allGames": "모든 게임",
+      "summary": {
+        "_note": "게임 이름 아래의 문장: 플레이어 수 및 핸들러가 지원하는 입력입니다. upTo는 최대 플레이어 수({count})를 제공합니다. 분할화면은 핸들러가 말하지 않을 때 사용됩니다.",
+        "upTo": {
+          "none_other": "하나의 PC에서 최대 {count} 플레이어.",
+          "controllers_other": "컨트롤러가 포함된 PC 한 대에서 최대 {count} 플레이어.",
+          "keyboardMouse_other": "키보드와 마우스를 사용하여 PC 한 대에 최대 {count} 플레이어.",
+          "multiKeyboardMouse_other": "여러 개의 키보드와 마우스를 갖춘 한 대의 PC에 최대 {count} 플레이어.",
+          "controllersKeyboardMouse_other": "컨트롤러 또는 키보드 및 마우스를 사용하여 PC 한 대에 최대 {count} 플레이어.",
+          "controllersMultiKeyboardMouse_other": "컨트롤러 또는 여러 키보드와 마우스를 갖춘 하나의 PC에 최대 {count} 플레이어.",
+          "keyboardMouseMultiKeyboardMouse_other": "키보드와 마우스 또는 여러 개의 키보드와 마우스를 갖춘 PC 한 대에서 최대 {count} 플레이어.",
+          "all_other": "컨트롤러, 키보드 및 마우스 또는 여러 개의 키보드 및 마우스를 갖춘 하나의 PC에 최대 {count} 플레이어."
+        },
+        "splitScreen": {
+          "none": "한 대의 PC에서 화면 분할.",
+          "controllers": "컨트롤러를 사용하여 한 대의 PC에서 화면 분할.",
+          "keyboardMouse": "키보드와 마우스를 사용하여 한 대의 PC에서 화면 분할.",
+          "multiKeyboardMouse": "여러 개의 키보드와 마우스를 사용하여 한 대의 PC에서 화면 분할.",
+          "controllersKeyboardMouse": "컨트롤러 또는 키보드와 마우스를 사용하여 한 대의 PC에서 화면 분할.",
+          "controllersMultiKeyboardMouse": "컨트롤러 또는 여러 키보드와 마우스를 사용하여 한 대의 PC에서 화면 분할.",
+          "keyboardMouseMultiKeyboardMouse": "키보드와 마우스 또는 여러 개의 키보드와 마우스를 사용하여 한 대의 PC에서 화면 분할.",
+          "all": "컨트롤러, 키보드 및 마우스 또는 여러 개의 키보드 및 마우스를 사용하여 한 대의 PC에서 화면 분할."
+        }
+      },
+      "verified": "검증된 핸들러",
+      "byline": "{author}의 처리기 \"{title}\", 버전 {version}",
+      "previewLabel_other": "{game}은 Nucleus Co-op이 창을 정렬하는 방식으로 {count} 플레이어 보기로 분할됩니다.",
+      "moreSeats_other": "{count} 더 많은 좌석"
+    },
+    "compat": {
+      "title": "호환성",
+      "players": "플레이어",
+      "moderators": "허브 중재자",
+      "supported": "지원됨",
+      "notSupported": "지원되지 않음",
+      "onePerPlayer": "플레이어당 1개",
+      "verified": "확인됨",
+      "notVerified": "아직 확인되지 않음",
+      "notStated": "명시되지 않음"
+    },
+    "notes": {
+      "title": "핸들러 메모",
+      "loading": "메모 로드 중…",
+      "none": "{author}은(는) 아직 이 핸들러에 대한 메모를 작성하지 않았습니다. Nucleus는 출시 전에 작성자의 메모를 표시하며, 아래 댓글에는 다른 플레이어의 팁이 포함되어 있는 경우가 많습니다.",
+      "about": "{game} 소개"
+    },
+    "steps": {
+      "title": "{game}을 함께 플레이하세요",
+      "installTitle": "핸들러 설치",
+      "installBody": "한 번의 클릭. Nucleus는 허브에서 이를 다운로드하고 라이브러리에 {game}을 추가합니다.",
+      "locateTitle": "게임을 가리킨다",
+      "locateBody": "처음으로 Nucleus는 이 PC에서 {game}을 찾거나 설치된 위치를 한 번 묻습니다.",
+      "seatTitle": "자리에 앉으세요",
+      "seatBody": "각 플레이어는 컨트롤러에서 시작을 눌러 참가합니다. Nucleus는 플레이어당 하나의 창을 열고 타일을 배치합니다.",
+      "seatTip": "키보드와 마우스를 사용하시나요? 모든 것이 제자리에 있으면 <kbd>{key}</kbd>을 눌러 각 창에 자체 커서를 제공합니다.",
+      "connectTitle": "게임에서 연결",
+      "connectBody": "창을 연결하려면 핸들러 메모를 따르세요. 일반적으로 한 플레이어가 호스트하고 다른 플레이어가 참여합니다."
+    },
+    "installPane": "이 핸들러를 설치하세요",
+    "related": {
+      "title": "다음에 재생해 보세요",
+      "browseAll": "모든 게임 찾아보기"
+    },
+    "comments": {
+      "title": "댓글 <count>{number}</count>",
+      "commentOnHub": "허브에 댓글 달기",
+      "loading": "댓글 로드 중…",
+      "loadError": "댓글을 로드할 수 없습니다.",
+      "none": "아직 댓글이 없습니다. 그것을 연주했나요? 허브에서 그룹에 도움이 된 내용을 공유하세요.",
+      "showMore_other": "{count} 더 많은 스레드 표시"
+    },
+    "action": {
+      "toasts": {
+        "updated": "{game} 핸들러가 버전 {version}로 업데이트되었습니다.",
+        "installed": "{game} 핸들러가 설치되었습니다.",
+        "showGame": "핸들러가 설치되었습니다. {game}이 어디에 있는지 Nucleus를 보여주세요."
+      },
+      "facts": {
+        "version": "버전",
+        "updated": "업데이트됨",
+        "downloads": "다운로드",
+        "stars": "별",
+        "comments": "댓글"
+      },
+      "cancelLabel": "{game} 다운로드 취소",
+      "updatingNote": "핸들러를 업데이트하는 중입니다. 그동안 게임은 계속 플레이 가능합니다.",
+      "installingNote": "허브에서 {game} 처리기를 설치합니다.",
+      "waitingForFile": "게임 파일을 기다리는 중…",
+      "pickNote": "Nucleus가 연 창에서 {game} 실행 파일을 선택하세요.",
+      "locate": "게임 찾기",
+      "missingNote": "설치됨, 버전 {version}. Nucleus는 더 이상 {game}을(를) 찾을 수 없습니다. 게임이 어디에 있는지 보여주세요.",
+      "setUpSession": "세션 설정",
+      "inLibraryNote": "설치됨, 버전 {version}. {game}이(가) 라이브러리에 있습니다.",
+      "addGame": "게임 추가",
+      "notInLibraryNote": "처리기가 설치되었지만 {game}이(가) 아직 라이브러리에 없습니다. 게임이 어디에 있는지 Nucleus에게 보여주세요.",
+      "notInLibraryNoteVersion": "핸들러가 설치되었지만(버전 {version}) {game}은 아직 라이브러리에 없습니다. 게임이 어디에 있는지 Nucleus에게 보여주세요.",
+      "updateTo": "버전 {version}로 업데이트",
+      "install": "핸들러 설치",
+      "offline": "허브가 오프라인 상태입니다. Nucleus가 도달하자마자 설치가 다시 작동합니다.",
+      "updateNote": "버전 {version}이(가) 설치되었습니다. 업데이트하면 프로필과 설정이 유지됩니다.",
+      "installNote": "허브에서 핸들러를 다운로드하고 라이브러리에 {game}을 추가합니다. Nucleus는 게임이 설치된 위치를 한 번 묻습니다.",
+      "openOnHub": "허브에서 열기",
+      "authorHandlers_other": "{count} 핸들러",
+      "authorStats": "{handlers}, {downloads}",
+      "reportProblem": "게임 업데이트 후 핸들러가 작동하지 않나요? <link>댓글로 작성자에게 말씀해주세요</link>."
+    }
+  },
+  "downloads": {
+    "title": "다운로드",
+    "intro": "허브에서 설치하거나 업데이트하는 핸들러입니다. 핸들러가 업데이트되는 동안 게임은 계속 플레이 가능합니다.",
+    "hints": {
+      "updateAll": "모두 업데이트"
+    },
+    "toasts": {
+      "handlerUpdated": "{game} 핸들러가 업데이트되었습니다.",
+      "handlerUpdatedTo": "{game} 핸들러가 버전 {version}로 업데이트되었습니다.",
+      "checked": "핸들러 업데이트를 위해 허브를 확인했습니다."
+    },
+    "hubOffline": "허브가 오프라인 상태입니다",
+    "checkUpdates": "업데이트 확인",
+    "clearFinished": "클리어 완료",
+    "updates": {
+      "title": "업데이트 가능",
+      "updating": "업데이트 중…",
+      "updateAll": "모두 업데이트",
+      "offline": "허브가 오프라인 상태입니다. 업데이트는 Nucleus가 도달하자마자 다시 작동합니다.",
+      "fromTo": "핸들러는 v{from}을 v{to}로 업데이트합니다.",
+      "to": "v{to}에 대한 핸들러 업데이트",
+      "updateLabel": "{game} 핸들러 업데이트"
+    },
+    "list": {
+      "inProgress": "진행 중",
+      "recent": "최근 다운로드",
+      "count_other": "{count} 항목",
+      "empty": "Nucleus Co-op이 시작된 이후 다운로드된 항목이 없습니다. Get games에서 설치하거나 창에 .nc 파일로 드롭하는 핸들러는 진행 상황과 함께 여기에 표시됩니다.",
+      "getGames": "게임 받기"
+    },
+    "row": {
+      "defaultName": "핸들러",
+      "update": "핸들러 업데이트",
+      "updateTo": "버전 {version}에 대한 핸들러 업데이트",
+      "file": "파일에서",
+      "install": "핸들러",
+      "installVersion": "처리기, 버전 {version}",
+      "cancelLabel": "{game} 다운로드 취소",
+      "addGame": "게임 추가",
+      "setUpSession": "세션 설정",
+      "retryLabel": "{game} 다운로드를 다시 시도해 보세요.",
+      "progressLabel": "{game}: {stage}",
+      "failed": "실패: {error}",
+      "failedUnknown": "실패: 설치가 완료되지 않았습니다.",
+      "notInLibrary": "설치되었습니다. 게임이 아직 라이브러리에 없습니다.",
+      "statusWhen": "{status} <when>{ago}</when>"
+    },
+    "stage": {
+      "queued": "기다리는 중…",
+      "downloading": "다운로드 중…",
+      "downloadingPercent": "다운로드 중… {percent}",
+      "extracting": "설치 중…",
+      "done": "설치됨",
+      "failed": "실패",
+      "cancelled": "취소됨"
+    },
+    "errors": {
+      "title": "오류가 있는 핸들러",
+      "intro": "이러한 처리기 파일은 그대로 사용할 수 없습니다. 핸들러 폴더에서 수정하거나 삭제하십시오. Nucleus는 자체적으로 변경 사항을 선택합니다.",
+      "openFolder": "핸들러 폴더를 엽니다.",
+      "previousInUse": "{game}의 이전 버전이 여전히 사용됩니다.",
+      "notLoaded": "로드되지 않음"
+    }
+  },
+  "hub": {
+    "upToPlayers_other": "최대 {count} 플레이어",
+    "downloadCount_other": "{downloads} 다운로드",
+    "players": {
+      "any": "모두"
+    },
+    "sort": {
+      "trending": "인기 급상승",
+      "downloads": "가장 많이 다운로드된",
+      "updated": "최근 업데이트됨",
+      "az": "A~Z"
+    },
+    "genres": {
+      "_note": "IGDB 장르, 칩 및 목록의 약어입니다.",
+      "adventure": "모험",
+      "arcade": "아케이드",
+      "cardAndBoardGame": "카드 및 보드 게임",
+      "fighting": "파이팅",
+      "hackAndSlash": "핵 앤 슬래시",
+      "indie": "인디",
+      "moba": "MOBA",
+      "music": "음악",
+      "pinball": "핀볼",
+      "platform": "플랫폼 게임",
+      "pointAndClick": "포인트 앤 클릭",
+      "puzzle": "퍼즐",
+      "quizTrivia": "퀴즈/퀴즈",
+      "racing": "레이싱",
+      "realTimeStrategy": "실시간 전략",
+      "rolePlaying": "롤플레잉",
+      "shooter": "슈터",
+      "simulator": "시뮬레이션",
+      "sport": "스포츠",
+      "strategy": "전략",
+      "tactical": "전술적",
+      "turnBasedStrategy": "턴제 전략",
+      "visualNovel": "비주얼 노벨"
+    },
+    "fallbacks": {
+      "_note": "허브가 이러한 필드 없이 처리기 또는 주석을 보낼 때 대기합니다.",
+      "untitledHandler": "제목 없는 핸들러",
+      "unknownAuthor": "알 수 없는 저자",
+      "unknownGame": "알 수 없는 게임",
+      "someone": "누군가"
+    },
+    "errors": {
+      "unreachable": "허브에 연결할 수 없습니다. 연결을 확인하세요.",
+      "busyRetryIn": "허브는 지금 바빠요. {seconds}초 후에 다시 시도하세요.",
+      "busy": "허브는 지금 바빠요. 잠시 후에 다시 시도해 보세요.",
+      "status": "허브는 {status}이라고 대답했습니다.",
+      "_note": "상태: 503과 같은 HTTP 상태 코드입니다.",
+      "unreadable": "허브에서 읽을 수 없는 답변을 보냈습니다.",
+      "cspBlocked": "이 인터페이스 빌드의 Content-Security-Policy는 {origin}(Settings.ini [Dev] HubUrl)을 허용하지 않습니다. NUCLEUS_HUB_ORIGINS={origin}을 사용하여 인터페이스를 다시 빌드하거나 Vite 개발 서버에서 로드하세요."
+    }
+  },
+  "lobby": {
+    "thisGame": "이 게임",
+    "backToLibrary": "도서관으로 돌아가기",
+    "breadcrumbs": {
+      "library": "도서관",
+      "settingUp": "설정 중"
+    },
+    "opening": "{game} 설정 열기",
+    "openingUnnamed": "게임 설정 열기",
+    "openError": {
+      "title": "이 게임을 설정할 수 없습니다"
+    },
+    "asideLabel": "세션",
+    "keys": {
+      "waiting": "컨트롤러를 기다리는 중: <b>{cancel}</b> 취소",
+      "help": "키보드: <b>{pickUp}</b>는 플레이어를 집어 들고, <b>{resize}</b>는 크기를 조정하고, <b>{remove}</b>은 플레이어를 꺼냅니다.",
+      "helpGuests": "키보드: <b>{pickUp}</b>는 플레이어를 선택하고, <b>{guest}</b>는 복사본에 컨트롤러를 추가하고, <b>{resize}</b>는 크기를 조정하고, <b>{remove}</b>은 플레이어를 꺼냅니다."
+    },
+    "hints": {
+      "join": "가입",
+      "resize": "크기 조정",
+      "arrowsKey": "화살",
+      "moveCorner": "모퉁이를 움직여",
+      "otherCorner": "기타 코너",
+      "addController": "컨트롤러 추가"
+    },
+    "header": {
+      "label": "게임",
+      "handlerVersion": "핸들러 버전 {version}",
+      "handlerFromFile": "파일에서 설치된 핸들러",
+      "maintainer": "작성자: {name}",
+      "maxPlayers_other": "최대 {count} 플레이어",
+      "playersPerCopy_other": "{count} 복사본당 플레이어",
+      "notes": "핸들러 메모"
+    },
+    "notes": {
+      "title": "핸들러 메모",
+      "withVersion": "{game}, 핸들러 버전 {version}",
+      "withMaintainer": "{game} 작성자: {maintainer}",
+      "withVersionAndMaintainer": "{game}, {maintainer}의 핸들러 버전 {version}",
+      "empty": "이 핸들러에는 메모가 없습니다."
+    },
+    "screen": {
+      "name": "디스플레이 {number}"
+    },
+    "where": {
+      "screenAndSlot": "{screen}, {slot}",
+      "unknownScreen": "스크린"
+    },
+    "slots": {
+      "fullScreen": "전체 화면",
+      "left": "왼쪽",
+      "right": "맞아",
+      "top": "상단",
+      "bottom": "바닥",
+      "topLeft": "왼쪽 위",
+      "topRight": "오른쪽 상단",
+      "bottomLeft": "왼쪽 하단",
+      "bottomRight": "오른쪽 하단",
+      "grid": "행 {row}, 열 {column}"
+    },
+    "layouts": {
+      "fullScreen": {
+        "label": "한 명의 플레이어, 전체 화면"
+      },
+      "dualHorizontal": {
+        "label": "상단과 하단의 두 명의 플레이어"
+      },
+      "dualVertical": {
+        "label": "두 선수가 나란히"
+      },
+      "fourPlayers": {
+        "label": "4인용, 2 × 2"
+      },
+      "sixPlayers": {
+        "label": "6명의 선수",
+        "short": "6명의 플레이어",
+        "description": "2행, 3열"
+      },
+      "eightPlayers": {
+        "label": "8명의 선수",
+        "short": "8명",
+        "description": "2행, 4열"
+      },
+      "sixteenPlayers": {
+        "label": "16명의 플레이어",
+        "short": "플레이어 16명",
+        "description": "4행, 4열"
+      },
+      "custom": {
+        "label": "맞춤형 그리드",
+        "short": "맞춤",
+        "description": "설정, 레이아웃의 행 및 열"
+      },
+      "manual": {
+        "label": "매뉴얼",
+        "short": "매뉴얼",
+        "description": "화면의 아무 곳에나 플레이어를 놓습니다."
+      },
+      "groupLabel": "{screen} 레이아웃",
+      "moreMenu": "{screen}에 대한 추가 레이아웃",
+      "setByProfile": "프로필로 설정",
+      "lockedIcon": "프로필에 의해 설정된 레이아웃",
+      "lockedNote": "로드된 프로필이 이 레이아웃을 설정합니다. 변경하려면 프로필을 언로드하세요.",
+      "changed": "{screen}이(가) {layout}로 설정되었습니다."
+    },
+    "monitor": {
+      "label": "{screen}, {width} by {height}",
+      "labelPrimary": "{screen}, {width} by {height}, 기본",
+      "primary": "기본"
+    },
+    "canvas": {
+      "title": "스크린",
+      "description": "플레이어를 다른 곳으로 끌어서 교체하거나 트레이로 끌어서 제거하세요.",
+      "descriptionGuests": "플레이어를 다른 곳으로 끌어서 교체하거나 트레이로 끌어서 제거하세요. 플레이어에게 무료 컨트롤러를 드롭하여 복사본을 공유하세요.",
+      "seats_other": "{count} 플레이어 중 <b>{seats}</b>"
+    },
+    "manual": {
+      "hint": "수동 레이아웃: 이 화면의 아무 곳에나 플레이어를 놓거나 특정 지점을 클릭하고 컨트롤러의 버튼을 누릅니다.",
+      "label": "{screen}, 수동 레이아웃: 플레이어를 어디에나 놓거나 활성화하고 무료 컨트롤러의 버튼을 누릅니다.",
+      "labelMoving": "{screen}, 수동 레이아웃: 플레이어를 아무 곳에나 놓고 Enter를 누르면 플레이어가 중앙에 배치됩니다."
+    },
+    "slot": {
+      "label": "{place}: 비어 있습니다. 무료 컨트롤러에서 시작을 눌러 가입하거나, 활성화하여 여기에서 컨트롤러를 기다리세요.",
+      "labelMoving": "{place}: 비어 있습니다. Enter를 누르면 플레이어가 여기로 이동합니다.",
+      "labelExpected": "{place}: 프로필에 플레이어가 여기에 있을 것으로 예상됩니다. 무료 컨트롤러에서 시작을 눌러 가입하거나, 활성화하여 여기에서 컨트롤러를 기다리세요.",
+      "labelExpectedMoving": "{place}: 프로필에 플레이어가 여기에 있을 것으로 예상됩니다. Enter를 누르면 플레이어가 여기로 이동합니다.",
+      "moveHere": "여기로 이동",
+      "expected": "플레이어를 기다리고 있습니다",
+      "expectedNote": "프로필로 설정",
+      "join": "가입하려면 시작을 누르세요.",
+      "joinNote": "또는 선택한 다음 아무 버튼이나 누르세요."
+    },
+    "spot": {
+      "pressButton": "컨트롤러의 버튼을 누르세요",
+      "cancelHint": "B 또는 Esc 취소",
+      "label": "{place}: 컨트롤러를 기다리는 중입니다. 여기에 배치하려면 무료 컨트롤러의 버튼을 누르세요. 탈출이 취소됩니다.",
+      "waiting": "{place}에서 컨트롤러를 기다리는 중: 컨트롤러에 있는 버튼을 누르세요. 탈출이 취소됩니다.",
+      "waitingHere": "이 장소에서 컨트롤러를 기다리는 중입니다. 버튼을 누르세요. 탈출이 취소됩니다.",
+      "cancelled": "더 이상 컨트롤러를 기다리지 마세요."
+    },
+    "guestWait": {
+      "pressButton": "무료 컨트롤러의 버튼을 누르세요",
+      "note": "이 사본에서 재생됩니다. B 또는 Esc 취소",
+      "label": "플레이어 {number}, {name}: 이 복사본에서 컨트롤러가 재생되기를 기다리고 있습니다. 무료 컨트롤러의 버튼을 누르세요. 탈출이 취소됩니다.",
+      "waiting": "{player}의 복사본에서 컨트롤러가 재생되기를 기다리는 중: 버튼을 누르세요. 탈출이 취소됩니다."
+    },
+    "move": {
+      "pickedUp": "{player}을(를) 픽업했습니다. 다른 장소로 이동하고 Enter를 누르세요. 탈출이 취소됩니다.",
+      "putBack": "다시 넣어.",
+      "cancelled": "이동이 취소되었습니다.",
+      "swapped": "{first} 및 {second}이 바뀌었습니다.",
+      "moved": "{player}이(가) {place}(으)로 이동되었습니다."
+    },
+    "resize": {
+      "size": "{player}: {width} by {height}.",
+      "started": "{player}, {width}의 크기를 {height}로 조정합니다. 화살표는 오른쪽 하단 모서리를 이동하고 X는 모서리를 전환하며 완료되면 Enter를 누르십시오.",
+      "cornerBottomRight": "화살표는 오른쪽 하단 모서리를 이동합니다.",
+      "cornerTopLeft": "화살표는 왼쪽 상단 모서리를 이동합니다.",
+      "done": "{player} 크기 조정이 완료되었습니다."
+    },
+    "region": {
+      "label": "플레이어 {number}, {name}, {devices}, {place}. 이동하려면 Enter를, 꺼내려면 삭제하세요.",
+      "labelResizable": "플레이어 {number}, {name}, {devices}, {place}. 이동하려면 Enter, 크기를 조정하려면 R, 꺼내려면 삭제하세요.",
+      "labelGuests": "플레이어 {number}, {name}, {devices}, {place}. 이동하려면 Enter를, 이 사본에 컨트롤러를 추가하려면 G, 제거하려면 삭제하세요.",
+      "labelResizableGuests": "플레이어 {number}, {name}, {devices}, {place}. 이동하려면 Enter를, 크기를 조정하려면 R을, 이 사본에 컨트롤러를 추가하려면 G를, 제거하려면 삭제를 누르세요.",
+      "resizingBottomRight": "플레이어 크기 조정 {number}, {name}: {width} by {height}. 화살표는 오른쪽 하단 모서리를 이동하고 X는 모서리를 전환하며 완료되면 Enter를 누르십시오.",
+      "resizingTopLeft": "플레이어 크기 조정 {number}, {name}: {width} by {height}. 화살표는 왼쪽 상단 모서리를 이동하고 X는 모서리를 전환하며 완료되면 Enter를 누르십시오.",
+      "dropGuest": "이 사본으로 재생",
+      "dropGuestNote": "이 플레이어의 복사본을 공유하려면 컨트롤러를 드롭하세요.",
+      "deviceChip": "{device}: 드래그하여 자체적으로 이동하세요."
+    },
+    "tray": {
+      "title": "참여를 기다리는 중",
+      "dropToRemove": "이 플레이어를 제거하려면 여기로 내려주세요.",
+      "joinPadsAndKeyboards": "참여하려면 컨트롤러에서 시작을 누르거나 키보드에서 아무 키나 누르세요. 또는 장치를 화면으로 드래그하세요.",
+      "joinPads": "이 중 하나에서 시작을 눌러 참여하거나 화면으로 드래그하세요.",
+      "joinKeyboards": "참여하려면 이들 중 하나의 키를 누르거나 화면으로 드래그하세요.",
+      "joinDrag": "이 중 하나를 화면으로 드래그하세요.",
+      "hiddenInputs": "키보드와 마우스를 사용하면 여기에 나타납니다.",
+      "hiddenInputsShort": "키보드와 마우스는 사용하면 나타납니다.",
+      "allJoined": "모든 장치가 연결되었습니다. 플레이어를 추가하려면 다른 컨트롤러를 연결하세요.",
+      "rescan": "다시 스캔",
+      "rescanned": "기기가 다시 검색되었습니다.",
+      "placeEveryone": "모두를 배치",
+      "clear": "지우기",
+      "clearConfirm": {
+        "title": "모두 데리고 나가?",
+        "message": "모든 플레이어는 트레이로 돌아갑니다.",
+        "messageProfile": "모든 플레이어가 트레이로 돌아가고 프로필이 언로드됩니다.",
+        "confirm": "모두 데리고 나가"
+      },
+      "cleared": "모든 플레이어가 떠났습니다.",
+      "device": {
+        "identifyLabel": "{device}: 버튼을 눌러 식별하세요.",
+        "joinLabel": "{device}: 기다리고 있어요. 참여하려면 활성화하거나 화면으로 드래그하세요.",
+        "identify": "버튼을 눌러 식별하세요.",
+        "pressKey": "참여하려면 아무 키나 누르세요.",
+        "dragMouse": "키보드 연주자 위로 드래그",
+        "pressStart": "가입하려면 시작을 누르세요.",
+        "vibrateLabel": "{device}을 진동시키세요",
+        "vibrateHint": "진동하여 어느 것인지 알아보세요."
+      },
+      "dropDeviceToRemove": "{device}을(를) 꺼내려면 여기로 오세요"
+    },
+    "players": {
+      "title": "플레이어",
+      "count": "{seats}/{max}",
+      "full_other": "가득 찼습니다. {game}은 최대 {count} 플레이어를 지원합니다.",
+      "moreCanJoinFree_other": "{count} 더 많은 사람들이 참여할 수 있습니다. 무료 컨트롤러에서는 시작을 누르거나 무료 키보드에서는 아무 키나 누르십시오.",
+      "moreCanJoin_other": "{count} 더 많은 사람들이 참여할 수 있습니다. 컨트롤러를 연결한 다음 시작을 누릅니다.",
+      "apiIndex": {
+        "label": "슬롯별로 게임패드 식별",
+        "description": "버튼을 누르지 않고도 컨트롤러 번호별로 게임패드를 배치합니다. 일부 핸들러는 이를 무시합니다."
+      }
+    },
+    "player": {
+      "name": "플레이어 {number}",
+      "short": "P{number}",
+      "noDevice": "장치 없음",
+      "dragHint": "이 플레이어를 이동하려면 화면으로 드래그하세요.",
+      "nicknameLabel": "플레이어 {number} 닉네임",
+      "expandLabel": "플레이어 성장 또는 축소 {number}",
+      "expandHint": "자유로운 이웃 장소 위로 성장하거나 축소",
+      "removeLabel": "플레이어 {number} 테이크 아웃",
+      "remove": "테이크 아웃",
+      "removeDeviceLabel": "플레이어 {number}에서 {device} 제거",
+      "removeDevice": "이 장치 제거",
+      "guest": "손님: {device}",
+      "removeGuestLabel": "게스트 삭제 {device}",
+      "removeGuest": "손님 제거",
+      "audioLabel": "플레이어 {number} 오디오 출력",
+      "audioHint": "이 플레이어의 오디오 출력",
+      "audioHintOff": "오디오 출력(플레이어당 오디오 켜기 중 하나 선택)",
+      "defaultAudio": "기본 출력",
+      "steamIdLabel": "플레이어 {number} 스팀 ID",
+      "steamIdHint": "게임에 사용되는 Steam ID(17자리)",
+      "addGuestHint": "게스트가 이 플레이어의 게임 사본에서 플레이합니다.",
+      "addController": "컨트롤러 추가",
+      "addControllerLabel": "플레이어 {number}의 복사본에 컨트롤러 추가",
+      "waitingController": "컨트롤러를 기다리는 중…",
+      "waitingControllerLabel": "플레이어 {number}의 컨트롤러 대기를 중지하세요."
+    },
+    "announce": {
+      "playerLeft": "{player} 남았습니다. 해당 장치가 다시 트레이에 있습니다.",
+      "playersLeft_other": "{names} 남았습니다.",
+      "joined": "{device}이(가) 합류했습니다: {player}, 플레이어 {number}.",
+      "controllerJoined": "컨트롤러가 합류했습니다: {player}, 플레이어 {number}.",
+      "guestJoined": "{device}이(가) {player}의 사본에 합류했습니다.",
+      "controllerJoinedCopy": "컨트롤러가 {player}의 복사본에 합류했습니다.",
+      "deviceLeft": "{device}이(가) 트레이에 다시 들어왔습니다."
+    },
+    "deviceLost": {
+      "namedPlayer": "{nickname} (플레이어 {number})",
+      "gamepad": "{player}이(가) 게임패드를 잃어버렸습니다. 다시 연결하거나 다른 기기에서 시작을 누르세요.",
+      "keyboard": "{player}이(가) 키보드를 잃어버렸습니다. 다시 연결하거나 다른 것을 사용하십시오.",
+      "mouse": "{player}이(가) 마우스를 잃어버렸습니다. 다시 연결하거나 다른 것을 사용하십시오.",
+      "keyboardMouse": "{player}은(는) 키보드와 마우스를 잃어버렸습니다. 다시 연결하거나 다른 것을 사용하십시오.",
+      "unknownPlayer": {
+        "gamepad": "플레이어가 게임패드를 분실했습니다. 다시 연결하거나 다른 기기에서 시작을 누르세요.",
+        "keyboard": "한 플레이어가 키보드를 잃어버렸습니다. 다시 연결하거나 다른 것을 사용하십시오.",
+        "mouse": "플레이어가 마우스를 잃었습니다. 다시 연결하거나 다른 것을 사용하십시오.",
+        "keyboardMouse": "플레이어가 키보드와 마우스를 분실했습니다. 다시 연결하거나 다른 것을 사용하십시오."
+      }
+    }
+  },
+  "setup": {
+    "hints": {
+      "pressButtonToIdentify": "각 게임패드의 버튼을 누르면 Nucleus가 게임패드를 구분할 수 있습니다.",
+      "dragPlayersToScreens": "컨트롤러에서 시작을 눌러 참여하거나 장치를 화면으로 드래그하세요.",
+      "profileWaitingForPlayer": {
+        "gamepad": "프로필의 플레이어 {number}: 게임 패드의 버튼을 누르세요.",
+        "keyboard": "프로필의 플레이어 {number}: 키보드의 버튼을 누르세요.",
+        "mouse": "프로필의 플레이어 {number}: 마우스 버튼을 누르세요.",
+        "keyboardMouse": "프로필의 플레이어 {number}: 키보드와 마우스의 버튼을 누릅니다."
+      },
+      "profileReady": "프로필의 모든 플레이어가 여기에 있습니다. 준비가 되면 실행하세요.",
+      "readyToPlay": "모두가 참여했습니다. 준비가 되면 실행하세요."
+    },
+    "options": {
+      "title": "핸들러 옵션",
+      "intro": "핸들러 작성자는 이러한 선택 사항을 제공합니다. 이는 {game}의 모든 사본에 적용됩니다.",
+      "introFromProfile": "핸들러 작성자는 이러한 선택 사항을 제공합니다. 이는 {game}의 모든 복사본에 적용되며 로드된 프로필에서 나옵니다.",
+      "empty": "이 핸들러에는 여기에서 변경할 수 있는 옵션이 없습니다.",
+      "choose": "선택…",
+      "unsupported": "핸들러의 기본값을 사용합니다.",
+      "outdated": "이 프로필은 다른 처리기 옵션과 함께 저장되었습니다. 새로운 옵션에는 기본값이 있습니다. 플레이하기 전에 확인해보세요."
+    },
+    "customStep": {
+      "required": "계속하려면 하나를 선택하세요.",
+      "requiredFromProfile": "계속하려면 하나를 선택하세요. 로드된 프로필이 이미 선택되었습니다.",
+      "optional": "선택 사항: 하나를 선택하거나 없이 계속 진행합니다.",
+      "optionalFromProfile": "선택 사항: 하나를 선택하거나 없이 계속 진행합니다. 로드된 프로필이 이미 선택되었습니다.",
+      "chosenByProfile": "프로필에 의해 선택됨"
+    },
+    "checks": {
+      "title": "출시하기 전에",
+      "state": {
+        "ok": "완료",
+        "warning": "경고",
+        "blocking": "차단",
+        "info": "참고",
+        "busy": "진행 중"
+      },
+      "howToFix": "수정 방법",
+      "howToFixLabel": "해결 방법: {check}. 브라우저에서 열립니다."
+    },
+    "flow": {
+      "stepsLabel": "단계",
+      "step": "{number}. {title}",
+      "backTo": "{step}(으)로 돌아가기",
+      "backToPlayers": "플레이어로 돌아가기",
+      "backToOptions": "옵션으로 돌아가기",
+      "backToPrevious": "이전 단계로 돌아가기",
+      "next": "다음",
+      "currentStep": "현재 단계: {step}"
+    },
+    "launch": {
+      "label": "발사",
+      "starting": "복사를 시작하는 중…",
+      "blocking": "{check}. \"{section}\"에서 수정하세요.",
+      "busy": "{check}: 작업 중…",
+      "nextStep": "다음: {step}. 그런 다음 시작하십시오.",
+      "nextPlayers": "다음: 플레이어. 그런 다음 시작하십시오.",
+      "nextOptions": "다음: 옵션. 그런 다음 시작하십시오.",
+      "noPlayers": "참여하려면 컨트롤러에서 시작을 누르세요.",
+      "finishStep": "실행하려면 이 단계를 완료하세요.",
+      "warning": "{check}. 아직 시작할 수 있습니다.",
+      "ready_other": "{count} {game} 사본.",
+      "launching": "실행 중…",
+      "button_other": "{count} 플레이어 실행",
+      "saveProfile": "세션이 시작될 때 프로필 저장"
+    }
+  },
+  "profiles": {
+    "defaultTitle": "프로필 {number}",
+    "picker": {
+      "label": "프로필",
+      "menuLabel": "프로필",
+      "unknown": "프로필",
+      "none": "프로필 없음",
+      "noneSaved": "저장된 프로필 없음",
+      "noneDescription": "플레이어를 자유롭게 배치",
+      "manage": "프로필 관리",
+      "manageHint": "프로필 설정, 프로필 삭제",
+      "disabled": "이 게임의 프로필이 사용 중지되었습니다."
+    },
+    "summary": {
+      "players_other": "{count} 플레이어",
+      "gamepads_other": "{count} 게임패드",
+      "keyboardMice_other": "{count} 키보드 및 마우스",
+      "autoPlay": "저절로 시작된다",
+      "withNotes": "{summary}. {notes}"
+    },
+    "status": {
+      "assigned": "{total} 중 {assigned}",
+      "assignedAutoPlay": "{total}의 {assigned}은(는) 자체적으로 시작됩니다."
+    },
+    "toasts": {
+      "loaded": "{profile}을(를) 로드했습니다. 플레이어는 버튼을 누르면 참가합니다.",
+      "loadedUnnamed": "프로필을 로드했습니다. 플레이어는 버튼을 누르면 참가합니다.",
+      "unloaded": "프로필이 언로드되었습니다. 플레이어를 자유롭게 배치하세요."
+    },
+    "manager": {
+      "title": "{game}의 프로필",
+      "intro": "프로필은 레이아웃, 옵션, 플레이하는 사람을 유지합니다. 하나를 로드하면 복원됩니다. 플레이어는 버튼을 누르면 합류합니다.",
+      "empty": "아직 저장된 프로필이 없습니다.",
+      "listLabel": "저장된 프로필",
+      "nextProfileSaveOn": "<b>다음 프로필.</b> 다음 세션에서는 이 설정을 이러한 설정이 포함된 새 프로필로 저장합니다.",
+      "nextProfileSaveOff": "<b>다음 프로필.</b> 이 설정을 새 프로필로 저장하려면 \"{setting}\"를 켜세요.",
+      "loaded": "로드됨",
+      "autoPlay": "저절로 시작됩니다",
+      "playersLabel": "{profile}의 플레이어",
+      "load": "로드",
+      "unload": "언로드",
+      "settingsLabel": "{profile}의 설정",
+      "settingsHint": "로드하고 설정을 엽니다.",
+      "shortcutLabel": "{profile}에 대한 바탕화면 바로가기 만들기",
+      "shortcutTitle": "바탕화면 바로가기 만들기",
+      "shortcutCreated": "생성된 바탕화면 바로가기: {name}",
+      "deleteLabel": "{profile} 삭제"
+    },
+    "delete": {
+      "title": "{profile}을(를) 삭제하시겠습니까?",
+      "toRecycleBin": "{profile}은(는) 휴지통으로 이동합니다.",
+      "permanent": "{profile}은(는) 완전히 삭제되었습니다. 드라이브에 휴지통이 없습니다.",
+      "renumbered": "그 이후의 프로파일 번호가 다시 매겨집니다.",
+      "reset": "설정이 다시 시작됩니다. 모든 플레이어가 트레이로 돌아갑니다.",
+      "done": "{profile} 삭제됨"
+    },
+    "settings": {
+      "title": "{profile}의 설정",
+      "titleUnnamed": "프로필 설정",
+      "titleNext": "다음 프로필의 설정",
+      "intro": "{game}: 이 설정은 프로필에 저장됩니다.",
+      "introNext": "{game}: 세션이 저장하는 다음 프로필에 이 설정이 적용됩니다. 플레이어별 설정은 현재 배치된 플레이어를 따릅니다.",
+      "loading": "프로필 설정을 읽는 중…",
+      "loadError": "프로필 설정을 읽을 수 없습니다.",
+      "fixErrors": "빨간색으로 표시된 필드를 수정한 후 다시 저장하세요.",
+      "footer": "저장하면 프로필이 다시 로드됩니다.",
+      "footerNext": "세션이 이 설정을 새 프로필로 저장할 때 사용됩니다.",
+      "saved": "{profile} 저장되었습니다. 플레이어는 버튼을 누르면 다시 참여합니다.",
+      "savedUnnamed": "프로필이 저장되었습니다. 플레이어는 버튼을 누르면 다시 참여합니다.",
+      "savedNext": "다음 프로필에 대한 설정이 유지됩니다.",
+      "discard": {
+        "title": "변경사항을 삭제하시겠습니까?",
+        "message": "프로필은 저장된 설정을 유지합니다.",
+        "messageNext": "다음 프로필은 이전 설정을 유지합니다."
+      },
+      "notSet": "설정되지 않음",
+      "range": "{min} ~ {max}.",
+      "units": {
+        "milliseconds": "ms",
+        "seconds": "초"
+      },
+      "sections": {
+        "profile": "프로필",
+        "players": "플레이어",
+        "windows": "윈도우",
+        "customLayout": "맞춤 레이아웃",
+        "customLayoutNote": "화면에 사용자 정의 레이아웃이 있을 때 사용됩니다.",
+        "mergedWindow": "병합된 창",
+        "cutscenes": "컷신 모드",
+        "network": "네트워크"
+      },
+      "fields": {
+        "title": {
+          "label": "제목",
+          "help": "프로필 목록에 표시됩니다. 비어 있음은 \"프로필\"과 해당 번호를 의미합니다.",
+          "placeholder": "프로필"
+        },
+        "notes": {
+          "label": "메모",
+          "placeholder": "누가 어디서 플레이하는지, 어느 컨트롤러가 누구에게 가는지…"
+        },
+        "autoPlay": {
+          "label": "저절로 시작하다",
+          "help": "프로필의 모든 플레이어가 참여하자마자 시작됩니다."
+        },
+        "useNicknames": {
+          "label": "게임 내 닉네임 사용"
+        },
+        "customAudio": {
+          "label": "플레이어별 오디오",
+          "help": "게임의 각 복사본은 해당 플레이어를 위해 선택한 출력에서 재생됩니다."
+        },
+        "windowSetupDelay": {
+          "label": "창 설정 지연",
+          "help": "다음 창이 설정되기 전에 각 창이 안정되는 시간입니다."
+        },
+        "pauseBetweenCopies": {
+          "label": "복사본 사이에 일시 중지",
+          "help": "두 개의 게임 사본이 출시될 때까지 기다리십시오."
+        },
+        "autoDesktopScaling": {
+          "label": "Windows 크기 조정",
+          "help": "세션 중에 게임 창에 필요한 디스플레이 크기 조정을 설정합니다."
+        },
+        "splitDivider": {
+          "label": "창문 뒤의 배경",
+          "help": "게임 창 주위의 공간을 채웁니다."
+        },
+        "splitDividerHideDesktopOnly": {
+          "label": "바탕화면만 숨기기",
+          "help": "배경색을 그리는 대신 데스크탑을 숨깁니다."
+        },
+        "splitDividerColor": {
+          "label": "배경색"
+        },
+        "customLayoutHorizontalLines": {
+          "label": "수평선"
+        },
+        "customLayoutVerticalLines": {
+          "label": "수직선"
+        },
+        "customLayoutMaxPlayers": {
+          "label": "플레이어",
+          "help": "대부분의 플레이어는 사용자 정의 레이아웃을 보유합니다."
+        },
+        "windowsMerger": {
+          "label": "게임 창 병합",
+          "help": "하나의 창에 게임의 모든 복사본을 표시합니다."
+        },
+        "losslessHook": {
+          "label": "무손실 후크",
+          "help": "병합된 창과 함께 무손실 후크를 사용합니다."
+        },
+        "mergerResolution": {
+          "label": "해상도",
+          "help": "병합된 창의 크기입니다."
+        },
+        "cutscenesKeepAspectRatio": {
+          "label": "가로 세로 비율 유지"
+        },
+        "cutscenesMuteAudioOnly": {
+          "label": "오디오만 음소거하세요.",
+          "help": "다른 창은 크기를 유지하고 음소거만 됩니다."
+        },
+        "cutscenesUnfocus": {
+          "label": "다른 창의 초점을 해제하세요."
+        },
+        "network": {
+          "label": "네트워크 인터페이스",
+          "help": "게임 복사본이 사용하는 연결입니다."
+        }
+      },
+      "slots": {
+        "empty": "플레이어를 로비에 배치하여 닉네임, Steam ID 및 오디오 출력을 설정하세요.",
+        "nickname": "닉네임",
+        "steamId": "스팀 ID",
+        "audio": "오디오 출력",
+        "steamIdLocked": "핸들러는 이 게임의 Steam ID를 설정합니다.",
+        "steamIdLockedLabel": "플레이어 {number} 핸들러가 설정한 Steam ID",
+        "advanced": "프로세서 및 우선순위",
+        "priority": "우선순위",
+        "idealProcessor": "이상적인 프로세서",
+        "idealProcessorHint": "* Windows가 선택할 수 있습니다.",
+        "affinity": "친화력",
+        "affinityHint": "쉼표로 구분된 프로세서 번호, 모두 비어 있음",
+        "priorityLabel": "플레이어 {number} 프로세스 우선순위",
+        "idealProcessorLabel": "플레이어 {number} 이상적인 프로세서, *",
+        "affinityLabel": "플레이어 {number} 프로세서 선호도, 쉼표로 구분된 숫자",
+        "affinityPlaceholder": "모든 프로세서",
+        "coresDetected": "{count} 논리적 CPU 코어가 감지되었습니다.",
+        "autoSplitCores": "자동 분할 코어",
+        "clearAffinity": "모든 코어"
+      },
+      "priority": {
+        "normal": "보통",
+        "aboveNormal": "정상 이상",
+        "high": "높음",
+        "realTime": "실시간"
+      }
+    }
+  },
+  "session": {
+    "loading": "세션 로드 중",
+    "player": "플레이어 {number}",
+    "chrome": {
+      "library": "도서관",
+      "gameSession": "{game} 세션",
+      "unknownGameSession": "게임 세션",
+      "session": "세션"
+    },
+    "hints": {
+      "backToLibrary": "도서관으로 돌아가기",
+      "lockInputs": "입력 잠금",
+      "unlockInputs": "입력 잠금 해제",
+      "stop": "세션 중지",
+      "restartInstance": "이 복사본을 다시 시작하세요"
+    },
+    "links": {
+      "lobby": "로비로 돌아가기",
+      "gameLobby": "{game} 로비로 돌아가기",
+      "setUpGame": "{game} 설정",
+      "openLobby": "로비를 열어보세요",
+      "playAgain": "다시 플레이",
+      "library": "도서관",
+      "goToLibrary": "도서관으로 이동"
+    },
+    "outcome": {
+      "failed": "세션을 시작할 수 없습니다.",
+      "stoppedEarly": "출시 중에 세션이 중지되었습니다.",
+      "ended": "세션이 종료되었습니다."
+    },
+    "ended": {
+      "copiesClosed_other": "{game}의 모든 {count} 복사본이 닫힙니다. 설정은 아직 열려 있습니다. 동일한 플레이어로 다시 플레이하세요.",
+      "copiesClosedUnknownGame_other": "게임의 모든 {count} 복사본이 닫혔습니다. 설정은 아직 열려 있습니다. 동일한 플레이어로 다시 플레이하세요."
+    },
+    "idle": {
+      "title": "실행 중인 세션이 없습니다.",
+      "lastLaunchFailed": "<b>마지막 실행에 실패했습니다.</b> {error}",
+      "hint": "라이브러리에서 게임을 선택하고 모든 사람이 컨트롤러에서 시작을 눌러 참여하도록 한 다음 실행하세요. 게임의 모든 사본과 진행 상황이 여기에 표시됩니다."
+    },
+    "header": {
+      "untitled": "세션",
+      "elapsed": "경과 시간 {time}",
+      "inputsLocked": "입력이 잠겼습니다.",
+      "inputsUnlocked": "입력 잠금 해제됨",
+      "stopKeys": "중지: {keys}",
+      "status": {
+        "failed": "실행 실패",
+        "ended": "세션이 종료되었습니다.",
+        "launching_other": "{count} 플레이어 출시",
+        "running_other": "{count} 선수들이 달리고 있다",
+        "ending": "세션 중지",
+        "setup": "설정 중"
+      },
+      "note": {
+        "failed": "모든 사본이 준비되기 전에 출시가 중지되었습니다.",
+        "ended": "모든 사본이 닫혀 있습니다.",
+        "locked": "입력은 게임 창에 잠겨 있습니다. 잠금을 해제하려면 {key}을 누르세요.",
+        "lockedNoKey": "입력은 게임 창에 잠겨 있습니다. 잠금 키를 눌러 잠금을 해제하세요.",
+        "lockHint": "모든 창이 제자리에 있으면 {key}을 눌러 각 키보드와 마우스를 해당 플레이어에 제공합니다.",
+        "lockHintNoKey": "모든 창이 제 위치에 있으면 잠금 키를 눌러 각 키보드와 마우스를 해당 플레이어에 제공합니다.",
+        "pads": "게임 창은 컨트롤러를 유지합니다.",
+        "padsStopKey": "게임 창은 컨트롤러를 유지합니다. {key}도 세션을 중지합니다."
+      }
+    },
+    "stop": {
+      "hold": "정지하려면 길게 누르세요.",
+      "holding": "계속 잡고 있어",
+      "blocked": "중지하려면 잠금을 해제하세요.",
+      "stopping": "중지 중…",
+      "stopped": "중지됨",
+      "hint": "게임의 모든 복사본을 닫으려면 1초 동안 누르십시오.",
+      "blockedHint": "입력이 잠겨 있습니다. 먼저 잠금 키를 사용하여 잠금을 해제하세요."
+    },
+    "preview": {
+      "screenCount_other": "{count} 화면",
+      "display": "디스플레이 {number}",
+      "windowsTitle": "게임 창",
+      "resolution": "{width} × {height}",
+      "resolutionPrimary": "{resolution}, 기본",
+      "caption": "<b>디스플레이 {number}</b> {resolution}",
+      "captionPrimary": "<b>디스플레이 {number}</b> {resolution}, 기본",
+      "displayLabel": "{number}, {resolution} 표시",
+      "displayLabelPrimary": "디스플레이 {number}, {resolution}, 기본",
+      "windowCount_other": "{count} 창",
+      "displayUnused": "디스플레이 {number}: 사용되지 않음",
+      "unused": "사용되지 않음",
+      "noWindowOpened": "게임창이 열리지 않았습니다.",
+      "preparing": "인스턴스 준비 중…"
+    },
+    "instance": {
+      "label": "플레이어 {number}, {name}: {stage}",
+      "pid": "PID {pid}",
+      "noDevice": "장치 없음",
+      "progress": "출시 진행 상황",
+      "_noteSteps": "stepDone 및 stepPending: <sr> 부분은 표시되는 단계 이름 뒤의 화면 판독기에서만 읽습니다.",
+      "stepDone": "{step}<sr>, 완료</sr>",
+      "stepPending": "{step}<sr>, 보류 중</sr>",
+      "steps": {
+        "waiting": "대기 중",
+        "starting": "시작",
+        "ready": "준비"
+      },
+      "stage": {
+        "closed": "휴무",
+        "waiting": "시작하는 중…",
+        "starting": "시작 중, 창 배치 중…",
+        "ready": "준비",
+        "crashed": "추락",
+        "restarting": "다시 시작하는 중…",
+        "restartFailed": "다시 시작할 수 없습니다."
+      },
+      "restart": "다시 시작",
+      "restartLabel": "플레이어 {number}, {name}의 복사본을 다시 시작합니다.",
+      "restartHint": "이 게임 복사본을 다시 시작하세요.",
+      "restartBusy": "다른 복사본을 다시 시작하는 중입니다.",
+      "restartUnsupported": "이 처리기는 게임 복사본을 다시 시작할 수 없습니다."
+    },
+    "log": {
+      "title": "이벤트 로그",
+      "count_other": "{count} 이벤트",
+      "copy": "로그 복사",
+      "listLabel": "세션 이벤트",
+      "empty": "아직 기록된 내용이 없습니다. 모든 사본의 모든 단계가 여기에 표시됩니다.",
+      "playerPrefix": "플레이어 {number}:",
+      "levels": {
+        "info": "정보",
+        "success": "완료",
+        "warning": "경고",
+        "error": "오류"
+      }
+    },
+    "summary": {
+      "game": "게임",
+      "duration": "기간",
+      "played": "플레이함",
+      "timeRange": "{start} ~ {end}",
+      "players": "플레이어",
+      "guest": "손님: {device}",
+      "noDevice": "기록된 기기가 없습니다.",
+      "noErrors": "세션 로그에 오류가 없습니다.",
+      "logErrors_other": "세션 로그의 {count} 오류",
+      "errors": "오류",
+      "moreErrors_other": "그리고 {count} 더 많은 것: 전체 로그는 아래와 같습니다.",
+      "playerShort": "P{number}"
+    },
+    "errorDetails": {
+      "show": "세부정보 표시",
+      "hide": "세부정보 숨기기"
+    },
+    "notes": {
+      "title": "핸들러 메모",
+      "byMaintainer": "{name}에 의한 복사본 연결 방법",
+      "byAuthor": "핸들러 작성자의 복사본 연결 방법",
+      "textLabel": "핸들러 메모 텍스트",
+      "loading": "노트를 읽는 중…",
+      "error": "메모를 읽을 수 없습니다.",
+      "empty": "핸들러 작성자가 메모를 남기지 않았습니다. 일반적으로 한 명의 플레이어가 협동 게임을 진행하고 다른 플레이어는 게임 내 메뉴에서 참여합니다."
+    },
+    "controls": {
+      "title": "컨트롤",
+      "lockKey": "키보드 및 마우스 잠금 또는 잠금 해제",
+      "stopKey": "세션 중지",
+      "empty": "이 세션에는 제어 기능이 없습니다.",
+      "keysHint": "게임 창에 포커스가 있는 동안에도 키가 작동합니다.",
+      "unavailable": {
+        "ended": "세션이 종료되었습니다.",
+        "notRunning": "모든 복사본이 실행되면 사용할 수 있습니다.",
+        "notApplicable": "이번 세션에는 적용되지 않습니다.",
+        "locked": "입력이 잠겨 있습니다. 먼저 {key}을 누르세요.",
+        "lockedNoKey": "입력이 잠겨 있습니다. 먼저 잠금 키를 누르십시오."
+      }
+    },
+    "capacity": {
+      "title": "분할계산기",
+      "maxPhysicalBadge": "안전 캡: {count}",
+      "perInstance": "인스턴스 1은 {instance}(1.7x 스파이크 헤드룸: {headroom})을 사용합니다.",
+      "idleRam": "시작 전 물리적 RAM 확보: {free} / {total}.",
+      "virtualWarning": "최대 {count} 인스턴스는 가상 메모리(페이지 파일)를 사용하여 실행될 수 있으며, 이는 안정성이 낮고 끊길 수 있습니다."
+    },
+    "commands": {
+      "locked": "입력은 게임 창에 잠겨 있습니다. 먼저 잠금을 해제하려면 {key}을 누르세요.",
+      "lockedNoKey": "입력은 게임 창에 잠겨 있습니다. 먼저 잠금 키를 눌러 잠금을 해제하세요."
+    }
+  },
+  "settings": {
+    "title": "설정",
+    "loading": "설정 로드 중",
+    "nav": "설정 섹션",
+    "error": {
+      "title": "설정을 읽을 수 없습니다.",
+      "message": "Nucleus Co-op이 설정을 반환하지 않았습니다. 앱을 다시 시작하세요. 계속 발생하면 앱 로그를 확인하세요."
+    },
+    "fields": {
+      "notSet": "설정되지 않음",
+      "restartBadge": "재시작 후 적용",
+      "showPassword": "비밀번호를 보여주세요",
+      "hidePassword": "비밀번호 숨기기",
+      "hotkey": {
+        "label": "{label}: {value}. 변경",
+        "labelNotSet": "{label}: 설정되지 않았습니다. 변경",
+        "listeningLabel": "{label}: 단축키를 누르면 Escape가 취소됩니다.",
+        "listening": "단축키를 누르세요...",
+        "cancelHint": "{key} 취소"
+      },
+      "combo": {
+        "pressOne": "컨트롤러의 버튼을 누르세요…",
+        "pressTwo": "컨트롤러에서 두 개의 버튼을 함께 누르세요…"
+      },
+      "path": {
+        "pickFile": "{label}: 파일을 선택하세요",
+        "pickFolder": "{label}: 폴더를 선택하세요"
+      }
+    },
+    "players": {
+      "title": "플레이어",
+      "description": "각 플레이어 번호가 게임에서 사용하는 닉네임과 Steam ID입니다.",
+      "loading": "플레이어 슬롯을 읽는 중…",
+      "error": "플레이어 슬롯을 읽을 수 없습니다.",
+      "editorTitle": "닉네임 및 Steam ID",
+      "editorHint": "플레이어 1은 항상 첫 번째 슬롯을 가져오고, 플레이어 2는 두 번째 슬롯을 가져오는 식으로 진행됩니다. 비어 있음은 기본값을 의미합니다.",
+      "nickname": "닉네임",
+      "steamId": "스팀 ID",
+      "nicknameLabel": "플레이어 {number} 닉네임",
+      "steamIdLabel": "플레이어 {number} 스팀 ID",
+      "showFirst_other": "첫 번째 {count} 표시",
+      "showAll_other": "{count} 모두 표시",
+      "hiddenErrors_other": "({count} 오류 있음)",
+      "undo": "변경사항 취소",
+      "save": "플레이어 저장",
+      "saved": "저장한 플레이어"
+    },
+    "gameFolders": {
+      "loading": "게임 폴더 로드 중…",
+      "error": "게임 폴더를 읽을 수 없습니다.",
+      "editorTitle": "게임 폴더",
+      "editorHint": "해당 하위 폴더도 검색됩니다.",
+      "empty": "아직 게임 폴더가 없습니다. 게임을 설치할 폴더(예: D:\\Games 또는 Steam 라이브러리)를 추가하세요.",
+      "missing": "찾을 수 없음",
+      "missingHint": "지금은 이 폴더를 찾을 수 없습니다(드라이브가 분리되어 있습니까?). 목록에 남아 있다가 다시 검색되면 다시 검색됩니다.",
+      "remove": "제거",
+      "removeLabel": "게임 폴더에서 {folder}을(를) 제거하세요",
+      "removed": "{folder}이(가) 게임 폴더에서 제거되었습니다.",
+      "add": "폴더 추가",
+      "searchNow": "지금 검색"
+    },
+    "backup": {
+      "title": "백업 및 전송",
+      "description": "설정, 핸들러, 저장된 프로필, 플레이어 저장(NucleusCoop 폴더) 및 게임 목록을 zip 아카이브로 내보내거나 새 PC에 복원하세요.",
+      "export": "백업 내보내기",
+      "import": "백업 가져오기",
+      "exported": "내보낸 백업({count} 파일): {path}",
+      "imported": "백업이 복원되었습니다({count} 파일).",
+      "missingExecutablesTitle": "이 백업의 일부 게임은 이전 경로에서 찾을 수 없습니다:",
+      "missingExecutablesHint": "라이브러리 또는 게임 폴더에서 \"내 게임 검색\"을 사용하여 이 PC에서 다시 매핑하세요.",
+      "exportingTitle": "백업 생성 중…",
+      "exportingMessage": "패키징 설정, 처리기, 프로필 및 저장. 기다리세요.",
+      "importingTitle": "백업을 가져오는 중…",
+      "importingMessage": "설정, 처리기, 프로필 및 저장을 복원합니다. 기다리세요."
+    },
+    "savesFolder": {
+      "title": "Nucleus 저장 폴더",
+      "description": "Nucleus가 플레이어별 저장 파일, AppData 및 문서를 저장하는 곳입니다(기본값은 %USERPROFILE%\\NucleusCoop).",
+      "change": "폴더 변경",
+      "reset": "기본값으로 재설정",
+      "pickTitle": "새로운 Nucleus 저장 폴더를 선택하세요",
+      "movingTitle": "저장 폴더 이동 중…",
+      "phaseScanning": "기존 저장을 검색하는 중…",
+      "phaseCopying": "새 폴더에 저장 내용을 복사하는 중…",
+      "phaseVerifying": "파일 무결성 확인 중…",
+      "movedToast": "이동 및 확인된 폴더 저장({count} 파일): {path}",
+      "deleteConfirmTitle": "이전 저장 폴더를 삭제하시겠습니까?",
+      "deleteConfirmBody": "모든 {count} 파일은 {newPath}에서 100% SHA-256 일치로 복사 및 확인되었습니다. 이전 폴더({oldPath})를 삭제하시겠습니까?",
+      "keepOld": "나중에 삭제하겠습니다",
+      "deleteOld": "오래된 폴더 삭제",
+      "deletedOldToast": "기존 저장 폴더가 삭제되었습니다.",
+      "deletedOldPartialToast": "이전 저장 폴더가 정리되었습니다(사용 중인 {skipped} 파일은 건너뛰었습니다)."
+    },
+    "infoTools": {
+      "title": "정보 및 도구",
+      "description": "환경 세부 정보, Nucleus 폴더 및 유지 관리 작업."
+    },
+    "about": {
+      "title": "소개",
+      "tagline": "PC 게임을 위한 무료 오픈 소스 분할 화면입니다. 플레이어가 제작한 소파용 제품입니다.",
+      "overview": "Nucleus Co-op은 단일 PC에서 동일한 게임의 여러 격리된 인스턴스를 실행하므로 분할 화면, 분할 화면 + LAN 또는 여러 모니터에서 플레이할 수 있습니다. 커뮤니티에서 만든 핸들러를 사용하여 각 플레이어의 창 배치, 패치, 구성 변경, 게임 저장, 오디오 라우팅 및 독립 컨트롤러, 키보드 및 마우스를 관리합니다.",
+      "facts": {
+        "version": "버전",
+        "hub": "허브",
+        "admin": "관리자"
+      },
+      "hubOnline": "온라인",
+      "hubOffline": "오프라인",
+      "folders": {
+        "install": "설치 위치",
+        "openInstall": "파일 탐색기에서 설치 폴더를 엽니다.",
+        "handlers": "핸들러 폴더",
+        "openHandlers": "파일 탐색기에서 핸들러 폴더를 엽니다."
+      },
+      "updates": {
+        "label": "핸들러 업데이트",
+        "description": "허브에 게임 핸들러의 최신 버전을 요청합니다. 그러면 업데이트가 라이브러리와 다운로드에 표시됩니다.",
+        "button": "지금 확인하세요",
+        "done": "업데이트 확인 완료"
+      },
+      "reload": {
+        "label": "핸들러 다시 로드",
+        "description": "예를 들어 하나를 편집한 후 모든 처리기 파일을 다시 읽습니다.",
+        "button": "새로고침",
+        "done": "핸들러가 다시 로드됨"
+      },
+      "artwork": {
+        "label": "표지 및 스크린샷",
+        "description": "허브에서 라이브러리에 있는 모든 게임의 누락된 아트를 다운로드합니다. 이미 가지고 있는 파일은 그대로 유지됩니다.",
+        "button": "모든 게임에 대해 다운로드",
+        "starting": "시작 중…",
+        "progress_other": "{done}/{count} 게임",
+        "done": "표지 및 스크린샷 다운로드됨"
+      },
+      "admin": {
+        "label": "관리자 권한",
+        "description": "일부 핸들러는 Nucleus Co-op이 관리자로 실행될 때만 작동합니다.",
+        "button": "관리자로 다시 시작",
+        "confirmTitle": "관리자로 다시 시작하시겠습니까?",
+        "confirmMessage": "Nucleus Co-op이 닫혔다가 관리자 권한으로 다시 열립니다. 일부 핸들러에게는 필요합니다. Windows에서는 이를 허용할지 묻는 메시지를 표시합니다."
+      },
+      "links": {
+        "docs": "문서",
+        "faq": "FAQ",
+        "hub": "허브"
+      },
+      "supporters": {
+        "label": "Patreon 후원자",
+        "description": "Nucleus Co-op은 Patreon에서 지원해 주시는 분들 덕분에 무료로 유지됩니다.",
+        "button": "크레딧을 굴려보세요"
+      }
+    },
+    "supporters": {
+      "crumb": "서포터즈",
+      "title": "패트리온 서포터즈",
+      "intro": "Nucleus Co-op은 무료이며 오픈 소스입니다. 이 사람들은 그런 식으로 유지하는 데 도움을 줍니다.",
+      "count_other": "{count} 지지자",
+      "thanks": "♥♥ 감사합니다 ♥♥",
+      "patreon": "Patreon에서 Nucleus Co-op 지원",
+      "musicCredit": "음악: {link}",
+      "replay": "다시 굴려",
+      "mute": "음악 음소거",
+      "unmute": "음악을 재생",
+      "muteShort": "음소거",
+      "unmuteShort": "음악",
+      "paused": "일시중지됨",
+      "savedCopy": "오프라인: {date}에 저장된 목록",
+      "loading": "서포터 로드 중…",
+      "errorTitle": "서포터즈 목록을 볼 수 없습니다",
+      "keys": "키보드: <b>{pause}</b> 일시 중지, <b>{mute}</b> 음소거, <b>{back}</b> 뒤로 이동",
+      "keysStill": "키보드: <b>{mute}</b> 음소거, <b>{back}</b> 뒤로 이동"
+    }
+  },
+  "host": {
+    "settings": {
+      "sections": {
+        "general": {
+          "title": "일반",
+          "description": "게임 인스턴스에서 사용되는 언어, 네트워크 및 Windows 사용자 계정입니다."
+        },
+        "players": {
+          "title": "플레이어",
+          "description": "게임패드가 플레이어에게 할당되는 방식. 닉네임과 Steam ID는 플레이어 목록과 함께 편집됩니다."
+        },
+        "gameFolders": {
+          "title": "게임 폴더",
+          "description": "게임을 설치하는 폴더입니다. Nucleus는 설치된 핸들러의 게임을 찾기 때문에 각 실행 파일을 선택할 필요가 없습니다. 오프라인으로 작동합니다."
+        },
+        "hotkeys": {
+          "title": "키보드 단축키",
+          "description": "게임 세션 중에 사용할 수 있는 단축키입니다. 변경사항은 다음 세션부터 적용됩니다."
+        },
+        "gamepad": {
+          "title": "게임패드 단축키",
+          "description": "게임 세션 중에 사용할 수 있는 버튼 조합(XInput 게임패드) Steam 입력이 방해가 될 수 있습니다. Nucleus 창 자체는 모든 게임패드에서 작동합니다. D 패드나 왼쪽 스틱으로 이동하고, A로 선택하고, B로 돌아가고, 오른쪽 스틱으로 스크롤합니다."
+        },
+        "audio": {
+          "title": "오디오",
+          "description": "각 게임 인스턴스의 재생 장치입니다. 이는 모든 게임에서 작동하지 않을 수 있습니다.",
+          "descriptionWithDefault": "각 게임 인스턴스의 재생 장치입니다. 이는 모든 게임에서 작동하지 않을 수 있습니다. 기본 재생 장치: {device}."
+        },
+        "layout": {
+          "title": "레이아웃",
+          "description": "사용자 정의 화면 레이아웃, 분할 화면 배경, 컷신 모드 및 Windows 병합의 기본값입니다. 프로필은 자체 복사본을 유지합니다."
+        }
+      },
+      "fields": {
+        "misc": {
+          "appLanguage": {
+            "label": "언어",
+            "description": "Nucleus Co-op의 창 및 메시지 언어. 핸들러 메모와 게임 이름은 작성자가 작성한 그대로 유지됩니다."
+          },
+          "gameLanguage": {
+            "label": "게임 언어",
+            "description": "게임에 보고된 언어입니다. 게임에서 시스템 언어를 확인하지 않으면 이 언어가 사용됩니다.",
+            "automatic": "자동(Steam 클라이언트 언어)"
+          },
+          "network": {
+            "label": "네트워크 어댑터",
+            "description": "각 인스턴스의 IP 주소를 변경하는 핸들러에서 사용되는 어댑터입니다."
+          },
+          "useNicknames": {
+            "label": "게임 내 닉네임 사용",
+            "description": "핸들러가 지원하는 경우 플레이어 닉네임이 게임에 전달됩니다."
+          },
+          "keepAccounts": {
+            "label": "Nucleus 사용자 계정 유지",
+            "description": "Nucleus가 일부 게임에 대해 생성한 Windows 사용자 계정을 유지합니다. 꺼져 있으면 이를 사용하는 다음 게임에서 파일과 함께 삭제하고 저장합니다.",
+            "confirm": {
+              "title": "Nucleus 사용자 계정 유지를 끄시겠습니까?",
+              "message": "다음에 별도의 Windows 사용자 계정을 사용하는 게임을 실행할 때 Nucleus는 생성된 모든 계정과 해당 파일을 삭제하고 저장합니다.",
+              "confirmLabel": "끄다"
+            }
+          },
+          "nucleusAccountPassword": {
+            "label": "Nucleus 사용자 계정 비밀번호",
+            "description": "Nucleus가 생성하는 Windows 계정의 비밀번호입니다. Settings.ini에 일반 텍스트로 저장됩니다. 12345 또는 비어 있으면 내장된 비밀번호를 사용합니다."
+          },
+          "autoDesktopScaling": {
+            "label": "세션 중에 데스크톱 크기를 100%로 설정",
+            "description": "일부 게임에서는 창을 올바르게 배치하려면 100% 디스플레이 크기 조정이 필요합니다."
+          },
+          "fastLaunch": {
+            "label": "빠른 실행",
+            "description": "항상 핸들러의 전체 일시 중지를 기다리는 대신 이전 인스턴스가 준비되는 즉시 각 인스턴스를 시작합니다. 게임이 제대로 실행되지 않으면 이 기능을 끄세요."
+          },
+          "ignoreInputLockReminder": {
+            "label": "입력을 잠그라는 알림을 받지 않음",
+            "description": "꺼져 있으면 시작 시 키보드 및 마우스 입력을 잠그는 방법을 설명하는 메시지가 나타납니다."
+          },
+          "disableGameProfiles": {
+            "label": "게임 프로필 비활성화",
+            "description": "Nucleus는 게임별 프로필 대신 이러한 전역 설정을 사용합니다."
+          },
+          "autoSearchGame": {
+            "label": "핸들러 설치 후 이 폴더 검색",
+            "description": "핸들러를 설치하면 Nucleus는 실행 파일이 어디에 있는지 묻기 전에 아래 폴더에서 해당 게임을 찾습니다."
+          }
+        },
+        "players": {
+          "assignGamepadsByIndex": {
+            "label": "인덱스별로 게임패드 할당",
+            "description": "새 게임의 기본값: 프로필은 하드웨어 ID 대신 게임패드 API 인덱스를 저장합니다(일부 핸들러는 이를 끕니다). 모드를 전환하면 이전 프로필이 로드되지 않을 수 있습니다."
+          },
+          "assignGamepadsOnButtonPress": {
+            "label": "버튼을 누를 때 게임패드 할당",
+            "description": "새 게임의 기본값: 프로필은 플레이어가 저장된 버튼을 재사용하는 대신 버튼을 누를 때 게임패드를 할당합니다. 맞춤 별명과 잘 작동합니다."
+          }
+        },
+        "hotkeys": {
+          "closeApp": {
+            "label": "핵 닫기"
+          },
+          "stopSession": {
+            "label": "세션 중지"
+          },
+          "topMost": {
+            "label": "맨 위로 전환"
+          },
+          "setFocus": {
+            "label": "초점 해제 전환"
+          },
+          "resetWindows": {
+            "label": "창 재설정"
+          },
+          "cutscenesMode": {
+            "label": "컷신 모드"
+          },
+          "switchLayout": {
+            "label": "레이아웃 전환"
+          },
+          "shortcutsReminder": {
+            "label": "바로가기 알림 표시"
+          },
+          "switchMergerWindow": {
+            "label": "병합된 창 전환",
+            "description": "Windows 합병: 누를 때마다 또 다른 게임 창이 앞으로 나타납니다(예: Alt+Tab)."
+          },
+          "lockInputs": {
+            "label": "입력 키 잠금",
+            "description": "세션 중에 키보드 및 마우스 입력을 잠그거나 잠금 해제합니다(수정자 없음)."
+          }
+        },
+        "gamepad": {
+          "setFocus": {
+            "label": "초점 해제 전환"
+          },
+          "close": {
+            "label": "핵 닫기"
+          },
+          "stopSession": {
+            "label": "세션 중지"
+          },
+          "topMost": {
+            "label": "맨 위로 전환"
+          },
+          "resetWindows": {
+            "label": "창 재설정"
+          },
+          "cutscenesMode": {
+            "label": "컷신 모드"
+          },
+          "switchLayout": {
+            "label": "레이아웃 전환"
+          },
+          "lockInputs": {
+            "label": "입력 잠금/잠금 해제"
+          },
+          "releaseCursor": {
+            "description": "게임 창 밖으로 커서를 가져오려면 Alt+Tab을 보냅니다."
+          },
+          "type": {
+            "label": "게임패드 유형",
+            "description": "바로가기에 대해 표시되는 버튼 이름과 그림."
+          }
+        },
+        "audio": {
+          "mode": {
+            "label": "재생 장치",
+            "choices": {
+              "sameDevice": "모든 인스턴스에 기본 재생 장치 사용",
+              "perInstance": "각 인스턴스에 대한 장치 선택"
+            }
+          },
+          "instance": {
+            "label": "인스턴스 {number}",
+            "description": "\"각 인스턴스에 대한 장치 선택\"이 선택된 경우 사용됩니다."
+          }
+        },
+        "layout": {
+          "verticalLines": {
+            "label": "수직 분할",
+            "description": "사용자 정의 레이아웃 그리드의 열에서 1을 뺀 값입니다."
+          },
+          "horizontalLines": {
+            "label": "수평 분할",
+            "description": "사용자 정의 레이아웃 그리드의 행에서 1을 뺀 값입니다. 최대 플레이어 수 = (가로 + 1) × (세로 + 1)."
+          },
+          "splitDiv": {
+            "label": "분할 화면 분할",
+            "description": "게임 창 뒤의 화면을 색상으로 채웁니다. 모든 게임에서 작동하지 않을 수 있습니다."
+          },
+          "splitDivColor": {
+            "label": "배경색"
+          },
+          "hideDesktopOnly": {
+            "label": "데스크톱만 숨기기",
+            "description": "게임 창의 크기를 조정하거나 이동하지 않고 배경 창만 표시합니다."
+          },
+          "cutscenesMuteAudioOnly": {
+            "label": "컷씬 모드: 오디오만 음소거",
+            "description": "아래 두 가지 옵션과 함께 사용할 수 없습니다."
+          },
+          "cutscenesKeepAspectRatio": {
+            "label": "컷씬 모드: 원래 창 크기 유지"
+          },
+          "cutscenesUnfocus": {
+            "label": "컷씬 모드: 초점이 맞지 않는 창"
+          },
+          "windowsMerger": {
+            "label": "Windows 합병",
+            "description": "게임 창을 하나의 창으로 병합하여 무손실 크기 조정을 사용할 수 있습니다. 다중 모니터는 아직 지원되지 않습니다."
+          },
+          "losslessHook": {
+            "label": "무손실 후크",
+            "description": "무손실 스케일링은 다른 창에 포커스가 있을 때 계속 확대됩니다(입력을 받기 위해 실제 포커스가 필요한 게임의 경우)."
+          },
+          "mergerResolution": {
+            "label": "Windows 합병 해결",
+            "description": "병합된 창의 크기입니다. 기본 화면으로 기본 설정됩니다.",
+            "choice": "{width} × {height} ({screens})"
+          }
+        }
+      },
+      "colors": {
+        "black": "블랙",
+        "gray": "그레이",
+        "white": "화이트",
+        "darkBlue": "진한 파란색",
+        "blue": "블루",
+        "purple": "보라색",
+        "pink": "핑크",
+        "red": "빨간색",
+        "orange": "오렌지",
+        "yellow": "노란색",
+        "green": "녹색"
+      },
+      "gamepadButtons": {
+        "dpadUp": "D 패드 위로",
+        "dpadDown": "D 패드 아래로",
+        "dpadLeft": "D 패드 왼쪽",
+        "dpadRight": "D 패드 오른쪽",
+        "leftStick": "왼쪽 스틱",
+        "rightStick": "오른쪽 스틱",
+        "cross": "십자가",
+        "circle": "서클",
+        "square": "광장",
+        "triangle": "삼각형"
+      },
+      "rules": {
+        "gamepadAssignment": "\"인덱스로 게임패드 할당\" 및 \"버튼 누를 때 게임패드 할당\"을 둘 다 설정할 수는 없습니다.",
+        "cutscenesMuteAudioOnly": "\"오디오만 음소거\"는 다른 컷신 모드 옵션과 결합할 수 없습니다."
+      },
+      "reminderImage": {
+        "keyboardTitle": "키보드 단축키",
+        "gamepadTitle": "게임패드 단축키",
+        "rows": {
+          "closeApp": "핵 닫기",
+          "stopSession": "세션 중지",
+          "topMost": "맨 위로 전환",
+          "setFocus": "초점 해제 전환",
+          "resetWindows": "창 재설정",
+          "cutscenesMode": "컷신 모드",
+          "switchLayout": "레이아웃 전환",
+          "shortcutsReminder": "바로가기 알림",
+          "switchMergerWindow": "병합된 창 전환",
+          "lockInputs": "입력 잠금/잠금 해제"
+        }
+      },
+      "errors": {
+        "unknownSetting": "알 수 없는 설정입니다.",
+        "invalidValue": "값이 잘못되었습니다.",
+        "alreadyUsed": "\"{label}\"에서 이미 사용했습니다.",
+        "toggle": "참 또는 거짓을 사용하세요.",
+        "wholeNumber": "정수를 입력하세요.",
+        "numberRange": "{min}에서 {max} 사이의 숫자를 입력하세요.",
+        "choice": "나열된 값 중 하나를 선택합니다.",
+        "maxLength_other": "최대 {count}자를 사용하세요.",
+        "lineBreaks": "줄 바꿈은 허용되지 않습니다.",
+        "codePage": "일부 문자는 이 PC의 Settings.ini에 저장할 수 없습니다(시스템 코드 페이지를 사용함).",
+        "hotkeyFormat": "하나의 수정자와 하나의 키(예: Ctrl+Q)를 사용합니다.",
+        "hotkeyModifier": "수정자는 Ctrl, Alt 또는 Shift여야 합니다.",
+        "hotkeyKey": "키는 단일 문자 또는 숫자여야 합니다.",
+        "singleButton": "단일 버튼을 사용하십시오.",
+        "twoButtons": "가이드 + Y와 같이 두 개의 버튼 조합을 사용합니다.",
+        "unknownButton": "'{code}'은(는) 게임패드 버튼 코드가 아닙니다.",
+        "differentButtons": "두 개의 다른 버튼을 사용하십시오.",
+        "bothTriggers": "두 트리거를 결합할 수 없습니다. 버튼이 있는 트리거를 사용하세요.",
+        "noGamepad": "XInput 게임패드가 연결되어 있지 않습니다.",
+        "noButtonPressed": "게임패드 버튼을 누르지 않았습니다."
+      },
+      "players": {
+        "errors": {
+          "numberRange": "플레이어 번호는 1부터 {max}까지입니다.",
+          "listedTwice": "플레이어 {number}이(가) 두 번 나열됩니다.",
+          "steamIdFormat": "Steam ID는 17자리입니다(예: 76561199075562883).",
+          "nicknameInUse": "이 닉네임은 {number} 플레이어가 이미 사용하고 있습니다.",
+          "steamIdInUse": "이 Steam ID는 {number} 플레이어가 이미 사용하고 있습니다.",
+          "nicknameCharacters": "닉네임은 폴더 이름으로 사용됩니다. \\ / : * ? \" < > |."
+        }
+      }
+    },
+    "errors": {
+      "gameNotFound": "게임을 찾을 수 없습니다.",
+      "fileNotFound": "파일이 존재하지 않습니다.",
+      "folderNotFound": "폴더가 존재하지 않습니다."
+    },
+    "library": {
+      "gameMenu": {
+        "notes": {
+          "label": "핸들러 작성자의 메모",
+          "description": "핸들러 작성자가 작성한 메모를 표시합니다."
+        },
+        "details": {
+          "label": "Nucleus 게임 세부 정보",
+          "description": "실행 파일, 아키텍처, 핸들러 파일, 콘텐츠 폴더 및 지원되는 입력."
+        },
+        "openHandler": {
+          "label": "게임 핸들러 열기",
+          "description": "텍스트 편집기에서 처리기 스크립트를 엽니다."
+        },
+        "openExeFolder": {
+          "label": "원본 Exe 경로 열기",
+          "description": "게임 실행 파일의 폴더를 엽니다."
+        },
+        "openContentFolder": {
+          "label": "Nucleus 콘텐츠 폴더 열기",
+          "description": "게임 인스턴스가 들어 있는 폴더를 엽니다."
+        },
+        "deleteContentFolder": {
+          "label": "게임 콘텐츠 폴더 삭제",
+          "description": "남은 게임 프로세스를 닫고 게임 인스턴스를 삭제합니다.",
+          "confirmRecycle": "'{folder}' 및 모든 내용을 삭제하시겠습니까? 폴더가 휴지통으로 이동됩니다. 실행 중인 {game} 프로세스가 먼저 닫힙니다.",
+          "confirmPermanent": "'{folder}' 및 모든 내용을 영구적으로 삭제하시겠습니까? 이 드라이브에는 휴지통이 없습니다. 실행 중인 {game} 프로세스가 먼저 닫힙니다."
+        },
+        "openUserConfig": {
+          "label": "UserProfile 구성 경로 열기"
+        },
+        "deleteUserConfig": {
+          "label": "UserProfile 구성 경로 삭제"
+        },
+        "openUserSave": {
+          "label": "UserProfile 저장 경로 열기"
+        },
+        "deleteUserSave": {
+          "label": "사용자 프로필 저장 경로 삭제"
+        },
+        "openDocumentsConfig": {
+          "label": "문서 구성 경로 열기"
+        },
+        "deleteDocumentsConfig": {
+          "label": "문서 구성 경로 삭제"
+        },
+        "openDocumentsSave": {
+          "label": "문서 저장 경로 열기"
+        },
+        "deleteDocumentsSave": {
+          "label": "문서 저장 경로 삭제"
+        },
+        "deleteFolder": {
+          "confirmRecycle": "'{folder}' 및 모든 내용을 삭제하시겠습니까? 폴더가 휴지통으로 이동됩니다.",
+          "confirmPermanent": "'{folder}' 및 모든 내용을 영구적으로 삭제하시겠습니까? 이 드라이브에는 휴지통이 없습니다."
+        },
+        "nucleusFolder": "핵: {name}",
+        "openBackup": {
+          "label": "백업 폴더 열기",
+          "description": "핸들러가 세션 사이에 각 플레이어에 대해 백업하는 파일입니다."
+        },
+        "deleteBackup": {
+          "label": "백업 폴더 삭제",
+          "confirmRecycle": "{game}의 {nickname} 백업 폴더를 삭제하시겠습니까? 휴지통으로 이동합니다.",
+          "confirmPermanent": "{game}의 {nickname} 백업 폴더를 완전히 삭제하시겠습니까? 이 드라이브에는 휴지통이 없습니다."
+        },
+        "useApiIndex": {
+          "label": "인덱스별로 게임패드 할당",
+          "description": "프로필은 하드웨어 ID 대신 게임패드 API 인덱스를 저장합니다. 버튼을 누를 때 할당을 끕니다."
+        },
+        "useGamepadButtonPress": {
+          "label": "버튼을 누를 때 게임패드 할당(프로필)",
+          "description": "프로필은 저장된 게임패드를 재사용하는 대신 버튼을 눌러 게임패드를 할당합니다. 인덱스별 할당을 끕니다."
+        },
+        "useApiIndexForGuests": {
+          "label": "게스트에게만 색인별로 게임패드 할당",
+          "description": "게스트 플레이어(인스턴스당 여러 플레이어)만 API 인덱스에 의해 할당됩니다."
+        },
+        "keepInstancesFolder": {
+          "label": "인스턴스 콘텐츠 폴더 유지",
+          "description": "게임을 다시 선택하거나 세션이 종료되면 게임 인스턴스를 다시 빌드하는 대신 게임 인스턴스를 유지합니다."
+        },
+        "disableProfiles": {
+          "label": "프로필 비활성화",
+          "description": "이 게임의 프로필을 끕니다. 대신 전역 설정이 사용됩니다."
+        },
+        "disableHandlerUpdate": {
+          "label": "핸들러 업데이트 비활성화",
+          "description": "이 핸들러의 최신 버전에 대한 허브 확인을 중지합니다."
+        },
+        "changeIcon": {
+          "label": "게임 아이콘 변경",
+          "description": "게임 아이콘으로 사용할 이미지나 실행 파일을 선택하세요.",
+          "filters": {
+            "imagesAndExecutables": "이미지 및 실행 파일",
+            "images": "이미지",
+            "executables": "실행 파일"
+          }
+        },
+        "gameAssets": {
+          "label": "게임 자산",
+          "description": "표지와 스크린샷을 다운로드했습니다."
+        },
+        "openCoverFolder": {
+          "label": "표지 폴더 열기"
+        },
+        "openScreenshotsFolder": {
+          "label": "스크린샷 폴더 열기"
+        },
+        "steamLanguage": {
+          "label": "스팀 언어",
+          "description": "이 게임의 Steam 에뮬레이터에서 보고하는 언어입니다. \"{appSetting}\"은 전역 설정을 사용합니다.",
+          "appSetting": "앱 설정"
+        },
+        "remove": {
+          "label": "목록에서 게임 제거",
+          "description": "라이브러리에서 게임을 제거합니다. 핸들러는 설치된 상태로 유지됩니다.",
+          "confirm": "라이브러리에서 {game}을(를) 제거하시겠습니까? 핸들러는 설치된 상태로 유지됩니다."
+        }
+      },
+      "errors": {
+        "itemUnavailable": "이 메뉴 항목은 이 게임에서 사용할 수 없습니다.",
+        "exeFolderMissing": "이 게임의 원래 실행 경로를 열 수 없습니다. 폴더가 존재하지 않습니다.",
+        "contentFilesLocked": "콘텐츠 폴더의 일부 파일이 다른 프로그램에 의해 잠겨 있어 Nucleus가 해당 파일을 삭제할 수 없습니다. 해당 프로그램을 닫거나 컴퓨터를 다시 시작한 후 다시 시도하세요.",
+        "invalidSteamLanguage": "나열된 Steam 언어 중 하나를 선택하세요.",
+        "handlerFileMissing": "핸들러 파일이 존재하지 않습니다.",
+        "folderGone": "폴더가 더 이상 존재하지 않습니다.",
+        "fileGone": "파일이 더 이상 존재하지 않습니다.",
+        "sessionRunning": "먼저 실행 중인 게임 세션을 중지하세요.",
+        "sessionRunningReload": "핸들러를 다시 로드하기 전에 실행 중인 게임 세션을 중지하세요.",
+        "deleteFailed": "'{folder}'을(를) 삭제할 수 없습니다: {error}",
+        "unsupportedIcon": "이미지(png, jpg, gif, bmp, tif, ico) 또는 실행 파일을 사용하세요.",
+        "contextMissing": "{game} 처리기는 {executable} 옆에 {files}을 예상합니다. 게임 설치 폴더 내에서 실행 파일을 선택하세요.",
+        "noHandler": "설치된 핸들러는 {executable}을 지원하지 않습니다. 먼저 게임 핸들러를 설치하세요.",
+        "alreadyInLibrary": "이 실행 파일은 라이브러리의 {game}에서 이미 사용되었습니다.",
+        "noHubHandler": "이 게임의 핸들러는 허브에서 제공되지 않습니다. 다운로드할 아트워크가 없습니다.",
+        "executableNotFound": "실행 파일이 존재하지 않습니다.",
+        "exFat": "\"exFAT\"는 지원되는 드라이브 형식이 아닙니다. 기호 링크를 지원하지 않습니다. 게임을 NTFS 드라이브로 이동하거나 드라이브를 NTFS로 포맷하세요.",
+        "handlerNotFound": "핸들러를 찾을 수 없습니다.",
+        "handlerMismatch": "{executable}은 {game} 핸들러와 일치하지 않습니다(핸들러가 옆에 검사하는 파일과 함께 {expected}를 예상합니다).",
+        "artworkFailed": "작품을 다운로드할 수 없습니다: {error}",
+        "contextExcluded": "{game} 핸들러는 {files}이 옆에 있는 경우(게임의 다른 버전 또는 버전) {executable}을 허용하지 않습니다. 이 핸들러에 해당하는 에디션의 실행 파일을 선택하세요."
+      }
+    },
+    "handlers": {
+      "errors": {
+        "unsupportedFile": "지원되지 않는 파일: 핸들러 아카이브(.nc, .zip) 또는 핸들러 스크립트(.js)를 사용하세요.",
+        "notAHandler": "이 파일은 Nucleus 핸들러가 아닙니다(Game.GameName 또는 Game.ExecutableName 없음).",
+        "notFromHub": "이 핸들러는 허브에서 제공되지 않으므로 허브에서 업데이트할 수 없습니다.",
+        "unknownToHub": "허브는 이 핸들러를 모릅니다.",
+        "noPackage": "이 처리기에는 허브에 게시된 패키지가 없습니다.",
+        "noChecksum": "허브가 이 처리기 패키지의 체크섬을 제공하지 않았으므로 확인할 수 없습니다. 나중에 다시 시도하세요.",
+        "installFailed": "핸들러를 설치할 수 없습니다: {error}",
+        "alreadyInstalled": "{game}에 대한 처리기가 이미 설치되어 있습니다.",
+        "invalidHandler": "핸들러가 설치되었지만 로드할 수 없습니다. 오류가 있습니다.",
+        "sessionRunning": "핸들러를 설치하기 전에 실행 중인 게임 세션을 중지하세요."
+      },
+      "package": {
+        "unsafePath": "아카이브에 안전하지 않은 경로가 포함되어 있습니다: {path}",
+        "invalidArchive": "파일이 유효한 핸들러 아카이브(.nc 또는 .zip)가 아닙니다.",
+        "noScript": "아카이브에는 handler.js가 없습니다. Nucleus 핸들러 패키지인지 확인하세요.",
+        "notAHandler": "아카이브의 스크립트는 Game.GameName 또는 Game.ExecutableName을 선언하지 않습니다. 이는 Nucleus 핸들러가 아닙니다.",
+        "noGameName": "핸들러에 사용 가능한 게임 이름이 없습니다."
+      },
+      "reload": {
+        "keptPrevious": "{file}이(가) 다시 로드되지 않았습니다. 최신 변경 사항에 오류가 있습니다. 파일이 수정될 때까지 이전 버전이 계속 사용됩니다.\n\n{details}"
+      }
+    },
+    "hub": {
+      "errors": {
+        "offline": "{hub}에 연결할 수 없습니다.",
+        "offlineBecause": "{hub}에 연결할 수 없습니다: {error}",
+        "unexpectedAnswer": "허브에서 예상치 못한 답변을 보냈습니다.",
+        "busy": "허브가 사용 중입니다(이 주소에서 요청이 너무 많음). 나중에 다시 시도하세요.",
+        "busyRetryIn_other": "허브가 사용 중입니다(이 주소의 요청이 너무 많음). {count} 초 후에 다시 시도하세요.",
+        "httpStatus": "서버가 {status} {reason}에 응답했습니다.",
+        "downloadBusy": "다운로드 실패: 허브가 사용 중입니다(이 주소의 요청이 너무 많음). 나중에 다시 시도하세요.",
+        "downloadBusyRetryIn_other": "다운로드 실패: 허브가 사용 중입니다(이 주소의 요청이 너무 많음). {count} 초 후에 다시 시도하세요.",
+        "downloadHttpStatus": "다운로드에 실패했습니다. 서버가 {status} {reason}에 응답했습니다.",
+        "timeout": "서버가 제 시간에 응답하지 않았습니다.",
+        "unreachable": "서버에 연결할 수 없습니다: {error}",
+        "checksumMismatch": "다운로드한 패키지가 허브에 게시된 패키지와 일치하지 않습니다(SHA-256 {actual}, 예상 {expected}). 설치되지 않았습니다."
+      }
+    },
+    "setup": {
+      "steps": {
+        "players": "포지션 플레이어",
+        "options": "옵션"
+      },
+      "checks": {
+        "gameFound": {
+          "ok": "게임 발견",
+          "missing": "게임을 찾을 수 없습니다",
+          "action": "찾기"
+        },
+        "handler": {
+          "updating": "핸들러 업데이트",
+          "updateAvailable": "핸들러 업데이트 가능",
+          "version": "버전 {version}",
+          "action": "업데이트",
+          "upToDate": "핸들러가 최신 상태임"
+        },
+        "oneDrive": {
+          "title": "OneDrive의 문서 폴더",
+          "detail": "문서 폴더가 OneDrive({folder})에 있는 경우 이 처리기를 실행할 수 없습니다."
+        },
+        "gameLocation": {
+          "title": "지원되지 않는 게임 위치",
+          "detail": "이 처리기는 C:\\Users(문서, 데스크톱, 다운로드…) 또는 C:\\Windows에 설치된 게임을 지원하지 않습니다."
+        },
+        "admin": {
+          "ok": "관리자 권한",
+          "needed": "관리자 권한이 필요합니다",
+          "detail": "이 처리기를 관리자로 실행하려면 Nucleus Co-op이 필요합니다.",
+          "action": "관리자로 다시 시작"
+        },
+        "nucleusLocation": {
+          "title": "지원되지 않는 Nucleus Co-op 위치",
+          "detail": "게임 폴더 C:\\Users 및 보호된 폴더(예: C:\\Nucleus) 외부에 Nucleus Co-op을 설치합니다."
+        },
+        "devices": {
+          "none": "입력 장치 없음",
+          "noneDetail": "컨트롤러를 연결하세요.",
+          "count_other": "{count} 입력 장치"
+        },
+        "players": {
+          "count_other": "{count} 플레이어",
+          "waitingForProfile": "프로필의 플레이어를 기다리는 중",
+          "profileMatched": "{total} 중 {matched}이(가) 일치했습니다.",
+          "none": "배치된 플레이어 없음",
+          "noneDetail": "화면에 최소한 한 명의 플레이어를 배치합니다."
+        },
+        "inputLock": {
+          "title": "입력을 잠그려면 {key}을 누르세요.",
+          "detail": "일부 핸들러는 게임 창에 키보드와 마우스를 고정해야 합니다. 재생이 끝나면 {key}을 다시 누르세요.",
+          "action": "다시 표시하지 않음"
+        }
+      },
+      "hints": {
+        "pickStepItem": "하나를 선택하세요: {step}",
+        "profileWaitingForPlayer": "플레이어 {number}: 사용할 장치의 버튼이나 키를 누릅니다.",
+        "noDevices": "컨트롤러를 연결하세요.",
+        "padNotIdentified": "게임패드를 눌렀지만 Nucleus는 그것이 어떤 장치인지 알 수 없었습니다. 해당 게임패드에서만 시작을 누르세요. 계속 실패하는 경우 게임패드를 복제하는 도구(HidHide가 없는 DS4Windows, Steam 입력)를 닫습니다.",
+        "padNotIdentifiedSlotMode": "게임패드를 눌렀지만 Nucleus는 그것이 어떤 장치인지 알 수 없었습니다. 해당 게임패드에서만 시작을 누르세요. 계속 실패하는 경우 게임패드를 복제하는 도구(HidHide가 없는 DS4Windows, Steam 입력)를 닫거나 \"슬롯으로 게임패드 식별\"을 켜십시오.",
+        "dragPlayersToScreens": "플레이어를 추가하려면 장치를 화면으로 드래그하세요.",
+        "pressButtonToIdentify": "컨트롤러의 버튼을 누르거나 키보드를 사용하여 표시하세요."
+      },
+      "devices": {
+        "xinput": "X입력 컨트롤러 {number}",
+        "controllerNumber": "컨트롤러 {number}",
+        "controller": "컨트롤러",
+        "dinput": "DirectInput 컨트롤러 {number}",
+        "keyboardMouse": "키보드와 마우스",
+        "virtualMouse": "가상 마우스",
+        "mouse": "마우스",
+        "keyboard": "키보드",
+        "virtualKeyboard": "가상 키보드",
+        "withIds": "{device} ({vid}:{pid})"
+      },
+      "refusals": {
+        "invalidScreen": "이 인덱스가 있는 모니터가 없습니다.",
+        "invalidSlot": "이 인덱스가 있는 슬롯이 없습니다.",
+        "manualLayout": "수동 레이아웃에는 슬롯이 없습니다. 플레이어를 한 지점에 배치합니다.",
+        "profileLocked": "로드된 프로필에 따라 플레이어가 어디로 갈지 결정됩니다.",
+        "deviceNotRevealed": "먼저 이 장치의 버튼을 누르세요.",
+        "slotOccupied": "이 장소가 점령되었습니다.",
+        "notAssigned": "이 장치는 배치되지 않았습니다.",
+        "notAGamepad": "게스트는 게임패드여야 하며 호스트도 마찬가지입니다.",
+        "guestsNotSupported": "이 게임은 인스턴스당 여러 플레이어를 지원하지 않습니다.",
+        "guestLimitReached": "이 인스턴스에는 더 많은 손님을 수용할 수 없습니다.",
+        "alreadyGuest": "이 게임패드는 이미 게스트입니다.",
+        "notAGuest": "이 게임패드는 게스트용이 아닙니다.",
+        "cannotExpand": "이 플레이어는 여기서 성장하거나 축소할 수 없습니다.",
+        "cannotResize": "이 플레이어는 그런 식으로 크기를 조정할 수 없습니다.",
+        "noFreeSlot": "여유 슬롯이 없습니다.",
+        "nothingToPlace": "공개된 장치가 배치 대기 중이 아닙니다.",
+        "full": "모든 슬롯이 사용되며 모니터를 더 이상 분할할 수 없습니다."
+      },
+      "errors": {
+        "noSetup": "열려 있는 게임 설정이 없습니다.",
+        "sessionRunning": "세션이 실행 중입니다.",
+        "libraryNotLoaded": "게임 라이브러리가 아직 로드되지 않았습니다.",
+        "cannotGoNext": "이 단계는 완료되지 않았거나 마지막 단계입니다.",
+        "firstStep": "이것이 첫 번째 단계입니다.",
+        "notAChoice": "이 옵션은 값 목록이 아닙니다.",
+        "noValue": "이 인덱스에는 값이 없습니다.",
+        "notAText": "이 옵션은 텍스트가 아닙니다.",
+        "customStepNotFound": "사용자 정의 단계를 찾을 수 없습니다.",
+        "noItem": "이 색인에는 항목이 없습니다.",
+        "noIdentitySlot": "이 플레이어에는 ID 슬롯이 없습니다.",
+        "emptyNickname": "닉네임은 비워둘 수 없습니다.",
+        "steamIdLocked": "이 핸들러는 Steam ID를 설정합니다.",
+        "steamIdFormat": "Steam ID는 17자리여야 합니다(예: 76561199075562883).",
+        "steamIdInUse": "다른 플레이어 슬롯이 이 Steam ID를 사용합니다.",
+        "noAudioSlot_other": "플레이어별 오디오는 첫 번째 {count} 플레이어에서 사용할 수 있습니다.",
+        "audioOutputNotFound": "오디오 출력을 찾을 수 없습니다.",
+        "checkNotFound": "수표를 찾을 수 없습니다.",
+        "noFix": "이 검사에는 수정 사항이 없습니다.",
+        "needsPicker": "게임 실행 파일을 선택하세요.",
+        "adminCancelled": "관리자로 다시 시작이 취소되었습니다.",
+        "updatesUnavailable": "처리기 업데이트를 사용할 수 없습니다.",
+        "updateBusy": "핸들러가 이미 업데이트 중입니다.",
+        "cannotVibrate": "이 기기는 진동할 수 없습니다.",
+        "deviceNotFound": "장치를 찾을 수 없습니다.",
+        "playerNotFound": "플레이어를 찾을 수 없습니다.",
+        "optionNotFound": "옵션을 찾을 수 없습니다."
+      }
+    },
+    "profiles": {
+      "unreadable": "이 프로필을 읽을 수 없습니다.",
+      "errors": {
+        "disabled": "이 게임의 프로필이 꺼져 있습니다.",
+        "notFound": "프로필을 찾을 수 없습니다.",
+        "cannotLoad": "프로필을 로드할 수 없습니다.",
+        "audioUnavailable": "이 오디오 출력을 사용할 수 없습니다."
+      }
+    },
+    "session": {
+      "actions": {
+        "toggleTopmost": "항상 위에 토글",
+        "setFocus": "초점이 맞지 않는 게임 창",
+        "resetWindows": "창 재설정",
+        "cutscenesMode": "컷신 모드",
+        "switchLayout": "레이아웃 전환",
+        "shortcutsReminder": "바로가기 알림",
+        "switchMergerForeground": "다음 병합 창"
+      },
+      "errors": {
+        "alreadyRunning": "세션이 이미 실행 중입니다.",
+        "notReady": "설정을 재생할 준비가 되지 않았습니다.",
+        "startFailed": "세션을 시작할 수 없습니다: {error}",
+        "notRunning": "실행 중인 세션이 없습니다.",
+        "inputsLocked": "먼저 입력을 잠금 해제하십시오({key} 누르기).",
+        "stopLocked": "세션을 중지할 수 없습니다. 입력이 잠겨 있습니다.",
+        "launchFailed": "발사에 실패했습니다.",
+        "actionUnavailable": "{action}은(는) 현재 사용할 수 없습니다."
+      },
+      "restart": {
+        "noSession": "실행 중인 세션이 없습니다. 다시 시작할 복사본이 없습니다.",
+        "notReady": "복사가 아직 시작 중입니다. 모든 창이 제자리에 놓일 때까지 기다린 후 다시 시도하세요.",
+        "busy": "다른 복사본을 다시 시작하는 중입니다. 완료될 때까지 기다린 후 다시 시도하세요.",
+        "notSupported": "이 처리기는 게임 복사본을 다시 시작할 수 없습니다. 세션을 중지하고 다시 플레이하세요.",
+        "unknownPlayer": "이 플레이어에는 다시 시작할 게임 사본이 없습니다.",
+        "failed": "복사본을 다시 시작할 수 없습니다."
+      }
+    },
+    "notices": {
+      "handlerError": "핸들러 오류",
+      "setupError": "설정 오류"
+    },
+    "i18n": {
+      "errors": {
+        "notAvailable": "이 언어는 사용할 수 없습니다."
+      }
+    },
+    "app": {
+      "errors": {
+        "sessionRunning": "Nucleus Co-op을 다시 시작하기 전에 실행 중인 세션을 중지하십시오.",
+        "adminDeclined": "관리자 권한이 부여되지 않았습니다.",
+        "adminFailed": "Nucleus Co-op을 관리자로 다시 시작할 수 없습니다.",
+        "invalidUrl": "절대 http 및 https URL만 열 수 있습니다.",
+        "browserFailed": "기본 브라우저를 시작할 수 없습니다.",
+        "invalidPath": "경로는 절대 로컬 경로여야 합니다.",
+        "pathNotFound": "이 파일이나 폴더가 존재하지 않습니다.",
+        "explorerFailed": "파일 탐색기를 시작할 수 없습니다."
+      },
+      "dialogs": {
+        "selectFile": "파일 선택",
+        "selectFolder": "폴더 선택",
+        "allFiles": "모든 파일"
+      },
+      "envChecks": {
+        "learnMore": "자세히 알아보기",
+        "download": "다운로드",
+        "installLocation": {
+          "title": "핵 폴더",
+          "problem": "Nucleus Co-op을 C:\\NucleusCoop(현재 {path})과 같은 짧고 보호되지 않는 폴더로 이동합니다."
+        },
+        "writeAccess": {
+          "title": "폴더 권한",
+          "ok": "Nucleus Co-op은 해당 폴더에 쓸 수 있습니다.",
+          "problem": "Nucleus Co-op은 해당 폴더에 쓸 수 없습니다. 보호된 폴더 밖으로 이동하거나 권한을 확인하세요."
+        },
+        "oneDrive": {
+          "title": "문서 폴더",
+          "ok": "문서 폴더는 로컬입니다.",
+          "problem": "문서는 OneDrive 내부에 있으므로 게임 저장 및 처리기 환경을 손상시킬 수 있습니다."
+        },
+        "antivirus": {
+          "title": "바이러스 백신 제외",
+          "ok": "Nucleus Co-op 폴더는 Windows Defender에서 제외됩니다.",
+          "warning": "Nucleus Co-op 폴더를 바이러스 백신 제외 항목에 추가하면 후크 및 에뮬레이터 파일이 제거되지 않습니다."
+        },
+        "vcRedist": {
+          "title": "Visual C++ 런타임",
+          "ok": "Visual C++ 2015-2022(x86 및 x64)가 설치되었습니다.",
+          "problem": "x86 및 x64 Visual C++ 2015-2022 재배포 가능 패키지를 모두 설치합니다."
+        },
+        "directX": {
+          "title": "DirectX 최종 사용자 런타임",
+          "ok": "레거시 DirectX 런타임 DLL이 있습니다.",
+          "warning": "오래된 게임에는 DirectX 최종 사용자 런타임(2010년 6월)이 필요할 수 있습니다."
+        },
+        "overlays": {
+          "title": "오버레이 및 DirectX 후크",
+          "ok": "충돌하는 오버레이 또는 후크 애플리케이션이 감지되지 않았습니다.",
+          "warning": "실행 중인 오버레이/후크 소프트웨어가 감지되었습니다({apps}). 게임이 충돌하거나 분할에 실패하면 시작하기 전에 이러한 오버레이(및 Discord 오버레이)를 비활성화하세요."
+        },
+        "devMode": {
+          "title": "Windows 개발자 모드",
+          "ok": "활성화 — Nucleus는 관리자 프롬프트 없이 심볼릭 링크를 생성할 수 있습니다.",
+          "warning": "장애가 있는. 한 번 활성화하면 대부분의 처리기와 CLI 실행이 관리 UAC 프롬프트 없이 실행됩니다.",
+          "info": "활성화 이유: Windows 10/11에서 관리자 권한 없이 게임 파일 심볼릭 링크를 생성할 수 있습니다(CLI 및 일반 실행을 원활하게 유지). 결과: Windows에서는 서명되지 않은 UWP/MSIX 패키지를 테스트용으로 로드하는 것을 허용하고 로컬 개발자 디버깅 정책을 완화합니다.",
+          "enable": "활성화"
+        }
+      }
+    },
+    "supporters": {
+      "errors": {
+        "unavailable": "지금은 후원자 목록을 다운로드할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요."
+      }
+    }
+  },
+  "engine": {
+    "titles": {
+      "error": "오류",
+      "warning": "경고",
+      "info": "정보"
+    },
+    "startChecks": {
+      "alreadyRunning": {
+        "title": "Nucleus Co-op은 이미 실행 중입니다.",
+        "message": "Nucleus Co-op은 이미 실행 중입니다. 해당 창이 표시되지 않으면 백그라운드에서 실행 중일 수 있습니다. 작업 관리자를 사용하여 프로세스를 닫습니다."
+      },
+      "missingFile": {
+        "title": "누락된 파일",
+        "message": "{file}이(가) Nucleus Co-op 폴더에 없습니다. 바이러스 백신 프로그램이 Nucleus Co-op 파일을 삭제하거나 차단하고 있지 않은지 확인하십시오. Nucleus Co-op 폴더를 예외 항목에 추가하고 Nucleus Co-op을 다시 추출하십시오. 자세한 내용을 보려면 확인을 클릭하세요."
+      },
+      "environmentError": {
+        "title": "사용자 환경을 확인하는 중 오류가 발생했습니다."
+      },
+      "installPathUnknown": {
+        "message": "Nucleus 설치 경로를 확인할 수 없습니다."
+      },
+      "oneDrive": {
+        "title": "OneDrive를 비활성화해야 합니다.",
+        "messageHelp": "OneDrive를 기본 문서 경로로 사용하면 Nucleus가 저장소에 액세스할 수 없기 때문에 많은 핸들러가 중단됩니다. 문서 경로를 변경하려면 OneDrive 앱에서 로그아웃하고 파일 탐색기에서 문서 폴더를 마우스 오른쪽 버튼으로 클릭하고 속성으로 이동하여 경로 또는 위치를 선택하고 기본 Windows 경로로 설정하세요.\n\n자세한 내용을 보려면 브라우저에서 도움말 페이지를 여시겠습니까?"
+      },
+      "installFolder": {
+        "message": "Nucleus Co-op은 여기에 설치하면 안 됩니다.\n\n다음 폴더에는 설치하지 마십시오.\n- 게임 파일이 포함된 폴더\n- {programFiles} 또는 {programFilesX86}\n- {users}(문서, 데스크톱 또는 다운로드 포함)\n- {windows}과 같은 보안 설정이 있는 모든 폴더\n\n좋은 곳은 {example}"
+      },
+      "vcRedist": {
+        "message": "Microsoft Visual C++ 2015 - 2022 재배포 가능 패키지 {architecture}을 설치하세요.\n\n지금 Microsoft Visual C++ 2015 - 2022 Redistributable {architecture} 버전을 다운로드하여 설치하시겠습니까?",
+        "downloading": "Microsoft Visual C++ 2015 - 2022 재배포 가능 패키지 {architecture} 버전 다운로드"
+      },
+      "webView2": {
+        "title": "Microsoft WebView2 런타임이 설치되지 않았습니다.",
+        "message": "지금 Microsoft WebView2 Runtime을 다운로드하여 설치하시겠습니까?\n\n이것이 없으면 애플리케이션에서 핸들러를 다운로드할 수 없습니다.",
+        "downloading": "Microsoft WebView2 런타임 다운로드"
+      }
+    },
+    "downloader": {
+      "windowTitle": "{file} 다운로드 중."
+    },
+    "startGame": {
+      "launchFailed": "Nucleus는 이 인스턴스에 대한 적절한 프로세스를 시작 및/또는 찾을 수 없습니다. Nucleus를 닫고 다시 시도하십시오."
+    },
+    "host": {
+      "fatalError": {
+        "title": "치명적인 오류",
+        "message": "치명적인 오류가 발생했습니다:\n{message} {stackTrace}"
+      },
+      "interface": {
+        "startFailed": "Nucleus Co-op 인터페이스를 시작할 수 없습니다.\n\n{error}\n\n다른 Nucleus Co-op 창을 닫은 다음 재시도를 클릭하세요.",
+        "keepsCrashing": "Nucleus Co-op 인터페이스가 예기치 않게 계속 중지되어 닫힙니다.\n\n자세한 내용은 {logFile}에 있습니다. 이 문제가 계속 발생하면 Microsoft Edge WebView2 Runtime을 복구하거나 다시 설치하세요.",
+        "crashed": "Nucleus Co-op 인터페이스가 예기치 않게 중지되었습니다. 다시 로드됩니다.",
+        "notResponding": "Nucleus Co-op 인터페이스가 응답하지 않습니다.\n\n지금 새로고침하시겠습니까? 계속 기다리려면 아니요를 클릭하세요.",
+        "runtimeMissing": "Nucleus Co-op의 인터페이스를 표시하려면 Microsoft Edge WebView2 Runtime이 필요하지만 설치되지 않았습니다.\n\n지금 다운로드 페이지를 여시겠습니까?"
+      }
+    },
+    "settingsLoad": {
+      "title": "Nucleus 설정을 로드하는 중에 오류가 발생했습니다! 오류: {error}\n스택 추적:\n{stackTrace}",
+      "message": "Nucleus가 설정을 로드할 수 없습니다.\nsettings.ini를 수동으로 편집하지 마십시오.\n7-Zip으로 Nucleus를 다시 추출해 보세요.\n문제가 지속되면 Discord 서버에 지원을 요청하세요."
+    },
+    "handlers": {
+      "errorTitle": "핸들러 {file} 오류",
+      "reloadFailed": "{file}에 오류가 있어 다시 로드할 수 없습니다.",
+      "scriptError": {
+        "title": "핸들러 오류",
+        "atLine": "{line} {message} 줄에 오류가 있습니다.",
+        "messageReload": "게임 핸들러 {file}에 오류가 있습니다.\n\n이 핸들러의 대상 게임은 오류가 수정될 때까지 목록에 표시되지 않습니다. Nucleus는 파일이 저장되자마자 핸들러를 다시 로드합니다. 그런 다음 게임은 다시 시작할 필요 없이 저절로 돌아옵니다. 핸들러가 허브에서 방금 업데이트된 경우 작성자에게 문제를 보고하세요.\n\n일반적인 오류는 다음과 같습니다.\n- 구문 오류(예: ',' ';' 또는 ']' 누락)\n- 다른 핸들러에 이 GUID가 있습니다(고유해야 합니다!).\n- 코드의 위치나 형식이 올바르지 않습니다.\n(예: Context를 사용하는 메서드는 Game.Play 함수 내에 있어야 합니다)\n\n{details}"
+      },
+      "invalid": {
+        "unreadable": "핸들러 파일을 읽을 수 없습니다.",
+        "noGameName": "핸들러는 \"Game.GameName\"을 설정하지 않습니다.",
+        "noGuid": "핸들러는 \"Game.GUID\"를 설정하지 않습니다."
+      }
+    },
+    "launch": {
+      "inputLockReminder": "일부 처리기에서는 입력을 잠그려면 {key} 키를 눌러야 합니다. 재생이 끝나면 {key}을 다시 눌러 입력 잠금을 해제하는 것을 잊지 마세요. 설정에서 이 메시지를 비활성화할 수 있습니다.",
+      "pickLauncher": {
+        "messageNamed": "게임 런처 실행 파일({file})을 선택한 후 확인을 누르면 계속할 준비가 됩니다.",
+        "message": "게임 런처 실행 파일을 선택한 후 확인을 누르면 계속 진행할 수 있습니다.",
+        "dialogTitleNamed": "실행 프로그램으로 {file} 실행 파일을 선택합니다.",
+        "dialogTitle": "실행 프로그램으로 사용할 실행 파일을 선택하세요.",
+        "fileType": "게임 런처 실행 파일"
+      },
+      "waitForOk": {
+        "gameLaunched": "게임이 시작되면 확인을 누르세요.",
+        "processChanges": "게임 프로세스를 변경할 준비가 되면 확인을 누르세요.",
+        "launchRest": "나머지 인스턴스를 시작할 준비가 되면 확인을 누르세요.",
+        "launchInstance": "{number} 인스턴스를 시작할 준비가 되면 확인을 누르세요.",
+        "searchProcess": "Nucleus가 게임 프로세스를 검색할 준비가 되면 확인을 누르세요.",
+        "installHooks": "후크를 설치하거나 가짜 메시지를 보낼 준비가 되면 확인을 누르세요.",
+        "instanceLaunched": "게임 인스턴스 {number}이 시작되었거나 계속하려면 확인을 누르세요.",
+        "launchFile": "{file}을 시작할 준비가 되면 확인을 누르세요.",
+        "launchGameAfterFile": "게임 인스턴스 시작을 진행할 준비가 되면 확인을 누르세요 {file}",
+        "handlerTextWithPath": "{text} 파일 경로: {path}"
+      },
+      "windowNotFound": {
+        "idInWindowTitle": "IdInWindowTitle: {process}(pid:{pid})에 대한 기본 창 핸들을 찾을 수 없습니다.",
+        "changeWindowTitle": "ChangeWindowTitle: {process}(pid:{pid})에 대한 기본 창 핸들을 찾을 수 없습니다."
+      },
+      "invalidZip": "Zip 파일이 존재하지 않거나, 손상되었거나, 지원되지 않는 형식입니다.",
+      "errorReportFailed": "너무 열심히 실패해서 처음에 실패한 이유를 기록하려고 하다가 실패했습니다. 죄송합니다.",
+      "processNotFound": "게임 프로세스를 찾을 수 없습니다."
+    },
+    "crashReport": {
+      "title": "문제가 발생했습니다. :(",
+      "release": "-핵 버전: {version}\n-설치 위치: {installPath}\n-원드라이브: {oneDrive}\n\nNucleus가 핸들러 설정에 실패했습니다. 청소를 시도하게 됩니다.\n\n[유형]\n\n{type}\n\n[메시지]\n\n{message}\n\n{help}",
+      "debug": "핵 버전: {version}\n\nNucleus가 핸들러 설정에 실패했습니다. 청소를 시도하게 됩니다.\n\n[유형]\n\n{type}\n\n[메시지]\n\n{message}\n{help}\n\n[스택트레이스]\n\n{stackTrace}",
+      "help": {
+        "fileNotFound": "Nucleus Co-op은 게임의 구성 파일을 찾을 수 없습니다. Nucleus 없이 메인 게임을 한 번 이상 실행했는지, 일부 그래픽 설정을 변경하고 적용했는지 확인하세요. 그렇게 하면 올바른 구성 파일이 생성되었는지 확인할 수 있습니다.\n그런 다음에도 이 오류가 계속 발생하면 Nucleus Co-op 사용자 인터페이스에서 게임을 선택하고 게임 옵션을 클릭한 다음 모든 플레이어에 대한 사용자 프로필 구성 경로 삭제를 선택하세요. Nucleus Co-op 콘텐츠 폴더를 삭제하고 게임을 다시 추가해 볼 수도 있습니다.",
+        "access": "Nucleus Co-op에 필요한 권한이 없거나 이미 사용 중인 파일에 액세스하려고 합니다.\n파일이 누락되었을 수 있습니다. (도우미의 경우: \"IOException\"의 경우 \"Game.Play = function()\"에서 필요한 모든 파일이 존재하는지 확인하십시오.)\nNucleus Co-op이 게임 파일이나 보호된 폴더 외부에 있는지 확인하세요.\n권한 문제를 방지하려면 Nucleus Co-op 앱 폴더를 메인 드라이브의 루트에 배치하는 것이 좋습니다: {suggestedFolder}.\nNucleus가 접근하려는 파일을 다른 앱이 사용하고 있지 않은지 확인하세요. 다른 모든 방법이 실패하면 관리자 권한으로 Nucleus Co-op을 실행하세요."
+      }
+    },
+    "debugLog": {
+      "enable": {
+        "title": "디버그 로그 활성화",
+        "message": "디버그 로깅을 활성화하려면 \"예\"를 클릭하십시오. 디버그 로그를 생성하려면 게임을 다시 시작하세요.\n이 메시지를 비활성화하려면 \"아니요\"를 클릭하세요."
+      }
+    },
+    "hotkeys": {
+      "registerFailed": "단축키 등록 오류 {error}",
+      "unregisterFailed": "단축키 등록을 취소하는 중 오류가 발생했습니다. {error}"
+    },
+    "protoInput": {
+      "startupInjectFailed": "ProtoInput이 주입을 시작하지 못했습니다.",
+      "runtimeInjectFailed": "ProtoInput이 런타임 삽입에 실패했습니다."
+    },
+    "gameContent": {
+      "lockedFiles": {
+        "title": "충돌 위험!",
+        "message": "{path}에 있는 하나 이상의 파일이 시스템에 의해 잠겨 있거나 다른 프로그램에 의해 사용되어 Nucleus가 해당 파일을 잠금 해제할 수 없습니다. 이로 인해 게임 시작 시 충돌이 발생할 수 있습니다.\n\n해당 파일을 사용하는 프로그램을 닫거나 파일을 수동으로 삭제 또는 잠금 해제하거나 컴퓨터를 다시 시작하십시오. 또한 이 메시지를 무시하면 충돌이 발생하거나 예상치 못한 동작이 발생할 위험이 있습니다."
+      }
+    },
+    "gameFiles": {
+      "directoryNotFound": "디렉토리를 찾을 수 없습니다:\n{path}",
+      "pathTooLong": {
+        "_note": "{limit}은 항상 256입니다.",
+        "title": "파일 경로가 너무 깁니다!",
+        "message_other": "파일 경로가 너무 깁니다.\n{path}\n제한은 {limit}자이고 파일 경로의 길이는 {count}자입니다.\n드라이브 루트에서 게임을 이동하여 길이를 줄일 수 있습니다."
+      }
+    },
+    "flawlessWidescreen": {
+      "pluginMissing": {
+        "title": "Nucleus - 완벽한 와이드스크린 사용",
+        "message": "Nucleus는 FlawlessWidescreen에서 \"{plugin}\"에 대해 설치된 플러그인을 찾을 수 없습니다. 이제 FlawlessWidescreen이 열립니다. 플러그인을 설치하고 필요한 사항을 변경했는지 확인하세요. FlawlessWidescreen을 닫으면 Nucleus가 계속됩니다. FlawlessWidescreen을 열려면 확인을 누르세요."
+      }
+    },
+    "network": {
+      "interfaceNotFound": "네트워크 인터페이스를 확인할 수 없습니다.",
+      "defaultSettingsError": "기본 IP 설정을 가져오는 중 오류가 발생했습니다. {error}",
+      "changeIp": {
+        "title": "Nucleus - 인스턴스당 IP 변경",
+        "message": "경고: 이 기능은 매우 실험적입니다!\n\n귀하의 컴퓨터 IP가 변경될 예정입니다. 이 작업을 완료한 후 즉시 메시지가 나타날 수 있습니다. Nucleus를 정상적으로 종료하면 IP 설정이 다시 정상으로 되돌아갑니다. 그러나 Nucleus가 충돌하는 경우 설정이 다시 설정된다는 보장은 없습니다.\n\nIP를 변경할 준비가 되면 확인을 누르세요.\n\n원래 설정:\n네트워크인터페이스: {networkInterface}\nIP: {ip}\n서브넷 마스크: {subnetMask}\n기본 게이트웨이: {gateway}\nDHCP: {dhcp}\n동적 DNS: {dynamicDns}\nDNS: {dns}"
+      },
+      "reverting": "IP 설정을 다시 정상으로 되돌리는 중입니다. 조치를 취하라는 또 다른 메시지가 나타날 수도 있습니다."
+    },
+    "deleteFiles": {
+      "configPathTitle": "Nucleus - 구성 경로에서 파일 삭제",
+      "savePathTitle": "Nucleus - 저장 경로에서 파일 삭제",
+      "confirm": "정말로 '{file}'을(를) 삭제하시겠습니까?"
+    },
+    "goldberg": {
+      "interfacesMissing": "Goldberg는 steam_interfaces.txt를 찾거나 생성할 수 없습니다. 이 파일을 사용하지 않고 프로세스가 계속됩니다.",
+      "customDllPathMissing": "\"{option}\"에 파일 경로가 추가되지 않았습니다.",
+      "steamApiMissing": "Goldberg가 steam_api(64).dll 파일을 찾을 수 없습니다.\n내장된 Goldberg는 사용되지 않습니다.",
+      "lobbyConnect": {
+        "waitForHost": "Goldberg 로비 연결: 게임을 호스팅한 후 확인을 누르세요.",
+        "lobbyNotFound": "Goldberg Lobby Connect: 로비 ID를 찾을 수 없습니다.",
+        "outputError": "Goldberg Lobby Connect 출력 데이터 오류입니다. {error}"
+      }
+    },
+    "drives": {
+      "exFat": {
+        "title": "호환되지 않는 드라이브 형식입니다!",
+        "message": "\"exFat\"은 지원되는 드라이브 형식이 아닙니다.\n\nNucleus 설치 폴더를 NTFS 형식의 드라이브로 이동하거나 드라이브를 NTFS 형식으로 포맷하십시오.\n\n이유:\n\nexFat은 심볼릭 링크 기능을 지원하지 않습니다."
+      },
+      "checkFailed": "오류: {error}\n드라이브 호환성 확인 중에 문제가 발생했습니다!"
+    },
+    "profiles": {
+      "loaded": "처리기 프로필 \"{title}\" 로드됨",
+      "loadedNumber": "핸들러 프로필 N°{number} 로드됨",
+      "updated": "처리기 프로필 \"{title}\"이 업데이트되었습니다.",
+      "updatedNumber": "처리기 프로필 N°{number} 업데이트됨",
+      "setupFinished": "설정 완료",
+      "savedSetupFinished": "처리기 프로필이 저장되었습니다. 설정 완료",
+      "notEnoughScreens": "활성 화면이 충분하지 않음",
+      "loadFailed": "프로필을 로드할 수 없습니다.\n\n오류가 지속되면 프로필을 삭제하고 새 프로필을 생성하세요.\n\n[오류]\n\n{error}",
+      "unloaded": {
+        "title": "프로필이 언로드되었습니다.",
+        "message": "이런!\n문제가 발생하여 프로필이 언로드되었습니다."
+      }
+    },
+    "profileSettings": {
+      "errors": {
+        "_note": "Normal, AboveNormal, High, RealTime 및 프로세서 필드의 *는 입력할 값이므로 그대로 유지하세요.",
+        "nicknameEmpty": "닉네임은 비워둘 수 없습니다.",
+        "steamIdFormat": "Steam ID는 17자리여야 합니다(예: {example}).",
+        "steamIdDuplicate": "각 플레이어마다 다른 Steam ID가 필요합니다.",
+        "idealProcessor_other": "이 PC에는 {count} 코어가 있습니다. * 또는 최대 {count}의 숫자를 사용하세요.",
+        "affinity_other": "이 PC에는 {count} 코어가 있습니다. 최대 {count}의 숫자를 쉼표로 구분하여 사용하세요.",
+        "priorityClass": "우선 순위는 Normal, AboveNormal, High 또는 RealTime이어야 합니다.",
+        "horizontalLines": "0~5개의 수평선을 사용하세요.",
+        "verticalLines": "0~5개의 수직선을 사용하세요.",
+        "maxPlayers": "사용자 정의 레이아웃에는 플레이어가 1명 이상 필요합니다.",
+        "delayNegative": "지연은 음수가 될 수 없습니다.",
+        "pauseNegative": "일시 중지는 음수일 수 없습니다.",
+        "unknownColor": "알 수 없는 색상입니다.",
+        "mergerResolution": "해상도는 {example}과 같아야 합니다."
+      }
+    },
+    "osd": {
+      "playerStarting": "플레이어 #{number}로 {nickname}에 대한 {game} 인스턴스 시작",
+      "inputsLocked": "입력이 잠겼습니다.",
+      "inputsUnlocked": "입력 잠금 해제됨",
+      "unlockInputsFirst": "먼저 입력 잠금 해제",
+      "unlockInputsFirstKey": "먼저 입력 잠금 해제({key} 키 누르기)",
+      "windowsUnfocused": "게임 창 초점이 맞지 않음",
+      "sessionEnded": "세션이 종료되었습니다",
+      "customHotkey": "사용자 정의 단축키 {number}",
+      "windowFocused": "{nickname} 창 초점",
+      "cantBeUsedNow": "지금은 사용할 수 없습니다",
+      "switchingLayouts": "레이아웃 전환",
+      "cutscenesModeOn": "컷신 모드 켜기",
+      "cutscenesModeOff": "컷신 모드 끄기",
+      "resettingWindows": "게임 창을 재설정합니다. 기다려 주세요...",
+      "windowsReset": "게임 Windows 재설정",
+      "waitForReset": "게임 창이 재설정될 때까지 기다리기",
+      "windowsMinimized": "게임 창 최소화",
+      "windowsRestored": "게임 윈도우 복원",
+      "lostProcessSearching": "인스턴스 종료됨: 게임이 다시 시작되기를 기다리는 중…",
+      "instanceHookedAgain": "인스턴스가 다시 연결되었습니다.",
+      "lostProcessRestarting": "인스턴스를 다시 시작하는 중…",
+      "instanceRestartFailed": "인스턴스를 다시 시작할 수 없습니다."
+    },
+    "overlay": {
+      "device": {
+        "controller": "컨트롤러",
+        "keyboard": "키보드",
+        "mouse": "마우스",
+        "keyboardMouse": "키보드 및 마우스",
+        "withGuests_other": "{device} + {count} 더 보기"
+      },
+      "playerFallback": "플레이어 {number}",
+      "badge": "P{number}",
+      "starting": "시작 중…",
+      "ready": "준비",
+      "windowTitle": "Nucleus 협동 플레이어 {number}"
+    },
+    "dialogs": {
+      "prompt": {
+        "windowTitle": "NucleusCoop - 프롬프트"
+      },
+      "customPrompt": {
+        "windowTitle": "NucleusCoop - 맞춤 프롬프트"
+      },
+      "processPicker": {
+        "windowTitle": "프로세스 선택기",
+        "description": "프로세스 조작에 사용할 Nucleus 프로세스를 선택합니다.",
+        "refresh": "새로고침",
+        "noSelection": "선택된 프로세스가 없습니다.",
+        "alreadyAssigned": "(사용하지 마세요 - 이미 Nucleus에 할당되어 있습니다) {process}"
+      }
+    }
+  },
+  "splitCalculator": {
+    "launcher": {
+      "button": "SplitCalculator: 이 핸들러에서 PC를 테스트하세요."
+    },
+    "setup": {
+      "title": "SplitCalculator - PC 용량 테스트",
+      "intro": "SplitCalculator는 이 핸들러를 사용하여 PC가 얼마나 멀리 갈 수 있는지 테스트하는 시뮬레이션입니다. Nucleus는 유휴 상태와 각 인스턴스가 열린 후 평균 CPU, RAM 및 GPU 사용량을 모니터링한 다음 PC가 선택한 설정을 어떻게 처리했는지 요약합니다. 다음 인스턴스를 시작하기 전에 보다 정확한 테스트를 위해 게임 내 접속을 적극 권장합니다.",
+      "description": "{game}에 대한 대상 분할 레이아웃을 선택합니다.",
+      "slots": "{count} 슬롯",
+      "horizontal": "수평",
+      "vertical": "수직",
+      "custom": "맞춤",
+      "customCount": "인스턴스:",
+      "customHint": "{grid} 그리드의 {count} 인스턴스({empty} 비어 있음)",
+      "monitor": "모니터",
+      "monitorItem": "모니터 {number} ({width}×{height})",
+      "monitorPrimary": "기본",
+      "devices": "컨트롤러 및/또는 키보드/마우스(모든 인스턴스 제어) — 장치에 불이 들어오려면 아무거나 누르십시오.",
+      "noDevices": "연결된 장치가 감지되지 않았습니다. 가상 컨트롤러가 사용됩니다.",
+      "start": "테스트 시작"
+    },
+    "disclaimer": "경고: 이 시뮬레이션은 완벽하지 않으며 각 핸들러 구축 방식으로 인해 모든 게임에서 작동하지 않습니다. 모든 인스턴스를 제어하거나 창 포커스에 문제가 있을 수 있습니다.",
+    "live": {
+      "title": "SplitCalculator — {current} / {max} 인스턴스",
+      "launching": "인스턴스 {number} 시작 중…",
+      "warnLoadWarning": "경고: 평균 시스템 사용량이 85% 이상에 도달했습니다. 귀하의 PC가 한계에 가까워지고 있습니다.",
+      "highLoadWarning": "위험: 평균 시스템 사용량이 95% 이상에 도달했습니다. 더 많은 인스턴스를 추가하면 불안정성, 충돌 또는 심각한 끊김 현상이 발생할 수 있습니다. 원할 경우 계속 진행할 수 있습니다.",
+      "noInstances": "실행 중인 인스턴스가 없습니다.",
+      "instanceRow": "인스턴스 {count}",
+      "finish": "완료 및 요약 보기",
+      "nextInstance": "인스턴스 시작 {number}",
+      "minimize": "핵 최소화"
+    },
+    "summary": {
+      "safeResult": "예상 안전 제한: {safe} 인스턴스({unsafe}+는 문제를 일으킬 수 있음)",
+      "avgIncrease": "인스턴스당 평균 증가: CPU {cpu} · RAM {ram} · GPU {gpu}",
+      "stopAndClose": "테스트 인스턴스 중지 및 닫기"
+    }
+  }
+}

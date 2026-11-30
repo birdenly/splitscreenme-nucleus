@@ -69,12 +69,14 @@
       "unknown": "Une erreur s’est produite. Réessayez."
     },
     "inputs": {
+      "_note": "Les entrées prises en charge par un gestionnaire, sous forme d'étiquettes (filtres, icônes, tableaux).",
       "controllers": "Manettes",
       "keyboardMouse": "Clavier et souris",
       "multiKeyboardMouse": "Plusieurs claviers et souris",
       "unknown": "Prise en charge des entrées inconnue"
     },
     "devices": {
+      "_note": "Types de périphériques d'entrée tels qu'ils lisent à l'intérieur d'une phrase (minuscules en anglais).",
       "gamepad": "manette",
       "keyboard": "clavier",
       "mouse": "souris",
@@ -90,7 +92,8 @@
       "hostDownTitle": "Nucleus Co-op n’a pas répondu",
       "hostDownMessage": "L’interface n’a pas pu joindre l’application. Fermez Nucleus Co-op et relancez-le.",
       "hostDownTimeout": "L’application n’a pas répondu à temps à l’interface. Fermez Nucleus Co-op et relancez-le.",
-      "hostDownDetails": "Détails : {error}"
+      "hostDownDetails": "Détails : {error}",
+      "_noteHostDownDetails": "{error} est un message technique en anglais, pour un rapport de bug."
     },
     "titleBar": {
       "home": "Nucleus Co-op, aller à la bibliothèque",
@@ -142,6 +145,7 @@
       "library": "Bibliothèque",
       "games": "Catalogue",
       "downloads": "Téléchargements",
+      "logs": "Journaux",
       "settings": "Paramètres",
       "inProgress_one": "{label}, {count} en cours",
       "inProgress_many": "{label}, {count} en cours",
@@ -217,7 +221,9 @@
       "maxPlayers_many": "Jusqu’à {count} joueurs",
       "maxPlayers_other": "Jusqu’à {count} joueurs",
       "playsWith": "Se joue avec : {inputs}",
+      "_note": "playsWith : {inputs} est une liste des textes inputsInList.",
       "inputsInList": {
+        "_note": "Les entrées telles qu'elles sont lues à l'intérieur de la liste des jeuxAvec (minuscules en anglais).",
         "controllers": "manettes",
         "keyboardMouse": "clavier et souris",
         "multiKeyboardMouse": "plusieurs claviers et souris"
@@ -230,6 +236,7 @@
       "image": "Image"
     },
     "glyph": {
+      "_note": "Noms des boutons de la manette de jeu lus par les lecteurs d'écran. Les lettres des boutons et L1/R1 sont des touches.",
       "xbox": {
         "a": "Bouton A",
         "b": "Bouton B",
@@ -397,10 +404,18 @@
       "several_other": "{count} handlers rechargés"
     }
   },
+  "initialChecks": {
+    "title": "Vérification du système",
+    "description": "Vérifiez la configuration de votre PC avant d'ajouter votre premier jeu.",
+    "running": "Vérification de votre système...",
+    "recheck": "Revérifier",
+    "continue": "Continuer",
+    "learnMore": "En savoir plus"
+  },
   "language": {
     "firstRun": {
       "title": "Choisissez votre langue",
-      "description": "Nucleus Co-op affiche ses fenêtres et ses messages dans cette langue. Vous pouvez la changer à tout moment dans les paramètres.",
+      "description": "Nucleus Co-op shows its windows and messages in this language. You can change it at any time in Settings. If you would like to fix a translation or add a new language, please contact the Nucleus Co-op team.",
       "listLabel": "Langues",
       "detected": "Langue de Windows",
       "completion": "Traduit à {percent}",
@@ -424,6 +439,7 @@
       "gameRemoved": "{game} retiré de votre bibliothèque"
     },
     "attention": {
+      "_note": "Lu par les lecteurs d'écran uniquement. {item}, {missing} et {updates} sont les textes gamesNotFound et handlerUpdates.",
       "gamesNotFound_one": "{count} jeu introuvable",
       "gamesNotFound_many": "{count} jeux introuvables",
       "gamesNotFound_other": "{count} jeux introuvables",
@@ -488,6 +504,38 @@
     "gameMenu": {
       "pickFileTitle": "{action} : {game}",
       "done": "{action} : terminé"
+    },
+    "lockedFolder": {
+      "title": "Le dossier est verrouillé par les processus en cours d'exécution",
+      "description": "Une ou plusieurs applications contiennent toujours des fichiers ouverts dans ce dossier. Fermez-les ou terminez-les et réessayez, ou planifiez la suppression au prochain redémarrage.",
+      "noneFound": "Aucun processus de verrouillage n'a été signalé par le gestionnaire de redémarrage de Windows.",
+      "killProcess": "Processus de mise à mort",
+      "processDetail": "{name} (PID {pid})",
+      "terminated": "Terminé",
+      "killed": "Processus {pid} terminé.",
+      "retryDelete": "Réessayez de supprimer",
+      "deleteOnReboot": "Supprimer au redémarrage",
+      "scheduledReboot": "Élément(s) {count} planifié(s) pour suppression au prochain redémarrage de Windows."
+    },
+    "createHandler": {
+      "button": "Créer un gestionnaire",
+      "title": "Créer un gestionnaire à partir d'un modèle",
+      "description": "Génère un gestionnaire de démarrage Unity ou Unreal Engine 4/5 avec des titres de fenêtre dynamiques et ajoute le jeu à votre bibliothèque.",
+      "engine": "Moteur de jeu",
+      "engines": {
+        "unity": "Unité",
+        "unreal": "Moteur irréel 4/5"
+      },
+      "executable": "Exécutable du jeu",
+      "executablePlaceholder": "Sélectionnez le fichier .exe du jeu...",
+      "pickExeTitle": "Sélectionnez l'exécutable du jeu",
+      "exeFilter": "Exécutables (*.exe)",
+      "browse": "Parcourir",
+      "gameName": "Nom du jeu",
+      "gameNamePlaceholder": "Mon jeu",
+      "maxPlayers": "Nombre maximum de joueurs",
+      "create": "Créer un gestionnaire",
+      "created": "Gestionnaire de démarrage créé pour {game}"
     },
     "gameInfo": {
       "readError": "Nucleus Co-op n’a pas pu lire ce jeu."
@@ -587,6 +635,7 @@
     },
     "found": {
       "title": "Trouvés sur ce PC",
+      "addFolder": "Ajouter un dossier à analyser",
       "selectNone": "Tout désélectionner",
       "selectAll": "Tout sélectionner",
       "readingLibraries": "Lecture de vos bibliothèques de jeux…",
@@ -594,6 +643,7 @@
       "readError": "Impossible de lire vos bibliothèques de jeux",
       "running": "Installation des handlers et ajout des jeux. Laissez Nucleus ouvert.",
       "finished": "Terminé. Les jeux qui demandent votre intervention sont listés avec la marche à suivre.",
+      "_noteScanned": "{stores} est une liste de magasins (\"Steam et Epic\"), {count} combien ; {ago} est une heure relative (\"il y a 3 jours\").",
       "scannedStores_one": "Votre bibliothèque {stores} a été analysée {ago}. Ces jeux ont un handler prêt à l’emploi sur le Hub.",
       "scannedStores_many": "Vos bibliothèques {stores} ont été analysées {ago}. Ces jeux ont un handler prêt à l’emploi sur le Hub.",
       "scannedStores_other": "Vos bibliothèques {stores} ont été analysées {ago}. Ces jeux ont un handler prêt à l’emploi sur le Hub.",
@@ -606,10 +656,10 @@
       "selectToAdd": "Sélectionnez les jeux à ajouter",
       "scanAgain": "Relancer l’analyse",
       "emptyTitle": "Rien de nouveau sur ce PC",
-      "noneNew_one": "Le jeu installé via {stores} n’a pas de nouveau handler à vous proposer.",
+      "noneNew_one": "Aucun des jeux {count} installés via {stores} n'a de gestionnaire que vous n'avez pas déjà.",
       "noneNew_many": "Aucun des {count} jeux installés via {stores} n’a de nouveau handler à vous proposer.",
       "noneNew_other": "Aucun des {count} jeux installés via {stores} n’a de nouveau handler à vous proposer.",
-      "noneNewAnyStore_one": "Le jeu installé via vos boutiques n’a pas de nouveau handler à vous proposer.",
+      "noneNewAnyStore_one": "Aucun des jeux {count} installés dans vos magasins n'a de gestionnaire que vous n'avez pas déjà.",
       "noneNewAnyStore_many": "Aucun des {count} jeux installés via vos boutiques n’a de nouveau handler à vous proposer.",
       "noneNewAnyStore_other": "Aucun des {count} jeux installés via vos boutiques n’a de nouveau handler à vous proposer.",
       "noGames": "Nucleus recherche les jeux installés via Steam, Epic, GOG, Ubisoft, EA et dans vos dossiers de jeux. Installez un jeu ou ajoutez un dossier, puis analysez à nouveau.",
@@ -627,6 +677,15 @@
         "addLater": "Ajoutez le jeu plus tard depuis Vos jeux",
         "addFailed": "Impossible d’ajouter le jeu",
         "needsDependencies": "Dépendances requises"
+      },
+      "dependenciesDialog": {
+        "title": "Dépendances requises",
+        "message_one": "Ce jeu n’a pas pu être ajouté automatiquement car son handler nécessite des fichiers supplémentaires ou des mods prérequis :",
+        "message_many": "Ces {count} jeux n’ont pas pu être ajoutés automatiquement car leurs handlers nécessitent des fichiers supplémentaires ou des mods prérequis :",
+        "message_other": "Ces {count} jeux n’ont pas pu être ajoutés automatiquement car leurs handlers nécessitent des fichiers supplémentaires ou des mods prérequis :",
+        "missing": "Manquant :",
+        "excluded": "Incompatible :",
+        "hint": "Installez manuellement les dépendances requises, puis ajoutez le jeu depuis Vos jeux."
       },
       "toasts": {
         "added_one": "{count} jeu ajouté à votre bibliothèque",
@@ -647,16 +706,6 @@
         "metaVerified": "{store}, {players}, vérifié",
         "addLabel": "Ajouter {game}",
         "localSource": "Local"
-      },
-      "addFolder": "Ajouter un dossier à analyser",
-      "dependenciesDialog": {
-        "title": "Dépendances requises",
-        "message_one": "Ce jeu n’a pas pu être ajouté automatiquement car son handler nécessite des fichiers supplémentaires ou des mods prérequis :",
-        "message_many": "Ces {count} jeux n’ont pas pu être ajoutés automatiquement car leurs handlers nécessitent des fichiers supplémentaires ou des mods prérequis :",
-        "message_other": "Ces {count} jeux n’ont pas pu être ajoutés automatiquement car leurs handlers nécessitent des fichiers supplémentaires ou des mods prérequis :",
-        "missing": "Manquant :",
-        "excluded": "Incompatible :",
-        "hint": "Installez manuellement les dépendances requises, puis ajoutez le jeu depuis Vos jeux."
       }
     }
   },
@@ -703,7 +752,6 @@
       "all_one": "{count} jeu",
       "all_many": "Les {count} jeux",
       "all_other": "Les {count} jeux",
-      "count_zero": "Aucun jeu",
       "count_one": "{count} jeu",
       "count_many": "{count} jeux",
       "count_other": "{count} jeux",
@@ -753,6 +801,7 @@
     "hero": {
       "allGames": "Tous les jeux",
       "summary": {
+        "_note": "La phrase sous le nom du jeu : combien de joueurs et les entrées prises en charge par le gestionnaire. upTo donne le nombre maximum de joueurs ({count}) ; splitScreen est utilisé lorsque le gestionnaire ne le dit pas.",
         "upTo": {
           "none_one": "Jusqu’à {count} joueur sur un seul PC.",
           "none_many": "Jusqu’à {count} joueurs sur un seul PC.",
@@ -964,6 +1013,7 @@
       "az": "A–Z"
     },
     "genres": {
+      "_note": "Genres IGDB, abrégés pour chips et listes.",
       "adventure": "Aventure",
       "arcade": "Arcade",
       "cardAndBoardGame": "Cartes et société",
@@ -989,6 +1039,7 @@
       "visualNovel": "Visual novel"
     },
     "fallbacks": {
+      "_note": "Remplace lorsque le Hub envoie un gestionnaire ou un commentaire sans ces champs.",
       "untitledHandler": "Handler sans titre",
       "unknownAuthor": "Auteur inconnu",
       "unknownGame": "Jeu inconnu",
@@ -999,6 +1050,7 @@
       "busyRetryIn": "Le Hub est surchargé pour le moment. Réessayez dans {seconds} s.",
       "busy": "Le Hub est surchargé pour le moment. Réessayez dans un instant.",
       "status": "Le Hub a renvoyé le code {status}.",
+      "_note": "status : un code de statut HTTP, tel que 503.",
       "unreadable": "Le Hub a envoyé une réponse illisible.",
       "cspBlocked": "La Content-Security-Policy de cette version de l’interface n’autorise pas {origin} (Settings.ini [Dev] HubUrl). Recompilez l’interface avec NUCLEUS_HUB_ORIGINS={origin} ou chargez-la depuis le serveur de développement Vite."
     }
@@ -1349,7 +1401,6 @@
       "ready_many": "{count} copies de {game}.",
       "ready_other": "{count} copies de {game}.",
       "launching": "Lancement…",
-      "button_zero": "Lancer",
       "button_one": "Lancer à {count} joueur",
       "button_many": "Lancer à {count} joueurs",
       "button_other": "Lancer à {count} joueurs",
@@ -1405,6 +1456,9 @@
       "unload": "Décharger",
       "settingsLabel": "Paramètres de {profile}",
       "settingsHint": "Le charger et ouvrir ses paramètres",
+      "shortcutLabel": "Créer un raccourci sur le bureau pour {profile}",
+      "shortcutTitle": "Créer un raccourci sur le bureau",
+      "shortcutCreated": "Raccourci sur le bureau créé : {name}",
       "deleteLabel": "Supprimer {profile}"
     },
     "delete": {
@@ -1547,7 +1601,10 @@
         "priorityLabel": "Priorité du processus du joueur {number}",
         "idealProcessorLabel": "Processeur idéal du joueur {number}, * pour n’importe lequel",
         "affinityLabel": "Affinité processeur du joueur {number}, numéros séparés par des virgules",
-        "affinityPlaceholder": "Tous les processeurs"
+        "affinityPlaceholder": "Tous les processeurs",
+        "coresDetected": "{count} cœurs de processeur logiques détectés",
+        "autoSplitCores": "Noyaux divisés automatiquement",
+        "clearAffinity": "Tous les noyaux"
       },
       "priority": {
         "normal": "Normale",
@@ -1650,7 +1707,6 @@
       "captionPrimary": "<b>Écran {number}</b> {resolution}, principal",
       "displayLabel": "Écran {number}, {resolution}",
       "displayLabelPrimary": "Écran {number}, {resolution}, principal",
-      "windowCount_zero": "Aucune fenêtre pour l’instant",
       "windowCount_one": "{count} fenêtre",
       "windowCount_many": "{count} fenêtres",
       "windowCount_other": "{count} fenêtres",
@@ -1664,6 +1720,7 @@
       "pid": "PID {pid}",
       "noDevice": "Aucun périphérique",
       "progress": "Progression du lancement",
+      "_noteSteps": "stepDone et stepPending : la partie <sr> est lue par les lecteurs d'écran uniquement, après le nom de l'étape visible.",
       "stepDone": "{step}<sr>, terminé</sr>",
       "stepPending": "{step}<sr>, en attente</sr>",
       "steps": {
@@ -1747,6 +1804,13 @@
         "lockedNoKey": "Les entrées sont verrouillées : appuyez d’abord sur la touche de verrouillage."
       }
     },
+    "capacity": {
+      "title": "Calculatrice fractionnée",
+      "maxPhysicalBadge": "Bouchon de sécurité : {count}",
+      "perInstance": "L'instance 1 utilise {instance} (marge de pointe de 1,7x : {headroom}).",
+      "idleRam": "RAM physique gratuite avant le lancement : {free} / {total}.",
+      "virtualWarning": "Jusqu'à {count} instances peuvent s'exécuter à l'aide de la mémoire virtuelle (fichier d'échange), qui est moins fiable et peut bégayer."
+    },
     "commands": {
       "locked": "Les entrées sont verrouillées sur les fenêtres du jeu. Appuyez d’abord sur {key} pour les déverrouiller.",
       "lockedNoKey": "Les entrées sont verrouillées sur les fenêtres du jeu. Appuyez d’abord sur la touche de verrouillage pour les déverrouiller."
@@ -1792,7 +1856,7 @@
       "steamId": "ID Steam",
       "nicknameLabel": "Pseudo du joueur {number}",
       "steamIdLabel": "ID Steam du joueur {number}",
-      "showFirst_one": "Afficher le premier",
+      "showFirst_one": "Afficher le premier {count}",
       "showFirst_many": "Afficher les {count} premiers",
       "showFirst_other": "Afficher les {count} premiers",
       "showAll_one": "Tout afficher ({count})",
@@ -1819,9 +1883,46 @@
       "add": "Ajouter un dossier",
       "searchNow": "Chercher maintenant"
     },
+    "backup": {
+      "title": "Sauvegarde et transfert",
+      "description": "Exportez vos paramètres, gestionnaires, profils enregistrés, sauvegardes de joueurs (dossier NucleusCoop) et liste de jeux vers une archive zip, ou restaurez-les sur un nouveau PC.",
+      "export": "Exporter la sauvegarde",
+      "import": "Importer une sauvegarde",
+      "exported": "Sauvegarde exportée (fichiers {count}) : {path}",
+      "imported": "Sauvegarde restaurée (fichiers {count}).",
+      "missingExecutablesTitle": "Certains jeux de cette sauvegarde n'ont pas été trouvés à leurs anciens chemins :",
+      "missingExecutablesHint": "Utilisez « Rechercher mes jeux » dans la bibliothèque ou les dossiers de jeux pour les remapper sur ce PC.",
+      "exportingTitle": "Création de la sauvegarde…",
+      "exportingMessage": "Compression des paramètres, handlers, profils et sauvegardes. Veuillez patienter.",
+      "importingTitle": "Importation de la sauvegarde…",
+      "importingMessage": "Restauration des paramètres, handlers, profils et sauvegardes. Veuillez patienter."
+    },
+    "savesFolder": {
+      "title": "Dossier des sauvegardes Nucleus",
+      "description": "Emplacement des sauvegardes, AppData et Documents de chaque joueur (par défaut : %USERPROFILE%\\NucleusCoop).",
+      "change": "Changer de dossier",
+      "reset": "Rétablir par défaut",
+      "pickTitle": "Choisir le nouveau dossier de sauvegardes Nucleus",
+      "movingTitle": "Déplacement du dossier des sauvegardes…",
+      "phaseScanning": "Analyse des sauvegardes existantes…",
+      "phaseCopying": "Copie des sauvegardes vers le nouveau dossier…",
+      "phaseVerifying": "Vérification de l’intégrité des fichiers…",
+      "movedToast": "Dossier déplacé et vérifié ({count} fichiers) : {path}",
+      "deleteConfirmTitle": "Supprimer l’ancien dossier ?",
+      "deleteConfirmBody": "Les {count} fichiers ont été copiés et vérifiés avec une correspondance SHA-256 à 100 % dans {newPath}. Voulez-vous supprimer l’ancien dossier ({oldPath}) ?",
+      "keepOld": "Je le supprimerai plus tard",
+      "deleteOld": "Supprimer l’ancien dossier",
+      "deletedOldToast": "Ancien dossier supprimé.",
+      "deletedOldPartialToast": "Ancien dossier nettoyé ({skipped} fichiers en cours d’utilisation ignorés)."
+    },
+    "infoTools": {
+      "title": "Informations et Outils",
+      "description": "Détails de l’environnement, dossiers Nucleus et actions de maintenance."
+    },
     "about": {
       "title": "À propos",
       "tagline": "L’écran partagé libre et open source pour les jeux PC. Créé par des joueurs, pour tous les canapés du monde.",
+      "overview": "Nucleus Co-op lance plusieurs instances isolées du même jeu sur un seul PC pour jouer en écran partagé, en écran partagé + LAN ou sur plusieurs écrans. Grâce aux handlers créés par la communauté, il gère le placement des fenêtres, les correctifs, les changements de configuration, la sauvegarde du jeu, le routage audio ainsi que les manettes, claviers et souris indépendants pour chaque joueur.",
       "facts": {
         "version": "Version",
         "hub": "Hub",
@@ -1873,8 +1974,7 @@
         "label": "Soutiens Patreon",
         "description": "Nucleus Co-op reste gratuit grâce aux personnes qui le soutiennent sur Patreon.",
         "button": "Lancer le générique"
-      },
-      "overview": "Nucleus Co-op lance plusieurs instances isolées du même jeu sur un seul PC pour jouer en écran partagé, en écran partagé + LAN ou sur plusieurs écrans. Grâce aux handlers créés par la communauté, il gère le placement des fenêtres, les correctifs, les changements de configuration, la sauvegarde du jeu, le routage audio ainsi que les manettes, claviers et souris indépendants pour chaque joueur."
+      }
     },
     "supporters": {
       "crumb": "Soutiens",
@@ -1897,34 +1997,6 @@
       "errorTitle": "La liste des soutiens n’est pas disponible",
       "keys": "Clavier : <b>{pause}</b> pour mettre en pause, <b>{mute}</b> pour couper le son, <b>{back}</b> pour revenir",
       "keysStill": "Clavier : <b>{mute}</b> pour couper le son, <b>{back}</b> pour revenir"
-    },
-    "infoTools": {
-      "title": "Informations et Outils",
-      "description": "Détails de l’environnement, dossiers Nucleus et actions de maintenance."
-    },
-    "backup": {
-      "exportingTitle": "Création de la sauvegarde…",
-      "exportingMessage": "Compression des paramètres, handlers, profils et sauvegardes. Veuillez patienter.",
-      "importingTitle": "Importation de la sauvegarde…",
-      "importingMessage": "Restauration des paramètres, handlers, profils et sauvegardes. Veuillez patienter."
-    },
-    "savesFolder": {
-      "title": "Dossier des sauvegardes Nucleus",
-      "description": "Emplacement des sauvegardes, AppData et Documents de chaque joueur (par défaut : %USERPROFILE%\\NucleusCoop).",
-      "change": "Changer de dossier",
-      "reset": "Rétablir par défaut",
-      "pickTitle": "Choisir le nouveau dossier de sauvegardes Nucleus",
-      "movingTitle": "Déplacement du dossier des sauvegardes…",
-      "phaseScanning": "Analyse des sauvegardes existantes…",
-      "phaseCopying": "Copie des sauvegardes vers le nouveau dossier…",
-      "phaseVerifying": "Vérification de l’intégrité des fichiers…",
-      "movedToast": "Dossier déplacé et vérifié ({count} fichiers) : {path}",
-      "deleteConfirmTitle": "Supprimer l’ancien dossier ?",
-      "deleteConfirmBody": "Les {count} fichiers ont été copiés et vérifiés avec une correspondance SHA-256 à 100 % dans {newPath}. Voulez-vous supprimer l’ancien dossier ({oldPath}) ?",
-      "keepOld": "Je le supprimerai plus tard",
-      "deleteOld": "Supprimer l’ancien dossier",
-      "deletedOldToast": "Ancien dossier supprimé.",
-      "deletedOldPartialToast": "Ancien dossier nettoyé ({skipped} fichiers en cours d’utilisation ignorés)."
     }
   },
   "host": {
@@ -1966,6 +2038,11 @@
             "label": "Langue",
             "description": "Langue des fenêtres et des messages de Nucleus Co-op. Les notes des handlers et les noms des jeux restent tels que leurs auteurs les ont écrits."
           },
+          "gameLanguage": {
+            "label": "Langue du jeu",
+            "description": "Langue transmise au jeu. Si le jeu ne vérifie pas la langue du système, celle-ci sera utilisée.",
+            "automatic": "Automatique (langue du client Steam)"
+          },
           "network": {
             "label": "Carte réseau",
             "description": "Carte utilisée par les handlers qui modifient l’adresse IP de chaque instance."
@@ -2006,11 +2083,6 @@
           "autoSearchGame": {
             "label": "Chercher dans ces dossiers après l’installation d’un handler",
             "description": "Quand vous installez un handler, Nucleus cherche son jeu dans les dossiers ci-dessous avant de vous demander où se trouve l’exécutable."
-          },
-          "gameLanguage": {
-            "label": "Langue du jeu",
-            "description": "Langue transmise au jeu. Si le jeu ne vérifie pas la langue du système, celle-ci sera utilisée.",
-            "automatic": "Automatique (langue du client Steam)"
           }
         },
         "players": {
@@ -2613,6 +2685,51 @@
         "selectFile": "Sélectionner un fichier",
         "selectFolder": "Sélectionner un dossier",
         "allFiles": "Tous les fichiers"
+      },
+      "envChecks": {
+        "learnMore": "En savoir plus",
+        "download": "Télécharger",
+        "installLocation": {
+          "title": "Dossier noyau",
+          "problem": "Déplacez Nucleus Co-op vers un dossier court et non protégé tel que C:\\NucleusCoop (actuellement {path})."
+        },
+        "writeAccess": {
+          "title": "Autorisations des dossiers",
+          "ok": "Nucleus Co-op peut écrire dans son dossier.",
+          "problem": "Nucleus Co-op ne peut pas écrire dans son dossier. Retirez-le des dossiers protégés ou vérifiez les autorisations."
+        },
+        "oneDrive": {
+          "title": "Dossier Documents",
+          "ok": "Votre dossier Documents est local.",
+          "problem": "Les documents se trouvent dans OneDrive, ce qui peut interrompre les sauvegardes de jeu et les environnements de gestion."
+        },
+        "antivirus": {
+          "title": "Exclusion antivirus",
+          "ok": "Le dossier Nucleus Co-op est exclu dans Windows Defender.",
+          "warning": "Ajoutez le dossier Nucleus Co-op à vos exclusions antivirus afin que les fichiers de hook et d'émulateur ne soient pas supprimés."
+        },
+        "vcRedist": {
+          "title": "Exécutions Visual C++",
+          "ok": "Visual C++ 2015-2022 (x86 et x64) installé.",
+          "problem": "Installez les redistribuables Visual C++ 2015-2022 x86 et x64."
+        },
+        "directX": {
+          "title": "Exécution de l'utilisateur final DirectX",
+          "ok": "Les anciennes DLL d’exécution DirectX sont présentes.",
+          "warning": "Les jeux plus anciens peuvent nécessiter le Runtime DirectX End-User (juin 2010)."
+        },
+        "overlays": {
+          "title": "Superpositions et crochets DirectX",
+          "ok": "Aucune application de superposition ou de hook conflictuelle détectée.",
+          "warning": "Logiciel de superposition/hook en cours d'exécution détecté ({apps}). Si les jeux plantent ou ne se divisent pas, désactivez ces superpositions (et Discord Overlay) avant de lancer."
+        },
+        "devMode": {
+          "title": "Mode développeur Windows",
+          "ok": "Activé — Nucleus peut créer des liens symboliques sans demande Admin.",
+          "warning": "Désactivé. Activez-le une fois pour lancer la plupart des handlers et le CLI sans invite UAC Admin.",
+          "info": "Pourquoi l’activer : Permet à Windows 10/11 de créer des symlinks de jeu sans droits administrateur (rendant le CLI et les lancements fluides). Conséquences : Windows autorise l’installation de paquets UWP/MSIX non signés et assouplit les règles locales de débogage.",
+          "enable": "Activer"
+        }
       }
     },
     "supporters": {
@@ -2757,6 +2874,7 @@
     "gameFiles": {
       "directoryNotFound": "Dossier introuvable :\n{path}",
       "pathTooLong": {
+        "_note": "{limit} est toujours 256.",
         "title": "Le chemin du fichier est trop long !",
         "message_one": "Le chemin du fichier est trop long.\n{path}\nLa limite est de {limit} caractères et le chemin du fichier compte {count} caractère.\nVous pouvez essayer de déplacer votre jeu à la racine de votre disque pour réduire sa longueur.",
         "message_many": "Le chemin du fichier est trop long.\n{path}\nLa limite est de {limit} caractères et le chemin du fichier compte {count} caractères.\nVous pouvez essayer de déplacer votre jeu à la racine de votre disque pour réduire sa longueur.",
@@ -2816,6 +2934,7 @@
     },
     "profileSettings": {
       "errors": {
+        "_note": "Normal, AboveNormal, High, RealTime et le * du processeur sont des valeurs à saisir : conservez-les tels quels.",
         "nicknameEmpty": "Les pseudos ne peuvent pas être vides.",
         "steamIdFormat": "Un ID Steam doit comporter 17 chiffres, par exemple {example}.",
         "steamIdDuplicate": "Chaque joueur doit avoir un ID Steam différent.",

@@ -1,0 +1,2882 @@
+{
+  "_meta": {
+    "locale": "zh-TW",
+    "englishName": "Chinese (Traditional)",
+    "nativeName": "繁體中文",
+    "direction": "ltr"
+  },
+  "common": {
+    "ok": "好的",
+    "cancel": "取消",
+    "close": "關閉",
+    "back": "返回",
+    "save": "儲存",
+    "delete": "刪除",
+    "retry": "重試",
+    "tryAgain": "再試一次",
+    "loading": "載入中",
+    "edit": "編輯",
+    "add": "添加",
+    "remove": "刪除",
+    "rename": "重新命名",
+    "search": "搜尋",
+    "select": "選擇",
+    "change": "改變",
+    "browse": "瀏覽",
+    "open": "打開",
+    "openMenu": "開啟選單",
+    "more": "更多",
+    "showMore": "顯示更多",
+    "showLess": "顯示較少",
+    "yes": "是的",
+    "no": "否",
+    "continue": "繼續",
+    "done": "完成",
+    "apply": "申請",
+    "reset": "重置",
+    "restart": "重新啟動",
+    "discard": "丟棄",
+    "skip": "跳過",
+    "install": "安裝",
+    "update": "更新",
+    "download": "下載",
+    "launch": "發射",
+    "stop": "停止",
+    "copy": "複製",
+    "copied": "已複製",
+    "details": "詳情",
+    "settings": "設定",
+    "learnMore": "了解更多",
+    "on": "開",
+    "off": "關閉",
+    "none": "無",
+    "unknown": "未知",
+    "default": "預設",
+    "automatic": "自動",
+    "notAvailable": "{value}（不可用）",
+    "time": {
+      "justNow": "剛才",
+      "inMonth": "在 {month} 中"
+    },
+    "errors": {
+      "timeout": "Nucleus Co-op沒有及時回覆。再試一次。",
+      "internal": "Nucleus Co-op 出了點問題。詳細資訊位於應用程式日誌中。",
+      "methodNotFound": "此版本的 Nucleus Co-op 尚無法做到這一點。",
+      "serviceFailed": "Nucleus Co-op 的這一部分並未開始。重新啟動應用程式。詳細資訊位於應用程式日誌中。",
+      "unreachable": "介面無法到達 Nucleus Co-op。再試一次。",
+      "cancelled": "已取消。",
+      "failed": "那不起作用。再試一次。",
+      "unknown": "出了點問題。再試一次。"
+    },
+    "inputs": {
+      "_note": "處理程序支援的輸入，如標籤（過濾器、圖示、表格）。",
+      "controllers": "控制器",
+      "keyboardMouse": "鍵盤和滑鼠",
+      "multiKeyboardMouse": "幾個鍵盤和滑鼠",
+      "unknown": "輸入支援未知"
+    },
+    "devices": {
+      "_note": "在句子中閱讀時的輸入裝置類型（英文小寫）。",
+      "gamepad": "遊戲手把",
+      "keyboard": "鍵盤",
+      "mouse": "滑鼠",
+      "keyboardMouse": "鍵盤和滑鼠"
+    }
+  },
+  "shell": {
+    "startup": {
+      "starting": "啟動 Nucleus 合作社",
+      "mismatchTitle": "UI 和應用程式版本不匹配",
+      "mismatchMessage": "此安裝的介面檔案不是為 Nucleus Co-op {version} 建構的。重新安裝 Nucleus Co-op 以取得符合的檔案。",
+      "mismatchDetails": "UI 合約 {uiContract}（協定 {uiProtocol}），應用程式合約 {appContract}（協定 {appProtocol}）",
+      "hostDownTitle": "Nucleus Co-op 沒有回复",
+      "hostDownMessage": "介面無法存取應用程式。關閉 Nucleus Co-op 並重新啟動。",
+      "hostDownTimeout": "應用程式沒有及時回复介面。關閉 Nucleus Co-op 並重新啟動。",
+      "hostDownDetails": "詳細資料：{error}",
+      "_noteHostDownDetails": "{error} 是一則英文技術訊息，用於錯誤回報。"
+    },
+    "titleBar": {
+      "home": "Nucleus Co-op，去圖書館",
+      "breadcrumb": "麵包屑",
+      "documentTitle": "{screen} - 核心合作社",
+      "search": "搜尋遊戲、處理程序、設定",
+      "setupDevices": "此設定中的播放器和設備",
+      "player": "玩家 {number}： {devices}",
+      "playerNamed": "玩家 {number} ({nickname}): {devices}",
+      "playerShort": "P{number}",
+      "noDevice": "沒有設備",
+      "vibrateHint": "{label}。按一下可使遊戲手把振動。",
+      "vibrateLabel": "{label}。振動",
+      "freeDevicesHint": "免費：{names}",
+      "freeDevicesLabel_other": "{count} 免費：{names}",
+      "freeDevices_other": "{count} 免費",
+      "controllers": "連接控制器",
+      "controllerFallback": "控制器{number}",
+      "controllerConnected": "{name}，已連接",
+      "controllerShort": "墊{number}",
+      "noController": "無控制器",
+      "noControllerHint": "尚未看到控制器。按下控制器上的按鈕即可在此處顯示它。"
+    },
+    "window": {
+      "minimize": "最小化",
+      "maximize": "最大化",
+      "restore": "恢復"
+    },
+    "skipToContent": "跳至內容",
+    "offlineBanner": {
+      "title": "中心已離線。",
+      "message": "你的遊戲仍然可以運行；安裝和更新處理程序會等到它回來。",
+      "retry": "立即重試",
+      "checking": "正在檢查...",
+      "stillOffline": "仍然離線。 Nucleus 每 30 秒自行重試一次。",
+      "backOnline": "中心已恢復上線。"
+    },
+    "hintBar": {
+      "label": "控制",
+      "hintsLabel": "按鈕提示",
+      "version": "核心合作社 {version}"
+    },
+    "rail": {
+      "label": "主要",
+      "library": "圖書館",
+      "games": "取得遊戲",
+      "downloads": "下載",
+      "logs": "紀錄",
+      "settings": "設定",
+      "inProgress_other": "{label}、{count} 正在進行中"
+    },
+    "palette": {
+      "label": "搜尋",
+      "search": "搜尋遊戲、處理程序、設定",
+      "results": "結果",
+      "noMatch": "沒有任何內容與「{query}」相符。",
+      "groups": {
+        "goTo": "前往",
+        "yourGames": "你的遊戲",
+        "getGames": "取得遊戲",
+        "settings": "設定"
+      },
+      "screens": {
+        "library": "圖書館",
+        "games": "取得遊戲",
+        "gamesHint": "瀏覽 Hub 上的每個處理程序",
+        "downloads": "下載",
+        "settings": "設定",
+        "session": "{game} 會話",
+        "sessionUnnamed": "遊戲環節",
+        "sessionHint": "正在運行"
+      },
+      "gameHint_other": "設定會話，最多 {count} 名玩家",
+      "handlerHint": "由 {author} 處理",
+      "settings": {
+        "general": "一般：語言、網路、暱稱、調試日誌",
+        "players": "玩家：暱稱和 Steam ID",
+        "gameFolders": "遊戲資料夾",
+        "hotkeys": "鍵盤快速鍵和輸入鎖定鍵",
+        "gamepad": "遊戲手把快捷鍵和控制器類型",
+        "audio": "Audio：各執行個體的播放設備",
+        "layout": "版面：自訂網格、背景、視窗合併",
+        "about": "關於、處理程序資料夾、更新",
+        "supporters": "Patreon 支持者：製作人員"
+      }
+    },
+    "notFound": {
+      "crumb": "未找到",
+      "title": "該畫面不存在",
+      "message": "該連結可能來自舊版本的 Nucleus Co-op。",
+      "backToLibrary": "返回圖書館"
+    },
+    "crashed": {
+      "title": "螢幕上有東西壞了",
+      "message": "Nucleus 合作社仍在運作。回到圖書館再試一次；如果再次發生這種情況，請將以下詳細資訊複製到錯誤報告中。",
+      "unknownError": "未知錯誤",
+      "backToLibrary": "返回圖書館"
+    },
+    "news": {
+      "label": "來自 SplitScreen.Me 的新聞",
+      "announcement": "來自 SplitScreen.Me 的新聞：{messages}",
+      "severity": {
+        "warning": "警告",
+        "critical": "重要"
+      },
+      "position": "{index}/{count}",
+      "learnMoreLabel": "了解更多：{message}",
+      "dismiss_other": "隱藏這些 {count} 訊息，直到發布新內容"
+    }
+  },
+  "ui": {
+    "compat": {
+      "playersUnknown": "球員未知",
+      "maxPlayers_other": "最多 {count} 名玩家",
+      "playsWith": "玩：{inputs}",
+      "_note": "playWith: {inputs} 是 inputInList 文字的清單。",
+      "inputsInList": {
+        "_note": "在 PlaysWith 清單中讀取的輸入（英文小寫）。",
+        "controllers": "控制器",
+        "keyboardMouse": "鍵盤和滑鼠",
+        "multiKeyboardMouse": "幾個鍵盤和滑鼠"
+      },
+      "notSupported": "{input}（不支援）"
+    },
+    "playerTag": "P{number}",
+    "verified": "已驗證",
+    "markdown": {
+      "image": "圖片"
+    },
+    "glyph": {
+      "_note": "螢幕閱讀器讀取的遊戲手把按鈕的名稱。按鍵字母和L1/R1是鍵帽。",
+      "xbox": {
+        "a": "一個按鈕",
+        "b": "B鈕",
+        "x": "X鈕",
+        "y": "Y按鈕",
+        "lb": "左保險槓",
+        "rb": "右保險槓",
+        "menu": "選單按鈕",
+        "view": "查看按鈕"
+      },
+      "playstation": {
+        "a": "十字按鈕",
+        "b": "圓形按鈕",
+        "x": "方形按鈕",
+        "y": "三角形按鈕",
+        "menu": "選項按鈕",
+        "view": "創建按鈕"
+      }
+    },
+    "cover": {
+      "notVerified": "未驗證"
+    }
+  },
+  "features": {
+    "addGame": {
+      "picker": {
+        "title": "選擇遊戲執行檔",
+        "titleNamed": "{game} 在哪裡？選擇其可執行檔",
+        "titleWithFile": "{game} 在哪裡？選擇 {file}",
+        "filter": "遊戲可執行檔",
+        "filterFiles": "遊戲可執行檔 ({files})",
+        "filterNamed": "{game} 執行檔 ({files})"
+      },
+      "added": "{game} 在您的圖書館中",
+      "located": "{game} 發現。準備玩了。",
+      "chooser": {
+        "title": "是哪個遊戲？",
+        "message": "多個已安裝的處理程序執行 <b>{file}</b>。選擇該可執行檔所屬的遊戲。"
+      },
+      "context": {
+        "title": "無法新增該可執行檔",
+        "introOne": "{game} 處理程序執行 <b>{file}</b>，但它不接受此副本所在的資料夾：",
+        "introMany": "多個處理程序執行 <b>{file}</b>，但沒有一個處理程序接受此副本所在的資料夾：",
+        "handlerFile": "處理程序：{file}",
+        "missing": "可執行檔旁邊缺少",
+        "excluded": "位於可執行檔旁邊，但被該處理程序拒絕",
+        "excludedHint": "通常是遊戲的另一個版本或版本的標誌。",
+        "hintMissing": "選擇遊戲主資料夾中的可執行檔：這些檔案旁邊的資料夾。",
+        "hintExcluded": "選擇該處理程序所針對的版本的可執行檔。",
+        "pickAgain": "選擇另一個文件"
+      },
+      "autoSearch": {
+        "ask": {
+          "title": "自動尋找您的遊戲？",
+          "text": "Nucleus 可以在您安裝遊戲的資料夾中尋找 {game}，而不是詢問您其執行檔在哪裡。每次安裝處理程序後它都會執行相同的操作，並且可以離線工作。",
+          "hint": "您可以隨時在「設定」、「遊戲」資料夾中變更此設定。",
+          "noThanks": "不，謝謝",
+          "turnOnSearch": "開啟並蒐索",
+          "turnOnFolders": "打開並選擇一個資料夾"
+        },
+        "find": {
+          "title": "尋找 {game}",
+          "text": "正在搜尋您的遊戲資料夾...",
+          "skip": "自己挑"
+        },
+        "found": {
+          "title": "找到{game}",
+          "text": "{game} 的此副本位於您的遊戲資料夾中：",
+          "add": "加入這個遊戲",
+          "other": "選擇另一個文件"
+        },
+        "notFound": "{game} 不在您的遊戲資料夾中：選擇其可執行檔。"
+      }
+    },
+    "fileDrop": {
+      "replace": {
+        "title": "更換已安裝的處理程序？",
+        "message": "{game} 已經有一個處理程序。將其替換為 {file}？您的個人資料和設定將保留。",
+        "messageUnknownGame": "遊戲的處理程序已安裝。將其替換為 {file}？您的個人資料和設定將保留。",
+        "oldToRecycleBin": "安裝的版本將進入回收站。",
+        "confirm": "更換"
+      },
+      "installed": "{game} 處理程序已安裝",
+      "wrongType": "刪除處理程序檔案：.nc、.zip 或 .js。",
+      "noPath": "Nucleus Co-op 無法讀取該檔案的位置。將其儲存到資料夾中，然後將其從檔案總管中刪除。",
+      "overlay": {
+        "title": "拖放以安裝處理程序",
+        "hint": ".nc、.zip 或 .js 檔案。 Nucleus 詢問比賽結束後的地點。"
+      }
+    },
+    "notices": {
+      "position": "{current} 的 {total}"
+    },
+    "gameFolders": {
+      "pickTitle": "選擇安裝遊戲的資料夾",
+      "added": "{folder} 加入您的遊戲資料夾",
+      "already": "{folder} 已經是您的遊戲資料夾之一"
+    },
+    "gameSearch": {
+      "title": "搜尋我的遊戲資料夾",
+      "loading": "正在讀取您的遊戲資料夾...",
+      "noFolders": {
+        "title": "你的遊戲在哪裡？",
+        "text": "新增安裝遊戲的資料夾，例如 D:\\Games 或 Steam 庫。 Nucleus 在其中尋找您安裝的處理程序的遊戲。",
+        "allMissing": "目前找不到您的任何遊戲資料夾：重新插入驅動器，或新增另一個資料夾。",
+        "add": "新增資料夾"
+      },
+      "editFolders": "編輯資料夾",
+      "searching": {
+        "title_other": "正在搜尋 {count} 遊戲資料夾...",
+        "progressLabel": "搜尋進度",
+        "found_other": "{percent} · 找出 {count} 遊戲",
+        "stop": "停止"
+      },
+      "stopped": "搜索停止了。沒有添加任何內容。",
+      "searchAgain": "再次搜尋",
+      "nothing": {
+        "title": "沒有發現新遊戲",
+        "text": "您的遊戲資料夾中沒有與您安裝的處理程序相符的遊戲。只能找到安裝了handler的遊戲：從Get games取得handler，然後再搜尋。",
+        "allInLibrary_other": "找到的 {count} 遊戲已在您的庫中。",
+        "getGames": "取得遊戲"
+      },
+      "results": {
+        "found_other": "{count} 發現新遊戲。選擇要新增到您的庫中的內容。",
+        "finished": "完畢。新增的遊戲在您的庫中。",
+        "selectAll": "選擇全部",
+        "selectNone": "不選擇",
+        "addCount_other": "新增 {count} 遊戲",
+        "selectToAdd": "選擇要新增的遊戲",
+        "adding": "新增遊戲...",
+        "duplicates": "在幾個地方都發現了一些遊戲。您的圖書館會保留每個遊戲的一份副本：選擇您玩的那個。"
+      },
+      "row": {
+        "addLabel": "新增 {game} ({path})",
+        "inLibrary": "在你的图书馆里",
+        "adding": "新增...",
+        "added": "已新增",
+        "failed": "未添加",
+        "anotherCopy": "数份"
+      },
+      "toasts": {
+        "added_other": "{count} 遊戲已加入您的庫中",
+        "noneAdded": "没有添加任何游戏"
+      }
+    },
+    "handlerReload": {
+      "added": "新增了處理程序 {game}",
+      "updated": "處理程序 {game} 已重新載入",
+      "fixed": "处理程序 {game} 修复并再次加载",
+      "removed": "处理程序 {game} 已删除",
+      "several_other": "{count} 处理程序已重新加载"
+    }
+  },
+  "initialChecks": {
+    "title": "系统检查",
+    "description": "在新增第一個遊戲之前檢查您的電腦設定。",
+    "running": "正在检查您的系统...",
+    "recheck": "重新检查",
+    "continue": "繼續",
+    "learnMore": "了解更多"
+  },
+  "language": {
+    "firstRun": {
+      "title": "选择您的语言",
+      "description": "Nucleus Co-op 以這種語言顯示其視窗和訊息。您可以随时在“设置”中更改它。如果您想修復翻譯或新增語言，請聯絡 Nucleus Co-op 團隊。",
+      "listLabel": "語言",
+      "detected": "您的 Windows 语言",
+      "completion": "{percent} 已翻译",
+      "confirm": "继续{language}"
+    }
+  },
+  "library": {
+    "title": "圖書館",
+    "hints": {
+      "gameOptions": "遊戲選項",
+      "favourite": "最愛",
+      "updateHandler": "更新处理程序"
+    },
+    "loading": "載入你的函式庫",
+    "loadError": "無法讀取您的庫",
+    "toasts": {
+      "handlerUpdated": "{game} 處理程序已更新",
+      "handlerUpdatedTo": "{game} 處理程序更新為 v{version}",
+      "favouriteAdded": "{game} 加入收藏夾",
+      "favouriteRemoved": "{game} 從收藏夾中刪除",
+      "gameRemoved": "{game} 從您的庫中刪除"
+    },
+    "attention": {
+      "_note": "僅透過螢幕閱讀器閱讀。 {item}、{missing} 和 {updates} 是 gamesNotFound 和 handlerUpdates 文本。",
+      "gamesNotFound_other": "{count} 遊戲找不到",
+      "handlerUpdates_other": "{count} 處理程序更新",
+      "one": "{item}。",
+      "both": "{missing}，{updates}。"
+    },
+    "empty": {
+      "title": "你的圖書館是空的",
+      "text": "添加在此 PC 上找到的 Nucleus 遊戲，在 Hub 上選擇一個處理程序，或將 Nucleus 指向您擁有的遊戲。每個遊戲都有現成的分割畫面設定。",
+      "getGames": "取得遊戲",
+      "addGame": "新增遊戲",
+      "searchGames": "搜尋我的遊戲資料夾"
+    },
+    "upToPlayers_other": "最多 {count} 名玩家",
+    "handlerLine": {
+      "hub": "集線器處理程序",
+      "fromFile": "從檔案安裝的處理程序",
+      "version": "處理程序版本 {version}",
+      "versionWithLatest": "集線器上的處理程序版本 {version}、版本 {latest}"
+    },
+    "inputs": {
+      "controllersKeyboardsMice": "控制器、鍵盤和滑鼠",
+      "controllersKeyboardMouse": "控制器、鍵盤和滑鼠",
+      "controllers": "控制器",
+      "keyboardsMice": "鍵盤和滑鼠",
+      "keyboardMouse": "鍵盤和滑鼠"
+    },
+    "featured": {
+      "setUpSession": "設定會話",
+      "gameOptions": "遊戲選項",
+      "locateGame": "定位遊戲",
+      "updating": "正在更新{percent}",
+      "updateTo": "更新到 v{version}",
+      "missing": "Nucleus 找不到該遊戲的可執行檔。它可能已移動：找到它以再次播放。",
+      "yourPlay": "你的戲",
+      "lastPlayed": "最後玩過",
+      "notRecorded": "未記錄",
+      "playTime": "遊玩時間",
+      "underAMinute": "一分鐘以內",
+      "notPlayed": "還沒玩呢。分發控制器：每個人都按開始加入。"
+    },
+    "options": {
+      "title": "{game} 選項",
+      "defaultTitle": "遊戲選項",
+      "summary_other": "{handler}。最多 {count} 名玩家。",
+      "executableMissing": "遊戲可執行檔遺失。",
+      "setUpSession": "設定會話",
+      "locateGame": "定位遊戲",
+      "updating": "正在更新{percent}",
+      "updateTo": "將處理程序更新為 v{version}",
+      "handlerPage": "處理程序頁面",
+      "loading": "載入{game}的選項",
+      "loadError": "無法讀取該遊戲的選項。"
+    },
+    "gameMenu": {
+      "pickFileTitle": "{action}：{game}",
+      "done": "{action}：完成"
+    },
+    "lockedFolder": {
+      "title": "資料夾被正在運行的進程鎖定",
+      "description": "一個或多個應用程式仍在該資料夾內保持開啟的檔案。關閉或終止它們並重試，或安排在下次重新啟動時刪除。",
+      "noneFound": "Windows 重新啟動管理員未報告鎖定進程。",
+      "killProcess": "殺死進程",
+      "processDetail": "{name}（PID {pid}）",
+      "terminated": "終止",
+      "killed": "進程 {pid} 終止。",
+      "retryDelete": "重試刪除",
+      "deleteOnReboot": "重新啟動時刪除",
+      "scheduledReboot": "計劃在下次 Windows 重新啟動時刪除 {count} 項目。"
+    },
+    "createHandler": {
+      "button": "建立處理程序",
+      "title": "從模板建立處理程序",
+      "description": "產生具有動態視窗標題的入門 Unity 或虛幻引擎 4/5 處理程序，並將遊戲新增至您的庫中。",
+      "engine": "遊戲引擎",
+      "engines": {
+        "unity": "團結",
+        "unreal": "虛幻引擎 4 / 5"
+      },
+      "executable": "遊戲可執行檔",
+      "executablePlaceholder": "選擇遊戲的.exe檔...",
+      "pickExeTitle": "選擇遊戲執行檔",
+      "exeFilter": "可執行檔 (*.exe)",
+      "browse": "瀏覽",
+      "gameName": "遊戲名稱",
+      "gameNamePlaceholder": "我的遊戲",
+      "maxPlayers": "最大玩家數",
+      "create": "建立處理程序",
+      "created": "為 {game} 建立啟動處理程序"
+    },
+    "gameInfo": {
+      "readError": "Nucleus Co-op 無法閱讀該遊戲。"
+    },
+    "notes": {
+      "title": "{game}：處理程序註釋",
+      "defaultTitle": "處理程式註釋",
+      "metaBy": "{file}，作者：{maintainer}",
+      "metaVersion": "{file}，版本 {version}",
+      "metaByVersion": "{file}，作者：{maintainer}，版本 {version}",
+      "none": "該處理程序沒有註解。"
+    },
+    "details": {
+      "title": "{game}：詳細信息",
+      "defaultTitle": "遊戲詳情",
+      "executable": "執行檔",
+      "architecture": "大樓",
+      "handlerFile": "處理程式檔案",
+      "handlerVersion": "處理程序版本",
+      "versionWithLatest": "{version}（集線器上的版本 {latest}）",
+      "maintainer": "維護者",
+      "steamApp": "蒸汽應用程式",
+      "players": "玩家",
+      "playersValue_other": "直到 {count}",
+      "inputs": "輸入",
+      "profiles": "型材",
+      "profileCount_other": "{count} 儲存的設定檔",
+      "noProfiles": "尚未保存",
+      "profilesOff": "已關閉",
+      "options": "選項",
+      "hasOptions": "處理程序有選項或設定步驟",
+      "instancesFolder": "實例資料夾",
+      "notSet": "未設定",
+      "showInExplorer": "在檔案總管中顯示"
+    },
+    "hubStrip": {
+      "title_other": "深受 Hub 上 {count} 玩家或更多玩家的歡迎",
+      "openGetGames": "打開獲取遊戲",
+      "tileLabel": "集線器上的 {game}",
+      "tileMeta": "{players}，{downloads}"
+    },
+    "games": {
+      "title": "你的遊戲",
+      "count_other": "{count} 遊戲",
+      "countFiltered": "{shown} 的 {total}",
+      "sort": "排序",
+      "sortLabel": "排序遊戲",
+      "addGame": "新增遊戲",
+      "searchGames": "搜尋我的遊戲",
+      "filtersLabel": "過濾遊戲",
+      "favourites": "收藏夾",
+      "needsAttention": "需要注意",
+      "allReady": "每場比賽都已準備就緒。沒有什麼需要你注意的。",
+      "noMatch": "您的庫中沒有遊戲符合這些過濾器。",
+      "showAll": "顯示每場比賽"
+    },
+    "sort": {
+      "lastPlayed": "最後玩過",
+      "name": "姓名，A 到 Z",
+      "nameDescending": "名稱，Z 到 A",
+      "maxPlayers": "大多數玩家",
+      "playtime": "玩得最多的"
+    },
+    "filters": {
+      "controllers": "控制器",
+      "keyboard": "鍵盤和滑鼠",
+      "multipleKeyboards": "幾個鍵盤"
+    },
+    "card": {
+      "addFavourite": "將 {game} 加入收藏夾",
+      "removeFavourite": "從收藏夾中刪除 {game}",
+      "favouriteTitle": "最愛",
+      "addFavouriteTitle": "加入收藏夾",
+      "missingLabel": "{game}：找不到遊戲執行檔。找到它",
+      "notFound": "找不到遊戲",
+      "locate": "定位",
+      "executableMissing": "可執行檔缺失",
+      "labelFavourite": "{game}，最喜歡的",
+      "labelUpdate": "{game}，處理程序更新可用",
+      "labelNew": "{game}，新",
+      "labelFavouriteUpdate": "{game}，收藏夾，可用處理程序更新",
+      "labelFavouriteNew": "{game}，最喜歡的，新的",
+      "versionBadge": "v{version}",
+      "new": "新",
+      "updatingHandler": "更新处理程序，{percent}",
+      "handlerUpdate": "处理程序 v{from} 到 v{to}",
+      "updateLabel": "将 {game} 处理程序更新到版本 {version}",
+      "updateTo": "更新到 v{version}"
+    },
+    "found": {
+      "title": "在此电脑上找到",
+      "addFolder": "为扫描添加新文件夹",
+      "selectNone": "不選擇",
+      "selectAll": "選擇全部",
+      "readingLibraries": "正在读取您的游戏库...",
+      "matching": "与 Hub 目录相匹配...",
+      "readError": "无法读取您的游戏库",
+      "running": "安装处理程序并添加游戏。保持 Nucleus 打开。",
+      "finished": "完畢。需要您进行操作的游戏已列出。",
+      "_noteScanned": "{stores} 是商店列表（“Steam 和 Epic”），{count} 有多少个； {ago} 是相对时间（“3 天前”）。",
+      "scannedStores_other": "扫描了您的 {stores} 库 {ago}。这些游戏在 Hub 上有一个现成的处理程序。",
+      "scanned": "已扫描 {ago}。這些遊戲在 Hub 上有一個現成的處理程序。",
+      "offline": "Hub 处于离线状态：现在无法下载处理程序。",
+      "addingGames": "新增遊戲...",
+      "addCount_other": "新增 {count} 遊戲",
+      "selectToAdd": "選擇要新增的遊戲",
+      "scanAgain": "再次扫描",
+      "emptyTitle": "这台电脑上没有什么新东西",
+      "noneNew_other": "通过 {stores} 安装的 {count} 游戏都没有您尚未拥有的处理程序。",
+      "noneNewAnyStore_other": "通过您的商店安装的 {count} 游戏都没有您尚未拥有的处理程序。",
+      "noGames": "Nucleus 查找通过 Steam、Epic、GOG、Ubisoft、EA 和您的游戏文件夹安装的游戏。安装游戏或添加文件夹，然后再次扫描。",
+      "steps": {
+        "waiting": "等待",
+        "installing": "安装处理程序",
+        "installingProgress": "安裝處理程序 {percent}",
+        "searching": "正在尋找遊戲",
+        "picking": "選擇可執行檔",
+        "adding": "添加",
+        "added": "新增到您的圖書館",
+        "installed": "已安裝處理程序，未新增遊戲",
+        "failed": "失敗",
+        "cancelled": "取消",
+        "addLater": "稍後從您的遊戲中添加遊戲",
+        "addFailed": "無法新增遊戲",
+        "needsDependencies": "需要依賴"
+      },
+      "dependenciesDialog": {
+        "title": "所需的依賴項",
+        "message_other": "這些 {count} 遊戲無法自動添加，因為它們的處理程序需要額外的文件或先決條件 mod：",
+        "missing": "缺失：",
+        "excluded": "不相容：",
+        "hint": "手動安裝所需的依賴項，然後從您的遊戲中新增遊戲。"
+      },
+      "toasts": {
+        "added_other": "{count} 遊戲已加入您的庫中",
+        "noneAdded": "没有添加任何游戏",
+        "found_other": "{count} 在 Hub 上發現有處理程序的遊戲",
+        "nothingNew": "这台电脑上没有什么新东西"
+      },
+      "item": {
+        "upToPlayers_other": "最多 {count} 名玩家",
+        "playersUnknown": "玩家未知",
+        "meta": "{store}，{players}",
+        "metaVerified": "{store}，{players}，已驗證",
+        "addLabel": "新增{game}",
+        "localSource": "本地"
+      }
+    }
+  },
+  "catalog": {
+    "title": "取得遊戲",
+    "hints": {
+      "previousSection": "上一節",
+      "nextSection": "下一節"
+    },
+    "heading": "找個遊戲一起玩",
+    "intro": "这里的每个游戏都有一个社区管理员。选择一个，一键安装，然后分发控制器。",
+    "search": {
+      "placeholder": "按遊戲或處理程序作者搜索",
+      "label": "搜尋遊戲",
+      "total_other": "{count} 遊戲",
+      "filtered": "{shown} 的 {total}"
+    },
+    "genres": {
+      "label": "流派",
+      "gameCount_other": "{count} 遊戲"
+    },
+    "filters": {
+      "label": "過濾器",
+      "maxPlayers": "最大玩家數",
+      "playersRange": "{range} 玩家",
+      "anyPlayers": "任意數量的玩家",
+      "maxPlayersHint": "處理程序一次支援的最多玩家。",
+      "worksWith": "與",
+      "verifiedOnly": "僅經過驗證",
+      "verifiedHint": "由 Hub 版主檢查",
+      "genres": "流派",
+      "clearAll": "清除所有過濾器",
+      "queryToken": "“{query}”",
+      "verifiedToken": "已驗證",
+      "remove": "刪除過濾器 {filter}"
+    },
+    "offlineCopy": "集線器無法存取。显示保存在 <b>{date}</b> 上的目录。",
+    "results": {
+      "loading": "正在載入目錄...",
+      "all_other": "所有 {count} 遊戲",
+      "count_other": "{count} 遊戲",
+      "sortBy": "排序依據",
+      "sortLabel": "排序遊戲",
+      "showMore_other": "顯示 {count} 更多",
+      "showing": "顯示 {total} 的 {shown}"
+    },
+    "noMatch": {
+      "title": "尚無相符的處理程序",
+      "withQuery": "这些过滤器对“{query}”没有任何作用。检查拼写，尝试更少的过滤器，或者询问社区：处理程序作者从 Discord 中挑选请求。",
+      "text": "尝试更少的过滤器，或者向社区询问您想要的游戏：处理程序作者从 Discord 中挑选请求。",
+      "clear": "清除過濾器",
+      "request": "在 Discord 上請求"
+    },
+    "unreachable": {
+      "title": "Hub 遙不可及",
+      "withMessage": "{message} 您的圖書館仍然可以離線工作。 Nucleus Co-op 到達中心後，目錄就會出現在此。",
+      "text": "無法載入目錄。您的圖書館仍然可以離線工作。 Nucleus Co-op 到達中心後，目錄就會出現在此。"
+    },
+    "card": {
+      "verified": "已驗證處理程序",
+      "inLibrary": "在圖書館",
+      "inLibraryTitle": "已安裝，遊戲在您的庫中",
+      "installed": "已安裝",
+      "installedTitle": "已安裝處理程序，遊戲尚未在您的庫中",
+      "updateTitle": "該處理程序的較新版本位於 Hub 上"
+    }
+  },
+  "handler": {
+    "defaultTitle": "處理程式",
+    "hints": {
+      "install": "安裝處理程序",
+      "update": "更新处理程序",
+      "addGame": "新增遊戲"
+    },
+    "loading": "載入處理程序",
+    "unavailable": {
+      "offlineTitle": "Hub 遙不可及",
+      "offlineText": "Nucleus Co-op 無法載入此處理程序。檢查您的連線並重試。",
+      "goneTitle": "此處理程序不再位於集線器上",
+      "goneText": "它的作者可能已將其刪除或將其設為私有。可能存在同一遊戲的其他處理程序。",
+      "back": "返回獲取遊戲"
+    },
+    "hero": {
+      "allGames": "所有遊戲",
+      "summary": {
+        "_note": "遊戲名稱下的句子：有多少玩家，以及處理程序支援的輸入。 upTo 給出最大玩家數量 ({count})； splitScreen是在handler沒有說的時候使用的。",
+        "upTo": {
+          "none_other": "一台 PC 上最多 {count} 名玩家。",
+          "controllers_other": "一台有控制器的 PC 上最多可容納 {count} 名玩家。",
+          "keyboardMouse_other": "一台配備鍵盤和滑鼠的 PC 上最多可容納 {count} 名玩家。",
+          "multiKeyboardMouse_other": "一台配備多個鍵盤和滑鼠的 PC 上最多可容納 {count} 個玩家。",
+          "controllersKeyboardMouse_other": "一台 PC 上最多可容納 {count} 名玩家，配有控制器或鍵盤和滑鼠。",
+          "controllersMultiKeyboardMouse_other": "一台 PC 上最多可容納 {count} 個玩家，並配有控制器或多個鍵盤和滑鼠。",
+          "keyboardMouseMultiKeyboardMouse_other": "一台 PC 上最多可容納 {count} 個玩家，配備鍵盤和滑鼠或多個鍵盤和滑鼠。",
+          "all_other": "一台 PC 上最多可容納 {count} 名玩家，配備控制器、鍵盤和滑鼠或多個鍵盤和滑鼠。"
+        },
+        "splitScreen": {
+          "none": "在一台電腦上分割畫面。",
+          "controllers": "在一台有控制器的 PC 上分割畫面。",
+          "keyboardMouse": "一台電腦分屏，附鍵盤和滑鼠。",
+          "multiKeyboardMouse": "一台電腦分屏，配有多個鍵盤和滑鼠。",
+          "controllersKeyboardMouse": "使用控制器或鍵盤和滑鼠在一台 PC 上分割畫面。",
+          "controllersMultiKeyboardMouse": "在一台 PC 上分屏，帶有控制器或多個鍵盤和滑鼠。",
+          "keyboardMouseMultiKeyboardMouse": "在一台 PC 上分屏，配備鍵盤和滑鼠或多個鍵盤和滑鼠。",
+          "all": "在一台 PC 上分屏，配備控制器、鍵盤和滑鼠或多個鍵盤和滑鼠。"
+        }
+      },
+      "verified": "已驗證處理程序",
+      "byline": "{author} 的處理程序“{title}”，版本 {version}",
+      "previewLabel_other": "{game} 分為 {count} 玩家視圖，Nucleus Co-op 排列視窗的方式",
+      "moreSeats_other": "{count} 更多座位"
+    },
+    "compat": {
+      "title": "相容性",
+      "players": "玩家",
+      "moderators": "中心版主",
+      "supported": "支援",
+      "notSupported": "不支援",
+      "onePerPlayer": "每位玩家一張",
+      "verified": "已驗證",
+      "notVerified": "尚未驗證",
+      "notStated": "未說明"
+    },
+    "notes": {
+      "title": "處理程式註釋",
+      "loading": "正在載入筆記...",
+      "none": "{author} 尚未為此處理程序編寫註解。 Nucleus 在您啟動之前會顯示作者的所有註釋，以下的評論通常包含其他玩家的提示。",
+      "about": "關於{game}"
+    },
+    "steps": {
+      "title": "一起玩 {game}",
+      "installTitle": "安裝處理程序",
+      "installBody": "一鍵點擊。 Nucleus 從 Hub 下載它並將 {game} 新增到您的庫中。",
+      "locateTitle": "指向遊戲",
+      "locateBody": "第一次，Nucleus 在此 PC 上找到 {game} 或詢問一次它的安裝位置。",
+      "seatTitle": "坐下",
+      "seatBody": "每位玩家按下控制器上的「開始」即可加入。 Nucleus 為每個玩家打開一個視窗並平鋪它們。",
+      "seatTip": "使用鍵盤和滑鼠？一切就緒後按 <kbd>{key}</kbd> 為每個視窗提供自己的遊標。",
+      "connectTitle": "在遊戲中連接",
+      "connectBody": "依照處理程序註解連結視窗：通常由一位玩家主持，其他玩家加入。"
+    },
+    "installPane": "安裝此處理程序",
+    "related": {
+      "title": "接下來玩這些",
+      "browseAll": "瀏覽所有遊戲"
+    },
+    "comments": {
+      "title": "評論 <count>{number}</count>",
+      "commentOnHub": "對中心發表評論",
+      "loading": "正在加載評論...",
+      "loadError": "無法加載評論。",
+      "none": "還沒有評論。玩過嗎？在 Hub 上分享对您的团队有用的方法。",
+      "showMore_other": "顯示 {count} 更多主題"
+    },
+    "action": {
+      "toasts": {
+        "updated": "{game} 處理程序更新至版本 {version}",
+        "installed": "{game} 處理程序已安裝",
+        "showGame": "已安裝處理程序。顯示 Nucleus {game} 所在位置。"
+      },
+      "facts": {
+        "version": "版本",
+        "updated": "已更新",
+        "downloads": "下載",
+        "stars": "星星",
+        "comments": "評論"
+      },
+      "cancelLabel": "取消 {game} 下載",
+      "updatingNote": "更新處理程序。同時遊戲仍然可以玩。",
+      "installingNote": "從集線器安裝 {game} 處理程序。",
+      "waitingForFile": "等待遊戲檔案...",
+      "pickNote": "在 Nucleus 打开的窗口中选择 {game} 可执行文件。",
+      "locate": "找到遊戲",
+      "missingNote": "已安裝，版本 {version}。 Nucleus 无法再找到 {game}：显示游戏所在位置。",
+      "setUpSession": "設定會話",
+      "inLibraryNote": "已安裝，版本 {version}。 {game} 在您的圖書館。",
+      "addGame": "新增遊戲",
+      "notInLibraryNote": "处理程序已安装，但 {game} 尚未在您的库中。顯示 Nucleus 遊戲所在位置。",
+      "notInLibraryNoteVersion": "处理程序已安装（版本 {version}），但 {game} 尚未在您的库中。顯示 Nucleus 遊戲所在位置。",
+      "updateTo": "更新到版本{version}",
+      "install": "安裝處理程序",
+      "offline": "中心已離線。 Nucleus 到达后，安装将再次开始工作。",
+      "updateNote": "版本 {version} 已安裝。更新會保留您的個人資料和設定。",
+      "installNote": "從集線器下載處理程序並將 {game} 新增至您的庫中。 Nucleus 詢問一次遊戲的安裝位置。",
+      "openOnHub": "在集線器上打開",
+      "authorHandlers_other": "{count} 處理程序",
+      "authorStats": "{handlers}，{downloads}",
+      "reportProblem": "遊戲更新後處理程序不起作用？ <link>在評論中告訴作者</link>。"
+    }
+  },
+  "downloads": {
+    "title": "下載",
+    "intro": "您從 Hub 安裝或更新的處理程序。遊戲在其處理程序更新時仍可玩。",
+    "hints": {
+      "updateAll": "全部更新"
+    },
+    "toasts": {
+      "handlerUpdated": "{game} 處理程序已更新",
+      "handlerUpdatedTo": "{game} 處理程序更新至版本 {version}",
+      "checked": "檢查集線器以取得處理程序更新"
+    },
+    "hubOffline": "中心已離線",
+    "checkUpdates": "檢查更新",
+    "clearFinished": "清除完畢",
+    "updates": {
+      "title": "可用更新",
+      "updating": "正在更新…",
+      "updateAll": "全部更新",
+      "offline": "中心已離線。一旦 Nucleus 到達，更新就會再次開始工作。",
+      "fromTo": "處理程序將 v{from} 更新為 v{to}",
+      "to": "處理程序更新為 v{to}",
+      "updateLabel": "更新 {game} 處理程序"
+    },
+    "list": {
+      "inProgress": "進行中",
+      "recent": "最近下載",
+      "count_other": "{count} 項目",
+      "empty": "自 Nucleus Co-op 啟動以來未下載任何內容。您從「取得遊戲」安裝的處理程序，或作為 .nc 檔案拖放到視窗上的處理程序，都會在此處顯示其進度。",
+      "getGames": "取得遊戲"
+    },
+    "row": {
+      "defaultName": "處理程式",
+      "update": "處理程序更新",
+      "updateTo": "處理程序更新到版本 {version}",
+      "file": "來自文件",
+      "install": "處理程式",
+      "installVersion": "處理程序，版本 {version}",
+      "cancelLabel": "取消 {game} 下載",
+      "addGame": "新增遊戲",
+      "setUpSession": "設定會話",
+      "retryLabel": "再嘗試 {game} 下載",
+      "progressLabel": "{game}：{stage}",
+      "failed": "失敗：{error}",
+      "failedUnknown": "失敗：安裝未完成。",
+      "notInLibrary": "已安裝。該遊戲尚未在您的庫中。",
+      "statusWhen": "{status} <when>{ago}</when>"
+    },
+    "stage": {
+      "queued": "等待…",
+      "downloading": "正在下載...",
+      "downloadingPercent": "正在下載... {percent}",
+      "extracting": "正在安裝...",
+      "done": "已安裝",
+      "failed": "失敗",
+      "cancelled": "取消"
+    },
+    "errors": {
+      "title": "有錯誤的處理程序",
+      "intro": "這些處理程序文件不能照原樣使用。在處理程序資料夾中修復或刪除它們：Nucleus 自行選擇變更。",
+      "openFolder": "打開處理程序資料夾",
+      "previousInUse": "仍然使用先前版本的 {game}",
+      "notLoaded": "未載入"
+    }
+  },
+  "hub": {
+    "upToPlayers_other": "最多 {count} 名玩家",
+    "downloadCount_other": "{downloads} 下載",
+    "players": {
+      "any": "任意"
+    },
+    "sort": {
+      "trending": "流行趨勢",
+      "downloads": "下載次數最多的",
+      "updated": "最近更新",
+      "az": "A-Z"
+    },
+    "genres": {
+      "_note": "IGDB 流派，簡稱為晶片和列表。",
+      "adventure": "冒險",
+      "arcade": "街機",
+      "cardAndBoardGame": "棋盤遊戲",
+      "fighting": "戰鬥",
+      "hackAndSlash": "駭客和斜線",
+      "indie": "獨立",
+      "moba": "多人線上競技遊戲",
+      "music": "音樂",
+      "pinball": "彈珠",
+      "platform": "平台遊戲",
+      "pointAndClick": "點擊式",
+      "puzzle": "拼圖",
+      "quizTrivia": "測驗/問答",
+      "racing": "賽車",
+      "realTimeStrategy": "即時策略",
+      "rolePlaying": "角色扮演",
+      "shooter": "射手",
+      "simulator": "模擬",
+      "sport": "體育運動",
+      "strategy": "策略",
+      "tactical": "戰術",
+      "turnBasedStrategy": "回合製策略",
+      "visualNovel": "視覺小說"
+    },
+    "fallbacks": {
+      "_note": "當集線器發送沒有這些欄位的處理程序或評論時的替身。",
+      "untitledHandler": "無標題處理程序",
+      "unknownAuthor": "作者未知",
+      "unknownGame": "未知遊戲",
+      "someone": "有人"
+    },
+    "errors": {
+      "unreachable": "集線器無法存取。檢查您的連線。",
+      "busyRetryIn": "中心現在很忙。在 {seconds} 秒重試。",
+      "busy": "中心現在很忙。稍後再試一次。",
+      "status": "中心回答 {status}。",
+      "_note": "status：HTTP 狀態碼，例如 503。",
+      "unreadable": "中心發送了一個不可讀的答案。",
+      "cspBlocked": "此介面建構的內容安全策略不允許 {origin} (Settings.ini [Dev] HubUrl)。使用 NUCLEUS_HUB_ORIGINS={origin} 重建接口，或從 Vite 開發伺服器載入它。"
+    }
+  },
+  "lobby": {
+    "thisGame": "這個遊戲",
+    "backToLibrary": "返回圖書館",
+    "breadcrumbs": {
+      "library": "圖書館",
+      "settingUp": "設定"
+    },
+    "opening": "打開{game}的設定",
+    "openingUnnamed": "開啟遊戲設定",
+    "openError": {
+      "title": "這遊戲無法設定"
+    },
+    "asideLabel": "會議",
+    "keys": {
+      "waiting": "等待控制器：<b>{cancel}</b> 取消",
+      "help": "鍵盤：<b>{pickUp}</b> 拾取玩家，<b>{resize}</b> 調整大小，<b>{remove}</b> 將其取出",
+      "helpGuests": "鍵盤： <b>{pickUp}</b> 拾取玩家，<b>{guest}</b> 在其副本中新增控制器，<b>{resize}</b> 調整大小，<b>{remove}</b> 將其取出"
+    },
+    "hints": {
+      "join": "加入",
+      "resize": "調整大小",
+      "arrowsKey": "箭頭",
+      "moveCorner": "移動角落",
+      "otherCorner": "其他角落",
+      "addController": "新增控制器"
+    },
+    "header": {
+      "label": "遊戲",
+      "handlerVersion": "處理程序版本 {version}",
+      "handlerFromFile": "從檔案安裝的處理程序",
+      "maintainer": "透過 {name}",
+      "maxPlayers_other": "最多 {count} 名玩家",
+      "playersPerCopy_other": "每份副本 {count} 玩家",
+      "notes": "處理程式註釋"
+    },
+    "notes": {
+      "title": "處理程式註釋",
+      "withVersion": "{game}，處理程序版本 {version}",
+      "withMaintainer": "{game} 由 {maintainer} 提供",
+      "withVersionAndMaintainer": "{game}，處理程序版本 {version} 由 {maintainer}",
+      "empty": "該處理程序沒有註解。"
+    },
+    "screen": {
+      "name": "顯示{number}"
+    },
+    "where": {
+      "screenAndSlot": "{screen}，{slot}",
+      "unknownScreen": "一個螢幕"
+    },
+    "slots": {
+      "fullScreen": "全螢幕",
+      "left": "左",
+      "right": "對",
+      "top": "頂部",
+      "bottom": "底部",
+      "topLeft": "左上角",
+      "topRight": "右上角",
+      "bottomLeft": "左下角",
+      "bottomRight": "右下角",
+      "grid": "行 {row}，列 {column}"
+    },
+    "layouts": {
+      "fullScreen": {
+        "label": "一名玩家，全螢幕"
+      },
+      "dualHorizontal": {
+        "label": "兩名球員，上、下"
+      },
+      "dualVertical": {
+        "label": "兩個玩家並排"
+      },
+      "fourPlayers": {
+        "label": "四名玩家，2 × 2"
+      },
+      "sixPlayers": {
+        "label": "六名球員",
+        "short": "6 名玩家",
+        "description": "2行，3列"
+      },
+      "eightPlayers": {
+        "label": "八名球員",
+        "short": "8 名玩家",
+        "description": "2行，4列"
+      },
+      "sixteenPlayers": {
+        "label": "十六名球員",
+        "short": "16名球員",
+        "description": "4 行、4 列"
+      },
+      "custom": {
+        "label": "客製化網格",
+        "short": "客製化",
+        "description": "設定、佈局中的行和列"
+      },
+      "manual": {
+        "label": "手冊",
+        "short": "手冊",
+        "description": "將玩家放置在螢幕上的任意位置"
+      },
+      "groupLabel": "{screen} 版面",
+      "moreMenu": "{screen} 的更多佈局",
+      "setByProfile": "由設定檔設定",
+      "lockedIcon": "由設定檔設定的佈局",
+      "lockedNote": "載入的設定檔設定此佈局。卸載設定檔以進行更改。",
+      "changed": "{screen} 設定為 {layout}。"
+    },
+    "monitor": {
+      "label": "{screen}、{width}，作者：{height}",
+      "labelPrimary": "{screen}、{width} 由 {height}，主要",
+      "primary": "小學"
+    },
+    "canvas": {
+      "title": "螢幕",
+      "description": "將玩家拖到另一個地方以交換它們，或拖到托盤上以將其取出。",
+      "descriptionGuests": "將玩家拖到另一個地方以交換它們，或拖到托盤上以將其取出。將免費控制器放在玩家身上以分享他們的副本。",
+      "seats_other": "{count} 玩家中的 <b>{seats}</b>"
+    },
+    "manual": {
+      "hint": "手動佈局：將播放器放置在此畫面的任何位置，或按一下某個位置並按下控制器上的按鈕。",
+      "label": "{screen}，手動佈局：將玩家放置在任意位置，或啟動並按下空閒控制器上的按鈕。",
+      "labelMoving": "{screen}，手動佈局：將玩家放置在任意位置，Enter 將玩家置於中間。"
+    },
+    "slot": {
+      "label": "{place}：空。在空閒控制器上按“開始”即可加入，或啟動以在此處等待控制器。",
+      "labelMoving": "{place}：空。 Enter 將玩家移到此處。",
+      "labelExpected": "{place}：個人資料期望此處有一名玩家。在空閒控制器上按“開始”即可加入，或啟動以在此處等待控制器。",
+      "labelExpectedMoving": "{place}：個人資料期望此處有一名玩家。 Enter 將玩家移到此處。",
+      "moveHere": "搬到這裡",
+      "expected": "等待玩家",
+      "expectedNote": "由設定檔設定",
+      "join": "按開始加入",
+      "joinNote": "或選擇它，然後按任何按鈕"
+    },
+    "spot": {
+      "pressButton": "按下控制器上的按鈕",
+      "cancelHint": "B 或 Esc 取消",
+      "label": "{place}：等待控制器。按下空閒控制器上的按鈕將其放置在這裡。逃脫取消。",
+      "waiting": "等待 {place} 上的控制器：按下其上的按鈕。逃脫取消。",
+      "waitingHere": "在此位置等待控制器：按其上的按鈕。逃脫取消。",
+      "cancelled": "不再等待控制器。"
+    },
+    "guestWait": {
+      "pressButton": "按下免費控制器上的按鈕",
+      "note": "它在這個副本中播放。 B 或 Esc 取消",
+      "label": "玩家 {number}、{name}：等待控制器在此副本中播放。按下空閒控制器上的按鈕。逃脫取消。",
+      "waiting": "等待控制器在 {player} 的副本中播放：按下控制器上的按鈕。逃脫取消。"
+    },
+    "move": {
+      "pickedUp": "拿起{player}。移动到另一个位置并按 Enter。逃脫取消。",
+      "putBack": "放回去。",
+      "cancelled": "移动已取消。",
+      "swapped": "{first} 和 {second} 交换了。",
+      "moved": "{player} 移至 {place}。"
+    },
+    "resize": {
+      "size": "{player}：{width}，作者：{height}。",
+      "started": "按 {height} 调整 {player}、{width} 的大小。箭頭移動右下角，X 切換角，完成後按 Enter。",
+      "cornerBottomRight": "箭头移动右下角。",
+      "cornerTopLeft": "箭头移动左上角。",
+      "done": "完成调整 {player} 大小。"
+    },
+    "region": {
+      "label": "玩家 {number}、{name}、{devices}、{place}。输入移动，删除删除。",
+      "labelResizable": "玩家 {number}、{name}、{devices}、{place}。 Enter 移动，R 调整大小，Delete 取出。",
+      "labelGuests": "玩家 {number}、{name}、{devices}、{place}。 Enter 移動，G 向此副本新增控制器，Delete 取出。",
+      "labelResizableGuests": "玩家 {number}、{name}、{devices}、{place}。 Enter 進行移動，R 調整大小，G 向此副本新增控制器，Delete 取出。",
+      "resizingBottomRight": "Resizing player {number}, {name}: {width} by {height}. Arrows move the bottom right corner, X switches corners, Enter when done.",
+      "resizingTopLeft": "Resizing player {number}, {name}: {width} by {height}. Arrows move the top left corner, X switches corners, Enter when done.",
+      "dropGuest": "玩这个副本",
+      "dropGuestNote": "放下控制器以共享該玩家的副本",
+      "deviceChip": "{device}：拖曳它使其自行移動"
+    },
+    "tray": {
+      "title": "等待加入",
+      "dropToRemove": "拖到這裡來除掉該玩家",
+      "joinPadsAndKeyboards": "按下控制器上的「開始」或鍵盤上的任一鍵即可加入。或將裝置拖到螢幕上。",
+      "joinPads": "按其中之一上的「開始」即可加入，或將其拖曳到螢幕上。",
+      "joinKeyboards": "按下其中一個鍵上的任何鍵即可加入，或將其拖曳到螢幕上。",
+      "joinDrag": "將其中之一拖到螢幕上。",
+      "hiddenInputs": "當您使用鍵盤和滑鼠時，它們就會出現在此處。",
+      "hiddenInputsShort": "使用鍵盤和滑鼠後就會出現。",
+      "allJoined": "每個設備都已加入。插入另一個控制器以新增播放器。",
+      "rescan": "重新掃描",
+      "rescanned": "再次掃描設備",
+      "placeEveryone": "安置大家",
+      "clear": "清除",
+      "clearConfirm": {
+        "title": "把所有人都帶出去？",
+        "message": "每個玩家都回到托盤。",
+        "messageProfile": "每個玩家都回到托盤並卸載設定檔。",
+        "confirm": "帶大家出去"
+      },
+      "cleared": "每個玩家都離開了。",
+      "device": {
+        "identifyLabel": "{device}：按下其上的按鈕即可識別它。",
+        "joinLabel": "{device}：等待。啟動以加入，或將其拖到螢幕上。",
+        "identify": "按下一個按鈕即可識別它",
+        "pressKey": "按任意鍵加入",
+        "dragMouse": "拖到鍵盤播放器上",
+        "pressStart": "按開始加入",
+        "vibrateLabel": "使 {device} 振動",
+        "vibrateHint": "振動一下，找出它是哪一個"
+      },
+      "dropDeviceToRemove": "到這裡來取出 {device}"
+    },
+    "players": {
+      "title": "玩家",
+      "count": "{seats} 的 {max}",
+      "full_other": "滿了。 {game} 最多支援 {count} 名玩家。",
+      "moreCanJoinFree_other": "{count} 更多人可以加入。按空閒控制器上的“開始”，或空閒鍵盤上的任何鍵。",
+      "moreCanJoin_other": "{count} 更多人可以加入。插入控制器，然後按其上的“開始”。",
+      "apiIndex": {
+        "label": "按插槽識別遊戲手柄",
+        "description": "按控制器編號放置遊戲手柄，無需按下按鈕。有些處理程序會忽略它。"
+      }
+    },
+    "player": {
+      "name": "玩家 {number}",
+      "short": "P{number}",
+      "noDevice": "無裝置",
+      "dragHint": "拖到螢幕上以移動該玩家",
+      "nicknameLabel": "玩家 {number} 暱稱",
+      "expandLabel": "擴大或縮小球員{number}",
+      "expandHint": "在自由的鄰近地方生長，或收縮",
+      "removeLabel": "取出玩家 {number}",
+      "remove": "拿出來",
+      "removeDeviceLabel": "從玩家 {number} 中刪除 {device}",
+      "removeDevice": "刪除該設備",
+      "guest": "來賓：{device}",
+      "removeGuestLabel": "刪除來賓 {device}",
+      "removeGuest": "刪除客人",
+      "audioLabel": "播放器 {number} 音訊輸出",
+      "audioHint": "此播放器的音訊輸出",
+      "audioHintOff": "音訊輸出（選擇一個開啟每個播放器的音訊）",
+      "defaultAudio": "預設輸出",
+      "steamIdLabel": "玩家 {number} Steam ID",
+      "steamIdHint": "遊戲中使用的Steam ID（17位元）",
+      "addGuestHint": "一位賓客在該玩家的遊戲副本中進行遊戲",
+      "addController": "新增控制器",
+      "addControllerLabel": "將控制器加入玩家 {number} 的副本中",
+      "waitingController": "等待控制器...",
+      "waitingControllerLabel": "停止等待玩家 {number} 的控制器"
+    },
+    "announce": {
+      "playerLeft": "{player} 離開了。他們的設備又回到了托盤。",
+      "playersLeft_other": "{names} 離開了。",
+      "joined": "{device} 加入：{player}，玩家 {number}。",
+      "controllerJoined": "控制器加入：{player}，玩家{number}。",
+      "guestJoined": "{device} 加入了 {player} 的副本。",
+      "controllerJoinedCopy": "一個控制器加入了 {player} 的副本。",
+      "deviceLeft": "{device} 回到托盤。"
+    },
+    "deviceLost": {
+      "namedPlayer": "{nickname}（玩家 {number}）",
+      "gamepad": "{player} 遺失了遊戲手把。將其重新插入，或按另一台電腦上的「開始」。",
+      "keyboard": "{player} 遺失了鍵盤。將其重新插入，或使用另一個。",
+      "mouse": "{player} 失去了滑鼠。將其重新插入，或使用另一個。",
+      "keyboardMouse": "{player} 遺失了鍵盤和滑鼠。將其重新插入，或使用另一個。",
+      "unknownPlayer": {
+        "gamepad": "一名玩家丟失了遊戲手把。將其重新插入，或按另一台電腦上的「開始」。",
+        "keyboard": "一名玩家遺失了鍵盤。將其重新插入，或使用另一個。",
+        "mouse": "一名玩家丟了滑鼠。將其重新插入，或使用另一個。",
+        "keyboardMouse": "一名玩家遺失了鍵盤和滑鼠。將其重新插入，或使用另一個。"
+      }
+    }
+  },
+  "setup": {
+    "hints": {
+      "pressButtonToIdentify": "按下每個遊戲手把上的按鈕，以便 Nucleus 可以區分它們。",
+      "dragPlayersToScreens": "按控制器上的「開始」即可加入，或將裝置拖曳到螢幕上。",
+      "profileWaitingForPlayer": {
+        "gamepad": "個人資料的玩家 {number}：按下遊戲手把上的按鈕。",
+        "keyboard": "設定檔的玩家 {number}：按下鍵盤上的按鈕。",
+        "mouse": "個人資料的玩家 {number}：按下滑鼠上的按鈕。",
+        "keyboardMouse": "個人資料的玩家 {number}：按下鍵盤和滑鼠上的按鈕。"
+      },
+      "profileReady": "個人資料中的每個玩家都在這裡。准备好后启动。",
+      "readyToPlay": "每个人都已加入。準備好後即可啟動。"
+    },
+    "options": {
+      "title": "处理程序选项",
+      "intro": "處理程序作者提供了這些選擇。它們適用於 {game} 的每個副本。",
+      "introFromProfile": "處理程序作者提供了這些選擇。它們適用於 {game} 的每個副本，並且來自載入的設定檔。",
+      "empty": "此處理程序沒有您可以在此處變更的選項。",
+      "choose": "選擇...",
+      "unsupported": "使用處理程序的預設值",
+      "outdated": "此設定檔與其他處理程序選項一起儲存。新選項獲得預設值；玩之前檢查一下。"
+    },
+    "customStep": {
+      "required": "选择一个继续。",
+      "requiredFromProfile": "选择一个继续。載入的設定檔已為您選擇。",
+      "optional": "可選：選擇一個，或不選擇。",
+      "optionalFromProfile": "可選：選擇一個，或不選擇。載入的設定檔已為您選擇。",
+      "chosenByProfile": "按個人資料選擇"
+    },
+    "checks": {
+      "title": "啟動之前",
+      "state": {
+        "ok": "完成",
+        "warning": "警告",
+        "blocking": "阻塞",
+        "info": "注意事項",
+        "busy": "進行中"
+      },
+      "howToFix": "如何修復",
+      "howToFixLabel": "如何修復：{check}。在瀏覽器中開啟。"
+    },
+    "flow": {
+      "stepsLabel": "步驟",
+      "step": "{number}。 {title}",
+      "backTo": "返回{step}",
+      "backToPlayers": "回到玩家",
+      "backToOptions": "返回選項",
+      "backToPrevious": "返回上一步",
+      "next": "下一步",
+      "currentStep": "目前步驟：{step}"
+    },
+    "launch": {
+      "label": "發射",
+      "starting": "開始影印…",
+      "blocking": "{check}。將其修復在“{section}”中。",
+      "busy": "{check}：正在努力中…",
+      "nextStep": "下一個：{step}。然後啟動。",
+      "nextPlayers": "下一個：球員。然後啟動。",
+      "nextOptions": "下一步：選項。然後啟動。",
+      "noPlayers": "按下控制器上的「開始」即可加入。",
+      "finishStep": "完成此步驟即可啟動。",
+      "warning": "{check}。您仍然可以啟動。",
+      "ready_other": "{game} 的 {count} 副本。",
+      "launching": "正在啟動…",
+      "button_other": "啟動 {count} 玩家",
+      "saveProfile": "會話開始時儲存設定檔"
+    }
+  },
+  "profiles": {
+    "defaultTitle": "簡介 {number}",
+    "picker": {
+      "label": "公司簡介",
+      "menuLabel": "型材",
+      "unknown": "公司簡介",
+      "none": "沒有個人資料",
+      "noneSaved": "沒有保存的個人資料",
+      "noneDescription": "自由放置玩家",
+      "manage": "管理個人資料",
+      "manageHint": "個人資料設定、刪除個人資料",
+      "disabled": "該遊戲的個人資料已關閉"
+    },
+    "summary": {
+      "players_other": "{count} 玩家",
+      "gamepads_other": "{count} 遊戲手柄",
+      "keyboardMice_other": "{count} 鍵盤和滑鼠",
+      "autoPlay": "自行開始",
+      "withNotes": "{summary}。 {notes}"
+    },
+    "status": {
+      "assigned": "{assigned} 中的 {total}",
+      "assignedAutoPlay": "{total} 中的 {assigned}，自行啟動"
+    },
+    "toasts": {
+      "loaded": "已載入 {profile}。玩家按下按鈕即可加入。",
+      "loadedUnnamed": "已載入設定檔。玩家按下按鈕即可加入。",
+      "unloaded": "設定檔已卸載。自由放置玩家。"
+    },
+    "manager": {
+      "title": "{game} 的個人資料",
+      "intro": "設定檔保留了佈局、選項以及誰在哪裡玩。載入一個即可恢復它們；玩家按下按鈕即可加入。",
+      "empty": "尚未儲存個人資料。",
+      "listLabel": "已儲存的設定檔",
+      "nextProfileSaveOn": "<b>下一個設定檔.</b> 下一個會話會將此設定儲存為具有這些設定的新設定檔。",
+      "nextProfileSaveOff": "<b>下一個設定檔.</b> 開啟「{setting}」以將此設定儲存為新設定檔。",
+      "loaded": "已載入",
+      "autoPlay": "自行啟動",
+      "playersLabel": "{profile} 的玩家",
+      "load": "負載",
+      "unload": "解除安裝",
+      "settingsLabel": "{profile} 的設定",
+      "settingsHint": "加载它并打开其设置",
+      "shortcutLabel": "为 {profile} 创建桌面快捷方式",
+      "shortcutTitle": "建立桌面快捷方式",
+      "shortcutCreated": "创建桌面快捷方式：{name}",
+      "deleteLabel": "刪除 {profile}"
+    },
+    "delete": {
+      "title": "刪除{profile}？",
+      "toRecycleBin": "{profile} 进入回收站。",
+      "permanent": "{profile} 已永久刪除：其磁碟機沒有回收站。",
+      "renumbered": "它后面的配置文件被重新编号。",
+      "reset": "設定重新開始：每個玩家都回到托盤。",
+      "done": "{profile} 已刪除"
+    },
+    "settings": {
+      "title": "{profile} 的設定",
+      "titleUnnamed": "設定檔的設定",
+      "titleNext": "下一个配置文件的设置",
+      "intro": "{game}：這些設定保存在設定檔中。",
+      "introNext": "{game}：會話保存的下一個設定檔將取得這些設定。每個玩家的設定遵循現在放置的玩家。",
+      "loading": "正在读取配置文件设置...",
+      "loadError": "無法讀取設定檔設定。",
+      "fixErrors": "修復紅色字段，然後再次儲存。",
+      "footer": "儲存會重新載入設定檔。",
+      "footerNext": "當會話將此設定儲存為新設定檔時使用。",
+      "saved": "{profile} 已儲存。當玩家按下按鈕時，他們會再次加入。",
+      "savedUnnamed": "個人資料已儲存。當玩家按下按鈕時，他們會再次加入。",
+      "savedNext": "為下一個設定檔保留的設置",
+      "discard": {
+        "title": "放棄您的更改嗎？",
+        "message": "設定檔保留其已儲存的設定。",
+        "messageNext": "下一個設定檔將保留它的設定。"
+      },
+      "notSet": "未設定",
+      "range": "{min} 到 {max}。",
+      "units": {
+        "milliseconds": "女士",
+        "seconds": "s"
+      },
+      "sections": {
+        "profile": "公司簡介",
+        "players": "玩家",
+        "windows": "窗戶",
+        "customLayout": "自訂佈局",
+        "customLayoutNote": "當螢幕具有自訂佈局時使用。",
+        "mergedWindow": "合併視窗",
+        "cutscenes": "過場動畫模式",
+        "network": "網路"
+      },
+      "fields": {
+        "title": {
+          "label": "標題",
+          "help": "顯示在設定檔清單中。空表示“設定檔”及其編號。",
+          "placeholder": "公司簡介"
+        },
+        "notes": {
+          "label": "註解",
+          "placeholder": "誰在哪裡玩，哪個控制器給誰…"
+        },
+        "autoPlay": {
+          "label": "自己開始",
+          "help": "該檔案的每個玩家加入後立即啟動。"
+        },
+        "useNicknames": {
+          "label": "在遊戲中使用暱稱"
+        },
+        "customAudio": {
+          "label": "每位玩家的音頻",
+          "help": "遊戲的每個副本都根據為其玩家選擇的輸出進行遊戲。"
+        },
+        "windowSetupDelay": {
+          "label": "視窗設定延遲",
+          "help": "每個視窗在下一個視窗設定之前穩定下來的時間。"
+        },
+        "pauseBetweenCopies": {
+          "label": "副本之間暫停",
+          "help": "在遊戲的兩個副本啟動之間等待。"
+        },
+        "autoDesktopScaling": {
+          "label": "調整Windows縮放比例",
+          "help": "設定會話期間遊戲視窗所需的顯示縮放比例。"
+        },
+        "splitDivider": {
+          "label": "窗戶後面的背景",
+          "help": "填充遊戲視窗周圍的空間。"
+        },
+        "splitDividerHideDesktopOnly": {
+          "label": "只隱藏桌面",
+          "help": "隱藏桌面而不是繪製背景顏色。"
+        },
+        "splitDividerColor": {
+          "label": "背景顏色"
+        },
+        "customLayoutHorizontalLines": {
+          "label": "水平線"
+        },
+        "customLayoutVerticalLines": {
+          "label": "垂直線"
+        },
+        "customLayoutMaxPlayers": {
+          "label": "玩家",
+          "help": "大多數玩家都支援自訂佈局。"
+        },
+        "windowsMerger": {
+          "label": "合併遊戲視窗",
+          "help": "在一個視窗中顯示遊戲的每個副本。"
+        },
+        "losslessHook": {
+          "label": "無損掛鉤",
+          "help": "將無損掛鉤與合併視窗結合使用。"
+        },
+        "mergerResolution": {
+          "label": "解析度",
+          "help": "合併視窗的大小。"
+        },
+        "cutscenesKeepAspectRatio": {
+          "label": "維持縱橫比"
+        },
+        "cutscenesMuteAudioOnly": {
+          "label": "僅將音訊靜音",
+          "help": "其他視窗保持原來的大小，只是靜音。"
+        },
+        "cutscenesUnfocus": {
+          "label": "取消其他窗口的焦点"
+        },
+        "network": {
+          "label": "網路介面",
+          "help": "游戏副本使用的连接。"
+        }
+      },
+      "slots": {
+        "empty": "将玩家放置在大厅中设置他们的昵称、Steam ID 和音频输出。",
+        "nickname": "暱稱",
+        "steamId": "蒸汽ID",
+        "audio": "音訊輸出",
+        "steamIdLocked": "处理程序设置该游戏的 Steam ID。",
+        "steamIdLockedLabel": "玩家 {number} Steam ID，由处理程序设置",
+        "advanced": "處理器和優先權",
+        "priority": "優先權",
+        "idealProcessor": "理想的處理器",
+        "idealProcessorHint": "* 讓 Windows 選擇",
+        "affinity": "親和力",
+        "affinityHint": "处理器编号以逗号分隔，全部为空",
+        "priorityLabel": "玩家 {number} 进程优先级",
+        "idealProcessorLabel": "播放器 {number} 理想处理器，* 适用于任何",
+        "affinityLabel": "玩家 {number} 处理器关联性，数字以逗号分隔",
+        "affinityPlaceholder": "所有處理器",
+        "coresDetected": "检测到 {count} 逻辑 CPU 核心",
+        "autoSplitCores": "自動分裂核心",
+        "clearAffinity": "所有核心"
+      },
+      "priority": {
+        "normal": "正常",
+        "aboveNormal": "高於正常水平",
+        "high": "高",
+        "realTime": "即時"
+      }
+    }
+  },
+  "session": {
+    "loading": "載入會話",
+    "player": "玩家 {number}",
+    "chrome": {
+      "library": "圖書館",
+      "gameSession": "{game} 會話",
+      "unknownGameSession": "遊戲環節",
+      "session": "會議"
+    },
+    "hints": {
+      "backToLibrary": "返回圖書館",
+      "lockInputs": "鎖定輸入",
+      "unlockInputs": "解鎖輸入",
+      "stop": "停止會話",
+      "restartInstance": "重新啟動此副本"
+    },
+    "links": {
+      "lobby": "回到大廳",
+      "gameLobby": "返回{game}大廳",
+      "setUpGame": "設定 {game}",
+      "openLobby": "打開大廳",
+      "playAgain": "再玩一次",
+      "library": "圖書館",
+      "goToLibrary": "去圖書館"
+    },
+    "outcome": {
+      "failed": "會話無法開始",
+      "stoppedEarly": "會話在啟動期間停止",
+      "ended": "會議結束"
+    },
+    "ended": {
+      "copiesClosed_other": "{game} 的所有 {count} 副本均已關閉。設定仍然開放：與相同的玩家再次玩。",
+      "copiesClosedUnknownGame_other": "遊戲的所有 {count} 副本均已關閉。設定仍然開放：與相同的玩家再次玩。"
+    },
+    "idle": {
+      "title": "沒有會話正在運行",
+      "lastLaunchFailed": "<b>上次啟動失敗。 </b> {error}",
+      "hint": "在您的庫中選擇一個遊戲，讓每個人按控制器上的「開始」加入，然後啟動。遊戲的每個副本及其進度都會顯示在這裡。"
+    },
+    "header": {
+      "untitled": "會議",
+      "elapsed": "已用時間 {time}",
+      "inputsLocked": "輸入鎖定",
+      "inputsUnlocked": "輸入已解鎖",
+      "stopKeys": "停靠站：{keys}",
+      "status": {
+        "failed": "啟動失敗",
+        "ended": "會議結束",
+        "launching_other": "啟動 {count} 玩家",
+        "running_other": "{count} 正在奔跑的玩家",
+        "ending": "停止會話",
+        "setup": "設定"
+      },
+      "note": {
+        "failed": "在每个副本准备就绪之前，发布就停止了。",
+        "ended": "每個副本都已關閉。",
+        "locked": "輸入被鎖定到遊戲視窗。按 {key} 解鎖它們。",
+        "lockedNoKey": "輸入被鎖定到遊戲視窗。按鎖定鍵將其解鎖。",
+        "lockHint": "每个窗口就位后按 {key} 将每个键盘和鼠标分配给其播放器。",
+        "lockHintNoKey": "每个窗口就位后按锁定键，将每个键盘和鼠标交给其玩家。",
+        "pads": "遊戲視窗保留控制器。",
+        "padsStopKey": "遊戲視窗保留控制器。 {key} 也會停止會話。"
+      }
+    },
+    "stop": {
+      "hold": "按住即可停止",
+      "holding": "繼續持有",
+      "blocked": "解鎖即可停止",
+      "stopping": "停止…",
+      "stopped": "已停止",
+      "hint": "按住一秒钟即可关闭游戏的每个副本。",
+      "blockedHint": "輸入被鎖定：先用鎖定鍵解鎖。"
+    },
+    "preview": {
+      "screenCount_other": "{count} 螢幕",
+      "display": "顯示{number}",
+      "windowsTitle": "遊戲視窗",
+      "resolution": "{width} × {height}",
+      "resolutionPrimary": "{resolution}，初級",
+      "caption": "<b>顯示 {number}</b> {resolution}",
+      "captionPrimary": "<b>顯示 {number}</b> {resolution}，主要",
+      "displayLabel": "顯示{number}、{resolution}",
+      "displayLabelPrimary": "顯示 {number}、{resolution}、主要",
+      "windowCount_other": "{count} 窗戶",
+      "displayUnused": "顯示{number}：未使用",
+      "unused": "未使用",
+      "noWindowOpened": "沒有打開遊戲視窗。",
+      "preparing": "準備實例..."
+    },
+    "instance": {
+      "label": "玩家 {number}、{name}：{stage}",
+      "pid": "PID {pid}",
+      "noDevice": "無裝置",
+      "progress": "啟動進度",
+      "_noteSteps": "stepDone 和 stepPending：<sr> 部分僅由螢幕閱讀器讀取，位於可見步驟名稱之後。",
+      "stepDone": "{step}<sr>，完成</sr>",
+      "stepPending": "{step}<sr>，待處理</sr>",
+      "steps": {
+        "waiting": "等待",
+        "starting": "開始",
+        "ready": "準備好"
+      },
+      "stage": {
+        "closed": "關閉",
+        "waiting": "等待開始…",
+        "starting": "開始，放置視窗...",
+        "ready": "準備好",
+        "crashed": "墜毀",
+        "restarting": "正在重新啟動...",
+        "restartFailed": "無法重新啟動"
+      },
+      "restart": "重新啟動",
+      "restartLabel": "重新啟動玩家{number}、{name}的副本",
+      "restartHint": "再次開始這個遊戲副本",
+      "restartBusy": "另一個副本正在重新啟動。",
+      "restartUnsupported": "此處理程序無法重新啟動遊戲副本。"
+    },
+    "log": {
+      "title": "事件日誌",
+      "count_other": "{count} 事件",
+      "copy": "複製日誌",
+      "listLabel": "會議活動",
+      "empty": "尚未記錄任何內容。每個副本的每一步都顯示在這裡。",
+      "playerPrefix": "玩家 {number}：",
+      "levels": {
+        "info": "資訊",
+        "success": "完成",
+        "warning": "警告",
+        "error": "錯誤"
+      }
+    },
+    "summary": {
+      "game": "遊戲",
+      "duration": "持續時間",
+      "played": "玩過",
+      "timeRange": "{start} 到 {end}",
+      "players": "玩家",
+      "guest": "來賓：{device}",
+      "noDevice": "沒有記錄設備",
+      "noErrors": "會話日誌中沒有錯誤。",
+      "logErrors_other": "會話日誌中的 {count} 錯誤",
+      "errors": "錯誤",
+      "moreErrors_other": "還有 {count} 更多：完整日誌如下。",
+      "playerShort": "P{number}"
+    },
+    "errorDetails": {
+      "show": "顯示詳情",
+      "hide": "隱藏詳細訊息"
+    },
+    "notes": {
+      "title": "處理程式註釋",
+      "byMaintainer": "如何連接副本，作者：{name}",
+      "byAuthor": "如何連接副本，來自處理程序作者",
+      "textLabel": "處理程序註釋文本",
+      "loading": "閱讀筆記...",
+      "error": "筆記無法閱讀。",
+      "empty": "處理程序作者沒有留下任何註解。通常，一名玩家主持一场合作游戏，其他人则从游戏内菜单加入。"
+    },
+    "controls": {
+      "title": "控制",
+      "lockKey": "鎖定或解鎖鍵盤和滑鼠",
+      "stopKey": "停止會話",
+      "empty": "此會話沒有控制項。",
+      "keysHint": "當遊戲視窗獲得焦點時，這些按鍵也可以工作。",
+      "unavailable": {
+        "ended": "會議結束了。",
+        "notRunning": "每個副本運行後可用。",
+        "notApplicable": "不適用於本次會議。",
+        "locked": "輸入被鎖定：先按 {key}。",
+        "lockedNoKey": "輸入被鎖定：先按鎖定鍵。"
+      }
+    },
+    "capacity": {
+      "title": "分割計算器",
+      "maxPhysicalBadge": "安全上限：{count}",
+      "perInstance": "實例 1 使用 {instance}（1.7 倍尖峰餘裕：{headroom}）。",
+      "idleRam": "啟動前釋放實體 RAM：{free} / {total}。",
+      "virtualWarning": "最多 {count} 個實例可以使用虛擬記憶體（頁面檔案）運行，這不太可靠且可能會卡頓。"
+    },
+    "commands": {
+      "locked": "輸入被鎖定到遊戲視窗。先按 {key} 解鎖它們。",
+      "lockedNoKey": "輸入被鎖定到遊戲視窗。首先按鎖定鍵解鎖。"
+    }
+  },
+  "settings": {
+    "title": "設定",
+    "loading": "載入設定",
+    "nav": "設定部分",
+    "error": {
+      "title": "無法讀取設定",
+      "message": "Nucleus Co-op 未回傳其設定。重新啟動應用程式；如果這種情況持續發生，請檢查應用程式日誌。"
+    },
+    "fields": {
+      "notSet": "未設定",
+      "restartBadge": "重啟後適用",
+      "showPassword": "顯示密碼",
+      "hidePassword": "隱藏密碼",
+      "hotkey": {
+        "label": "{label}：{value}。改變",
+        "labelNotSet": "{label}：未設定。改變",
+        "listeningLabel": "{label}：按快捷鍵，Escape取消",
+        "listening": "按快捷鍵...",
+        "cancelHint": "{key} 取消"
+      },
+      "combo": {
+        "pressOne": "按下控制器上的按鈕...",
+        "pressTwo": "同時按下控制器上的兩個按鈕..."
+      },
+      "path": {
+        "pickFile": "{label}：選擇一個文件",
+        "pickFolder": "{label}：選擇一個資料夾"
+      }
+    },
+    "players": {
+      "title": "玩家",
+      "description": "每个玩家号码在游戏中使用的昵称和 Steam ID。",
+      "loading": "讀取玩家位置...",
+      "error": "無法讀取玩家位置。",
+      "editorTitle": "暱稱和 Steam ID",
+      "editorHint": "玩家 1 始终获得第一个位置，玩家 2 获得第二个位置，依此类推。空表示預設。",
+      "nickname": "暱稱",
+      "steamId": "蒸汽ID",
+      "nicknameLabel": "玩家 {number} 暱稱",
+      "steamIdLabel": "玩家 {number} Steam ID",
+      "showFirst_other": "顯示第一個 {count}",
+      "showAll_other": "顯示全部 {count}",
+      "hiddenErrors_other": "（{count} 有錯誤）",
+      "undo": "撤銷更改",
+      "save": "拯救玩家",
+      "saved": "玩家已獲救"
+    },
+    "gameFolders": {
+      "loading": "正在載入遊戲資料夾...",
+      "error": "無法讀取遊戲資料夾。",
+      "editorTitle": "您的遊戲資料夾",
+      "editorHint": "他們的子資料夾也會被搜尋。",
+      "empty": "還沒有遊戲資料夾。新增安裝遊戲的資料夾，例如 D:\\Games 或 Steam 庫。",
+      "missing": "未找到",
+      "missingHint": "现在无法找到此文件夹（未插入驱动器？）。它保留在列表中，并在返回后再次搜索。",
+      "remove": "刪除",
+      "removeLabel": "從遊戲資料夾中刪除 {folder}",
+      "removed": "{folder} 從您的遊戲資料夾中刪除",
+      "add": "新增資料夾",
+      "searchNow": "立即搜尋"
+    },
+    "backup": {
+      "title": "備份與傳輸",
+      "description": "將您的設定、處理程序、已儲存的設定檔、玩家儲存（NucleusCoop 資料夾）和遊戲清單匯出到 zip 存檔，或將它們恢復到新電腦上。",
+      "export": "匯出備份",
+      "import": "導入備份",
+      "exported": "备份导出（{count} 文件）：{path}",
+      "imported": "备份已恢复（{count} 文件）。",
+      "missingExecutablesTitle": "在旧路径中找不到此备份中的一些游戏：",
+      "missingExecutablesHint": "使用库或游戏文件夹中的“搜索我的游戏”将它们重新映射到此电脑上。",
+      "exportingTitle": "正在建立備份...",
+      "exportingMessage": "打包设置、处理程序、配置文件并保存。請稍等。",
+      "importingTitle": "正在導入備份...",
+      "importingMessage": "恢复设置、处理程序、配置文件和保存。請稍等。"
+    },
+    "savesFolder": {
+      "title": "Nucleus 保存資料夾",
+      "description": "Nucleus 存储每个玩家的保存、AppData 和文档的位置（默认为 %USERPROFILE%\\NucleusCoop）。",
+      "change": "更改資料夾",
+      "reset": "重設為預設值",
+      "pickTitle": "选择新的 Nucleus 保存文件夹",
+      "movingTitle": "移動儲存資料夾...",
+      "phaseScanning": "掃描現有保存...",
+      "phaseCopying": "复制保存到新文件夹...",
+      "phaseVerifying": "驗證文件完整性...",
+      "movedToast": "保存移动并验证的文件夹（{count} 文件）：{path}",
+      "deleteConfirmTitle": "删除旧的保存文件夹吗？",
+      "deleteConfirmBody": "所有 {count} 文件均已复制并在 {newPath} 中通过 100% SHA-256 匹配进行验证。您想删除旧文件夹 ({oldPath}) 吗？",
+      "keepOld": "我稍后会删除它",
+      "deleteOld": "删除旧文件夹",
+      "deletedOldToast": "舊的保存資料夾已刪除。",
+      "deletedOldPartialToast": "旧的保存文件夹已清理（跳过正在使用的 {skipped} 文件）。"
+    },
+    "infoTools": {
+      "title": "信息与工具",
+      "description": "环境详细信息、Nucleus 文件夹和维护操作。"
+    },
+    "about": {
+      "title": "關於",
+      "tagline": "免費、開源的 PC 遊戲分割畫面。由玩家制作，适用于任何地方的沙发。",
+      "overview": "Nucleus Co-op 在一台 PC 上啟動同一遊戲的多個獨立實例，因此您可以在分割畫面、分割畫面 + LAN 或跨多個顯示器上玩遊戲。使用社群製作的處理程序，它可以管理視窗放置、修補、配置變更、遊戲保存、音訊路由以及每個玩家的獨立控制器、鍵盤和滑鼠。",
+      "facts": {
+        "version": "版本",
+        "hub": "樞紐",
+        "admin": "管理員"
+      },
+      "hubOnline": "網路",
+      "hubOffline": "離線",
+      "folders": {
+        "install": "安装于",
+        "openInstall": "在檔案總管中開啟安裝資料夾",
+        "handlers": "处理程序文件夹",
+        "openHandlers": "在文件资源管理器中打开处理程序文件夹"
+      },
+      "updates": {
+        "label": "處理程序更新",
+        "description": "向中心请求您的游戏处理程序的新版本。然後更新會顯示在庫和下載中。",
+        "button": "立即查看",
+        "done": "更新检查完成"
+      },
+      "reload": {
+        "label": "重新加载处理程序",
+        "description": "再次读取每个处理程序文件，例如在编辑一个处理程序文件后。",
+        "button": "重新載入",
+        "done": "處理程序已重新載入"
+      },
+      "artwork": {
+        "label": "封面和截圖",
+        "description": "從 Hub 下載您庫中每款遊戲缺少的藝術作品。您已有的文件將被保留。",
+        "button": "每場比賽都下載",
+        "starting": "開始…",
+        "progress_other": "{count} 遊戲的 {done}",
+        "done": "封面和截圖已下載"
+      },
+      "admin": {
+        "label": "管理員權限",
+        "description": "某些處理程序僅在 Nucleus Co-op 以管理員身分執行時才運作。",
+        "button": "以管理員身分重新啟動",
+        "confirmTitle": "以管理員身份重啟？",
+        "confirmMessage": "Nucleus Co-op 關閉並以管理員權限再次開啟。有些處理程序需要它們。 Windows 會要求您允許。"
+      },
+      "links": {
+        "docs": "文件",
+        "faq": "常見問題解答",
+        "hub": "樞紐"
+      },
+      "supporters": {
+        "label": "Patreon支持者",
+        "description": "感謝 Patreon 上支持 Nucleus Co-op 的人們，Nucleus Co-op 保持免費。",
+        "button": "滾動製作人員名單"
+      }
+    },
+    "supporters": {
+      "crumb": "支持者",
+      "title": "Patreon支持者",
+      "intro": "Nucleus Co-op 是免費且開源的。這些人幫助維持這種狀態。",
+      "count_other": "{count} 支持者",
+      "thanks": "♥♥ 謝謝你 ♥♥",
+      "patreon": "在 Patreon 上支持 Nucleus 合作社",
+      "musicCredit": "音樂：{link}",
+      "replay": "再滾一次",
+      "mute": "將音樂靜音",
+      "unmute": "播放音樂",
+      "muteShort": "靜音",
+      "unmuteShort": "音樂",
+      "paused": "已暫停",
+      "savedCopy": "離線：清單保存在 {date} 上",
+      "loading": "正在加載支持者...",
+      "errorTitle": "支持者名單不可用",
+      "keys": "鍵盤：<b>{pause}</b> 暫停，<b>{mute}</b> 靜音，<b>{back}</b> 返回",
+      "keysStill": "鍵盤：<b>{mute}</b> 靜音，<b>{back}</b> 返回"
+    }
+  },
+  "host": {
+    "settings": {
+      "sections": {
+        "general": {
+          "title": "一般",
+          "description": "遊戲實例使用的語言、網路和 Windows 使用者帳戶。"
+        },
+        "players": {
+          "title": "玩家",
+          "description": "如何將遊戲手把分配給玩家。暱稱和 Steam ID 可以透過玩家清單進行編輯。"
+        },
+        "gameFolders": {
+          "title": "遊戲資料夾",
+          "description": "安裝遊戲的資料夾。 Nucleus 在其中尋找已安裝處理程序的遊戲，因此您不必選擇每個可執行檔。它可以離線工作。"
+        },
+        "hotkeys": {
+          "title": "鍵盤快速鍵",
+          "description": "遊戲會話期間可用的捷徑。更改從下一屆會議開始生效。"
+        },
+        "gamepad": {
+          "title": "遊戲手把快捷鍵",
+          "description": "遊戲會話期間可用的按鈕組合（XInput 遊戲手把）。蒸氣輸入可能會幹擾它們。 Nucleus 視窗本身可與任何遊戲手把搭配使用：D-pad 或左搖桿用於移動，A 用於選擇，B 用於返回，右搖桿用於捲動。"
+        },
+        "audio": {
+          "title": "音訊",
+          "description": "每個遊戲實例的播放設備。這可能不適用於所有遊戲。",
+          "descriptionWithDefault": "每個遊戲實例的播放設備。這可能不適用於所有遊戲。預設播放設備：{device}。"
+        },
+        "layout": {
+          "title": "佈局",
+          "description": "默认的自定义屏幕布局、分屏背景、过场动画模式和 Windows 合并。設定檔保留自己的副本。"
+        }
+      },
+      "fields": {
+        "misc": {
+          "appLanguage": {
+            "label": "語言",
+            "description": "Nucleus Co-op 視窗和訊息的語言。处理程序注释和游戏名称保留其作者所写的内容。"
+          },
+          "gameLanguage": {
+            "label": "遊戲語言",
+            "description": "語言報告給遊戲。如果游戏不检查您的系统语言，则将使用该语言。",
+            "automatic": "自動（Steam 客戶端語言）"
+          },
+          "network": {
+            "label": "網路適配器",
+            "description": "更改每个实例的 IP 地址的处理程序使用的适配器。"
+          },
+          "useNicknames": {
+            "label": "在遊戲中使用暱稱",
+            "description": "当处理程序支持时，玩家昵称会传递到游戏。"
+          },
+          "keepAccounts": {
+            "label": "保留 Nucleus 使用者帳戶",
+            "description": "保留 Nucleus 为某些游戏创建的 Windows 用户帐户。关闭后，下一个使用它们的游戏会删除它们及其文件并保存。",
+            "confirm": {
+              "title": "關閉保留 Nucleus 使用者帳戶嗎？",
+              "message": "下次您运行使用单独 Windows 用户帐户的游戏时，Nucleus 会删除它创建的每个帐户及其文件和保存。",
+              "confirmLabel": "關閉"
+            }
+          },
+          "nucleusAccountPassword": {
+            "label": "Nucleus 使用者帳號密碼",
+            "description": "Nucleus 所建立的 Windows 帳戶的密碼。以純文字形式儲存在 Settings.ini 中。 12345或空使用內建密碼。"
+          },
+          "autoDesktopScaling": {
+            "label": "在會話期間將桌面比例設定為 100%",
+            "description": "有些遊戲需要 100% 顯示縮放才能正確放置視窗。"
+          },
+          "fastLaunch": {
+            "label": "快速啟動",
+            "description": "一旦前一個實例準備好就啟動每個實例，而不是總是等待處理程序完全暫停。如果遊戲停止正確啟動，請將其關閉。"
+          },
+          "ignoreInputLockReminder": {
+            "label": "不要提醒我鎖定輸入",
+            "description": "關閉後，啟動時會出現一則訊息，說明如何鎖定鍵盤和滑鼠輸入。"
+          },
+          "disableGameProfiles": {
+            "label": "停用遊戲設定檔",
+            "description": "Nucleus 使用這些全域設定而不是每個遊戲的設定檔。"
+          },
+          "autoSearchGame": {
+            "label": "安裝處理程序後搜尋這些資料夾",
+            "description": "當您安裝處理程序時，Nucleus 會在下面的資料夾中尋找其遊戲，然後詢問您執行檔在哪裡。"
+          }
+        },
+        "players": {
+          "assignGamepadsByIndex": {
+            "label": "按索引分配遊戲手柄",
+            "description": "新遊戲的預設設定：設定檔儲存遊戲手把 API 索引而不是硬體 ID（某些處理程序將其關閉）。切換模式可以防止載入較舊的設定檔。"
+          },
+          "assignGamepadsOnButtonPress": {
+            "label": "按下按鈕時分配遊戲手柄",
+            "description": "新遊戲的預設設定：當玩家按下按鈕時，設定檔會分配遊戲手柄，而不是重複使用已儲存的遊戲手柄。與自訂暱稱配合良好。"
+          }
+        },
+        "hotkeys": {
+          "closeApp": {
+            "label": "關閉核心"
+          },
+          "stopSession": {
+            "label": "停止會話"
+          },
+          "topMost": {
+            "label": "切換最上面"
+          },
+          "setFocus": {
+            "label": "切換取消焦點"
+          },
+          "resetWindows": {
+            "label": "重置視窗"
+          },
+          "cutscenesMode": {
+            "label": "過場動畫模式"
+          },
+          "switchLayout": {
+            "label": "開關佈局"
+          },
+          "shortcutsReminder": {
+            "label": "顯示快捷方式提醒"
+          },
+          "switchMergerWindow": {
+            "label": "切換合併視窗",
+            "description": "隨著 Windows 合併：每按一次都會將另一個遊戲視窗帶到前面（如 Alt+Tab）。"
+          },
+          "lockInputs": {
+            "label": "鎖定輸入鍵",
+            "description": "在會話期間鎖定和解鎖鍵盤和滑鼠輸入（無修飾符）。"
+          }
+        },
+        "gamepad": {
+          "setFocus": {
+            "label": "切換取消焦點"
+          },
+          "close": {
+            "label": "關閉核心"
+          },
+          "stopSession": {
+            "label": "停止會話"
+          },
+          "topMost": {
+            "label": "切換最上面"
+          },
+          "resetWindows": {
+            "label": "重置視窗"
+          },
+          "cutscenesMode": {
+            "label": "過場動畫模式"
+          },
+          "switchLayout": {
+            "label": "開關佈局"
+          },
+          "lockInputs": {
+            "label": "鎖定/解鎖輸入"
+          },
+          "releaseCursor": {
+            "description": "發送 Alt+Tab 將遊標移出遊戲視窗。"
+          },
+          "type": {
+            "label": "遊戲手把類型",
+            "description": "顯示快捷方式的按鈕名稱和圖片。"
+          }
+        },
+        "audio": {
+          "mode": {
+            "label": "播放裝置",
+            "choices": {
+              "sameDevice": "為每個實例使用預設播放設備",
+              "perInstance": "為每個實例選擇一個設備"
+            }
+          },
+          "instance": {
+            "label": "實例 {number}",
+            "description": "選擇“為每個實例選擇一個設備”時使用。"
+          }
+        },
+        "layout": {
+          "verticalLines": {
+            "label": "垂直劃分",
+            "description": "自訂佈局網格的列減一。"
+          },
+          "horizontalLines": {
+            "label": "橫向劃分",
+            "description": "自訂佈局網格的行減一。最大玩家數=（水平+1）×（垂直+1）。"
+          },
+          "splitDiv": {
+            "label": "分割畫面分割",
+            "description": "用颜色填充游戏窗口后面的屏幕。可能不适用于所有游戏。"
+          },
+          "splitDivColor": {
+            "label": "背景顏色"
+          },
+          "hideDesktopOnly": {
+            "label": "僅隱藏桌面",
+            "description": "僅顯示背景窗口，不調整或移動遊戲窗口的大小。"
+          },
+          "cutscenesMuteAudioOnly": {
+            "label": "过场动画模式：仅静音",
+            "description": "不能与以下两个选项组合使用。"
+          },
+          "cutscenesKeepAspectRatio": {
+            "label": "过场动画模式：保持原始窗口大小"
+          },
+          "cutscenesUnfocus": {
+            "label": "过场动画模式：取消焦点窗口"
+          },
+          "windowsMerger": {
+            "label": "Windows合併",
+            "description": "將遊戲窗口合併為一個窗口，以便可以使用無損縮放。尚不支持多显示器。"
+          },
+          "losslessHook": {
+            "label": "無損掛鉤",
+            "description": "當另一個視窗獲得焦點時，無損縮放會繼續放大（對於需要真正焦點才能接收輸入的遊戲）。"
+          },
+          "mergerResolution": {
+            "label": "Windows 合并解决方案",
+            "description": "合併視窗的大小。預設為主螢幕。",
+            "choice": "{width} × {height} ({screens})"
+          }
+        }
+      },
+      "colors": {
+        "black": "黑色",
+        "gray": "灰色",
+        "white": "白色",
+        "darkBlue": "深藍色",
+        "blue": "藍色",
+        "purple": "紫色",
+        "pink": "粉紅色",
+        "red": "紅色",
+        "orange": "橘色",
+        "yellow": "黃色",
+        "green": "綠色"
+      },
+      "gamepadButtons": {
+        "dpadUp": "方向鍵向上",
+        "dpadDown": "方向鍵向下",
+        "dpadLeft": "方向鍵左",
+        "dpadRight": "方向鍵右",
+        "leftStick": "左搖桿",
+        "rightStick": "右搖桿",
+        "cross": "克羅斯",
+        "circle": "圓",
+        "square": "廣場",
+        "triangle": "三角形"
+      },
+      "rules": {
+        "gamepadAssignment": "“按索引分配游戏手柄”和“按按钮分配游戏手柄”不能同时打开。",
+        "cutscenesMuteAudioOnly": "“仅静音音频”不能与其他过场动画模式选项结合使用。"
+      },
+      "reminderImage": {
+        "keyboardTitle": "鍵盤快速鍵",
+        "gamepadTitle": "遊戲手把快捷鍵",
+        "rows": {
+          "closeApp": "關閉核心",
+          "stopSession": "停止會話",
+          "topMost": "切換最上面",
+          "setFocus": "切換取消焦點",
+          "resetWindows": "重置視窗",
+          "cutscenesMode": "過場動畫模式",
+          "switchLayout": "開關佈局",
+          "shortcutsReminder": "快速鍵提醒",
+          "switchMergerWindow": "切換合併視窗",
+          "lockInputs": "鎖定/解鎖輸入"
+        }
+      },
+      "errors": {
+        "unknownSetting": "未知設定。",
+        "invalidValue": "無效值。",
+        "alreadyUsed": "已被「{label}」使用。",
+        "toggle": "使用 true 或 false。",
+        "wholeNumber": "輸入一個整數。",
+        "numberRange": "輸入 {min} 和 {max} 之間的數字。",
+        "choice": "選擇列出的值之一。",
+        "maxLength_other": "最多使用 {count} 個字元。",
+        "lineBreaks": "不允許換行。",
+        "codePage": "某些字符无法保存在此 PC 上的 Settings.ini 中（它使用系统代码页）。",
+        "hotkeyFormat": "使用一个修饰符和一个键，例如 Ctrl+Q。",
+        "hotkeyModifier": "修飾鍵必須是 Ctrl、Alt 或 Shift。",
+        "hotkeyKey": "密鑰必須是單字母或數字。",
+        "singleButton": "使用單一按鈕。",
+        "twoButtons": "使用两个按钮的组合，例如 Guide + Y。",
+        "unknownButton": "“{code}”不是遊戲手把按鈕代碼。",
+        "differentButtons": "使用兩個不同的按鈕。",
+        "bothTriggers": "两个触发器不能组合使用：使用带按钮的触发器。",
+        "noGamepad": "未連接 XInput 遊戲手把。",
+        "noButtonPressed": "沒有按下遊戲手把按鈕。"
+      },
+      "players": {
+        "errors": {
+          "numberRange": "玩家編號從 1 到 {max}。",
+          "listedTwice": "玩家 {number} 列出兩次。",
+          "steamIdFormat": "Steam ID 为 17 位数字，例如 76561199075562883。",
+          "nicknameInUse": "此暱稱已被玩家 {number} 使用。",
+          "steamIdInUse": "此 Steam ID 已被玩家 {number} 使用。",
+          "nicknameCharacters": "昵称用作文件夹名称：避免 \\ / : * ? ” < > |。"
+        }
+      }
+    },
+    "errors": {
+      "gameNotFound": "找不到遊戲。",
+      "fileNotFound": "該文件不存在。",
+      "folderNotFound": "該資料夾不存在。"
+    },
+    "library": {
+      "gameMenu": {
+        "notes": {
+          "label": "處理程序作者註釋",
+          "description": "顯示處理程序作者所寫的註解。"
+        },
+        "details": {
+          "label": "核心遊戲詳情",
+          "description": "可执行文件、体系结构、处理程序文件、内容文件夹和支持的输入。"
+        },
+        "openHandler": {
+          "label": "開啟遊戲處理程序",
+          "description": "在文字編輯器中開啟處理程序腳本。"
+        },
+        "openExeFolder": {
+          "label": "打開原來的Exe路徑",
+          "description": "開啟遊戲可執行檔的資料夾。"
+        },
+        "openContentFolder": {
+          "label": "開啟 Nucleus 內容資料夾",
+          "description": "開啟保存遊戲實例的資料夾。"
+        },
+        "deleteContentFolder": {
+          "label": "刪除遊戲內容資料夾",
+          "description": "關閉剩餘的遊戲進程並刪除遊戲實例。",
+          "confirmRecycle": "刪除“{folder}”及其所有內容？該資料夾將轉到回收站。正在運行的 {game} 進程首先被關閉。",
+          "confirmPermanent": "永久刪除“{folder}”及其所有內容嗎？該驅動器沒有回收站。正在運行的 {game} 進程首先被關閉。"
+        },
+        "openUserConfig": {
+          "label": "開啟用戶設定檔配置路徑"
+        },
+        "deleteUserConfig": {
+          "label": "刪除使用者設定檔配置路徑"
+        },
+        "openUserSave": {
+          "label": "開啟使用者設定檔儲存路徑"
+        },
+        "deleteUserSave": {
+          "label": "刪除使用者設定檔儲存路徑"
+        },
+        "openDocumentsConfig": {
+          "label": "開啟文檔配置路徑"
+        },
+        "deleteDocumentsConfig": {
+          "label": "刪除文檔配置路徑"
+        },
+        "openDocumentsSave": {
+          "label": "開啟文件儲存路徑"
+        },
+        "deleteDocumentsSave": {
+          "label": "刪除文件保存路徑"
+        },
+        "deleteFolder": {
+          "confirmRecycle": "刪除“{folder}”及其所有內容？該資料夾將轉到回收站。",
+          "confirmPermanent": "永久刪除“{folder}”及其所有內容嗎？該驅動器沒有回收站。"
+        },
+        "nucleusFolder": "核：{name}",
+        "openBackup": {
+          "label": "開啟備份資料夾",
+          "description": "處理程序在會話之間為每個玩家備份的檔案。"
+        },
+        "deleteBackup": {
+          "label": "刪除備份資料夾",
+          "confirmRecycle": "刪除{nickname}的{game}的備份資料夾嗎？它會進入回收站。",
+          "confirmPermanent": "永久刪除 {nickname} 的 {game} 備份資料夾嗎？該驅動器沒有回收站。"
+        },
+        "useApiIndex": {
+          "label": "按索引分配遊戲手柄",
+          "description": "設定檔儲存遊戲手把 API 索引而不是硬體 ID。關閉按下按鈕時的分配。"
+        },
+        "useGamepadButtonPress": {
+          "label": "按下按鈕時分配遊戲手把（設定檔）",
+          "description": "設定檔透過按下按鈕來分配遊戲手柄，而不是重複使用已儲存的遊戲手把。關閉按索引分配。"
+        },
+        "useApiIndexForGuests": {
+          "label": "依索引分配遊戲手把僅供客人使用",
+          "description": "僅來賓玩家（每個實例若干玩家）由 API 索引分配。"
+        },
+        "keepInstancesFolder": {
+          "label": "保留實例內容資料夾",
+          "description": "當再次選擇遊戲或會話結束時保留遊戲實例，而不是重建它們。"
+        },
+        "disableProfiles": {
+          "label": "停用設定檔",
+          "description": "關閉此遊戲的設定檔：改為使用全域設定。"
+        },
+        "disableHandlerUpdate": {
+          "label": "禁用處理程序更新",
+          "description": "停止檢查集線器是否有此處理程序的較新版本。"
+        },
+        "changeIcon": {
+          "label": "更改遊戲圖標",
+          "description": "選擇一個圖像或可執行檔用作遊戲圖示。",
+          "filters": {
+            "imagesAndExecutables": "影像和可執行檔",
+            "images": "圖片",
+            "executables": "執行檔"
+          }
+        },
+        "gameAssets": {
+          "label": "遊戲資產",
+          "description": "下載封面和截圖。"
+        },
+        "openCoverFolder": {
+          "label": "打開封面資料夾"
+        },
+        "openScreenshotsFolder": {
+          "label": "開啟螢幕截圖資料夾"
+        },
+        "steamLanguage": {
+          "label": "蒸氣語言",
+          "description": "此遊戲的 Steam 模擬器報告的語言。 “{appSetting}”使用全域設定。",
+          "appSetting": "應用程式設定"
+        },
+        "remove": {
+          "label": "從清單中刪除遊戲",
+          "description": "從庫中刪除遊戲。处理程序保持安装状态。",
+          "confirm": "您确定要从库中删除 {game} 吗？处理程序保持安装状态。"
+        }
+      },
+      "errors": {
+        "itemUnavailable": "该菜单项不适用于该游戏。",
+        "exeFolderMissing": "无法打开该游戏的原始可执行路径：该文件夹不存在。",
+        "contentFilesLocked": "內容資料夾的某些檔案被另一個程式鎖定，Nucleus 無法刪除它們。关闭该程序或重新启动计算机，然后重试。",
+        "invalidSteamLanguage": "选择列出的 Steam 语言之一。",
+        "handlerFileMissing": "处理程序文件不存在。",
+        "folderGone": "该文件夹不再存在。",
+        "fileGone": "該文件不再存在。",
+        "sessionRunning": "首先停止正在运行的游戏会话。",
+        "sessionRunningReload": "在重新載入處理程序之前停止正在執行的遊戲會話。",
+        "deleteFailed": "无法删除“{folder}”：{error}",
+        "unsupportedIcon": "使用图像（png、jpg、gif、bmp、tif、ico）或可执行文件。",
+        "contextMissing": "{game} 處理程序期望 {files} 位於 {executable} 旁邊。选择游戏安装文件夹中的可执行文件。",
+        "noHandler": "没有安装的处理程序支持 {executable}。首先安装游戏的处理程序。",
+        "alreadyInLibrary": "该可执行文件已被您的库中的 {game} 使用。",
+        "noHubHandler": "該遊戲的處理程序不是來自中心：沒有可供下載的藝術品。",
+        "executableNotFound": "可執行檔不存在。",
+        "exFat": "“exFAT”不是受支援的驅動器格式：它不支援符號連結。將遊戲移至 NTFS 驅動器，或將磁碟機格式化為 NTFS。",
+        "handlerNotFound": "未找到處理程序。",
+        "handlerMismatch": "{executable} 與 {game} 處理程序不符（它需要 {expected}，處理程序在其旁邊檢查文件）。",
+        "artworkFailed": "藝術品無法下載：{error}",
+        "contextExcluded": "The {game} handler doesn't accept {executable} when {files} is next to it (another edition or version of the game). Pick the executable of the edition this handler is for."
+      }
+    },
+    "handlers": {
+      "errors": {
+        "unsupportedFile": "不受支援的檔案：使用處理程序存檔（.nc、.zip）或處理程序腳本（.js）。",
+        "notAHandler": "此檔案不是 Nucleus 處理程序（沒有 Game.GameName 或 Game.ExecutableName）。",
+        "notFromHub": "該處理程序不是來自集線器，因此無法從那裡進行更新。",
+        "unknownToHub": "集線器不知道該處理程序。",
+        "noPackage": "此處理程序在集線器上沒有已發佈的套件。",
+        "noChecksum": "集線器沒有給出該處理程序包的校驗和，因此無法驗證。稍後再試。",
+        "installFailed": "無法安裝處理程序：{error}",
+        "alreadyInstalled": "{game} 的處理程序已安裝。",
+        "invalidHandler": "處理程序已安裝但無法載入：它有錯誤。",
+        "sessionRunning": "在安裝處理程序之前停止正在執行的遊戲會話。"
+      },
+      "package": {
+        "unsafePath": "檔案包含不安全路徑：{path}",
+        "invalidArchive": "該檔案不是有效的處理程序存檔（.nc 或 .zip）。",
+        "noScript": "該檔案沒有 handler.js：確保它是 Nucleus 處理程序包。",
+        "notAHandler": "存檔的腳本未宣告 Game.GameName 或 Game.ExecutableName：它不是 Nucleus 處理程序。",
+        "noGameName": "處理程序沒有可用的遊戲名稱。"
+      },
+      "reload": {
+        "keptPrevious": "{file} 未重新載入：其最新變更有錯誤。先前的版本將繼續使用，直到文件得到修復。\n\n{details}"
+      }
+    },
+    "hub": {
+      "errors": {
+        "offline": "無法存取 {hub}。",
+        "offlineBecause": "無法到達 {hub}：{error}",
+        "unexpectedAnswer": "中心發送了一個意想不到的答案。",
+        "busy": "集線器正忙（來自該位址的請求過多），請稍後再試。",
+        "busyRetryIn_other": "集線器正忙（來自該位址的請求太多），請在 {count} 秒內重試。",
+        "httpStatus": "伺服器回答 {status} {reason}。",
+        "downloadBusy": "下載失敗：集線器正忙（來自該位址的請求過多），請稍後再試。",
+        "downloadBusyRetryIn_other": "下載失敗：集線器正忙（來自該位址的請求太多），請在 {count} 秒內重試。",
+        "downloadHttpStatus": "下載失敗：伺服器回答 {status} {reason}。",
+        "timeout": "服務員沒有及時回覆。",
+        "unreachable": "無法存取伺服器：{error}",
+        "checksumMismatch": "下載的包與中心發布的包不符（SHA-256 {actual}，預期為 {expected}）。它沒有安裝。"
+      }
+    },
+    "setup": {
+      "steps": {
+        "players": "位置球員",
+        "options": "選項"
+      },
+      "checks": {
+        "gameFound": {
+          "ok": "遊戲已找到",
+          "missing": "找不到遊戲",
+          "action": "定位"
+        },
+        "handler": {
+          "updating": "更新處理程序",
+          "updateAvailable": "處理程序更新可用",
+          "version": "版本 {version}",
+          "action": "更新",
+          "upToDate": "處理程序已更新"
+        },
+        "oneDrive": {
+          "title": "OneDrive 中的文件資料夾",
+          "detail": "當文件資料夾位於 OneDrive ({folder}) 時，此處理程序無法運作。"
+        },
+        "gameLocation": {
+          "title": "不支援的遊戲地點",
+          "detail": "此處理程序不支援安裝在 C:\\Users（文件、桌面、下載...）或 C:\\Windows 中的遊戲。"
+        },
+        "admin": {
+          "ok": "管理員權限",
+          "needed": "需要管理員權限",
+          "detail": "此處理程序需要 Nucleus Co-op 以管理員身分執行。",
+          "action": "以管理員身分重新啟動"
+        },
+        "nucleusLocation": {
+          "title": "不受支援的 Nucleus 合作地點",
+          "detail": "在遊戲資料夾、C:\\Users 和受保護資料夾（例如 C:\\Nucleus）之外安裝 Nucleus Co-op。"
+        },
+        "devices": {
+          "none": "無輸入裝置",
+          "noneDetail": "插入控制器。",
+          "count_other": "{count} 輸入設備"
+        },
+        "players": {
+          "count_other": "{count} 玩家",
+          "waitingForProfile": "等待個人資料的玩家",
+          "profileMatched": "{total} 的 {matched} 匹配。",
+          "none": "沒有放置玩家",
+          "noneDetail": "在螢幕上放置至少一名玩家。"
+        },
+        "inputLock": {
+          "title": "按 {key} 鎖定輸入",
+          "detail": "一些處理程序需要將鍵盤和滑鼠鎖定到遊戲視窗。播放完畢後再按 {key}。",
+          "action": "不再顯示"
+        }
+      },
+      "hints": {
+        "pickStepItem": "選擇一個：{step}",
+        "profileWaitingForPlayer": "玩家{number}：按下设备上的按钮或按键即可使用。",
+        "noDevices": "插入控制器。",
+        "padNotIdentified": "按下了游戏手柄，但 Nucleus 无法辨别它是哪个设备。单独按该游戏手柄上的“开始”。如果仍然失败，请关闭复制游戏手柄的工具（不带 HidHide 的 DS4Windows、Steam 输入）。",
+        "padNotIdentifiedSlotMode": "按下了游戏手柄，但 Nucleus 无法辨别它是哪个设备。单独按该游戏手柄上的“开始”。如果仍然失敗，請關閉複製遊戲手把的工具（不含 HidHide 的 DS4Windows、Steam 輸入）或開啟「按插槽識別遊戲手把」。",
+        "dragPlayersToScreens": "将设备拖到屏幕上以添加播放器。",
+        "pressButtonToIdentify": "按控制器上的按钮（或使用键盘）即可显示它。"
+      },
+      "devices": {
+        "xinput": "X輸入控制器{number}",
+        "controllerNumber": "控制器{number}",
+        "controller": "控制器",
+        "dinput": "直接输入控制器 {number}",
+        "keyboardMouse": "鍵盤和滑鼠",
+        "virtualMouse": "虛擬滑鼠",
+        "mouse": "滑鼠",
+        "keyboard": "鍵盤",
+        "virtualKeyboard": "虛擬鍵盤",
+        "withIds": "{device} ({vid}:{pid})"
+      },
+      "refusals": {
+        "invalidScreen": "没有具有此索引的监视器。",
+        "invalidSlot": "没有具有此索引的插槽。",
+        "manualLayout": "手动布局没有槽位：将玩家放置在一个点上。",
+        "profileLocked": "加载的配置文件决定玩家的去向。",
+        "deviceNotRevealed": "首先按下该设备上的按钮。",
+        "slotOccupied": "这个地方被占领了。",
+        "notAssigned": "該設備未放置。",
+        "notAGamepad": "客人必须是游戏手柄，他们的主人也必须是游戏手柄。",
+        "guestsNotSupported": "该游戏不支持每个实例多个玩家。",
+        "guestLimitReached": "此实例无法容纳更多客人。",
+        "alreadyGuest": "这个游戏手柄已经是客人了。",
+        "notAGuest": "该游戏手柄不是访客。",
+        "cannotExpand": "该玩家在这里无法成长或缩小。",
+        "cannotResize": "该播放器无法以这种方式调整大小。",
+        "noFreeSlot": "没有空闲插槽。",
+        "nothingToPlace": "没有显示的设备等待放置。",
+        "full": "每個插槽都已被佔用，並且沒有監視器可以進一步拆分。"
+      },
+      "errors": {
+        "noSetup": "没有打开游戏设置。",
+        "sessionRunning": "会话正在运行。",
+        "libraryNotLoaded": "游戏库尚未加载。",
+        "cannotGoNext": "此步骤尚未完成，或者是最后一步。",
+        "firstStep": "這是第一步。",
+        "notAChoice": "此选项不是值列表。",
+        "noValue": "该指数没有价值。",
+        "notAText": "该选项不是文本。",
+        "customStepNotFound": "未找到自定义步骤。",
+        "noItem": "该索引中没有项目。",
+        "noIdentitySlot": "该玩家没有身份槽。",
+        "emptyNickname": "昵称不能为空。",
+        "steamIdLocked": "該處理程序設定 Steam ID。",
+        "steamIdFormat": "Steam ID 必須為 17 位數字，例如 76561199075562883。",
+        "steamIdInUse": "另一个玩家槽位使用此 Steam ID。",
+        "noAudioSlot_other": "每位玩家的音訊適用於第一位 {count} 玩家。",
+        "audioOutputNotFound": "未找到音訊輸出。",
+        "checkNotFound": "檢查未找到。",
+        "noFix": "此檢查沒有修復。",
+        "needsPicker": "選擇遊戲可執行檔。",
+        "adminCancelled": "以管理員身分重新啟動已取消。",
+        "updatesUnavailable": "處理程序更新不可用。",
+        "updateBusy": "處理程序已在更新。",
+        "cannotVibrate": "該設備無法振動。",
+        "deviceNotFound": "未找到設備。",
+        "playerNotFound": "未找到播放器。",
+        "optionNotFound": "未找到選項。"
+      }
+    },
+    "profiles": {
+      "unreadable": "無法讀取此個人資料。",
+      "errors": {
+        "disabled": "此遊戲的個人資料已關閉。",
+        "notFound": "未找到個人資料。",
+        "cannotLoad": "無法載入設定檔。",
+        "audioUnavailable": "此音訊輸出不可用。"
+      }
+    },
+    "session": {
+      "actions": {
+        "toggleTopmost": "切換始終在頂部",
+        "setFocus": "不聚焦遊戲窗口",
+        "resetWindows": "重置視窗",
+        "cutscenesMode": "過場動畫模式",
+        "switchLayout": "開關佈局",
+        "shortcutsReminder": "快速鍵提醒",
+        "switchMergerForeground": "下一個合併視窗"
+      },
+      "errors": {
+        "alreadyRunning": "會話已在運行。",
+        "notReady": "該設定尚未準備好播放。",
+        "startFailed": "會話無法啟動：{error}",
+        "notRunning": "沒有會話正在運行。",
+        "inputsLocked": "先解鎖輸入（按 {key}）。",
+        "stopLocked": "會話無法停止：輸入被鎖定。",
+        "launchFailed": "發射失敗。",
+        "actionUnavailable": "{action} 現在不可用。"
+      },
+      "restart": {
+        "noSession": "沒有會話正在執行：沒有要重新啟動的副本。",
+        "notReady": "副本仍在開始。等待每個視窗都就位，然後重試。",
+        "busy": "另一個副本正在重新啟動。等待它完成，然後再試一次。",
+        "notSupported": "此處理程序無法重新啟動遊戲副本。停止會話並再次播放。",
+        "unknownPlayer": "該玩家沒有可以重新啟動的遊戲副本。",
+        "failed": "副本無法重新啟動。"
+      }
+    },
+    "notices": {
+      "handlerError": "處理程序錯誤",
+      "setupError": "設定錯誤"
+    },
+    "i18n": {
+      "errors": {
+        "notAvailable": "該語言不可用。"
+      }
+    },
+    "app": {
+      "errors": {
+        "sessionRunning": "在重新啟動 Nucleus Co-op 之前停止正在執行的會話。",
+        "adminDeclined": "未授予管理員權限。",
+        "adminFailed": "無法以管理員身分重新啟動 Nucleus Co-op。",
+        "invalidUrl": "只能開啟絕對的 http 和 https URL。",
+        "browserFailed": "預設瀏覽器無法啟動。",
+        "invalidPath": "該路徑必須是絕對本地路徑。",
+        "pathNotFound": "該文件或資料夾不存在。",
+        "explorerFailed": "文件資源管理器無法啟動。"
+      },
+      "dialogs": {
+        "selectFile": "選擇一個文件",
+        "selectFolder": "選擇一個資料夾",
+        "allFiles": "所有文件"
+      },
+      "envChecks": {
+        "learnMore": "了解更多",
+        "download": "下載",
+        "installLocation": {
+          "title": "核心資料夾",
+          "problem": "將 Nucleus Co-op 移至一個短的、不受保護的資料夾，例如 C:\\NucleusCoop（目前為 {path}）。"
+        },
+        "writeAccess": {
+          "title": "資料夾權限",
+          "ok": "Nucleus Co-op 可以寫入其資料夾。",
+          "problem": "Nucleus Co-op 無法寫入其資料夾。将其移出受保护的文件夹或检查权限。"
+        },
+        "oneDrive": {
+          "title": "文件夾",
+          "ok": "您的文件資料夾是本地的。",
+          "problem": "文档位于 OneDrive 内，这可能会破坏游戏保存和处理程序环境。"
+        },
+        "antivirus": {
+          "title": "防毒排除",
+          "ok": "Windows Defender 中排除了 Nucleus Co-op 文件夹。",
+          "warning": "将 Nucleus Co-op 文件夹添加到防病毒排除项中，这样挂钩和模拟器文件就不会被删除。"
+        },
+        "vcRedist": {
+          "title": "Visual C++ 執行階段",
+          "ok": "安装了 Visual C++ 2015-2022（x86 和 x64）。",
+          "problem": "安装 x86 和 x64 Visual C++ 2015-2022 Redistributables。"
+        },
+        "directX": {
+          "title": "DirectX 最終使用者執行時",
+          "ok": "存在舊版 DirectX 執行時期 DLL。",
+          "warning": "较旧的游戏可能需要 DirectX 最终用户运行时（2010 年 6 月）。"
+        },
+        "overlays": {
+          "title": "疊加層和 DirectX 掛鉤",
+          "ok": "未检测到冲突的覆盖或挂钩应用程序。",
+          "warning": "偵測到運行覆蓋/掛鉤軟體 ({apps})。如果游戏崩溃或无法拆分，请在启动前禁用这些叠加层（以及 Discord Overlay）。"
+        },
+        "devMode": {
+          "title": "Windows 開發者模式",
+          "ok": "已启用 — Nucleus 可以创建符号链接，无需管理员提示。",
+          "warning": "殘疾人士。啟用一次，以便大多數處理程序和 CLI 啟動在沒有管理員 UAC 提示的情況下執行。",
+          "info": "為什麼要啟用它：允許 Windows 10/11 在沒有管理員權限的情況下創建遊戲檔案符號連結（保持 CLI 和正常啟動無縫）。後果：Windows 允許側載未簽署的 UWP/MSIX 套件並放寬本機開發人員偵錯策略。",
+          "enable": "啟用"
+        }
+      }
+    },
+    "supporters": {
+      "errors": {
+        "unavailable": "目前無法下載支持者名單。檢查您的網路連接，然後再試一次。"
+      }
+    }
+  },
+  "engine": {
+    "titles": {
+      "error": "錯誤",
+      "warning": "警告",
+      "info": "資訊"
+    },
+    "startChecks": {
+      "alreadyRunning": {
+        "title": "Nucleus 合作社已開始運行",
+        "message": "Nucleus 合作社已經開始運作。如果您沒有看到它的窗口，它可能正在後台運行：使用任務管理器關閉該進程。"
+      },
+      "missingFile": {
+        "title": "遺失文件",
+        "message": "您的 Nucleus Co-op 資料夾中缺少 {file}。檢查您的防毒程式是否未刪除或封鎖 Nucleus Co-op 檔案：將 Nucleus Co-op 資料夾新增至其例外中，然後再次擷取 Nucleus Co-op。按一下「確定」以獲取更多資訊。"
+      },
+      "environmentError": {
+        "title": "檢查使用者環境時發生錯誤。"
+      },
+      "installPathUnknown": {
+        "message": "無法檢查 Nucleus 安裝路徑。"
+      },
+      "oneDrive": {
+        "title": "必須停用 OneDrive",
+        "messageHelp": "使用 OneDrive 作為預設文件路徑會破壞許多處理程序，因為 Nucleus 無法存取其儲存。若要變更文件路徑，請從 OneDrive 應用程式登出，然後右鍵按一下檔案總管中的文件夾，前往屬性，選擇路徑或位置並將其設定為預設的 Windows 路徑或位置。\n\n在瀏覽器中開啟幫助頁面以了解詳細資訊？"
+      },
+      "installFolder": {
+        "message": "Nucleus Co-op 不應該安裝在這裡。\n\n不要將其安裝在以下任何資料夾中：\n- 包含任何遊戲檔案的資料夾\n- {programFiles} 或 {programFilesX86}\n- {users}（含文件、桌面或下載）\n- 具有安全性設定（例如 {windows}）的任何資料夾\n\n一個好地方是{example}"
+      },
+      "vcRedist": {
+        "message": "請安裝 Microsoft Visual C++ 2015 - 2022 Redistributable {architecture}\n\n您要立即下載並安裝 Microsoft Visual C++ 2015 - 2022 Redistributable {architecture} 版本嗎？",
+        "downloading": "下載 Microsoft Visual C++ 2015 - 2022 可再發行 {architecture} 版本"
+      },
+      "webView2": {
+        "title": "未安裝 Microsoft WebView2 執行階段。",
+        "message": "您要立即下載並安裝 Microsoft WebView2 Runtime 嗎？\n\n如果沒有它，您將無法從應用程式下載處理程序。",
+        "downloading": "下載 Microsoft WebView2 運行時"
+      }
+    },
+    "downloader": {
+      "windowTitle": "正在下載{file}。"
+    },
+    "startGame": {
+      "launchFailed": "Nucleus 无法启动和/或找到此实例的正确进程。請關閉 Nucleus，然後重試。"
+    },
+    "host": {
+      "fatalError": {
+        "title": "致命錯誤",
+        "message": "發生致命錯誤：\n{message} {stackTrace}"
+      },
+      "interface": {
+        "startFailed": "Nucleus Co-op 介面無法啟動。\n\n{error}\n\n关闭任何其他 Nucleus Co-op 窗口，然后单击“重试”。",
+        "keepsCrashing": "Nucleus Co-op 界面不断意外停止并将关闭。\n\n詳細資訊在 {logFile} 中。如果这种情况持续发生，请修复或重新安装 Microsoft Edge WebView2 运行时。",
+        "crashed": "Nucleus Co-op 介面意外停止。它將被重新加載。",
+        "notResponding": "Nucleus Co-op 介面沒有回應。\n\n現在重新加載？點擊“否”繼續等待。",
+        "runtimeMissing": "Nucleus Co-op 需要 Microsoft Edge WebView2 Runtime 来显示其界面，但未安装。\n\n現在打開下載頁面嗎？"
+      }
+    },
+    "settingsLoad": {
+      "title": "載入 Nucleus 設定時出錯！錯誤：{error}\n堆疊追蹤：\n{stackTrace}",
+      "message": "Nucleus 無法載入其設定。\n不要手動編輯settings.ini。\n嘗試使用 7-Zip 重新提取 Nucleus。\n如果问题仍然存在，请在我们的 Discord 服务器上寻求支持。"
+    },
+    "handlers": {
+      "errorTitle": "處理程序 {file} 出錯",
+      "reloadFailed": "{file} 有錯誤，無法重新載入。",
+      "scriptError": {
+        "title": "處理程序中的錯誤",
+        "atLine": "{line} {message} 行錯誤",
+        "messageReload": "遊戲處理程序 {file} 有錯誤。\n\n在修復錯誤之前，該處理程序所針對的遊戲不會出現在清單中。檔案一儲存，Nucleus 就會重新載入處理程序：然後遊戲會自行返回，無需重新啟動。如果處理程序剛從中心更新，請向其作者報告問題。\n\n常見錯誤包括：\n- 語法錯誤（例如缺少 ',' ';' 或 ']'）\n- 另一個處理程序具有此 GUID（必須是唯一的！）\n- 代碼位置或格式不正確\n（例如：使用 Context 的方法必須位於 Game.Play 函數內）\n\n{details}"
+      },
+      "invalid": {
+        "unreadable": "無法讀取處理程序文件。",
+        "noGameName": "處理程序未設定“Game.GameName”。",
+        "noGuid": "處理程序未設定“Game.GUID”。"
+      }
+    },
+    "launch": {
+      "inputLockReminder": "某些處理程序會要求您按下 {key} 鍵來鎖定輸入。請記得玩完後再按 {key} 解鎖輸入。您可以在“設定”中停用此訊息。",
+      "pickLauncher": {
+        "messageNamed": "選擇遊戲啟動器可執行檔 ({file}) 後按“確定”，即可繼續。",
+        "message": "選擇遊戲啟動器可執行檔後按“確定”，即可繼續。",
+        "dialogTitleNamed": "選擇可執行檔 {file} 作為啟動程序",
+        "dialogTitle": "選擇可執行檔作為啟動器",
+        "fileType": "遊戲啟動器可執行檔"
+      },
+      "waitForOk": {
+        "gameLaunched": "遊戲啟動後按確定。",
+        "processChanges": "準備好更改遊戲流程時按「確定」。",
+        "launchRest": "準備好啟動其餘執行個體時按「確定」。",
+        "launchInstance": "準備好啟動實例 {number} 時按「確定」。",
+        "searchProcess": "當 Nucleus 準備好搜尋遊戲進程時，按「確定」。",
+        "installHooks": "準備好安裝掛鉤和/或開始發送虛假訊息時，請按「確定」。",
+        "instanceLaunched": "當遊戲實例 {number} 已啟動和/或您希望繼續時，請按「確定」。",
+        "launchFile": "準備好啟動 {file} 時按“確定”",
+        "launchGameAfterFile": "準備好繼續啟動遊戲實例 {file} 時按“確定”",
+        "handlerTextWithPath": "{text} 檔案路徑：{path}"
+      },
+      "windowNotFound": {
+        "idInWindowTitle": "IdInWindowTitle：找不到 {process} (pid:{pid}) 的主視窗句柄",
+        "changeWindowTitle": "ChangeWindowTitle：找不到 {process} (pid:{pid}) 的主視窗句柄"
+      },
+      "invalidZip": "Zip 檔案不存在、已損壞或格式不受支援。",
+      "errorReportFailed": "我們失敗得太厲害了，以至於我們在嘗試記錄最初失敗的原因時失敗了。對不起。",
+      "processNotFound": "找不到遊戲進程。"
+    },
+    "crashReport": {
+      "title": "出了點問題:(",
+      "release": "-核心版本：{version}\n-安裝位置：{installPath}\n-OneDrive：{oneDrive}\n\nNucleus 設定處理程序失敗。將嘗試進行清理。\n\n[類型]\n\n{type}\n\n[留言]\n\n{message}\n\n{help}",
+      "debug": "核心版本：{version}\n\nNucleus 設定處理程序失敗。將嘗試進行清理。\n\n[類型]\n\n{type}\n\n[留言]\n\n{message}\n{help}\n\n[堆疊追蹤]\n\n{stackTrace}",
+      "help": {
+        "fileNotFound": "Nucleus Co-op 無法找到遊戲的配置文件，請確保您在沒有 Nucleus 的情況下至少運行過一次主遊戲，並且更改了一些圖形設置並應用了它們，這樣您就可以確保生成正確的配置文件。\n如果執行此操作後仍然出現此錯誤，請在 Nucleus Co-op 使用者介面中選擇遊戲，按一下遊戲選項，然後選擇刪除所有玩家的使用者設定檔組態路徑。您也可以嘗試刪除 Nucleus Co-op 內容資料夾並再次新增遊戲。",
+        "access": "Nucleus Co-op 沒有必要的權限或正在嘗試存取已在使用的文件，\n檔案可能遺失（對於說明者：如果出現“IOException”，請檢查“Game.Play = function()”中的所有必要檔案是否存在。）\n請確保 Nucleus Co-op 位於任何遊戲檔案或受保護資料夾之外，\n建議將 Nucleus Co-op 應用程式資料夾放置在主磁碟機的根目錄中，以避免權限問題：{suggestedFolder}。\n確保其他應用程式沒有使用 Nucleus 嘗試存取的任何檔案。如果所有其他方法都失敗，請使用管理員權限執行 Nucleus Co-op。"
+      }
+    },
+    "debugLog": {
+      "enable": {
+        "title": "啟用調試日誌",
+        "message": "如果要啟用偵錯日誌記錄，請按一下「是」。再次啟動遊戲即可產生偵錯日誌。\n按一下「否」可停用此提示。"
+      }
+    },
+    "hotkeys": {
+      "registerFailed": "註冊熱鍵時發生錯誤 {error}",
+      "unregisterFailed": "登出熱鍵時發生錯誤 {error}"
+    },
+    "protoInput": {
+      "startupInjectFailed": "ProtoInput 啟動注入失敗",
+      "runtimeInjectFailed": "ProtoInput 運行時注入失敗"
+    },
+    "gameContent": {
+      "lockedFiles": {
+        "title": "墜機危險！",
+        "message": "{path} 中的一個或多個檔案被系統鎖定或被另一個程式使用，Nucleus 無法解鎖它們。这可能会导致游戏在启动时崩溃。\n\n關閉使用它們的程序，手動刪除或解鎖文件，或重新啟動電腦。您也可以忽略此消息并冒崩溃或意外行为的风险。"
+      }
+    },
+    "gameFiles": {
+      "directoryNotFound": "未找到目录：\n{path}",
+      "pathTooLong": {
+        "_note": "{limit} 始终为 256。",
+        "title": "文件路径太长！",
+        "message_other": "文件路径太长。\n{path}\n限制为 {limit} 个字符，文件路径长度为 {count} 个字符。\n您可以嘗試將遊戲移至驅動器的根部以減少其長度。"
+      }
+    },
+    "flawlessWidescreen": {
+      "pluginMissing": {
+        "title": "Nucleus - 使用完美的宽屏",
+        "message": "Nucleus 在 FlawlessWidescreen 中找不到「{plugin}」的已安裝外掛程式。 FlawlessWidescreen 现在将打开。请确保安装该插件并进行任何必要的更改。当您关闭 FlawlessWidescreen 时，Nucleus 将继续。按“确定”打开 FlawlessWidescreen"
+      }
+    },
+    "network": {
+      "interfaceNotFound": "无法解析网络接口",
+      "defaultSettingsError": "获取默认 IP 设置错误。 {error}",
+      "changeIp": {
+        "title": "Nucleus - 更改每个实例的 IP",
+        "message": "警告：此功能是高度實驗性的！\n\n您的電腦的 IP 即將變更。您可能會在完成此操作後立即收到提示。正常退出 Nucleus 後，您的 IP 設定將恢復正常。但是，如果 Nucleus 崩潰，不保證您的設定會被恢復。\n\n準備好更改 IP 時按「確定」。\n\n原始設定：\n網路介面：{networkInterface}\nIP：{ip}\n子網路遮罩：{subnetMask}\n預設閘道：{gateway}\nDHCP：{dhcp}\n動態 DNS：{dynamicDns}\nDNS：{dns}"
+      },
+      "reverting": "將 IP 設定恢復正常。您可能會收到另一個採取行動的提示。"
+    },
+    "deleteFiles": {
+      "configPathTitle": "Nucleus - 刪除設定路徑中的文件",
+      "savePathTitle": "Nucleus - 刪除儲存路徑中的文件",
+      "confirm": "您確定要刪除「{file}」嗎？"
+    },
+    "goldberg": {
+      "interfacesMissing": "Goldberg 無法找到 steam_interfaces.txt 或建立一個。進程將繼續，而不使用此文件。",
+      "customDllPathMissing": "沒有向「{option}」新增檔案路徑",
+      "steamApiMissing": "Goldberg 無法找到 steam_api(64).dll 檔案。\n內建的Goldberg不會被使用。",
+      "lobbyConnect": {
+        "waitForHost": "Goldberg Lobby Connect：主持遊戲後按「確定」。",
+        "lobbyNotFound": "Goldberg Lobby Connect：找不到大廳 ID。",
+        "outputError": "Goldberg Lobby Connect 輸出資料錯誤。 {error}"
+      }
+    },
+    "drives": {
+      "exFat": {
+        "title": "驅動器格式不相容！",
+        "message": "“exFat”不是支援的磁碟機格式。\n\n將 Nucleus 安裝資料夾移至 NTFS 格式的磁碟器，或將磁碟機格式化為 NTFS 格式。\n\n理由：\n\nexFat 不支援符號連結函數。"
+      },
+      "checkFailed": "錯誤：{error}\n驅動器相容性檢查期間出現問題！"
+    },
+    "profiles": {
+      "loaded": "已載入處理程序設定檔“{title}”",
+      "loadedNumber": "已載入處理程序設定檔 N°{number}",
+      "updated": "處理程序設定檔“{title}”已更新",
+      "updatedNumber": "處理程序設定檔 N°{number} 已更新",
+      "setupFinished": "設定完成",
+      "savedSetupFinished": "處理程序設定檔已儲存。設定完成",
+      "notEnoughScreens": "活動螢幕不足",
+      "loadFailed": "無法載入設定檔。\n\n如果錯誤仍然存在，請刪除該設定檔並建立新設定檔。\n\n[錯誤]\n\n{error}",
+      "unloaded": {
+        "title": "型材已卸載",
+        "message": "哎呀！\n出了點問題，設定檔已卸載。"
+      }
+    },
+    "profileSettings": {
+      "errors": {
+        "_note": "Normal、AboveNormal、High、RealTime 和處理器欄位的 * 是要鍵入的值：保持原樣。",
+        "nicknameEmpty": "昵称不能为空。",
+        "steamIdFormat": "Steam ID 必須是 17 位數字，例如 {example}。",
+        "steamIdDuplicate": "每個玩家需要不同的 Steam ID。",
+        "idealProcessor_other": "此 PC 有 {count} 核心：使用 * 或最多 {count} 的數字。",
+        "affinity_other": "此 PC 具有 {count} 核心：使用最多 {count} 的數字，並以逗號分隔。",
+        "priorityClass": "优先级必须为“正常”、“高于正常”、“高”或“实时”。",
+        "horizontalLines": "使用 0 到 5 条水平线。",
+        "verticalLines": "使用 0 到 5 条垂直线。",
+        "maxPlayers": "自定义布局至少需要 1 名玩家。",
+        "delayNegative": "延遲不能為負。",
+        "pauseNegative": "暫停不能為負數。",
+        "unknownColor": "未知顏色。",
+        "mergerResolution": "分辨率必须类似于 {example}。"
+      }
+    },
+    "osd": {
+      "playerStarting": "作为玩家 #{number} 为 {nickname} 启动 {game} 实例",
+      "inputsLocked": "輸入鎖定",
+      "inputsUnlocked": "輸入解鎖",
+      "unlockInputsFirst": "先解鎖輸入",
+      "unlockInputsFirstKey": "首先解锁输入（按 {key} 键）",
+      "windowsUnfocused": "遊戲視窗不對焦",
+      "sessionEnded": "會議結束",
+      "customHotkey": "自訂熱鍵 {number}",
+      "windowFocused": "{nickname} 視窗聚焦",
+      "cantBeUsedNow": "現在無法使用",
+      "switchingLayouts": "切換佈局",
+      "cutscenesModeOn": "過場動畫模式開啟",
+      "cutscenesModeOff": "過場動畫模式關閉",
+      "resettingWindows": "重置遊戲視窗。請稍等...",
+      "windowsReset": "遊戲視窗重置",
+      "waitForReset": "等待遊戲視窗重置",
+      "windowsMinimized": "遊戲視窗最小化",
+      "windowsRestored": "遊戲視窗已恢復",
+      "lostProcessSearching": "实例关闭：等待游戏重新开始……",
+      "instanceHookedAgain": "實例再次上鉤",
+      "lostProcessRestarting": "正在重新启动实例...",
+      "instanceRestartFailed": "實例無法重啟"
+    },
+    "overlay": {
+      "device": {
+        "controller": "控制器",
+        "keyboard": "鍵盤",
+        "mouse": "滑鼠",
+        "keyboardMouse": "鍵盤和滑鼠",
+        "withGuests_other": "{device} + {count} 更多"
+      },
+      "playerFallback": "玩家 {number}",
+      "badge": "P{number}",
+      "starting": "開始…",
+      "ready": "準備好",
+      "windowTitle": "Nucleus 合作玩家 {number}"
+    },
+    "dialogs": {
+      "prompt": {
+        "windowTitle": "NucleusCoop - 提示"
+      },
+      "customPrompt": {
+        "windowTitle": "NucleusCoop - 自定义提示"
+      },
+      "processPicker": {
+        "windowTitle": "流程選擇器",
+        "description": "选择 Nucleus 用于进程操作的进程。",
+        "refresh": "重新整理",
+        "noSelection": "尚未选择任何流程。",
+        "alreadyAssigned": "（请勿使用 - 已在 Nucleus 中分配） {process}"
+      }
+    }
+  },
+  "splitCalculator": {
+    "launcher": {
+      "button": "SplitCalculator：在此处理程序上测试您的 PC"
+    },
+    "setup": {
+      "title": "SplitCalculator — PC 容量测试",
+      "intro": "SplitCalculator 是一个模拟程序，用于测试您的 PC 使用此处理程序可以走多远。 Nucleus 在空闲时和每个实例打开后监控平均 CPU、RAM 和 GPU 使用情况，然后总结您的 PC 如何处理您选择的设置。在启动下一个实例之前，强烈建议您进入游戏进行更准确的测试。",
+      "description": "选择 {game} 的目标拆分布局。",
+      "slots": "{count} 插槽",
+      "horizontal": "水平",
+      "vertical": "垂直",
+      "custom": "客製化",
+      "customCount": "實例：",
+      "customHint": "{grid} 网格上的 {count} 实例（{empty} 空）",
+      "monitor": "監視器",
+      "monitorItem": "监视器 {number} ({width}×{height})",
+      "monitorPrimary": "小學",
+      "devices": "控制器和/或键盘/鼠标（控制所有实例）- 按任意键设备就会亮起",
+      "noDevices": "未检测到连接的设备；将使用虚拟控制器。",
+      "start": "開始測試"
+    },
+    "disclaimer": "警告：由于每个处理程序的构建方式，此模拟并不完美，并且不适用于每个游戏。控制所有实例或窗口焦点可能存在问题。",
+    "live": {
+      "title": "SplitCalculator — {current} / {max} 实例",
+      "launching": "正在启动实例 {number}...",
+      "warnLoadWarning": "警告：平均系统使用率达到 85% 以上。您的电脑已接近其极限。",
+      "highLoadWarning": "危险：系统平均使用率达到95%以上。添加更多实例可能会导致不稳定、崩溃或严重卡顿 - 如果您愿意，您仍然可以继续。",
+      "noInstances": "沒有實例在運行",
+      "instanceRow": "實例 {count}",
+      "finish": "完成並查看摘要",
+      "nextInstance": "啟動實例 {number}",
+      "minimize": "最小化細胞核"
+    },
+    "summary": {
+      "safeResult": "估计安全限制：{safe} 实例（{unsafe}+ 可能会导致问题）。",
+      "avgIncrease": "每个实例平均增加：CPU {cpu} · RAM {ram} · GPU {gpu}",
+      "stopAndClose": "停止并关闭测试实例"
+    }
+  }
+}
