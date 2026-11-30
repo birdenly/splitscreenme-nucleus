@@ -110,6 +110,40 @@ namespace Nucleus.Coop.Host.Services
             return Task.Run(() => EnvironmentChecker.RunAll(environment.InstallFolder));
         }
 
+        public Task<EnvironmentCheck> EnableDeveloperMode()
+        {
+            return Task.Run(() =>
+            {
+                var startInfo = new ProcessStartInfo
+                {
+                    FileName = "reg.exe",
+                    Arguments = @"add ""HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock"" /v AllowDevelopmentWithoutDevLicense /t REG_DWORD /d 1 /f",
+                    UseShellExecute = true,
+                    Verb = "runas",
+                    WindowStyle = ProcessWindowStyle.Hidden,
+                };
+
+                try
+                {
+                    using (Process proc = Process.Start(startInfo))
+                    {
+                        proc?.WaitForExit();
+                    }
+                }
+                catch (Win32Exception ex) when (ex.NativeErrorCode == ERROR_CANCELLED)
+                {
+                    throw new BridgeException(BridgeErrorKind.Unavailable, I18n.T("host.app.errors.adminDeclined"), new { reason = "declined" });
+                }
+                catch (Exception ex)
+                {
+                    HostLog.Error("Enabling Windows Developer Mode failed.", ex);
+                    throw new BridgeException(BridgeErrorKind.Unavailable, I18n.T("host.app.errors.adminFailed"));
+                }
+
+                return EnvironmentChecker.CheckDeveloperMode();
+            });
+        }
+
         /// <summary>Quotes one argument for the Windows command line (CommandLineToArgvW rules).</summary>
         internal static string QuoteArgument(string argument)
         {

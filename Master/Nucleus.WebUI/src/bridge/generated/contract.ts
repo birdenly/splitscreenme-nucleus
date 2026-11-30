@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = '9f17261cfa078aa4';
+export const contractHash = '9024897bb58d474b';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -716,8 +716,12 @@ export interface EnvironmentCheck {
   detail: string;
   /** Optional external help or download link. */
   actionUrl?: string;
-  /** Optional localized label for `EnvironmentCheck.actionUrl`. */
+  /** Optional localized label for `EnvironmentCheck.actionUrl` or `EnvironmentCheck.actionCommand`. */
   actionLabel?: string;
+  /** Optional action command executed via the bridge (e.g. "enableDeveloperMode"). */
+  actionCommand?: string;
+  /** Optional detailed info shown via an (i) explanation toggle. */
+  infoText?: string;
 }
 
 /**
@@ -2224,6 +2228,8 @@ export interface WindowStateChanged {
 export interface BridgeMethods {
   /** Runs initial environment checks (install folder, write access, OneDrive, antivirus exclusion, runtimes). */
   'app.checkEnvironment': { params: void; result: EnvironmentCheck[] };
+  /** Prompts UAC once to enable Windows Developer Mode (unprivileged symlinks) and returns the updated check. */
+  'app.enableDeveloperMode': { params: void; result: EnvironmentCheck };
   /** Versions, paths and connectivity. */
   'app.getInfo': { params: void; result: AppInfo };
   /** Handshake. The UI calls it first and refuses to run when `HelloResponse.contractHash` differs from its own. */
@@ -2492,6 +2498,8 @@ export interface BridgeHandlers {
   app: {
     /** Runs initial environment checks (install folder, write access, OneDrive, antivirus exclusion, runtimes). */
     checkEnvironment: () => Awaitable<EnvironmentCheck[]>;
+    /** Prompts UAC once to enable Windows Developer Mode (unprivileged symlinks) and returns the updated check. */
+    enableDeveloperMode: () => Awaitable<EnvironmentCheck>;
     /** Versions, paths and connectivity. */
     getInfo: () => Awaitable<AppInfo>;
     /** Handshake. The UI calls it first and refuses to run when `HelloResponse.contractHash` differs from its own. */
@@ -2810,6 +2818,7 @@ export interface BridgeHandlers {
 export const bridgeServices = {
   app: {
     checkEnvironment: { params: false },
+    enableDeveloperMode: { params: false },
     getInfo: { params: false },
     hello: { params: false },
     log: { params: true },

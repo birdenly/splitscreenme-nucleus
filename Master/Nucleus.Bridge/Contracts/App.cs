@@ -30,6 +30,9 @@ namespace Nucleus.Bridge.Contracts
 
         /// <summary>Runs initial environment checks (install folder, write access, OneDrive, antivirus exclusion, runtimes).</summary>
         Task<List<EnvironmentCheck>> CheckEnvironment();
+
+        /// <summary>Prompts UAC once to enable Windows Developer Mode (unprivileged symlinks) and returns the updated check.</summary>
+        Task<EnvironmentCheck> EnableDeveloperMode();
     }
 
     /// <summary>Result status of an <see cref="EnvironmentCheck"/>.</summary>
@@ -61,8 +64,14 @@ namespace Nucleus.Bridge.Contracts
         /// <summary>Optional external help or download link.</summary>
         public string? ActionUrl { get; set; }
 
-        /// <summary>Optional localized label for <see cref="ActionUrl"/>.</summary>
+        /// <summary>Optional localized label for <see cref="ActionUrl"/> or <see cref="ActionCommand"/>.</summary>
         public string? ActionLabel { get; set; }
+
+        /// <summary>Optional action command executed via the bridge (e.g. "enableDeveloperMode").</summary>
+        public string? ActionCommand { get; set; }
+
+        /// <summary>Optional detailed info shown via an (i) explanation toggle.</summary>
+        public string? InfoText { get; set; }
     }
 
     /// <summary>Answer to <see cref="IAppService.Hello"/>.</summary>

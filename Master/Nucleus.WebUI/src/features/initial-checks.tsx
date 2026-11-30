@@ -25,6 +25,8 @@ export function FirstRunSetupChecksDialog() {
   });
   const [checks, setChecks] = useState<EnvironmentCheck[] | null>(null);
   const [running, setRunning] = useState(false);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [expandedInfo, setExpandedInfo] = useState<Record<string, boolean>>({});
 
   const open = Boolean(state?.chosen) && !done;
 
@@ -52,6 +54,19 @@ export function FirstRunSetupChecksDialog() {
     setDone(true);
   };
 
+  const runCommand = async (item: EnvironmentCheck) => {
+    if (item.actionCommand !== 'enableDeveloperMode') return;
+    setBusyId(item.id);
+    try {
+      const updated = await bridge.app.enableDeveloperMode();
+      setChecks((prev) => (prev ? prev.map((c) => (c.id === updated.id ? updated : c)) : prev));
+    } catch {
+      // User declined UAC or operation failed: keep existing status.
+    } finally {
+      setBusyId(null);
+    }
+  };
+
   return (
     <Dialog
       open={open}
@@ -71,29 +86,62 @@ export function FirstRunSetupChecksDialog() {
           <ul className="m-0 grid list-none gap-2 p-0">
             {(checks ?? []).map((item) => {
               const style = STATUS_STYLE[item.status];
+              const infoOpen = Boolean(expandedInfo[item.id]);
               return (
                 <li
                   key={item.id}
-                  className="flex items-start justify-between gap-3 rounded-ctl border border-edge bg-pane-2 px-3.5 py-2.5"
+                  className="grid gap-2 rounded-ctl border border-edge bg-pane-2 px-3.5 py-2.5"
                 >
-                  <div className="flex min-w-0 items-start gap-3">
-                    <span className={cn('mt-0.5 grid size-6 shrink-0 place-items-center rounded-full', style.badge)}>
-                      <Icon name={style.icon} className="size-3.5" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="text-small font-semibold text-ink">{item.title}</div>
-                      <div className="text-12 leading-snug text-ink-3 break-words">{item.detail}</div>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-start gap-3">
+                      <span className={cn('mt-0.5 grid size-6 shrink-0 place-items-center rounded-full', style.badge)}>
+                        <Icon name={style.icon} className="size-3.5" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5 text-small font-semibold text-ink">
+                          <span>{item.title}</span>
+                          {item.infoText && (
+                            <button
+                              type="button"
+                              aria-label={t('initialChecks.learnMore')}
+                              aria-expanded={infoOpen}
+                              onClick={() => setExpandedInfo((prev) => ({ ...prev, [item.id]: !prev[item.id] }))}
+                              className="inline-flex size-4 items-center justify-center rounded-full border border-line text-11 font-bold text-ink-3 hover:border-line-hi hover:text-ink"
+                              title={item.infoText}
+                            >
+                              i
+                            </button>
+                          )}
+                        </div>
+                        <div className="text-12 leading-snug text-ink-3 break-words">{item.detail}</div>
+                      </div>
                     </div>
+                    {item.actionCommand ? (
+                      <Button
+                        variant="ghost"
+                        className="shrink-0"
+                        disabled={busyId === item.id}
+                        onClick={() => void runCommand(item)}
+                        data-nav
+                      >
+                        {busyId === item.id && <Spinner />}
+                        {item.actionLabel ?? t('initialChecks.learnMore')}
+                      </Button>
+                    ) : item.actionUrl ? (
+                      <Button
+                        variant="ghost"
+                        className="shrink-0"
+                        onClick={() => void bridge.app.openExternal({ url: item.actionUrl! })}
+                        data-nav
+                      >
+                        {item.actionLabel ?? t('initialChecks.learnMore')}
+                      </Button>
+                    ) : null}
                   </div>
-                  {item.actionUrl && (
-                    <Button
-                      variant="ghost"
-                      className="shrink-0"
-                      onClick={() => void bridge.app.openExternal({ url: item.actionUrl! })}
-                      data-nav
-                    >
-                      {item.actionLabel ?? t('initialChecks.learnMore')}
-                    </Button>
+                  {item.infoText && infoOpen && (
+                    <p className="ml-9 rounded-ctl border border-line bg-pane px-3 py-2 text-12 leading-relaxed text-ink-2">
+                      {item.infoText}
+                    </p>
                   )}
                 </li>
               );

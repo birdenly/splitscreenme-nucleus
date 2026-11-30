@@ -2372,7 +2372,7 @@ namespace Nucleus.Gaming
 
                             if (gen.SymlinkFolders)
                             {
-                                Platform.Windows.Interop.Kernel32Interop.CreateSymbolicLink(destinationPath, sourcePath, Platform.Windows.Interop.SymbolicLink.Directory);
+                                Platform.Windows.Interop.Kernel32Interop.CreateSymbolicLinkWithFallback(destinationPath, sourcePath, Platform.Windows.Interop.SymbolicLink.Directory);
                             }
                             else
                             {
@@ -2383,7 +2383,7 @@ namespace Nucleus.Gaming
                             {
                                 if (gen.SymlinkFolders)
                                 {
-                                    Platform.Windows.Interop.Kernel32Interop.CreateSymbolicLink(dirPath.Replace(sourcePath, destinationPath), dirPath, Platform.Windows.Interop.SymbolicLink.Directory);
+                                    Platform.Windows.Interop.Kernel32Interop.CreateSymbolicLinkWithFallback(dirPath.Replace(sourcePath, destinationPath), dirPath, Platform.Windows.Interop.SymbolicLink.Directory);
                                 }
                                 else
                                 {
@@ -2392,7 +2392,7 @@ namespace Nucleus.Gaming
                             }
 
                             foreach (string newPath in Directory.GetFiles(sourcePath, "*.*", SearchOption.AllDirectories))
-                                Platform.Windows.Interop.Kernel32Interop.CreateSymbolicLink(newPath.Replace(sourcePath, destinationPath), newPath, Platform.Windows.Interop.SymbolicLink.File);
+                                Platform.Windows.Interop.Kernel32Interop.CreateSymbolicLinkWithFallback(newPath.Replace(sourcePath, destinationPath), newPath, Platform.Windows.Interop.SymbolicLink.File);
                         }
                     }
 

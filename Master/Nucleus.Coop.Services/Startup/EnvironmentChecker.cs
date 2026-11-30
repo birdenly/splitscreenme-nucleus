@@ -32,6 +32,7 @@ public static class EnvironmentChecker
             CheckAntivirusExclusion(installFolder),
             CheckVcRedist(),
             CheckDirectX(),
+            CheckDeveloperMode(),
             CheckOverlaysAndHooks(),
         };
     }
@@ -46,6 +47,7 @@ public static class EnvironmentChecker
             CheckOneDriveDocuments(),
             CheckVcRedist(),
             CheckDirectX(),
+            CheckDeveloperMode(),
         };
     }
 
@@ -316,6 +318,34 @@ public static class EnvironmentChecker
             Detail = I18n.T("host.app.envChecks.directX.warning"),
             ActionUrl = DirectXUrl,
             ActionLabel = I18n.T("host.app.envChecks.download"),
+        };
+    }
+
+    /// <summary>Checks whether Windows Developer Mode is enabled so symlinks can be created without Admin UAC.</summary>
+    public static EnvironmentCheck CheckDeveloperMode()
+    {
+        bool enabled = Nucleus.Gaming.Platform.Windows.Interop.Kernel32Interop.IsDeveloperModeEnabled();
+        if (enabled)
+        {
+            return new EnvironmentCheck
+            {
+                Id = "devMode",
+                Status = EnvironmentCheckStatus.Ok,
+                Title = I18n.T("host.app.envChecks.devMode.title"),
+                Detail = I18n.T("host.app.envChecks.devMode.ok"),
+                InfoText = I18n.T("host.app.envChecks.devMode.info"),
+            };
+        }
+
+        return new EnvironmentCheck
+        {
+            Id = "devMode",
+            Status = EnvironmentCheckStatus.Warning,
+            Title = I18n.T("host.app.envChecks.devMode.title"),
+            Detail = I18n.T("host.app.envChecks.devMode.warning"),
+            InfoText = I18n.T("host.app.envChecks.devMode.info"),
+            ActionCommand = "enableDeveloperMode",
+            ActionLabel = I18n.T("host.app.envChecks.devMode.enable"),
         };
     }
 

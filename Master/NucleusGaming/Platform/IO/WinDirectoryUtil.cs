@@ -1,4 +1,4 @@
-﻿using Nucleus.Gaming.Platform.Windows.Interop;
+using Nucleus.Gaming.Platform.Windows.Interop;
 using System;
 using System.IO;
 
@@ -80,7 +80,7 @@ namespace Nucleus.Gaming.Platform.Windows.IO
                     }
                     else
                     {
-                        Kernel32Interop.CreateSymbolicLink(linkPath, file.FullName, Nucleus.Gaming.Platform.Windows.Interop.SymbolicLink.File);
+                        Kernel32Interop.CreateSymbolicLinkWithFallback(linkPath, file.FullName, Nucleus.Gaming.Platform.Windows.Interop.SymbolicLink.File);
                     }
                 }
             }
@@ -135,7 +135,7 @@ namespace Nucleus.Gaming.Platform.Windows.IO
                 {
                     if (!special && !firstRun)
                     {
-                        Kernel32Interop.CreateSymbolicLink(destination, currentDir.FullName, Interop.SymbolicLink.Directory);
+                        Kernel32Interop.CreateSymbolicLinkWithFallback(destination, currentDir.FullName, Interop.SymbolicLink.Directory);
                     }
                     else
                     {
