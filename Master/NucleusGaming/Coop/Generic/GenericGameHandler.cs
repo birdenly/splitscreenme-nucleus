@@ -1600,6 +1600,10 @@ namespace Nucleus.Gaming
                         Log($"    {opt.Key} = {opt.Value}");
                     }
                 }
+                if (!string.IsNullOrWhiteSpace(GameProfile.CustomStartArguments))
+                {
+                    Log($"-Custom launch arguments: {GameProfile.CustomStartArguments.Trim()}");
+                }
                 Log("");
                 Log("--------------------- START ---------------------");
             }
