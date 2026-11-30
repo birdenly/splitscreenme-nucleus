@@ -1457,6 +1457,11 @@
           "label": "Kendi kendine başla",
           "help": "Profildeki her oyuncu katıldığında başlar."
         },
+        "customStartArguments": {
+          "label": "Özel başlatma bağımsız değişkenleri",
+          "placeholder": "-dx11 -novid",
+          "help": "Buraya -dx11, -vulkan, -novid, -mod ve diğerleri gibi oyun için özel başlatma argümanlarını koyun. Bazı işleyiciler zaten kendi başlatma argümanlarıyla gelir veya hiçbiriyle gelmez; Bir tane ekledikten sonra sorunlar ortaya çıkarsa, onu kaldırın."
+        },
         "useNicknames": {
           "label": "Oyundaki takma adları kullanın"
         },

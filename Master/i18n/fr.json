@@ -1518,6 +1518,11 @@
           "label": "Démarrer automatiquement",
           "help": "Lance la session dès que tous les joueurs du profil ont rejoint la partie."
         },
+        "customStartArguments": {
+          "label": "Arguments de lancement personnalisés",
+          "placeholder": "-dx11 -novide",
+          "help": "Mettez ici les arguments de lancement personnalisés pour le jeu, comme -dx11, -vulkan, -novid, -mod et bien d'autres. Certains gestionnaires sont déjà livrés avec leurs propres arguments de lancement, voire aucun ; si des problèmes apparaissent après en avoir ajouté un, supprimez-le."
+        },
         "useNicknames": {
           "label": "Utiliser les pseudos en jeu"
         },

@@ -178,6 +178,7 @@ function SettingsForm({ formRef, settings: s, gameName, byField, errors, advance
   const shown = new Set<string>([
     'title',
     'notes',
+    'customStartArguments',
     'autoPlay',
     'useNicknames',
     'customAudio',
@@ -271,6 +272,21 @@ function SettingsForm({ formRef, settings: s, gameName, byField, errors, advance
           )}
         </Row>
         {toggle('autoPlay', 'profiles.settings.fields.autoPlay.label', 'profiles.settings.fields.autoPlay.help')}
+        <Row
+          label={t('profiles.settings.fields.customStartArguments.label')}
+          help={t('profiles.settings.fields.customStartArguments.help')}
+          error={err('customStartArguments')}
+        >
+          {(ids) => (
+            <TextInput
+              {...ids}
+              value={s.customStartArguments}
+              invalid={Boolean(err('customStartArguments'))}
+              placeholder={t('profiles.settings.fields.customStartArguments.placeholder')}
+              onChange={(v) => set('customStartArguments', v)}
+            />
+          )}
+        </Row>
       </Section>
 
       <Section title={t('profiles.settings.sections.players')}>

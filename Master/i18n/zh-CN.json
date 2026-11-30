@@ -1396,6 +1396,11 @@
           "label": "自己开始",
           "help": "该档案的每个玩家加入后立即启动。"
         },
+        "customStartArguments": {
+          "label": "自定义启动参数",
+          "placeholder": "-dx11-novid",
+          "help": "在此放置游戏的自定义启动参数，例如 -dx11、-vulkan、-novid、-mod 等。有些处理程序已经带有自己的启动参数，或者没有；如果添加后出现问题，请将其删除。"
+        },
         "useNicknames": {
           "label": "在游戏中使用昵称"
         },

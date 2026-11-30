@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = '9024897bb58d474b';
+export const contractHash = '3a14fd45df57b713';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -1304,6 +1304,8 @@ export interface ProfileSettings {
   title: string;
   /** Notes. */
   notes: string;
+  /** Custom launch arguments appended to the game's command line. */
+  customStartArguments: string;
   /** Starts by itself once every player is matched. */
   autoPlay: boolean;
   /** Uses the nicknames in game. */

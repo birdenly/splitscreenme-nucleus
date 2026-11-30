@@ -2812,6 +2812,12 @@ export interface MessageParamsMap {
   'profiles.settings.fields.customLayoutMaxPlayers.label': undefined;
   /** Vertical lines */
   'profiles.settings.fields.customLayoutVerticalLines.label': undefined;
+  /** Put here custom launch arguments for the game, like -dx11, -vulkan, -novid, -mod and many others. Some hand... */
+  'profiles.settings.fields.customStartArguments.help': undefined;
+  /** Custom launch arguments */
+  'profiles.settings.fields.customStartArguments.label': undefined;
+  /** -dx11 -novid */
+  'profiles.settings.fields.customStartArguments.placeholder': undefined;
   /** Keep the aspect ratio */
   'profiles.settings.fields.cutscenesKeepAspectRatio.label': undefined;
   /** The other windows keep their size and are only muted. */

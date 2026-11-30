@@ -1396,6 +1396,11 @@
           "label": "Tự mình bắt đầu",
           "help": "Ra mắt ngay khi mọi người chơi trong hồ sơ đã tham gia."
         },
+        "customStartArguments": {
+          "label": "Đối số khởi chạy tùy chỉnh",
+          "placeholder": "-dx11 -novid",
+          "help": "Đặt ở đây các đối số khởi chạy tùy chỉnh cho trò chơi, như -dx11, -vulkan, -novid, -mod và nhiều đối số khác. Một số trình xử lý đã có sẵn các đối số khởi chạy của riêng chúng hoặc không có; nếu vấn đề xuất hiện sau khi thêm một, hãy loại bỏ nó."
+        },
         "useNicknames": {
           "label": "Sử dụng biệt danh trong trò chơi"
         },
