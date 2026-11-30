@@ -6,7 +6,7 @@
 
 ### Split-screen for PC games that never had it.
 
-Grab a controller, pull up a chair. Nucleus Co-op turns one PC and one copy of a game<br>into a couch co-op session for up to 32 players. Free and open source.
+Grab a controller, pull up a chair. Nucleus Co-op turns one PC and one copy of a game<br>into a couch co-op session for up to 32 players — and lets you link multiple PCs over LAN to play together. Free and open source.
 
 ![P1](https://img.shields.io/badge/-P1-ff6b35?style=flat-square)
 ![P2](https://img.shields.io/badge/-P2-3b8bff?style=flat-square)
@@ -37,7 +37,7 @@ Grab a controller, pull up a chair. Nucleus Co-op turns one PC and one copy of a
 
 ## Your PC is the console now
 
-Left 4 Dead 2 with four players on one TV. Stardew Valley with your partner on the couch. Valheim with the whole family across two monitors. If a game has LAN or online multiplayer, there's a good chance Nucleus Co-op can split it.
+Left 4 Dead 2 with four players on one TV. Stardew Valley with your partner on the couch. Valheim with the whole family across two monitors. If a game has any type of multiplayer, there's a good chance Nucleus Co-op can split it.
 
 <table>
 <tr>
@@ -63,7 +63,7 @@ Every player's game runs from the same install, on the same PC.
 <tr>
 <td width="33%" valign="top">
 
-### 📦 600+ games ready
+### 📦 900+ games ready
 Community-made handlers on the [Hub](https://hub.splitscreen.me) do the setup for you. One click and you're in.
 
 </td>
@@ -82,25 +82,25 @@ Open source. No account, no ads, no catch.
 </tr>
 </table>
 
-**Played with Nucleus Co-op:** Borderlands 2 · Left 4 Dead 2 · Terraria · Valheim · Stardew Valley · Don't Starve Together · Elden Ring · Dark Souls III · Deep Rock Galactic · Risk of Rain 2 · Halo: The Master Chief Collection · Lethal Company · Portal 2 · Satisfactory · Sons of the Forest · 7 Days to Die · Factorio · **[and 600+ more on the Hub →](https://hub.splitscreen.me)**
+**Played with Nucleus Co-op:** Borderlands 2 · Left 4 Dead 2 · Terraria · Valheim · Stardew Valley · Don't Starve Together · Elden Ring · Dark Souls III · Deep Rock Galactic · Risk of Rain 2 · Halo: The Master Chief Collection · Lethal Company · Portal 2 · Satisfactory · Sons of the Forest · 7 Days to Die · Factorio · **[and 900+ more on the Hub →](https://hub.splitscreen.me)**
 
 ## Three steps to couch co-op
 
 **1. Pick a game.** Find it on the [Hub](https://hub.splitscreen.me), install its handler, and show Nucleus where the game is.
 
-**2. Grab the controllers.** Everyone presses a button to join and takes a spot on the screen.
+**2. Grab the controllers or keyboard and mouse.** Everyone presses a button to join and takes a spot on the screen.
 
 **3. Hit Launch.** Nucleus opens one copy of the game per player, gives each one their own controls, connects them together and lays the windows out on your screen.
 
 > [!IMPORTANT]
-> Nucleus Co-op needs a game with some form of LAN or online multiplayer, or a mod that adds one. It can't turn a single-player game into a co-op game.
+> Nucleus Co-op needs a game with some form of multiplayer, or a mod that adds one. It can't turn a single-player game into a co-op game.
 
 <details>
 <summary><b>How does it actually work?</b></summary>
 
 <br>
 
-Nucleus starts several instances of the same game from a single install, using symlinked copies of its files and closing the mutexes that would stop a second copy. Each instance answers to one player only, through custom XInput libraries, XInput Plus or ProtoInput hooks. The instances connect through the game's own LAN or online mode, with Goldberg or Nemirtingas emulators when it needs Steam, Epic or Galaxy. Nucleus keeps every window active so all players can play at once, then removes the borders and sizes and places each window on its part of the screen.
+Nucleus starts several instances of the same game from a single install, using symlinked copies of its files and closing the mutexes that would stop a second copy. Each instance answers to one player only, through custom XInput libraries, XInput Plus or ProtoInput hooks. The instances can connect through the game’s native LAN multiplayer, online mode using emulators such as Goldberg and Nemirtingas, game clients, LAN patches, community-run private servers, and other methods. Nucleus keeps every window active so all players can play at once, then removes the borders and sizes and places each window on its part of the screen.
 
 Each game needs a **handler**: a small JavaScript file written by the community that tells Nucleus how to start, hook and connect that game. Anyone can [write one](https://www.splitscreen.me/docs/create-handlers).
 
