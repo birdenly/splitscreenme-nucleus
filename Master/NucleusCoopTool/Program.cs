@@ -73,6 +73,7 @@ namespace Nucleus.Coop
 
             // HostStartup.GameId keeps args[0] (game GUID); --legacy-ui is still accepted (old shortcuts) and ignored.
             HostStartup.Parse(args);
+            RegisterCliInstallation();
             SetInteractiveTaskbarIdentity();
 
             // Strings before any message, start checks included: i18n\<language>.json, the saved language (Settings.ini
@@ -112,6 +113,27 @@ namespace Nucleus.Coop
             StartChecks.CleanLogs();
 
             HostApplication.Run();
+        }
+
+        private static void RegisterCliInstallation()
+        {
+            try
+            {
+                using (RegistryKey key = Registry.CurrentUser.CreateSubKey(@"Software\SplitScreenMe\NucleusCoop"))
+                {
+                    if (key == null)
+                    {
+                        return;
+                    }
+
+                    key.SetValue("ExecutablePath", Application.ExecutablePath, RegistryValueKind.String);
+                    key.SetValue("Version", Globals.Version ?? string.Empty, RegistryValueKind.String);
+                }
+            }
+            catch
+            {
+                // Best-effort registration for external CLI callers; never block app startup.
+            }
         }
 
         private static void SetInteractiveTaskbarIdentity()
