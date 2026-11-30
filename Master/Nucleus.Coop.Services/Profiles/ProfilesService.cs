@@ -205,6 +205,7 @@ namespace Nucleus.Coop.Services.Profiles
                 WindowsMerger = model.WindowsMerger,
                 LosslessHook = model.LosslessHook,
                 MergerResolution = model.MergerResolution,
+                CustomStartArguments = model.CustomStartArguments,
                 NetworkChoices = NetworkChoices(),
                 AudioChoices = session.Audio.Current.ToList(),
                 MergerResolutionChoices = MergerResolutionChoices(),
@@ -262,6 +263,7 @@ namespace Nucleus.Coop.Services.Profiles
                 WindowsMerger = settings.WindowsMerger,
                 LosslessHook = settings.LosslessHook,
                 MergerResolution = settings.MergerResolution ?? "",
+                CustomStartArguments = settings.CustomStartArguments?.Trim() ?? "",
             };
 
             List<ValidationError> errors = new List<ValidationError>();

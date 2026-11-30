@@ -1454,6 +1454,11 @@
           "label": "Start by itself",
           "help": "Launches as soon as every player of the profile has joined."
         },
+        "customStartArguments": {
+          "label": "Custom launch arguments",
+          "placeholder": "-dx11 -novid",
+          "help": "Put here custom launch arguments for the game, like -dx11, -vulkan, -novid, -mod and many others. Some handlers already come with their own launch arguments or none; if issues appear after adding one, remove it."
+        },
         "useNicknames": {
           "label": "Use the nicknames in game"
         },

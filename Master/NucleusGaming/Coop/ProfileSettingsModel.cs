@@ -47,6 +47,7 @@ namespace Nucleus.Gaming.Coop
         public bool WindowsMerger;
         public bool LosslessHook;
         public string MergerResolution = "";
+        public string CustomStartArguments = "";
 
         /// <summary>Per-player settings, in player order.</summary>
         public List<ProfileSlotModel> Slots = new List<ProfileSlotModel>();
@@ -82,6 +83,7 @@ namespace Nucleus.Gaming.Coop
                 WindowsMerger = GameProfile.EnableWindowsMerger,
                 LosslessHook = GameProfile.EnableLosslessHook,
                 MergerResolution = string.IsNullOrEmpty(GameProfile.MergerResolution) ? PrimaryScreenResolution() : GameProfile.MergerResolution,
+                CustomStartArguments = GameProfile.CustomStartArguments ?? "",
             };
 
             List<PlayerInfo> profilePlayers = GameProfile.ProfilePlayersList;
@@ -337,6 +339,7 @@ namespace Nucleus.Gaming.Coop
             GameProfile.EnableWindowsMerger = WindowsMerger;
             GameProfile.EnableLosslessHook = LosslessHook;
             GameProfile.MergerResolution = MergerResolution ?? "";
+            GameProfile.CustomStartArguments = CustomStartArguments?.Trim() ?? "";
             GameProfile.Stop_UINav = StopUINav;
 
             GameProfile.AudioInstances.Clear();

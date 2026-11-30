@@ -205,6 +205,13 @@ namespace Nucleus.Gaming.Coop
             set => mergerResolution = value;
         }
 
+        private static string customStartArguments = "";
+        public static string CustomStartArguments
+        {
+            get => customStartArguments;
+            set => customStartArguments = value ?? "";
+        }
+
         private static int pauseBetweenInstanceLaunch;
         public static int PauseBetweenInstanceLaunch
         {
@@ -408,6 +415,7 @@ namespace Nucleus.Gaming.Coop
             optionsOutdated = false;
             autoPlay = false;
             gotAllGuestsOnce = false;
+            customStartArguments = "";
 
             UpdateSharedSettings();
 
@@ -604,6 +612,7 @@ namespace Nucleus.Gaming.Coop
                 EnableWindowsMerger = Jprofile["EnableWindowsMerger"] != null ? (bool)Jprofile["EnableWindowsMerger"]["Enabled"] : false;
                 EnableLosslessHook = Jprofile["EnableLosslessHook"] != null ? (bool)Jprofile["EnableLosslessHook"]["Enabled"] : false;
                 MergerResolution = Jprofile["MergerResolution"] != null ? (string)Jprofile["MergerResolution"] : "";
+                CustomStartArguments = Jprofile["CustomStartArguments"] != null ? (string)Jprofile["CustomStartArguments"] : "";
 
                 bool _useXinputIndex = (bool)Jprofile["Use XInput Index"];
 
@@ -1120,6 +1129,7 @@ namespace Nucleus.Gaming.Coop
                new JProperty("EnableWindowsMerger", JEnableMerger),
                new JProperty("MergerResolution", mergerResolution),
                new JProperty("EnableLosslessHook", JEnableLosslessHook),
+               new JProperty("CustomStartArguments", customStartArguments ?? ""),
                new JProperty("AllScreens", JScreens)
 
             );
@@ -1376,6 +1386,7 @@ namespace Nucleus.Gaming.Coop
                new JProperty("EnableWindowsMerger", JEnableMerger),
                new JProperty("MergerResolution", mergerResolution),
                new JProperty("EnableLosslessHook", JEnableLosslessHook),
+               new JProperty("CustomStartArguments", customStartArguments ?? ""),
                new JProperty("AllScreens", JScreens)
 
             );

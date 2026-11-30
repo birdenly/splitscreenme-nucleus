@@ -1579,6 +1579,11 @@
           "label": "Zacznij od siebie",
           "help": "Uruchamia się, gdy tylko dołączy każdy gracz z profilu."
         },
+        "customStartArguments": {
+          "label": "Niestandardowe argumenty uruchamiania",
+          "placeholder": "-dx11 -novid",
+          "help": "Umieść tutaj niestandardowe argumenty uruchamiania gry, takie jak -dx11, -vulkan, -novid, -mod i wiele innych. Niektóre programy obsługi mają już własne argumenty uruchamiania lub nie mają ich wcale; jeśli po dodaniu pojawią się problemy, usuń je."
+        },
         "useNicknames": {
           "label": "Używaj pseudonimów w grze"
         },

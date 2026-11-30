@@ -42,6 +42,7 @@ export function defaultProfileSettings(
   return {
     title: '',
     notes: '',
+    customStartArguments: '',
     autoPlay: false,
     useNicknames: flag('misc.useNicksInGame'),
     autoDesktopScaling: flag('misc.autoDesktopScaling'),

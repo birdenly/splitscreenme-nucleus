@@ -1518,6 +1518,11 @@
           "label": "Inicio automático",
           "help": "Se inicia en cuanto se han unido todos los jugadores del perfil."
         },
+        "customStartArguments": {
+          "label": "Argumentos de lanzamiento personalizados",
+          "placeholder": "-dx11 -novid",
+          "help": "Coloque aquí argumentos de inicio personalizados para el juego, como -dx11, -vulkan, -novid, -mod y muchos otros. Algunos controladores ya vienen con sus propios argumentos de lanzamiento o ninguno; Si aparecen problemas después de agregar uno, elimínelo."
+        },
         "useNicknames": {
           "label": "Usar los apodos en el juego"
         },

@@ -1508,6 +1508,11 @@
           "label": "Iniciar automaticamente",
           "help": "Inicia assim que todos os jogadores do perfil tiverem entrado."
         },
+        "customStartArguments": {
+          "label": "Argumentos personalizados de inicialização",
+          "placeholder": "-dx11 -novid",
+          "help": "Coloque aqui argumentos personalizados para iniciar o jogo, como -dx11, -vulkan, -novid, -mod e outros. Alguns handlers já vêm com seus próprios argumentos ou nenhum; se surgirem problemas após adicionar algum, remova-o."
+        },
         "useNicknames": {
           "label": "Usar os apelidos no jogo"
         },

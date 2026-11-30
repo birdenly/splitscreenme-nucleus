@@ -1457,6 +1457,11 @@
           "label": "Von selbst starten",
           "help": "Startet, sobald alle Spieler des Profils beigetreten sind."
         },
+        "customStartArguments": {
+          "label": "Benutzerdefinierte Startargumente",
+          "placeholder": "-dx11 -novid",
+          "help": "Geben Sie hier benutzerdefinierte Startargumente für das Spiel ein, wie -dx11, -vulkan, -novid, -mod und viele andere. Einige Handler verfügen bereits über eigene oder keine Startargumente. Wenn nach dem Hinzufügen eines Problems Probleme auftreten, entfernen Sie es."
+        },
         "useNicknames": {
           "label": "Nicknames im Spiel verwenden"
         },

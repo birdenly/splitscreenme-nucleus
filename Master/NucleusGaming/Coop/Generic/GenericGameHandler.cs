@@ -2862,6 +2862,15 @@ namespace Nucleus.Gaming
 
                 player.StartArgs = context.StartArguments;
 
+                if (!string.IsNullOrWhiteSpace(GameProfile.CustomStartArguments))
+                {
+                    string extraArgs = GameProfile.CustomStartArguments.Trim();
+                    player.StartArgs = string.IsNullOrWhiteSpace(player.StartArgs)
+                        ? extraArgs
+                        : $"{player.StartArgs.TrimEnd()} {extraArgs}";
+                    Log($"Appended profile custom start arguments: {extraArgs}");
+                }
+
                 if (!string.IsNullOrEmpty(SteamFunctions.lobbyConnectArg) && i > 0)
                 {
                     player.StartArgs = SteamFunctions.lobbyConnectArg + " " + player.StartArgs;

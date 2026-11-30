@@ -152,6 +152,9 @@ namespace Nucleus.Bridge.Contracts
         /// <summary>Notes.</summary>
         public string Notes { get; set; } = "";
 
+        /// <summary>Custom launch arguments appended to the game's command line.</summary>
+        public string CustomStartArguments { get; set; } = "";
+
         /// <summary>Starts by itself once every player is matched.</summary>
         public bool AutoPlay { get; set; }
 
