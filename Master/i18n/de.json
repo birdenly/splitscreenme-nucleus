@@ -1349,7 +1349,7 @@
       "button_other": "Mit {count} Spielern starten",
       "saveProfile": "Beim Start der Sitzung ein Profil speichern",
       "lanBroadcast": "Nucleus LAN-Übertragung",
-      "lanBroadcastHint": "Lassen Sie andere PCs dieses Setup entdecken, bevor das Spiel beginnt."
+      "lanBroadcastHint": "Ermöglicht anderen PCs, Ihre Nucleus-Sitzung im Nucleus-Menü zu finden. Nucleus verhindert Konfigurationskonflikte zwischen PCs."
     }
   },
   "lanSession": {

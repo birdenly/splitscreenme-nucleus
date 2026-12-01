@@ -1465,7 +1465,7 @@
       "button_other": "Запустіть {count} гравців",
       "saveProfile": "Збережіть профіль після початку сеансу",
       "lanBroadcast": "Трансляція Nucleus LAN",
-      "lanBroadcastHint": "Дозвольте іншим комп’ютерам виявити це налаштування до початку гри."
+      "lanBroadcastHint": "Дозволяє іншим ПК знаходити ваш сеанс Nucleus у меню Nucleus. Nucleus запобігатиме конфігураційним конфліктам між ПК."
     }
   },
   "lanSession": {

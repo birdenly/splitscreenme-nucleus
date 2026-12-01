@@ -1291,7 +1291,7 @@
       "button_other": "Ra mắt người chơi {count}",
       "saveProfile": "Lưu hồ sơ khi phiên bắt đầu",
       "lanBroadcast": "Phát sóng mạng LAN hạt nhân",
-      "lanBroadcastHint": "Hãy để các PC khác khám phá thiết lập này trước khi trò chơi bắt đầu."
+      "lanBroadcastHint": "Cho phép các PC khác tìm thấy phiên Nucleus của bạn trong menu Nucleus. Nucleus sẽ ngăn ngừa xung đột cấu hình giữa các PC."
     }
   },
   "lanSession": {

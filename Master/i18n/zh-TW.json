@@ -1291,7 +1291,7 @@
       "button_other": "啟動 {count} 玩家",
       "saveProfile": "會話開始時儲存設定檔",
       "lanBroadcast": "Nucleus 區域網路廣播",
-      "lanBroadcastHint": "讓其他電腦在遊戲開始前發現此設定。"
+      "lanBroadcastHint": "讓其他電腦在 Nucleus 選單中找到您的 Nucleus 會話。 Nucleus 將防止 PC 之間的配置衝突。"
     }
   },
   "lanSession": {

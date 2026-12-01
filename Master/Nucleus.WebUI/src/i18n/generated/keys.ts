@@ -3624,7 +3624,7 @@ export interface MessageParamsMap {
   'setup.launch.label': undefined;
   /** Nucleus LAN broadcast */
   'setup.launch.lanBroadcast': undefined;
-  /** Let other PCs discover this setup before the game starts. */
+  /** Lets other PCs find your Nucleus session in the Nucleus menu. Nucleus will prevent configuration conflicts ... */
   'setup.launch.lanBroadcastHint': undefined;
   /** Launching… */
   'setup.launch.launching': undefined;

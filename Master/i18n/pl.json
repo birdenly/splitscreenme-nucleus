@@ -1465,7 +1465,7 @@
       "button_other": "Uruchom odtwarzacze {count}",
       "saveProfile": "Zapisz profil po rozpoczęciu sesji",
       "lanBroadcast": "Transmisja w Nucleus LAN",
-      "lanBroadcastHint": "Pozwól innym komputerom odkryć tę konfigurację przed rozpoczęciem gry."
+      "lanBroadcastHint": "Umożliwia innym komputerom znalezienie Twojej sesji Nucleus w menu Nucleus. Nucleus zapobiegnie konfliktom konfiguracyjnym pomiędzy komputerami."
     }
   },
   "lanSession": {

@@ -1346,7 +1346,7 @@
       "button_other": "Launch {count} players",
       "saveProfile": "Save a profile when the session starts",
       "lanBroadcast": "Nucleus LAN broadcast",
-      "lanBroadcastHint": "Let other PCs discover this setup before the game starts."
+      "lanBroadcastHint": "Lets other PCs find your Nucleus session in the Nucleus menu. Nucleus will prevent configuration conflicts between PCs."
     }
   },
   "lanSession": {

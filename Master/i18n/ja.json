@@ -1291,7 +1291,7 @@
       "button_other": "{count} プレーヤーを起動します",
       "saveProfile": "セッション開始時にプロファイルを保存する",
       "lanBroadcast": "Nucleus LAN ブロードキャスト",
-      "lanBroadcastHint": "ゲームを開始する前に、他の PC がこの設定を検出できるようにします。"
+      "lanBroadcastHint": "他の PC が Nucleus メニューであなたの Nucleus セッションを見つけられるようにします。 Nucleus は PC 間の設定の競合を防ぎます。"
     }
   },
   "lanSession": {

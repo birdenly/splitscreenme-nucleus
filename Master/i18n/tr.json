@@ -1349,7 +1349,7 @@
       "button_other": "{count} oyuncularını başlat",
       "saveProfile": "Oturum başladığında profili kaydetme",
       "lanBroadcast": "Nucleus LAN yayını",
-      "lanBroadcastHint": "Oyun başlamadan önce diğer bilgisayarların bu kurulumu keşfetmesine izin verin."
+      "lanBroadcastHint": "Diğer bilgisayarların Nucleus oturumunuzu Nucleus menüsünde bulmasını sağlar. Nucleus, bilgisayarlar arasındaki yapılandırma çakışmalarını önleyecektir."
     }
   },
   "lanSession": {
