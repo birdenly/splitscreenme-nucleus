@@ -141,6 +141,7 @@
       "library": "図書館",
       "games": "ゲームを入手",
       "downloads": "ダウンロード",
+      "lanSession": "LANセッション",
       "logs": "ログ",
       "settings": "設定",
       "inProgress_other": "{label}、{count} が進行中です"
@@ -1288,7 +1289,32 @@
       "ready_other": "{game} の {count} 個のコピー。",
       "launching": "起動中…",
       "button_other": "{count} プレーヤーを起動します",
-      "saveProfile": "セッション開始時にプロファイルを保存する"
+      "saveProfile": "セッション開始時にプロファイルを保存する",
+      "lanBroadcast": "Nucleus LAN ブロードキャスト",
+      "lanBroadcastHint": "ゲームを開始する前に、他の PC がこの設定を検出できるようにします。"
+    }
+  },
+  "lanSession": {
+    "title": "LANセッション",
+    "intro": "ローカル ネットワーク上でアクティブな Nucleus セッションを検出します。ホスト PC でゲーム セットアップを開き、起動する前に Nucleus LAN ブロードキャストをオンにします。",
+    "available": "この LAN 上のセッション",
+    "empty": "ブロードキャスト セッションが見つかりませんでした。 Nucleus LAN ブロードキャストを有効にするようにホストに依頼し、リフレッシュします。",
+    "refresh": "リフレッシュ",
+    "errors": {
+      "discovery": "LAN 検出に失敗しました。両方の PC が同じネットワーク上にあることを確認してください。",
+      "check": "セッションを確認できませんでした。もう一度やり直してください。"
+    },
+    "check": {
+      "title": "セッションチェック",
+      "select": "セッションを選択して、そのハンドラーとバージョンを確認します。",
+      "running": "このセッションをチェックしています....",
+      "handlerInstalled": "この PC にはハンドラーがインストールされています。",
+      "handlerMissing": "この PC にはハンドラーがインストールされていません。続行できません。",
+      "handlerMismatch": "ハンドラーのバージョンが一致しません。引き続き続行できます。",
+      "nucleusMismatch": "Nucleus のバージョンが一致しません。引き続き続行できます。",
+      "identityConflict": "{count} ID の競合が検出されました。続行する前に、プレーヤーの名前と ID を確認してください。",
+      "ready": "競合は検出されませんでした。",
+      "continue": "ハンドラーのセットアップに進みます"
     }
   },
   "profiles": {

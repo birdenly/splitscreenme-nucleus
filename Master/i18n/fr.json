@@ -145,6 +145,7 @@
       "library": "Bibliothèque",
       "games": "Catalogue",
       "downloads": "Téléchargements",
+      "lanSession": "Session LAN",
       "logs": "Journaux",
       "settings": "Paramètres",
       "inProgress_one": "{label}, {count} en cours",
@@ -1404,7 +1405,32 @@
       "button_one": "Lancer à {count} joueur",
       "button_many": "Lancer à {count} joueurs",
       "button_other": "Lancer à {count} joueurs",
-      "saveProfile": "Enregistrer un profil au démarrage de la session"
+      "saveProfile": "Enregistrer un profil au démarrage de la session",
+      "lanBroadcast": "Diffusion LAN Nucleus",
+      "lanBroadcastHint": "Laissez les autres PC découvrir cette configuration avant le début du jeu."
+    }
+  },
+  "lanSession": {
+    "title": "Session LAN",
+    "intro": "Découvrez les sessions Nucleus actives sur votre réseau local. Sur le PC hôte, ouvrez la configuration du jeu et activez la diffusion Nucleus LAN avant de lancer.",
+    "available": "Sessions sur ce LAN",
+    "empty": "Aucune session de diffusion n'a été trouvée. Demandez à l'hôte d'activer la diffusion Nucleus LAN, puis actualisez.",
+    "refresh": "Actualiser",
+    "errors": {
+      "discovery": "La découverte du réseau local a échoué. Vérifiez que les deux PC sont sur le même réseau.",
+      "check": "La session n'a pas pu être vérifiée. Essayer à nouveau."
+    },
+    "check": {
+      "title": "Vérification de session",
+      "select": "Sélectionnez une session pour vérifier son gestionnaire et ses versions.",
+      "running": "Je vérifie cette session…",
+      "handlerInstalled": "Le gestionnaire est installé sur ce PC.",
+      "handlerMissing": "Le gestionnaire n'est pas installé sur ce PC. Vous ne pouvez pas continuer.",
+      "handlerMismatch": "Les versions du gestionnaire ne correspondent pas. Vous pouvez toujours continuer.",
+      "nucleusMismatch": "Les versions du noyau ne correspondent pas. Vous pouvez toujours continuer.",
+      "identityConflict": "Conflit d'identité {count} détecté. Vérifiez les noms et identifiants des joueurs avant de continuer.",
+      "ready": "Aucun conflit n'a été détecté.",
+      "continue": "Continuer la configuration du gestionnaire"
     }
   },
   "profiles": {

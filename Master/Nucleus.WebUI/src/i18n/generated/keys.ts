@@ -1926,6 +1926,40 @@ export interface MessageParamsMap {
   'initialChecks.running': undefined;
   /** System check */
   'initialChecks.title': undefined;
+  /** Sessions on this LAN */
+  'lanSession.available': undefined;
+  /** Continue to handler setup */
+  'lanSession.check.continue': undefined;
+  /** Handler is installed on this PC. */
+  'lanSession.check.handlerInstalled': undefined;
+  /** Handler versions do not match. You can still continue. */
+  'lanSession.check.handlerMismatch': undefined;
+  /** Handler is not installed on this PC. You cannot continue. */
+  'lanSession.check.handlerMissing': undefined;
+  /** {count} identity conflict detected. Review player names and IDs before continuing. */
+  'lanSession.check.identityConflict': { count: ParamValue };
+  /** Nucleus versions do not match. You can still continue. */
+  'lanSession.check.nucleusMismatch': undefined;
+  /** No conflicts were detected. */
+  'lanSession.check.ready': undefined;
+  /** Checking this sessionâ€¦ */
+  'lanSession.check.running': undefined;
+  /** Select a session to check its handler and versions. */
+  'lanSession.check.select': undefined;
+  /** Session check */
+  'lanSession.check.title': undefined;
+  /** No broadcast sessions were found. Ask the host to enable Nucleus LAN broadcast, then refresh. */
+  'lanSession.empty': undefined;
+  /** The session could not be checked. Try again. */
+  'lanSession.errors.check': undefined;
+  /** LAN discovery failed. Check that both PCs are on the same network. */
+  'lanSession.errors.discovery': undefined;
+  /** Discover active Nucleus sessions on your local network. On the host PC, open the game setup and turn on Nuc... */
+  'lanSession.intro': undefined;
+  /** Refresh */
+  'lanSession.refresh': undefined;
+  /** LAN Session */
+  'lanSession.title': undefined;
   /** {percent} translated */
   'language.firstRun.completion': { percent: ParamValue };
   /** Continue in {language} */
@@ -3588,6 +3622,10 @@ export interface MessageParamsMap {
   'setup.launch.finishStep': undefined;
   /** Launch */
   'setup.launch.label': undefined;
+  /** Nucleus LAN broadcast */
+  'setup.launch.lanBroadcast': undefined;
+  /** Let other PCs discover this setup before the game starts. */
+  'setup.launch.lanBroadcastHint': undefined;
   /** Launching… */
   'setup.launch.launching': undefined;
   /** Next: options. Then launch. */
@@ -3730,6 +3768,8 @@ export interface MessageParamsMap {
   'shell.rail.inProgress': { count: number; label: ParamValue };
   /** Main */
   'shell.rail.label': undefined;
+  /** LAN Session */
+  'shell.rail.lanSession': undefined;
   /** Library */
   'shell.rail.library': undefined;
   /** Logs */

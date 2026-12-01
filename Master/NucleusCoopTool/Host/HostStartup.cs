@@ -31,6 +31,9 @@ namespace Nucleus.Coop.Host
         /// <summary>Explicit layout override for preset/default launches.</summary>
         public static string Layout { get; private set; }
 
+        /// <summary>Game GUID to discover on the LAN before a CLI launch.</summary>
+        public static string LanCheckGameId { get; private set; }
+
         /// <summary>True when a game was passed on the command line.</summary>
         public static bool IsCliLaunch => !string.IsNullOrWhiteSpace(GameId);
 
@@ -41,7 +44,8 @@ namespace Nucleus.Coop.Host
              !string.IsNullOrWhiteSpace(ProfileTitle) ||
              !string.IsNullOrWhiteSpace(Preset) ||
              Players > 0 ||
-             !string.IsNullOrWhiteSpace(Layout));
+             !string.IsNullOrWhiteSpace(Layout) ||
+             !string.IsNullOrWhiteSpace(LanCheckGameId));
 
         /// <summary>The arguments without the host switches, in their original order (passed on by a restart as administrator).</summary>
         internal static string[] ForwardedArgs { get; private set; } = new string[0];
@@ -63,6 +67,7 @@ namespace Nucleus.Coop.Host
             Preset = null;
             Players = 0;
             Layout = null;
+            LanCheckGameId = null;
 
             List<string> positional = new List<string>();
 
@@ -111,6 +116,9 @@ namespace Nucleus.Coop.Host
                     case "--layout":
                         if (next != null) { Layout = next.Trim(); i++; }
                         break;
+                    case "--lan-check":
+                        if (next != null) { LanCheckGameId = next.Trim(); i++; }
+                        break;
                     default:
                         if (!raw.StartsWith("-", StringComparison.Ordinal))
                         {
@@ -123,6 +131,11 @@ namespace Nucleus.Coop.Host
             if (string.IsNullOrWhiteSpace(GameId) && positional.Count > 0)
             {
                 GameId = positional[0];
+            }
+
+            if (string.IsNullOrWhiteSpace(GameId) && !string.IsNullOrWhiteSpace(LanCheckGameId))
+            {
+                GameId = LanCheckGameId;
             }
 
             if (IsCliLaunch)

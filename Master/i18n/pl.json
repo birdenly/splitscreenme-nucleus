@@ -147,6 +147,7 @@
       "library": "Biblioteka",
       "games": "Zdobądź gry",
       "downloads": "Pliki do pobrania",
+      "lanSession": "Sesja LAN",
       "logs": "Dzienniki",
       "settings": "Ustawienia",
       "inProgress_one": "{label}, {count} w toku",
@@ -1462,7 +1463,32 @@
       "button_few": "Uruchom odtwarzacze {count}",
       "button_many": "Uruchom odtwarzacze {count}",
       "button_other": "Uruchom odtwarzacze {count}",
-      "saveProfile": "Zapisz profil po rozpoczęciu sesji"
+      "saveProfile": "Zapisz profil po rozpoczęciu sesji",
+      "lanBroadcast": "Transmisja w Nucleus LAN",
+      "lanBroadcastHint": "Pozwól innym komputerom odkryć tę konfigurację przed rozpoczęciem gry."
+    }
+  },
+  "lanSession": {
+    "title": "Sesja LAN",
+    "intro": "Odkryj aktywne sesje Nucleus w swojej sieci lokalnej. Na komputerze-hoście otwórz konfigurację gry i włącz transmisję Nucleus LAN przed uruchomieniem.",
+    "available": "Sesje w tej sieci LAN",
+    "empty": "Nie znaleziono żadnych sesji transmisji. Poproś hosta o włączenie transmisji Nucleus LAN, a następnie odśwież.",
+    "refresh": "Odśwież",
+    "errors": {
+      "discovery": "Wykrycie sieci LAN nie powiodło się. Sprawdź, czy oba komputery znajdują się w tej samej sieci.",
+      "check": "Nie można sprawdzić sesji. Spróbuj ponownie."
+    },
+    "check": {
+      "title": "Kontrola sesji",
+      "select": "Wybierz sesję, aby sprawdzić jej procedurę obsługi i wersje.",
+      "running": "Sprawdzam tę sesję...",
+      "handlerInstalled": "Program obsługi jest zainstalowany na tym komputerze.",
+      "handlerMissing": "Program obsługi nie jest zainstalowany na tym komputerze. Nie możesz kontynuować.",
+      "handlerMismatch": "Wersje modułu obsługi nie są zgodne. Nadal możesz kontynuować.",
+      "nucleusMismatch": "Wersje jądra nie są zgodne. Nadal możesz kontynuować.",
+      "identityConflict": "{count} Wykryto konflikt tożsamości. Zanim przejdziesz dalej, przejrzyj nazwy i identyfikatory graczy.",
+      "ready": "Nie wykryto żadnych konfliktów.",
+      "continue": "Kontynuuj konfigurację modułu obsługi"
     }
   },
   "profiles": {

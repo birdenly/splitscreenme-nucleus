@@ -141,6 +141,7 @@
       "library": "도서관",
       "games": "게임 받기",
       "downloads": "다운로드",
+      "lanSession": "LAN 세션",
       "logs": "로그",
       "settings": "설정",
       "inProgress_other": "{label}, {count} 진행 중"
@@ -1288,7 +1289,32 @@
       "ready_other": "{count} {game} 사본.",
       "launching": "실행 중…",
       "button_other": "{count} 플레이어 실행",
-      "saveProfile": "세션이 시작될 때 프로필 저장"
+      "saveProfile": "세션이 시작될 때 프로필 저장",
+      "lanBroadcast": "Nucleus LAN 방송",
+      "lanBroadcastHint": "게임이 시작되기 전에 다른 PC가 이 설정을 발견할 수 있도록 하세요."
+    }
+  },
+  "lanSession": {
+    "title": "LAN 세션",
+    "intro": "로컬 네트워크에서 활성 Nucleus 세션을 검색하세요. 호스트 PC에서 게임 설정을 열고 실행하기 전에 Nucleus LAN 브로드캐스트를 켜세요.",
+    "available": "이 LAN의 세션",
+    "empty": "방송 세션을 찾을 수 없습니다. 호스트에 Nucleus LAN 브로드캐스트를 활성화하도록 요청한 다음 새로 고치십시오.",
+    "refresh": "새로고침",
+    "errors": {
+      "discovery": "LAN 검색에 실패했습니다. 두 PC가 동일한 네트워크에 있는지 확인하십시오.",
+      "check": "세션을 확인할 수 없습니다. 다시 시도해 보세요."
+    },
+    "check": {
+      "title": "세션 확인",
+      "select": "핸들러와 버전을 확인하려면 세션을 선택하세요.",
+      "running": "이 세션을 확인하는 중입니다...",
+      "handlerInstalled": "핸들러가 이 PC에 설치되어 있습니다.",
+      "handlerMissing": "이 PC에는 핸들러가 설치되어 있지 않습니다. 계속할 수 없습니다.",
+      "handlerMismatch": "핸들러 버전이 일치하지 않습니다. 계속할 수 있습니다.",
+      "nucleusMismatch": "Nucleus 버전이 일치하지 않습니다. 계속할 수 있습니다.",
+      "identityConflict": "{count} 신원 충돌이 감지되었습니다. 계속하기 전에 플레이어 이름과 ID를 검토하세요.",
+      "ready": "충돌이 감지되지 않았습니다.",
+      "continue": "계속해서 핸들러 설정"
     }
   },
   "profiles": {

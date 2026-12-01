@@ -145,6 +145,7 @@
       "library": "Biblioteca",
       "games": "Obtener juegos",
       "downloads": "Descargas",
+      "lanSession": "Sesión LAN",
       "logs": "Registros",
       "settings": "Ajustes",
       "inProgress_one": "{label}, {count} en curso",
@@ -1404,7 +1405,32 @@
       "button_one": "Iniciar con {count} jugador",
       "button_many": "Iniciar con {count} jugadores",
       "button_other": "Iniciar con {count} jugadores",
-      "saveProfile": "Guardar un perfil al empezar la sesión"
+      "saveProfile": "Guardar un perfil al empezar la sesión",
+      "lanBroadcast": "Transmisión LAN del núcleo",
+      "lanBroadcastHint": "Deja que otras PC descubran esta configuración antes de que comience el juego."
+    }
+  },
+  "lanSession": {
+    "title": "Sesión LAN",
+    "intro": "Descubra sesiones activas de Nucleus en su red local. En la PC host, abra la configuración del juego y active la transmisión LAN de Nucleus antes de iniciarlo.",
+    "available": "Sesiones en esta LAN",
+    "empty": "No se encontraron sesiones de transmisión. Pídale al host que habilite la transmisión LAN de Nucleus y luego actualice.",
+    "refresh": "Actualizar",
+    "errors": {
+      "discovery": "Error al descubrir la LAN. Verifique que ambas PC estén en la misma red.",
+      "check": "No se pudo comprobar la sesión. Intentar otra vez."
+    },
+    "check": {
+      "title": "verificación de sesión",
+      "select": "Seleccione una sesión para verificar su controlador y sus versiones.",
+      "running": "Comprobando esta sesión...",
+      "handlerInstalled": "Handler está instalado en esta PC.",
+      "handlerMissing": "Handler no está instalado en esta PC. No puedes continuar.",
+      "handlerMismatch": "Las versiones del controlador no coinciden. Aún puedes continuar.",
+      "nucleusMismatch": "Las versiones del núcleo no coinciden. Aún puedes continuar.",
+      "identityConflict": "{count} conflicto de identidad detectado. Revise los nombres y las identificaciones de los jugadores antes de continuar.",
+      "ready": "No se detectaron conflictos.",
+      "continue": "Continuar con la configuración del controlador"
     }
   },
   "profiles": {

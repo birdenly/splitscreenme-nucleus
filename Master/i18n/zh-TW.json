@@ -141,6 +141,7 @@
       "library": "圖書館",
       "games": "取得遊戲",
       "downloads": "下載",
+      "lanSession": "區域網路會話",
       "logs": "紀錄",
       "settings": "設定",
       "inProgress_other": "{label}、{count} 正在進行中"
@@ -1288,7 +1289,32 @@
       "ready_other": "{game} 的 {count} 副本。",
       "launching": "正在啟動…",
       "button_other": "啟動 {count} 玩家",
-      "saveProfile": "會話開始時儲存設定檔"
+      "saveProfile": "會話開始時儲存設定檔",
+      "lanBroadcast": "Nucleus 區域網路廣播",
+      "lanBroadcastHint": "讓其他電腦在遊戲開始前發現此設定。"
+    }
+  },
+  "lanSession": {
+    "title": "區域網路會話",
+    "intro": "發現本地網路上活動的 Nucleus 會話。在主機 PC 上，開啟遊戲設定並在啟動前開啟 Nucleus LAN 廣播。",
+    "available": "此 LAN 上的會話",
+    "empty": "未找到廣播會話。請主機啟用 Nucleus LAN 廣播，然後重新整理。",
+    "refresh": "重新整理",
+    "errors": {
+      "discovery": "LAN 發現失敗。檢查兩台電腦是否在同一網路上。",
+      "check": "無法檢查會話。再試一次。"
+    },
+    "check": {
+      "title": "會話檢查",
+      "select": "選擇一個會話以檢查其處理程序和版本。",
+      "running": "檢查這個會話…",
+      "handlerInstalled": "處理程序安裝在此 PC 上。",
+      "handlerMissing": "此 PC 上未安裝處理程序。你無法繼續。",
+      "handlerMismatch": "處理程序版本不符。您仍然可以繼續。",
+      "nucleusMismatch": "Nucles 版本不符。您仍然可以繼續。",
+      "identityConflict": "偵測到 {count} 身份衝突。在繼續之前檢查玩家姓名和 ID。",
+      "ready": "沒有偵測到衝突。",
+      "continue": "繼續處理程序設定"
     }
   },
   "profiles": {

@@ -141,6 +141,7 @@
       "library": "图书馆",
       "games": "获取游戏",
       "downloads": "下载",
+      "lanSession": "局域网会话",
       "logs": "日志",
       "settings": "设置",
       "inProgress_other": "{label}、{count} 正在进行中"
@@ -1288,7 +1289,32 @@
       "ready_other": "{game} 的 {count} 副本。",
       "launching": "正在启动…",
       "button_other": "启动 {count} 玩家",
-      "saveProfile": "会话开始时保存配置文件"
+      "saveProfile": "会话开始时保存配置文件",
+      "lanBroadcast": "Nucleus 局域网广播",
+      "lanBroadcastHint": "让其他电脑在游戏开始前发现此设置。"
+    }
+  },
+  "lanSession": {
+    "title": "局域网会话",
+    "intro": "发现本地网络上活动的 Nucleus 会话。在主机 PC 上，打开游戏设置并在启动前打开 Nucleus LAN 广播。",
+    "available": "此 LAN 上的会话",
+    "empty": "未找到广播会话。要求主机启用 Nucleus LAN 广播，然后刷新。",
+    "refresh": "刷新",
+    "errors": {
+      "discovery": "LAN 发现失败。检查两台电脑是否在同一网络上。",
+      "check": "无法检查会话。再试一次。"
+    },
+    "check": {
+      "title": "会话检查",
+      "select": "选择一个会话以检查其处理程序和版本。",
+      "running": "检查这个会话……",
+      "handlerInstalled": "处理程序安装在此 PC 上。",
+      "handlerMissing": "此 PC 上未安装处理程序。你无法继续。",
+      "handlerMismatch": "处理程序版本不匹配。您仍然可以继续。",
+      "nucleusMismatch": "Nucles 版本不匹配。您仍然可以继续。",
+      "identityConflict": "检测到 {count} 身份冲突。在继续之前检查玩家姓名和 ID。",
+      "ready": "没有检测到冲突。",
+      "continue": "继续处理程序设置"
     }
   },
   "profiles": {

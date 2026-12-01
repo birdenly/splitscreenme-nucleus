@@ -141,6 +141,7 @@
       "library": "Thư viện",
       "games": "Tải trò chơi",
       "downloads": "Tải xuống",
+      "lanSession": "Phiên mạng LAN",
       "logs": "Nhật ký",
       "settings": "Cài đặt",
       "inProgress_other": "{label}, {count} đang tiến hành"
@@ -1288,7 +1289,32 @@
       "ready_other": "{count} bản sao của {game}.",
       "launching": "Đang khởi chạy…",
       "button_other": "Ra mắt người chơi {count}",
-      "saveProfile": "Lưu hồ sơ khi phiên bắt đầu"
+      "saveProfile": "Lưu hồ sơ khi phiên bắt đầu",
+      "lanBroadcast": "Phát sóng mạng LAN hạt nhân",
+      "lanBroadcastHint": "Hãy để các PC khác khám phá thiết lập này trước khi trò chơi bắt đầu."
+    }
+  },
+  "lanSession": {
+    "title": "Phiên mạng LAN",
+    "intro": "Khám phá các phiên Nucleus đang hoạt động trên mạng cục bộ của bạn. Trên PC chủ, hãy mở thiết lập trò chơi và bật tính năng phát sóng Nucleus LAN trước khi khởi chạy.",
+    "available": "Phiên trên mạng LAN này",
+    "empty": "Không có phiên phát sóng nào được tìm thấy. Yêu cầu máy chủ bật tính năng phát sóng Nucleus LAN, sau đó làm mới.",
+    "refresh": "Làm mới",
+    "errors": {
+      "discovery": "Khám phá mạng LAN không thành công. Kiểm tra xem cả hai PC có nằm trên cùng một mạng không.",
+      "check": "Phiên không thể được kiểm tra. Hãy thử lại."
+    },
+    "check": {
+      "title": "Kiểm tra phiên",
+      "select": "Chọn một phiên để kiểm tra trình xử lý và phiên bản của nó.",
+      "running": "Đang kiểm tra phiên nàyâ€¦",
+      "handlerInstalled": "Trình xử lý được cài đặt trên PC này.",
+      "handlerMissing": "Trình xử lý chưa được cài đặt trên PC này. Bạn không thể tiếp tục.",
+      "handlerMismatch": "Các phiên bản xử lý không khớp. Bạn vẫn có thể tiếp tục.",
+      "nucleusMismatch": "Các phiên bản hạt nhân không khớp. Bạn vẫn có thể tiếp tục.",
+      "identityConflict": "{count} đã phát hiện thấy xung đột danh tính. Xem lại tên và ID người chơi trước khi tiếp tục.",
+      "ready": "Không có xung đột nào được phát hiện.",
+      "continue": "Tiếp tục thiết lập trình xử lý"
     }
   },
   "profiles": {

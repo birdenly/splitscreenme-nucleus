@@ -29,6 +29,7 @@ const settings = (patch: Partial<ProfileSettings> = {}): ProfileSettings => ({
   isNew: false,
   title: 'Friday night',
   notes: '',
+  customStartArguments: '',
   autoPlay: false,
   useNicknames: true,
   autoDesktopScaling: false,
