@@ -23,13 +23,17 @@ namespace Nucleus.Coop.Services.Lan
         internal const int Port = 28991;
         private static readonly TimeSpan BeaconPeriod = TimeSpan.FromSeconds(1.5);
         private static readonly TimeSpan DiscoveryWindow = TimeSpan.FromMilliseconds(1800);
+        private static readonly TimeSpan JoinHeartbeatPeriod = TimeSpan.FromSeconds(10);
+        private static readonly TimeSpan PeerTtl = TimeSpan.FromSeconds(35);
         private readonly IBridgeEvents events;
         private readonly SetupSession setup;
         private readonly object gate = new object();
-        private readonly Dictionary<string, List<string>> joinedPeerKeys = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, JoinedPeer> joinedPeers = new Dictionary<string, JoinedPeer>(StringComparer.OrdinalIgnoreCase);
         private CancellationTokenSource? broadcastCancellation;
+        private CancellationTokenSource? joinHeartbeatCancellation;
         private LanSessionInfo? broadcastSession;
-        private List<string>? activeHostSessionKeys;
+        private List<string> liveHostKeys = new List<string>();
+        private bool hostKeysLockedForSession;
         private LanSessionInfo? pendingJoinSession;
         private string? activeJoinPeerId;
         private List<LanSessionInfo> discovered = new List<LanSessionInfo>();
@@ -65,8 +69,9 @@ namespace Nucleus.Coop.Services.Lan
             lock (gate)
             {
                 broadcastSession = session;
-                activeHostSessionKeys = null;
-                joinedPeerKeys.Clear();
+                liveHostKeys = (session.IdentityKeys ?? new List<string>()).ToList();
+                hostKeysLockedForSession = false;
+                joinedPeers.Clear();
                 broadcastCancellation = cancellation;
             }
 
@@ -79,13 +84,16 @@ namespace Nucleus.Coop.Services.Lan
         public LanBroadcastState StopBroadcast()
         {
             CancellationTokenSource? cancellation;
+            bool hadBroadcast;
             lock (gate)
             {
+                hadBroadcast = broadcastSession != null || broadcastCancellation != null;
                 cancellation = broadcastCancellation;
                 broadcastCancellation = null;
                 broadcastSession = null;
-                activeHostSessionKeys = null;
-                joinedPeerKeys.Clear();
+                liveHostKeys = new List<string>();
+                hostKeysLockedForSession = false;
+                joinedPeers.Clear();
             }
 
             if (cancellation != null)
@@ -94,7 +102,11 @@ namespace Nucleus.Coop.Services.Lan
                 cancellation.Dispose();
             }
 
-            events.Emit(new LanSessionChanged { Snapshot = Snapshot() });
+            if (hadBroadcast)
+            {
+                events.Emit(new LanSessionChanged { Snapshot = Snapshot() });
+            }
+
             return BroadcastState();
         }
 
@@ -126,18 +138,21 @@ namespace Nucleus.Coop.Services.Lan
             return result;
         }
 
-        /// <summary>Called when a game session starts on this PC: locks host keys if broadcasting, or notifies the joined host.</summary>
+        /// <summary>Called on UI thread when a game session starts: locks host keys if broadcasting, or starts join heartbeat to the host.</summary>
         public void OnSessionStarted(SetupSnapshot snapshot)
         {
             List<string> keys = LanSessionRules.IdentityKeys(snapshot);
             LanSessionInfo? targetHost = null;
             string? peerId = null;
+            CancellationTokenSource? oldHeartbeat = null;
+            CancellationTokenSource? newHeartbeat = null;
 
             lock (gate)
             {
                 if (broadcastSession != null && string.Equals(broadcastSession.GameId, snapshot.GameId, StringComparison.OrdinalIgnoreCase))
                 {
-                    activeHostSessionKeys = keys;
+                    liveHostKeys = keys;
+                    hostKeysLockedForSession = true;
                 }
 
                 if (pendingJoinSession != null && string.Equals(pendingJoinSession.GameId, snapshot.GameId, StringComparison.OrdinalIgnoreCase))
@@ -145,12 +160,22 @@ namespace Nucleus.Coop.Services.Lan
                     targetHost = pendingJoinSession;
                     activeJoinPeerId = Guid.NewGuid().ToString("N");
                     peerId = activeJoinPeerId;
+                    oldHeartbeat = joinHeartbeatCancellation;
+                    newHeartbeat = new CancellationTokenSource();
+                    joinHeartbeatCancellation = newHeartbeat;
                 }
             }
 
-            if (targetHost != null && peerId != null)
+            if (oldHeartbeat != null)
             {
-                SendPeerNotification("join", targetHost, peerId, keys);
+                oldHeartbeat.Cancel();
+                oldHeartbeat.Dispose();
+            }
+
+            if (targetHost != null && peerId != null && newHeartbeat != null)
+            {
+                CancellationToken token = newHeartbeat.Token;
+                _ = Task.Run(() => JoinHeartbeatLoop(targetHost, peerId, keys, token), token);
             }
         }
 
@@ -159,28 +184,70 @@ namespace Nucleus.Coop.Services.Lan
         {
             LanSessionInfo? targetHost;
             string? peerId;
+            CancellationTokenSource? heartbeat;
 
             lock (gate)
             {
                 targetHost = pendingJoinSession;
                 peerId = activeJoinPeerId;
+                heartbeat = joinHeartbeatCancellation;
                 pendingJoinSession = null;
                 activeJoinPeerId = null;
+                joinHeartbeatCancellation = null;
+            }
+
+            if (heartbeat != null)
+            {
+                heartbeat.Cancel();
+                heartbeat.Dispose();
             }
 
             if (targetHost != null && peerId != null)
             {
-                SendPeerNotification("leave", targetHost, peerId, new List<string>());
+                _ = Task.Run(() =>
+                {
+                    SendPeerPacket("leave", targetHost, peerId, new List<string>());
+                    Thread.Sleep(150);
+                    SendPeerPacket("leave", targetHost, peerId, new List<string>());
+                });
             }
 
             StopBroadcast();
         }
 
+        private void RefreshLiveHostKeysOnUiThread()
+        {
+            string? gameId;
+            lock (gate)
+            {
+                if (broadcastSession == null || hostKeysLockedForSession)
+                {
+                    return;
+                }
+
+                gameId = broadcastSession.GameId;
+            }
+
+            if (!setup.IsOpen || !string.Equals(setup.Game?.GameGuid, gameId, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            List<string> freshKeys = LanSessionRules.IdentityKeys(SetupSnapshotBuilder.Build(setup));
+            lock (gate)
+            {
+                if (broadcastSession != null && !hostKeysLockedForSession)
+                {
+                    liveHostKeys = freshKeys;
+                }
+            }
+        }
+
         private LanSessionInfo? BuildLiveBroadcastSession()
         {
+            DateTime now = DateTime.UtcNow;
             LanSessionInfo? baseSession;
-            List<string>? hostKeys;
-            List<string> peerKeys;
+            List<string> combinedKeys;
 
             lock (gate)
             {
@@ -190,26 +257,22 @@ namespace Nucleus.Coop.Services.Lan
                 }
 
                 baseSession = broadcastSession;
-                hostKeys = activeHostSessionKeys?.ToList();
-                peerKeys = joinedPeerKeys.Values.SelectMany(k => k).ToList();
-            }
 
-            if (hostKeys == null)
-            {
-                if (setup.IsOpen && string.Equals(setup.Game?.GameGuid, baseSession.GameId, StringComparison.OrdinalIgnoreCase))
+                // Prune peers whose heartbeat expired (e.g. client crashed without sending leave).
+                List<string> expired = joinedPeers
+                    .Where(kv => now - kv.Value.LastSeenUtc > PeerTtl)
+                    .Select(kv => kv.Key)
+                    .ToList();
+                foreach (string key in expired)
                 {
-                    hostKeys = LanSessionRules.IdentityKeys(SetupSnapshotBuilder.Build(setup));
+                    joinedPeers.Remove(key);
                 }
-                else
-                {
-                    hostKeys = baseSession.IdentityKeys ?? new List<string>();
-                }
-            }
 
-            List<string> combinedKeys = hostKeys
-                .Concat(peerKeys)
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .ToList();
+                combinedKeys = liveHostKeys
+                    .Concat(joinedPeers.Values.SelectMany(p => p.Keys))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+            }
 
             return new LanSessionInfo
             {
@@ -228,26 +291,24 @@ namespace Nucleus.Coop.Services.Lan
         {
             try
             {
-                using (UdpClient sender = new UdpClient())
+                while (!cancellationToken.IsCancellationRequested)
                 {
-                    sender.EnableBroadcast = true;
-                    while (!cancellationToken.IsCancellationRequested)
+                    bool shouldRefresh;
+                    lock (gate)
                     {
-                        LanSessionInfo current = BuildLiveBroadcastSession() ?? initialSession;
-                        byte[] bytes = BuildAnnounceBytes(current);
-                        foreach (IPEndPoint endpoint in BroadcastEndPoints())
-                        {
-                            try
-                            {
-                                sender.Send(bytes, bytes.Length, endpoint);
-                            }
-                            catch (SocketException)
-                            {
-                            }
-                        }
-
-                        cancellationToken.WaitHandle.WaitOne(BeaconPeriod);
+                        shouldRefresh = broadcastSession != null && !hostKeysLockedForSession;
                     }
+
+                    if (shouldRefresh)
+                    {
+                        setup.Post(RefreshLiveHostKeysOnUiThread);
+                    }
+
+                    LanSessionInfo current = BuildLiveBroadcastSession() ?? initialSession;
+                    byte[] bytes = BuildAnnounceBytes(current);
+                    SendToAllBroadcastTargets(bytes);
+
+                    cancellationToken.WaitHandle.WaitOne(BeaconPeriod);
                 }
             }
             catch (ObjectDisposedException)
@@ -291,30 +352,46 @@ namespace Nucleus.Coop.Services.Lan
                                 if (current != null)
                                 {
                                     byte[] reply = BuildAnnounceBytes(current);
-                                    receiver.Send(reply, reply.Length, new IPEndPoint(remoteEndpoint.Address, Port));
+                                    // Reply directly to the sender's source endpoint (ephemeral port) to avoid SO_REUSEADDR unicast conflicts.
+                                    receiver.Send(reply, reply.Length, remoteEndpoint);
                                 }
                             }
                             else if (envelope.Action == "join" &&
                                      string.Equals(envelope.TargetSessionId, hostSessionId, StringComparison.OrdinalIgnoreCase) &&
                                      !string.IsNullOrWhiteSpace(envelope.PeerSessionId))
                             {
+                                bool changed;
+                                List<string> keys = (envelope.IdentityKeys ?? new List<string>()).ToList();
                                 lock (gate)
                                 {
-                                    joinedPeerKeys[envelope.PeerSessionId!] = (envelope.IdentityKeys ?? new List<string>()).ToList();
+                                    changed = !joinedPeers.TryGetValue(envelope.PeerSessionId!, out JoinedPeer? existing) ||
+                                              !existing.Keys.SequenceEqual(keys, StringComparer.OrdinalIgnoreCase);
+                                    joinedPeers[envelope.PeerSessionId!] = new JoinedPeer
+                                    {
+                                        Keys = keys,
+                                        LastSeenUtc = DateTime.UtcNow,
+                                    };
                                 }
 
-                                events.Emit(new LanSessionChanged { Snapshot = Snapshot() });
+                                if (changed)
+                                {
+                                    events.Emit(new LanSessionChanged { Snapshot = Snapshot() });
+                                }
                             }
                             else if (envelope.Action == "leave" &&
                                      string.Equals(envelope.TargetSessionId, hostSessionId, StringComparison.OrdinalIgnoreCase) &&
                                      !string.IsNullOrWhiteSpace(envelope.PeerSessionId))
                             {
+                                bool removed;
                                 lock (gate)
                                 {
-                                    joinedPeerKeys.Remove(envelope.PeerSessionId!);
+                                    removed = joinedPeers.Remove(envelope.PeerSessionId!);
                                 }
 
-                                events.Emit(new LanSessionChanged { Snapshot = Snapshot() });
+                                if (removed)
+                                {
+                                    events.Emit(new LanSessionChanged { Snapshot = Snapshot() });
+                                }
                             }
                         }
                         catch (SocketException ex) when (ex.SocketErrorCode == SocketError.TimedOut)
@@ -342,6 +419,33 @@ namespace Nucleus.Coop.Services.Lan
             }
         }
 
+        private static void JoinHeartbeatLoop(LanSessionInfo targetHost, string peerId, List<string> keys, CancellationToken cancellationToken)
+        {
+            try
+            {
+                // Initial double-send for UDP reliability over internet VPNs (e.g. Radmin VPN).
+                SendPeerPacket("join", targetHost, peerId, keys);
+                if (cancellationToken.WaitHandle.WaitOne(250))
+                {
+                    return;
+                }
+
+                SendPeerPacket("join", targetHost, peerId, keys);
+
+                while (!cancellationToken.WaitHandle.WaitOne(JoinHeartbeatPeriod))
+                {
+                    SendPeerPacket("join", targetHost, peerId, keys);
+                }
+            }
+            catch (ObjectDisposedException)
+            {
+            }
+            catch (Exception ex)
+            {
+                ServiceLog.Warn("lan: join heartbeat failed", ex);
+            }
+        }
+
         private static byte[] BuildAnnounceBytes(LanSessionInfo session) =>
             Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(new LanEnvelope
             {
@@ -350,117 +454,174 @@ namespace Nucleus.Coop.Services.Lan
                 TimestampUtcTicks = DateTime.UtcNow.Ticks,
             }));
 
-        private static void SendPeerNotification(string action, LanSessionInfo targetHost, string peerId, List<string> keys)
+        private static void SendPeerPacket(string action, LanSessionInfo targetHost, string peerId, List<string> keys)
         {
-            _ = Task.Run(() =>
+            try
             {
-                try
+                byte[] bytes = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(new LanEnvelope
                 {
-                    byte[] bytes = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(new LanEnvelope
-                    {
-                        Action = action,
-                        TargetSessionId = targetHost.SessionId,
-                        PeerSessionId = peerId,
-                        IdentityKeys = keys,
-                        TimestampUtcTicks = DateTime.UtcNow.Ticks,
-                    }));
+                    Action = action,
+                    TargetSessionId = targetHost.SessionId,
+                    PeerSessionId = peerId,
+                    IdentityKeys = keys,
+                    TimestampUtcTicks = DateTime.UtcNow.Ticks,
+                }));
 
-                    using (UdpClient client = new UdpClient())
+                if (IPAddress.TryParse(targetHost.IpAddress, out IPAddress? hostIp) && !IPAddress.IsLoopback(hostIp) && !hostIp.Equals(IPAddress.Any))
+                {
+                    try
                     {
-                        client.EnableBroadcast = true;
-                        if (IPAddress.TryParse(targetHost.IpAddress, out IPAddress? hostIp) && !IPAddress.IsLoopback(hostIp) && !hostIp.Equals(IPAddress.Any))
+                        using (UdpClient unicast = new UdpClient())
                         {
-                            try
-                            {
-                                client.Send(bytes, bytes.Length, new IPEndPoint(hostIp, Port));
-                            }
-                            catch (SocketException)
-                            {
-                            }
-                        }
-
-                        foreach (IPEndPoint endpoint in BroadcastEndPoints())
-                        {
-                            try
-                            {
-                                client.Send(bytes, bytes.Length, endpoint);
-                            }
-                            catch (SocketException)
-                            {
-                            }
+                            unicast.Send(bytes, bytes.Length, new IPEndPoint(hostIp, Port));
                         }
                     }
+                    catch (SocketException)
+                    {
+                    }
                 }
-                catch (Exception ex)
-                {
-                    ServiceLog.Warn($"lan: failed to send {action} packet", ex);
-                }
-            });
+
+                SendToAllBroadcastTargets(bytes);
+            }
+            catch (Exception ex)
+            {
+                ServiceLog.Warn($"lan: failed to send {action} packet", ex);
+            }
         }
 
         private static List<LanSessionInfo> DiscoverBlocking(CancellationToken cancellationToken)
         {
             DateTime deadline = DateTime.UtcNow + DiscoveryWindow;
             Dictionary<string, LanSessionInfo> sessions = new Dictionary<string, LanSessionInfo>(StringComparer.OrdinalIgnoreCase);
-            using (UdpClient receiver = new UdpClient())
+            object sessionsLock = new object();
+
+            void TryAccept(byte[] bytes, IPEndPoint endpoint)
             {
-                receiver.EnableBroadcast = true;
-                receiver.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
-                receiver.Client.Bind(new IPEndPoint(IPAddress.Any, Port));
-                receiver.Client.ReceiveTimeout = 200;
-
-                SendDiscoverProbe(receiver);
-
-                while (!cancellationToken.IsCancellationRequested && DateTime.UtcNow < deadline)
+                try
                 {
-                    try
+                    LanEnvelope? envelope = JsonConvert.DeserializeObject<LanEnvelope>(Encoding.UTF8.GetString(bytes));
+                    LanSessionInfo? session = envelope?.Kind == "nucleus-lan-session" && envelope.Protocol == 1 && envelope.Action == "announce"
+                        ? envelope.Session
+                        : null;
+                    if (session == null || string.IsNullOrWhiteSpace(session.SessionId))
                     {
-                        IPEndPoint endpoint = new IPEndPoint(IPAddress.Any, 0);
-                        byte[] bytes = receiver.Receive(ref endpoint);
-                        LanEnvelope? envelope = JsonConvert.DeserializeObject<LanEnvelope>(Encoding.UTF8.GetString(bytes));
-                        LanSessionInfo? session = envelope?.Kind == "nucleus-lan-session" && envelope.Protocol == 1 && envelope.Action == "announce"
-                            ? envelope.Session
-                            : null;
-                        if (session == null || string.IsNullOrWhiteSpace(session.SessionId))
-                        {
-                            continue;
-                        }
+                        return;
+                    }
 
-                        // Prefer the real UDP packet source IP over the sender's self-reported adapter IP.
-                        string sourceIp = endpoint.Address != null && !endpoint.Address.Equals(IPAddress.Any)
-                            ? endpoint.Address.ToString()
-                            : "";
-                        session.IpAddress = !string.IsNullOrWhiteSpace(sourceIp) ? sourceIp : session.IpAddress;
+                    // Prefer the real UDP packet source IP over the sender's self-reported adapter IP.
+                    string sourceIp = endpoint.Address != null && !endpoint.Address.Equals(IPAddress.Any)
+                        ? endpoint.Address.ToString()
+                        : "";
+                    session.IpAddress = !string.IsNullOrWhiteSpace(sourceIp) ? sourceIp : session.IpAddress;
+
+                    lock (sessionsLock)
+                    {
                         sessions[session.SessionId] = session;
                     }
-                    catch (SocketException ex) when (ex.SocketErrorCode == SocketError.TimedOut)
-                    {
-                    }
-                    catch (JsonException)
-                    {
-                    }
-                    catch (FormatException)
-                    {
-                    }
+                }
+                catch (JsonException)
+                {
+                }
+                catch (FormatException)
+                {
                 }
             }
 
-            return sessions.Values.OrderBy(s => s.MachineName).ThenBy(s => s.GameName).ToList();
-        }
-
-        private static void SendDiscoverProbe(UdpClient client)
-        {
-            byte[] probe = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(new LanEnvelope
+            byte[] probeBytes = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(new LanEnvelope
             {
                 Action = "discover",
                 TimestampUtcTicks = DateTime.UtcNow.Ticks,
             }));
 
-            foreach (IPEndPoint endpoint in BroadcastEndPoints())
+            // Dedicated per-interface ephemeral sockets send the active probe and receive direct unicast replies.
+            List<UdpClient> probeClients = new List<UdpClient>();
+            try
+            {
+                foreach ((IPAddress? localIp, IPEndPoint target) in BroadcastTargets())
+                {
+                    try
+                    {
+                        UdpClient probe = localIp != null ? new UdpClient(new IPEndPoint(localIp, 0)) : new UdpClient(0);
+                        probe.EnableBroadcast = true;
+                        probe.Client.ReceiveTimeout = 100;
+                        probe.Send(probeBytes, probeBytes.Length, target);
+                        probeClients.Add(probe);
+                    }
+                    catch (SocketException)
+                    {
+                    }
+                }
+
+                using (UdpClient broadcastReceiver = new UdpClient())
+                {
+                    broadcastReceiver.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
+                    broadcastReceiver.Client.Bind(new IPEndPoint(IPAddress.Any, Port));
+                    broadcastReceiver.Client.ReceiveTimeout = 100;
+
+                    while (!cancellationToken.IsCancellationRequested && DateTime.UtcNow < deadline)
+                    {
+                        // Drain direct unicast replies on ephemeral probe sockets.
+                        foreach (UdpClient probe in probeClients)
+                        {
+                            while (probe.Available > 0)
+                            {
+                                try
+                                {
+                                    IPEndPoint ep = new IPEndPoint(IPAddress.Any, 0);
+                                    byte[] data = probe.Receive(ref ep);
+                                    TryAccept(data, ep);
+                                }
+                                catch (SocketException)
+                                {
+                                    break;
+                                }
+                            }
+                        }
+
+                        // Also listen for passive periodic broadcasts on port 28991.
+                        try
+                        {
+                            IPEndPoint ep = new IPEndPoint(IPAddress.Any, 0);
+                            byte[] data = broadcastReceiver.Receive(ref ep);
+                            TryAccept(data, ep);
+                        }
+                        catch (SocketException ex) when (ex.SocketErrorCode == SocketError.TimedOut)
+                        {
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                foreach (UdpClient probe in probeClients)
+                {
+                    try
+                    {
+                        probe.Dispose();
+                    }
+                    catch
+                    {
+                    }
+                }
+            }
+
+            lock (sessionsLock)
+            {
+                return sessions.Values.OrderBy(s => s.MachineName).ThenBy(s => s.GameName).ToList();
+            }
+        }
+
+        private static void SendToAllBroadcastTargets(byte[] bytes)
+        {
+            foreach ((IPAddress? localIp, IPEndPoint target) in BroadcastTargets())
             {
                 try
                 {
-                    client.Send(probe, probe.Length, endpoint);
+                    using (UdpClient client = localIp != null ? new UdpClient(new IPEndPoint(localIp, 0)) : new UdpClient())
+                    {
+                        client.EnableBroadcast = true;
+                        client.Send(bytes, bytes.Length, target);
+                    }
                 }
                 catch (SocketException)
                 {
@@ -468,17 +629,17 @@ namespace Nucleus.Coop.Services.Lan
             }
         }
 
-        private static List<IPEndPoint> BroadcastEndPoints()
+        private static List<(IPAddress? LocalIp, IPEndPoint Target)> BroadcastTargets()
         {
             HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            List<IPEndPoint> targets = new List<IPEndPoint>();
+            List<(IPAddress? LocalIp, IPEndPoint Target)> targets = new List<(IPAddress? LocalIp, IPEndPoint Target)>();
 
-            void AddTarget(IPAddress addr)
+            void AddTarget(IPAddress? localIp, IPAddress dest)
             {
-                string key = addr.ToString();
+                string key = $"{localIp?.ToString() ?? "*"}->{dest}";
                 if (seen.Add(key))
                 {
-                    targets.Add(new IPEndPoint(addr, Port));
+                    targets.Add((localIp, new IPEndPoint(dest, Port)));
                 }
             }
 
@@ -507,8 +668,10 @@ namespace Nucleus.Coop.Services.Lan
                             {
                                 broadcastBytes[i] = (byte)(ipBytes[i] | ~maskBytes[i]);
                             }
-                            AddTarget(new IPAddress(broadcastBytes));
+                            AddTarget(unicast.Address, new IPAddress(broadcastBytes));
                         }
+
+                        AddTarget(unicast.Address, IPAddress.Broadcast);
                     }
                 }
             }
@@ -516,7 +679,11 @@ namespace Nucleus.Coop.Services.Lan
             {
             }
 
-            AddTarget(IPAddress.Broadcast);
+            if (targets.Count == 0)
+            {
+                AddTarget(null, IPAddress.Broadcast);
+            }
+
             return targets;
         }
 
@@ -594,7 +761,13 @@ namespace Nucleus.Coop.Services.Lan
         public void Dispose()
         {
             setup.OpenChanged -= OnSetupChanged;
-            StopBroadcast();
+            OnSessionEnded();
+        }
+
+        private sealed class JoinedPeer
+        {
+            public List<string> Keys { get; set; } = new List<string>();
+            public DateTime LastSeenUtc { get; set; }
         }
 
         private sealed class LanEnvelope
