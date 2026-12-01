@@ -1315,6 +1315,20 @@
       "identityConflict": "{count} ID の競合が検出されました。続行する前に、プレーヤーの名前と ID を確認してください。",
       "ready": "競合は検出されませんでした。",
       "continue": "ハンドラーのセットアップに進みます"
+    },
+    "conflicts": {
+      "title": "LAN ID の競合",
+      "description": "この PC 上の一部のプレイヤーは、ホストの LAN セッションに既に参加しているプレイヤーと同じニックネームまたは Steam ID を共有しています。起動する前に以下を変更してください。",
+      "hostPlayersLabel": "ホストセッションのプレイヤー:",
+      "hostPlayersUnknown": "選手名は報告されていない",
+      "playerLabel": "プレイヤー {number}",
+      "nicknameInUse": "ホストで使用されているニックネーム",
+      "steamIdInUse": "ホストで使用中の Steam ID",
+      "randomize": "ランダム化",
+      "saveAndContinue": "保存して再確認する",
+      "blockedError": "起動する前に、LAN ニックネーム/Steam ID の競合を解決してください。",
+      "banner": "{count} LAN と {host} の競合",
+      "resolve": "解決する"
     }
   },
   "profiles": {

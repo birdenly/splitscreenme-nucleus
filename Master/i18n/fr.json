@@ -1431,6 +1431,20 @@
       "identityConflict": "Conflit d'identité {count} détecté. Vérifiez les noms et identifiants des joueurs avant de continuer.",
       "ready": "Aucun conflit n'a été détecté.",
       "continue": "Continuer la configuration du gestionnaire"
+    },
+    "conflicts": {
+      "title": "Conflits d'identité LAN",
+      "description": "Certains joueurs sur ce PC partagent le même surnom ou identifiant Steam que les joueurs déjà présents dans la session LAN de l'hôte. Modifiez-les ci-dessous avant de lancer.",
+      "hostPlayersLabel": "Joueurs de la session hôte :",
+      "hostPlayersUnknown": "Aucun nom de joueur signalé",
+      "playerLabel": "Joueur {number}",
+      "nicknameInUse": "Pseudonyme utilisé sur l'hôte",
+      "steamIdInUse": "ID Steam utilisé sur l'hôte",
+      "randomize": "Randomiser",
+      "saveAndContinue": "Enregistrer et revérifier",
+      "blockedError": "Résolvez les conflits de surnom LAN/ID Steam avant le lancement.",
+      "banner": "{count} Conflit(s) LAN avec {host}",
+      "resolve": "Résoudre"
     }
   },
   "profiles": {

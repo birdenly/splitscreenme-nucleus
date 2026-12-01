@@ -108,6 +108,11 @@ namespace Nucleus.Coop.Services.Session
                     throw SetupSession.Conflict("cannotPlay", I18n.T("host.session.errors.notReady"));
                 }
 
+                if (lanSession != null && lanSession.GetActiveJoinConflicts(snapshot).Count > 0)
+                {
+                    throw SetupSession.Conflict("lanIdentityConflict", I18n.T("lanSession.conflicts.blockedError"));
+                }
+
                 lastError = null;
                 lastErrorDetails = null;
                 lastSession = null;

@@ -1421,6 +1421,20 @@
       "identityConflict": "Conflito de identidade detectado ({count}). Revise nomes e IDs antes de continuar.",
       "ready": "Nenhum conflito foi detectado.",
       "continue": "Continuar para a configuração do handler"
+    },
+    "conflicts": {
+      "title": "Conflitos de identidade na LAN",
+      "description": "Alguns jogadores neste PC estão com o mesmo apelido ou Steam ID de jogadores já presentes na sessão LAN do host. Altere os campos abaixo antes de iniciar.",
+      "hostPlayersLabel": "Jogadores na sessão do host:",
+      "hostPlayersUnknown": "Nenhum nome de jogador informado",
+      "playerLabel": "Jogador {number}",
+      "nicknameInUse": "Apelido já em uso no host",
+      "steamIdInUse": "Steam ID já em uso no host",
+      "randomize": "Gerar outro",
+      "saveAndContinue": "Salvar e verificar",
+      "blockedError": "Resolva os conflitos de apelido/Steam ID na LAN antes de iniciar.",
+      "banner": "{count} conflito(s) LAN com {host}",
+      "resolve": "Resolver"
     }
   },
   "profiles": {

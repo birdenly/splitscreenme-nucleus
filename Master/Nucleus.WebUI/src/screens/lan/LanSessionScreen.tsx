@@ -74,7 +74,16 @@ export default function LanSessionScreen() {
             </ul>
           )}
         </Pane>
-        <CheckPanel session={selected} result={check} checking={checking} onContinue={() => selected && navigate(`/library/${encodeURIComponent(selected.gameId)}/setup`)} />
+        <CheckPanel
+          session={selected}
+          result={check}
+          checking={checking}
+          onContinue={async () => {
+            if (!selected) return;
+            await bridge.lanSession.startJoin({ session: selected });
+            navigate(`/library/${encodeURIComponent(selected.gameId)}/setup`);
+          }}
+        />
       </div>
     </div>
   );

@@ -1315,6 +1315,20 @@
       "identityConflict": "{count} đã phát hiện thấy xung đột danh tính. Xem lại tên và ID người chơi trước khi tiếp tục.",
       "ready": "Không có xung đột nào được phát hiện.",
       "continue": "Tiếp tục thiết lập trình xử lý"
+    },
+    "conflicts": {
+      "title": "Xung đột danh tính mạng LAN",
+      "description": "Một số người chơi trên PC này có cùng biệt danh hoặc ID Steam với những người chơi đã tham gia phiên LAN của máy chủ. Thay đổi chúng bên dưới trước khi khởi chạy.",
+      "hostPlayersLabel": "Người chơi trong phiên chủ trì:",
+      "hostPlayersUnknown": "Không có tên người chơi được báo cáo",
+      "playerLabel": "Người chơi {number}",
+      "nicknameInUse": "Biệt danh được sử dụng trên máy chủ",
+      "steamIdInUse": "Steam ID đang được sử dụng trên máy chủ",
+      "randomize": "Chọn ngẫu nhiên",
+      "saveAndContinue": "Lưu và kiểm tra lại",
+      "blockedError": "Giải quyết xung đột biệt hiệu LAN/Steam ID trước khi khởi chạy.",
+      "banner": "{count} Xung đột mạng LAN với {host}",
+      "resolve": "giải quyết"
     }
   },
   "profiles": {

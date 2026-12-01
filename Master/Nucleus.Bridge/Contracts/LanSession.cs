@@ -8,7 +8,7 @@ namespace Nucleus.Bridge.Contracts
     [BridgeService("lanSession")]
     public interface ILanSessionService
     {
-        /// <summary>Current broadcast state and the last discovery result.</summary>
+        /// <summary>Current broadcast state, active join target, and the last discovery result.</summary>
         LanDiscoverySnapshot Get();
 
         /// <summary>List active sessions visible on the local IPv4 LAN.</summary>
@@ -22,6 +22,12 @@ namespace Nucleus.Bridge.Contracts
 
         /// <summary>Checks a discovered session against this installation and open setup.</summary>
         LanCheckResult Check(LanCheckRequest request);
+
+        /// <summary>Marks this installation as joining the selected LAN session when configuring/launching.</summary>
+        LanDiscoverySnapshot StartJoin(LanCheckRequest request);
+
+        /// <summary>Clears the active LAN join target.</summary>
+        LanDiscoverySnapshot StopJoin();
     }
 
     /// <summary>LAN discovery or broadcast state changed.</summary>
@@ -37,6 +43,8 @@ namespace Nucleus.Bridge.Contracts
     {
         /// <summary>Whether this installation is advertising.</summary>
         public LanBroadcastState Broadcast { get; set; } = new LanBroadcastState();
+        /// <summary>Remote LAN session this installation is currently joining, if any.</summary>
+        public LanSessionInfo? JoiningSession { get; set; }
         /// <summary>Deduplicated sessions visible during the last discovery.</summary>
         public List<LanSessionInfo> Sessions { get; set; } = new List<LanSessionInfo>();
     }
@@ -67,8 +75,25 @@ namespace Nucleus.Bridge.Contracts
         public string NucleusVersion { get; set; } = "";
         /// <summary>Handler package version, when known.</summary>
         public int? HandlerVersion { get; set; }
-        /// <summary>SHA-256 fingerprints; raw names and IDs never cross the LAN.</summary>
+        /// <summary>Display nicknames of the players currently in the host session.</summary>
+        public List<string> PlayerNicknames { get; set; } = new List<string>();
+        /// <summary>SHA-256 fingerprints; raw IDs never cross the LAN.</summary>
         public List<string> IdentityKeys { get; set; } = new List<string>();
+    }
+
+    /// <summary>One local player whose nickname and/or Steam ID collides with the remote LAN session.</summary>
+    public sealed class LanIdentityConflict
+    {
+        /// <summary>1-based local player slot number.</summary>
+        public int PlayerNumber { get; set; }
+        /// <summary>Current local player nickname.</summary>
+        public string Nickname { get; set; } = "";
+        /// <summary>Current local player Steam ID.</summary>
+        public string SteamId { get; set; } = "";
+        /// <summary>Whether the nickname collides with a player in the host session.</summary>
+        public bool NicknameConflict { get; set; }
+        /// <summary>Whether the Steam ID collides with a player in the host session.</summary>
+        public bool SteamIdConflict { get; set; }
     }
 
     /// <summary>Selected remote session to validate.</summary>
@@ -95,6 +120,8 @@ namespace Nucleus.Bridge.Contracts
         public bool IdentityConflict { get; set; }
         /// <summary>Number of overlapping fingerprints.</summary>
         public int ConflictingIdentityCount { get; set; }
+        /// <summary>Per-player conflict details when the local setup has players configured.</summary>
+        public List<LanIdentityConflict> Conflicts { get; set; } = new List<LanIdentityConflict>();
         /// <summary>Missing handlers block; version mismatches do not.</summary>
         public bool CanContinue { get; set; }
     }

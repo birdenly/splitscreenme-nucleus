@@ -33,8 +33,10 @@ namespace Nucleus.Coop.Services.Lan
         private CancellationTokenSource? joinHeartbeatCancellation;
         private LanSessionInfo? broadcastSession;
         private List<string> liveHostKeys = new List<string>();
+        private List<string> liveHostNicknames = new List<string>();
         private bool hostKeysLockedForSession;
         private LanSessionInfo? pendingJoinSession;
+        private bool joinSetupWasOpened;
         private string? activeJoinPeerId;
         private List<LanSessionInfo> discovered = new List<LanSessionInfo>();
 
@@ -53,6 +55,15 @@ namespace Nucleus.Coop.Services.Lan
             lock (gate)
             {
                 discovered = result;
+                if (pendingJoinSession != null)
+                {
+                    LanSessionInfo? refreshed = result.FirstOrDefault(s =>
+                        string.Equals(s.SessionId, pendingJoinSession.SessionId, StringComparison.OrdinalIgnoreCase));
+                    if (refreshed != null)
+                    {
+                        pendingJoinSession = refreshed;
+                    }
+                }
             }
 
             events.Emit(new LanSessionChanged { Snapshot = Snapshot() });
@@ -70,6 +81,7 @@ namespace Nucleus.Coop.Services.Lan
             {
                 broadcastSession = session;
                 liveHostKeys = (session.IdentityKeys ?? new List<string>()).ToList();
+                liveHostNicknames = (session.PlayerNicknames ?? new List<string>()).ToList();
                 hostKeysLockedForSession = false;
                 joinedPeers.Clear();
                 broadcastCancellation = cancellation;
@@ -92,6 +104,7 @@ namespace Nucleus.Coop.Services.Lan
                 broadcastCancellation = null;
                 broadcastSession = null;
                 liveHostKeys = new List<string>();
+                liveHostNicknames = new List<string>();
                 hostKeysLockedForSession = false;
                 joinedPeers.Clear();
             }
@@ -114,6 +127,7 @@ namespace Nucleus.Coop.Services.Lan
         {
             LanSessionInfo remote = request?.Session ?? new LanSessionInfo();
             GenericGameInfo? local = null;
+            SetupSnapshot? localSnapshot = null;
             List<string> localKeys = new List<string>();
 
             if (!string.IsNullOrWhiteSpace(remote.GameId) && GameManager.Instance?.Games != null)
@@ -123,25 +137,71 @@ namespace Nucleus.Coop.Services.Lan
 
             if (setup.IsOpen && string.Equals(setup.Game?.GameGuid, remote.GameId, StringComparison.OrdinalIgnoreCase))
             {
-                localKeys = LanSessionRules.IdentityKeys(SetupSnapshotBuilder.Build(setup));
+                localSnapshot = SetupSnapshotBuilder.Build(setup);
+                localKeys = LanSessionRules.IdentityKeys(localSnapshot);
             }
 
-            LanCheckResult result = LanSessionRules.Check(remote, local, localKeys, Globals.Version);
+            return LanSessionRules.Check(remote, local, localKeys, Globals.Version, localSnapshot);
+        }
+
+        public LanDiscoverySnapshot StartJoin(LanCheckRequest request)
+        {
+            LanSessionInfo remote = request?.Session ?? new LanSessionInfo();
+            if (string.IsNullOrWhiteSpace(remote.SessionId) || string.IsNullOrWhiteSpace(remote.GameId))
+            {
+                throw new BridgeException(BridgeErrorKind.InvalidParams, "SessionId and GameId are required.");
+            }
+
             lock (gate)
             {
-                if (result.CanContinue && !string.IsNullOrWhiteSpace(remote.SessionId) && !string.IsNullOrWhiteSpace(remote.GameId))
-                {
-                    pendingJoinSession = remote;
-                }
+                pendingJoinSession = remote;
+                joinSetupWasOpened = setup.IsOpen && string.Equals(setup.Game?.GameGuid, remote.GameId, StringComparison.OrdinalIgnoreCase);
             }
 
-            return result;
+            events.Emit(new LanSessionChanged { Snapshot = Snapshot() });
+            return Snapshot();
+        }
+
+        public LanDiscoverySnapshot StopJoin()
+        {
+            bool changed;
+            lock (gate)
+            {
+                changed = pendingJoinSession != null;
+                pendingJoinSession = null;
+                joinSetupWasOpened = false;
+                activeJoinPeerId = null;
+            }
+
+            if (changed)
+            {
+                events.Emit(new LanSessionChanged { Snapshot = Snapshot() });
+            }
+
+            return Snapshot();
+        }
+
+        public List<LanIdentityConflict> GetActiveJoinConflicts(SetupSnapshot snapshot)
+        {
+            LanSessionInfo? targetHost;
+            lock (gate)
+            {
+                targetHost = pendingJoinSession;
+            }
+
+            if (targetHost == null || !string.Equals(targetHost.GameId, snapshot.GameId, StringComparison.OrdinalIgnoreCase))
+            {
+                return new List<LanIdentityConflict>();
+            }
+
+            return LanSessionRules.FindConflicts(targetHost, snapshot);
         }
 
         /// <summary>Called on UI thread when a game session starts: locks host keys if broadcasting, or starts join heartbeat to the host.</summary>
         public void OnSessionStarted(SetupSnapshot snapshot)
         {
             List<string> keys = LanSessionRules.IdentityKeys(snapshot);
+            List<string> nicknames = LanSessionRules.PlayerNicknames(snapshot);
             LanSessionInfo? targetHost = null;
             string? peerId = null;
             CancellationTokenSource? oldHeartbeat = null;
@@ -152,6 +212,7 @@ namespace Nucleus.Coop.Services.Lan
                 if (broadcastSession != null && string.Equals(broadcastSession.GameId, snapshot.GameId, StringComparison.OrdinalIgnoreCase))
                 {
                     liveHostKeys = keys;
+                    liveHostNicknames = nicknames;
                     hostKeysLockedForSession = true;
                 }
 
@@ -175,7 +236,7 @@ namespace Nucleus.Coop.Services.Lan
             if (targetHost != null && peerId != null && newHeartbeat != null)
             {
                 CancellationToken token = newHeartbeat.Token;
-                _ = Task.Run(() => JoinHeartbeatLoop(targetHost, peerId, keys, token), token);
+                _ = Task.Run(() => JoinHeartbeatLoop(targetHost, peerId, keys, nicknames, token), token);
             }
         }
 
@@ -192,6 +253,7 @@ namespace Nucleus.Coop.Services.Lan
                 peerId = activeJoinPeerId;
                 heartbeat = joinHeartbeatCancellation;
                 pendingJoinSession = null;
+                joinSetupWasOpened = false;
                 activeJoinPeerId = null;
                 joinHeartbeatCancellation = null;
             }
@@ -206,9 +268,9 @@ namespace Nucleus.Coop.Services.Lan
             {
                 _ = Task.Run(() =>
                 {
-                    SendPeerPacket("leave", targetHost, peerId, new List<string>());
+                    SendPeerPacket("leave", targetHost, peerId, new List<string>(), new List<string>());
                     Thread.Sleep(150);
-                    SendPeerPacket("leave", targetHost, peerId, new List<string>());
+                    SendPeerPacket("leave", targetHost, peerId, new List<string>(), new List<string>());
                 });
             }
 
@@ -233,12 +295,15 @@ namespace Nucleus.Coop.Services.Lan
                 return;
             }
 
-            List<string> freshKeys = LanSessionRules.IdentityKeys(SetupSnapshotBuilder.Build(setup));
+            SetupSnapshot snap = SetupSnapshotBuilder.Build(setup);
+            List<string> freshKeys = LanSessionRules.IdentityKeys(snap);
+            List<string> freshNicknames = LanSessionRules.PlayerNicknames(snap);
             lock (gate)
             {
                 if (broadcastSession != null && !hostKeysLockedForSession)
                 {
                     liveHostKeys = freshKeys;
+                    liveHostNicknames = freshNicknames;
                 }
             }
         }
@@ -248,6 +313,7 @@ namespace Nucleus.Coop.Services.Lan
             DateTime now = DateTime.UtcNow;
             LanSessionInfo? baseSession;
             List<string> combinedKeys;
+            List<string> combinedNicknames;
 
             lock (gate)
             {
@@ -272,6 +338,11 @@ namespace Nucleus.Coop.Services.Lan
                     .Concat(joinedPeers.Values.SelectMany(p => p.Keys))
                     .Distinct(StringComparer.OrdinalIgnoreCase)
                     .ToList();
+
+                combinedNicknames = liveHostNicknames
+                    .Concat(joinedPeers.Values.SelectMany(p => p.Nicknames))
+                    .Where(n => !string.IsNullOrWhiteSpace(n))
+                    .ToList();
             }
 
             return new LanSessionInfo
@@ -283,6 +354,7 @@ namespace Nucleus.Coop.Services.Lan
                 GameName = baseSession.GameName,
                 NucleusVersion = baseSession.NucleusVersion,
                 HandlerVersion = baseSession.HandlerVersion,
+                PlayerNicknames = combinedNicknames,
                 IdentityKeys = combinedKeys,
             };
         }
@@ -352,7 +424,6 @@ namespace Nucleus.Coop.Services.Lan
                                 if (current != null)
                                 {
                                     byte[] reply = BuildAnnounceBytes(current);
-                                    // Reply directly to the sender's source endpoint (ephemeral port) to avoid SO_REUSEADDR unicast conflicts.
                                     receiver.Send(reply, reply.Length, remoteEndpoint);
                                 }
                             }
@@ -362,6 +433,7 @@ namespace Nucleus.Coop.Services.Lan
                             {
                                 bool changed;
                                 List<string> keys = (envelope.IdentityKeys ?? new List<string>()).ToList();
+                                List<string> nicknames = (envelope.PlayerNicknames ?? new List<string>()).ToList();
                                 lock (gate)
                                 {
                                     changed = !joinedPeers.TryGetValue(envelope.PeerSessionId!, out JoinedPeer? existing) ||
@@ -369,6 +441,7 @@ namespace Nucleus.Coop.Services.Lan
                                     joinedPeers[envelope.PeerSessionId!] = new JoinedPeer
                                     {
                                         Keys = keys,
+                                        Nicknames = nicknames,
                                         LastSeenUtc = DateTime.UtcNow,
                                     };
                                 }
@@ -419,22 +492,21 @@ namespace Nucleus.Coop.Services.Lan
             }
         }
 
-        private static void JoinHeartbeatLoop(LanSessionInfo targetHost, string peerId, List<string> keys, CancellationToken cancellationToken)
+        private static void JoinHeartbeatLoop(LanSessionInfo targetHost, string peerId, List<string> keys, List<string> nicknames, CancellationToken cancellationToken)
         {
             try
             {
-                // Initial double-send for UDP reliability over internet VPNs (e.g. Radmin VPN).
-                SendPeerPacket("join", targetHost, peerId, keys);
+                SendPeerPacket("join", targetHost, peerId, keys, nicknames);
                 if (cancellationToken.WaitHandle.WaitOne(250))
                 {
                     return;
                 }
 
-                SendPeerPacket("join", targetHost, peerId, keys);
+                SendPeerPacket("join", targetHost, peerId, keys, nicknames);
 
                 while (!cancellationToken.WaitHandle.WaitOne(JoinHeartbeatPeriod))
                 {
-                    SendPeerPacket("join", targetHost, peerId, keys);
+                    SendPeerPacket("join", targetHost, peerId, keys, nicknames);
                 }
             }
             catch (ObjectDisposedException)
@@ -454,7 +526,7 @@ namespace Nucleus.Coop.Services.Lan
                 TimestampUtcTicks = DateTime.UtcNow.Ticks,
             }));
 
-        private static void SendPeerPacket(string action, LanSessionInfo targetHost, string peerId, List<string> keys)
+        private static void SendPeerPacket(string action, LanSessionInfo targetHost, string peerId, List<string> keys, List<string> nicknames)
         {
             try
             {
@@ -464,6 +536,7 @@ namespace Nucleus.Coop.Services.Lan
                     TargetSessionId = targetHost.SessionId,
                     PeerSessionId = peerId,
                     IdentityKeys = keys,
+                    PlayerNicknames = nicknames,
                     TimestampUtcTicks = DateTime.UtcNow.Ticks,
                 }));
 
@@ -508,7 +581,6 @@ namespace Nucleus.Coop.Services.Lan
                         return;
                     }
 
-                    // Prefer the real UDP packet source IP over the sender's self-reported adapter IP.
                     string sourceIp = endpoint.Address != null && !endpoint.Address.Equals(IPAddress.Any)
                         ? endpoint.Address.ToString()
                         : "";
@@ -533,7 +605,6 @@ namespace Nucleus.Coop.Services.Lan
                 TimestampUtcTicks = DateTime.UtcNow.Ticks,
             }));
 
-            // Dedicated per-interface ephemeral sockets send the active probe and receive direct unicast replies.
             List<UdpClient> probeClients = new List<UdpClient>();
             try
             {
@@ -560,7 +631,6 @@ namespace Nucleus.Coop.Services.Lan
 
                     while (!cancellationToken.IsCancellationRequested && DateTime.UtcNow < deadline)
                     {
-                        // Drain direct unicast replies on ephemeral probe sockets.
                         foreach (UdpClient probe in probeClients)
                         {
                             while (probe.Available > 0)
@@ -578,7 +648,6 @@ namespace Nucleus.Coop.Services.Lan
                             }
                         }
 
-                        // Also listen for passive periodic broadcasts on port 28991.
                         try
                         {
                             IPEndPoint ep = new IPEndPoint(IPAddress.Any, 0);
@@ -690,9 +759,16 @@ namespace Nucleus.Coop.Services.Lan
         private LanDiscoverySnapshot Snapshot()
         {
             LanBroadcastState broadcast = BroadcastState();
+            LanSessionInfo? joining;
+            lock (gate)
+            {
+                joining = pendingJoinSession;
+            }
+
             return new LanDiscoverySnapshot
             {
                 Broadcast = broadcast,
+                JoiningSession = joining,
                 Sessions = discovered.ToList(),
             };
         }
@@ -712,21 +788,47 @@ namespace Nucleus.Coop.Services.Lan
             if (!setup.IsOpen && !setup.SessionActive)
             {
                 StopBroadcast();
+                bool clearedJoin = false;
                 lock (gate)
                 {
-                    pendingJoinSession = null;
-                    activeJoinPeerId = null;
-                }
-            }
-            else
-            {
-                lock (gate)
-                {
-                    if (pendingJoinSession != null && !string.Equals(pendingJoinSession.GameId, setup.Game?.GameGuid, StringComparison.OrdinalIgnoreCase))
+                    if (pendingJoinSession != null && joinSetupWasOpened)
                     {
                         pendingJoinSession = null;
+                        joinSetupWasOpened = false;
                         activeJoinPeerId = null;
+                        clearedJoin = true;
                     }
+                }
+
+                if (clearedJoin)
+                {
+                    events.Emit(new LanSessionChanged { Snapshot = Snapshot() });
+                }
+            }
+            else if (setup.IsOpen)
+            {
+                bool changed = false;
+                lock (gate)
+                {
+                    if (pendingJoinSession != null)
+                    {
+                        if (string.Equals(pendingJoinSession.GameId, setup.Game?.GameGuid, StringComparison.OrdinalIgnoreCase))
+                        {
+                            joinSetupWasOpened = true;
+                        }
+                        else
+                        {
+                            pendingJoinSession = null;
+                            joinSetupWasOpened = false;
+                            activeJoinPeerId = null;
+                            changed = true;
+                        }
+                    }
+                }
+
+                if (changed)
+                {
+                    events.Emit(new LanSessionChanged { Snapshot = Snapshot() });
                 }
             }
         }
@@ -767,6 +869,7 @@ namespace Nucleus.Coop.Services.Lan
         private sealed class JoinedPeer
         {
             public List<string> Keys { get; set; } = new List<string>();
+            public List<string> Nicknames { get; set; } = new List<string>();
             public DateTime LastSeenUtc { get; set; }
         }
 
@@ -779,6 +882,7 @@ namespace Nucleus.Coop.Services.Lan
             public string? TargetSessionId { get; set; }
             public string? PeerSessionId { get; set; }
             public List<string>? IdentityKeys { get; set; }
+            public List<string>? PlayerNicknames { get; set; }
             public long TimestampUtcTicks { get; set; }
         }
     }
@@ -797,6 +901,7 @@ namespace Nucleus.Coop.Services.Lan
                 GameName = snapshot.GameName,
                 NucleusVersion = Globals.Version,
                 HandlerVersion = GameProfile.Game?.Hub.Handler.Version >= 0 ? GameProfile.Game.Hub.Handler.Version : (int?)null,
+                PlayerNicknames = LanSessionRules.PlayerNicknames(snapshot),
                 IdentityKeys = LanSessionRules.IdentityKeys(snapshot),
             };
         }

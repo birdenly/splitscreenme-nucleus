@@ -1370,6 +1370,20 @@
       "identityConflict": "{count} identity conflict detected. Review player names and IDs before continuing.",
       "ready": "No conflicts were detected.",
       "continue": "Continue to handler setup"
+    },
+    "conflicts": {
+      "title": "LAN identity conflicts",
+      "description": "Some players on this PC share the same nickname or Steam ID as players already in the host's LAN session. Change them below before launching.",
+      "hostPlayersLabel": "Players in the host session:",
+      "hostPlayersUnknown": "No player names reported",
+      "playerLabel": "Player {number}",
+      "nicknameInUse": "Nickname in use on host",
+      "steamIdInUse": "Steam ID in use on host",
+      "randomize": "Randomize",
+      "saveAndContinue": "Save & Re-check",
+      "blockedError": "Resolve LAN nickname/Steam ID conflicts before launching.",
+      "banner": "{count} LAN conflict(s) with {host}",
+      "resolve": "Resolve"
     }
   },
   "profiles": {

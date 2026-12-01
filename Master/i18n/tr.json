@@ -1373,6 +1373,20 @@
       "identityConflict": "{count} kimlik çakışması algılandı. Devam etmeden önce oyuncu adlarını ve kimliklerini inceleyin.",
       "ready": "Hiçbir çakışma tespit edilmedi.",
       "continue": "İşleyici kurulumuna devam edin"
+    },
+    "conflicts": {
+      "title": "LAN kimlik çakışmaları",
+      "description": "Bu bilgisayardaki bazı oyuncular, halihazırda sunucunun LAN oturumunda bulunan oyuncularla aynı takma adı veya Steam kimliğini paylaşıyor. Başlatmadan önce bunları aşağıda değiştirin.",
+      "hostPlayersLabel": "Toplantı sahibi oturumundaki oyuncular:",
+      "hostPlayersUnknown": "Hiçbir oyuncu adı bildirilmedi",
+      "playerLabel": "Oyuncu {number}",
+      "nicknameInUse": "Ana makinede kullanılan takma ad",
+      "steamIdInUse": "Ana bilgisayarda kullanılan Steam ID",
+      "randomize": "Rastgeleleştir",
+      "saveAndContinue": "Kaydet ve Yeniden Kontrol Et",
+      "blockedError": "Başlatmadan önce LAN takma adı/Steam ID çakışmalarını çözün.",
+      "banner": "{count} LAN çakışmaları {host} ile",
+      "resolve": "Çöz"
     }
   },
   "profiles": {

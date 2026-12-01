@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
-import { bridge, bridgeQueryKey, useBridgeEvent, useBridgeQuery, type SetupPlayer, type SetupSnapshot } from '@/bridge';
+import { bridge, bridgeQueryKey, useBridgeEvent, useBridgeQuery, type LanIdentityConflict, type SetupPlayer, type SetupSnapshot } from '@/bridge';
 import { HandlerNotes } from '@/components/HandlerNotes';
 import { useAddGame } from '@/features/add-game';
 import { SplitTestSetupDialog } from '@/features/split-calculator';
@@ -23,6 +23,7 @@ import { lobbyHints } from './hints';
 import { LobbyHeader, profileTitle } from './LobbyHeader';
 import { deviceById, deviceGroup, placeName, playerName, type DeviceGroup } from './model';
 import { ProfilesManager } from './ProfilesDialog';
+import { LanConflictDialog } from './LanConflictDialog';
 import { LaunchPane, SidePanel } from './SidePanel';
 import { CustomStep, OptionsStep } from './Steps';
 import { usePressToJoin } from './usePressToJoin';
@@ -64,13 +65,21 @@ export default function LobbyScreen() {
   const { data: session, isPending: sessionPending } = useSessionSnapshot();
   const { data: details, error: detailsError } = useBridgeQuery('library.get', { gameId }, { enabled: Boolean(gameId) });
   const { data: library = [] } = useLibrary();
+  const lan = useBridgeQuery('lanSession.get');
   const summary = library.find((g) => g.id === gameId);
   const snap: SetupSnapshot | null = setup && setup.gameId === gameId ? setup : null;
+  const joiningSession =
+    lan.data?.joiningSession && lan.data.joiningSession.gameId.toLowerCase() === gameId.toLowerCase()
+      ? lan.data.joiningSession
+      : null;
 
   const [openError, setOpenError] = useState<string | null>(null);
   const [notesOpen, setNotesOpen] = useState(false);
   const [splitTestOpen, setSplitTestOpen] = useState(false);
   const [launching, setLaunching] = useState(false);
+  const [lanConflicts, setLanConflicts] = useState<LanIdentityConflict[]>([]);
+  const [lanConflictOpen, setLanConflictOpen] = useState(false);
+  const lastPromptedSig = useRef<string>('');
   const [announcement, setAnnouncement] = useState('');
   const [pings, setPings] = useState<Record<string, number>>({});
   const [flashes, setFlashes] = useState<Record<string, number>>({});
@@ -296,8 +305,42 @@ export default function LobbyScreen() {
     ),
   });
 
+  const checkLanConflicts = useCallback(async (): Promise<LanIdentityConflict[]> => {
+    if (!joiningSession || !snap || snap.players.length === 0) {
+      setLanConflicts([]);
+      return [];
+    }
+    try {
+      const result = await bridge.lanSession.check({ session: joiningSession });
+      setLanConflicts(result.conflicts);
+      return result.conflicts;
+    } catch {
+      return [];
+    }
+  }, [joiningSession, snap]);
+
+  const playersSig = snap?.players.map((p) => `${p.number}:${p.nickname ?? ''}:${p.steamId ?? ''}`).join('|') ?? '';
+
+  useEffect(() => {
+    void checkLanConflicts();
+  }, [joiningSession?.sessionId, playersSig, checkLanConflicts]);
+
+  useEffect(() => {
+    if (!joiningSession || !snap?.flow.canPlay || lanConflicts.length === 0) return;
+    if (lastPromptedSig.current === playersSig) return;
+    lastPromptedSig.current = playersSig;
+    setLanConflictOpen(true);
+  }, [joiningSession, snap?.flow.canPlay, lanConflicts.length, playersSig]);
+
   const launch = async () => {
     if (!snap?.flow.canPlay) return;
+    if (joiningSession) {
+      const current = await checkLanConflicts();
+      if (current.length > 0) {
+        setLanConflictOpen(true);
+        return;
+      }
+    }
     setLaunching(true);
     const started = await commands.play();
     if (started) navigate('/session');
@@ -372,8 +415,29 @@ export default function LobbyScreen() {
 
       <aside aria-label={t('lobby.asideLabel')} className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-gutter">
         <SidePanel snap={snap} commands={commands} pings={pings} announce={announce} waitingGuestOf={spot?.guestOf} onWaitGuest={waitGuest} />
-        <LaunchPane snap={snap} commands={commands} launching={launching} onLaunch={() => void launch()} onOpenSplitTest={() => setSplitTestOpen(true)} />
+        <div className="grid gap-gutter">
+          {joiningSession && lanConflicts.length > 0 && (
+            <div role="alert" className="flex items-center justify-between gap-2 rounded-pane bg-pane-2 px-4 py-2.5 text-13 text-warn shadow-[inset_0_0_0_1px_var(--color-line)]">
+              <span className="flex items-center gap-2 font-[580]">
+                <Icon name="warning" className="size-4 shrink-0" />
+                {t('lanSession.conflicts.banner', { count: String(lanConflicts.length), host: joiningSession.machineName })}
+              </span>
+              <Button size="sm" variant="primary" onClick={() => setLanConflictOpen(true)} data-nav>
+                {t('lanSession.conflicts.resolve')}
+              </Button>
+            </div>
+          )}
+          <LaunchPane snap={snap} commands={commands} launching={launching} onLaunch={() => void launch()} onOpenSplitTest={() => setSplitTestOpen(true)} />
+        </div>
       </aside>
+
+      <LanConflictDialog
+        open={lanConflictOpen}
+        joiningSession={joiningSession}
+        conflicts={lanConflicts}
+        onResolved={checkLanConflicts}
+        onClose={() => setLanConflictOpen(false)}
+      />
 
       <SplitTestSetupDialog
         open={splitTestOpen}

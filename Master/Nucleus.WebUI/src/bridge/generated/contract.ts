@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = '83b15234e13f33d6';
+export const contractHash = 'b5e063b4d86b49e6';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -1128,6 +1128,8 @@ export interface LanCheckResult {
   identityConflict: boolean;
   /** Number of overlapping fingerprints. */
   conflictingIdentityCount: number;
+  /** Per-player conflict details when the local setup has players configured. */
+  conflicts: LanIdentityConflict[];
   /** Missing handlers block; version mismatches do not. */
   canContinue: boolean;
 }
@@ -1136,8 +1138,24 @@ export interface LanCheckResult {
 export interface LanDiscoverySnapshot {
   /** Whether this installation is advertising. */
   broadcast: LanBroadcastState;
+  /** Remote LAN session this installation is currently joining, if any. */
+  joiningSession?: LanSessionInfo;
   /** Deduplicated sessions visible during the last discovery. */
   sessions: LanSessionInfo[];
+}
+
+/** One local player whose nickname and/or Steam ID collides with the remote LAN session. */
+export interface LanIdentityConflict {
+  /** 1-based local player slot number. */
+  playerNumber: number;
+  /** Current local player nickname. */
+  nickname: string;
+  /** Current local player Steam ID. */
+  steamId: string;
+  /** Whether the nickname collides with a player in the host session. */
+  nicknameConflict: boolean;
+  /** Whether the Steam ID collides with a player in the host session. */
+  steamIdConflict: boolean;
 }
 
 /** LAN discovery or broadcast state changed. */
@@ -1162,7 +1180,9 @@ export interface LanSessionInfo {
   nucleusVersion: string;
   /** Handler package version, when known. */
   handlerVersion?: number;
-  /** SHA-256 fingerprints; raw names and IDs never cross the LAN. */
+  /** Display nicknames of the players currently in the host session. */
+  playerNicknames: string[];
+  /** SHA-256 fingerprints; raw IDs never cross the LAN. */
   identityKeys: string[];
 }
 
@@ -2356,12 +2376,16 @@ export interface BridgeMethods {
   'lanSession.check': { params: LanCheckRequest; result: LanCheckResult };
   /** List active sessions visible on the local IPv4 LAN. */
   'lanSession.discover': { params: void; result: LanDiscoverySnapshot };
-  /** Current broadcast state and the last discovery result. */
+  /** Current broadcast state, active join target, and the last discovery result. */
   'lanSession.get': { params: void; result: LanDiscoverySnapshot };
   /** Starts advertising the currently open setup. */
   'lanSession.startBroadcast': { params: void; result: LanBroadcastState };
+  /** Marks this installation as joining the selected LAN session when configuring/launching. */
+  'lanSession.startJoin': { params: LanCheckRequest; result: LanDiscoverySnapshot };
   /** Stops advertising the current setup. */
   'lanSession.stopBroadcast': { params: void; result: LanBroadcastState };
+  /** Clears the active LAN join target. */
+  'lanSession.stopJoin': { params: void; result: LanDiscoverySnapshot };
   /**
    * Adds a game from its executable. When several handlers match, returns them and adds nothing: call again with `AddGameRequest.handlerGameId`. Throws `notFound` with reason `noHandler` when no installed handler expects that file name, and with reason `contextMissing` and `ExecutableContextMismatch` data when handlers expect it but none accepts the folder it is in (with `AddGameRequest.handlerGameId`, that handler only; `handlerMismatch` when it doesn't expect that file name).
    */
@@ -2654,12 +2678,16 @@ export interface BridgeHandlers {
     check: (params: LanCheckRequest) => Awaitable<LanCheckResult>;
     /** List active sessions visible on the local IPv4 LAN. */
     discover: () => Awaitable<LanDiscoverySnapshot>;
-    /** Current broadcast state and the last discovery result. */
+    /** Current broadcast state, active join target, and the last discovery result. */
     get: () => Awaitable<LanDiscoverySnapshot>;
     /** Starts advertising the currently open setup. */
     startBroadcast: () => Awaitable<LanBroadcastState>;
+    /** Marks this installation as joining the selected LAN session when configuring/launching. */
+    startJoin: (params: LanCheckRequest) => Awaitable<LanDiscoverySnapshot>;
     /** Stops advertising the current setup. */
     stopBroadcast: () => Awaitable<LanBroadcastState>;
+    /** Clears the active LAN join target. */
+    stopJoin: () => Awaitable<LanDiscoverySnapshot>;
   };
   /** The user's games: list, details, favourites, the per-game menu, adding and removing games, artwork. */
   library: {
@@ -2944,7 +2972,9 @@ export const bridgeServices = {
     discover: { params: false },
     get: { params: false },
     startBroadcast: { params: false },
+    startJoin: { params: true },
     stopBroadcast: { params: false },
+    stopJoin: { params: false },
   },
   library: {
     addGame: { params: true },

@@ -1948,6 +1948,30 @@ export interface MessageParamsMap {
   'lanSession.check.select': undefined;
   /** Session check */
   'lanSession.check.title': undefined;
+  /** {count} LAN conflict(s) with {host} */
+  'lanSession.conflicts.banner': { count: ParamValue; host: ParamValue };
+  /** Resolve LAN nickname/Steam ID conflicts before launching. */
+  'lanSession.conflicts.blockedError': undefined;
+  /** Some players on this PC share the same nickname or Steam ID as players already in the host's LAN session. C... */
+  'lanSession.conflicts.description': undefined;
+  /** Players in the host session: */
+  'lanSession.conflicts.hostPlayersLabel': undefined;
+  /** No player names reported */
+  'lanSession.conflicts.hostPlayersUnknown': undefined;
+  /** Nickname in use on host */
+  'lanSession.conflicts.nicknameInUse': undefined;
+  /** Player {number} */
+  'lanSession.conflicts.playerLabel': { number: ParamValue };
+  /** Randomize */
+  'lanSession.conflicts.randomize': undefined;
+  /** Resolve */
+  'lanSession.conflicts.resolve': undefined;
+  /** Save & Re-check */
+  'lanSession.conflicts.saveAndContinue': undefined;
+  /** Steam ID in use on host */
+  'lanSession.conflicts.steamIdInUse': undefined;
+  /** LAN identity conflicts */
+  'lanSession.conflicts.title': undefined;
   /** No broadcast sessions were found. Ask the host to enable Nucleus LAN broadcast, then refresh. */
   'lanSession.empty': undefined;
   /** The session could not be checked. Try again. */

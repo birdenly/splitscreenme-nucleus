@@ -1489,6 +1489,20 @@
       "identityConflict": "{count} Wykryto konflikt tożsamości. Zanim przejdziesz dalej, przejrzyj nazwy i identyfikatory graczy.",
       "ready": "Nie wykryto żadnych konfliktów.",
       "continue": "Kontynuuj konfigurację modułu obsługi"
+    },
+    "conflicts": {
+      "title": "Konflikty tożsamości LAN",
+      "description": "Niektórzy gracze na tym komputerze mają ten sam pseudonim lub identyfikator Steam, co gracze już w sesji LAN hosta. Zmień je poniżej przed uruchomieniem.",
+      "hostPlayersLabel": "Gracze w sesji gospodarza:",
+      "hostPlayersUnknown": "Nie zgłoszono żadnych nazwisk graczy",
+      "playerLabel": "Gracz {number}",
+      "nicknameInUse": "Pseudonim używany na hoście",
+      "steamIdInUse": "Identyfikator Steam używany na hoście",
+      "randomize": "Losuj",
+      "saveAndContinue": "Zapisz i sprawdź ponownie",
+      "blockedError": "Rozwiąż konflikty dotyczące pseudonimu LAN/identyfikatora Steam przed uruchomieniem.",
+      "banner": "{count} Konflikt(y) sieci LAN z {host}",
+      "resolve": "Rozwiąż"
     }
   },
   "profiles": {

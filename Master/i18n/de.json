@@ -1373,6 +1373,20 @@
       "identityConflict": "{count} Identitätskonflikt erkannt. Überprüfen Sie die Namen und IDs der Spieler, bevor Sie fortfahren.",
       "ready": "Es wurden keine Konflikte festgestellt.",
       "continue": "Fahren Sie mit der Handler-Einrichtung fort"
+    },
+    "conflicts": {
+      "title": "LAN-Identitätskonflikte",
+      "description": "Einige Spieler auf diesem PC haben denselben Spitznamen oder dieselbe Steam-ID wie Spieler, die sich bereits in der LAN-Sitzung des Hosts befinden. Ändern Sie sie unten vor dem Start.",
+      "hostPlayersLabel": "Spieler in der Host-Sitzung:",
+      "hostPlayersUnknown": "Keine Spielernamen gemeldet",
+      "playerLabel": "Spieler {number}",
+      "nicknameInUse": "Spitzname, der auf dem Host verwendet wird",
+      "steamIdInUse": "Steam-ID wird auf dem Host verwendet",
+      "randomize": "Randomisieren",
+      "saveAndContinue": "Speichern und erneut prüfen",
+      "blockedError": "Lösen Sie Konflikte zwischen LAN-Spitznamen und Steam-ID vor dem Start.",
+      "banner": "{count} LAN-Konflikt(e) mit {host}",
+      "resolve": "Lösen"
     }
   },
   "profiles": {

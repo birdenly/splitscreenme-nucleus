@@ -7,6 +7,8 @@ export function createLanSessionMock(_context: MockContext): {
   startBroadcast: () => LanBroadcastState;
   stopBroadcast: () => LanBroadcastState;
   check: (request: LanCheckRequest) => LanCheckResult;
+  startJoin: (request: LanCheckRequest) => LanDiscoverySnapshot;
+  stopJoin: () => LanDiscoverySnapshot;
 } {
   const state: LanDiscoverySnapshot = { broadcast: { enabled: false }, sessions: [] };
   return {
@@ -28,7 +30,16 @@ export function createLanSessionMock(_context: MockContext): {
       localNucleusVersion: 'mock',
       identityConflict: false,
       conflictingIdentityCount: 0,
+      conflicts: [],
       canContinue: false,
     }),
+    startJoin: ({ session }) => {
+      state.joiningSession = session;
+      return state;
+    },
+    stopJoin: () => {
+      state.joiningSession = undefined;
+      return state;
+    },
   };
 }

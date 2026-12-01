@@ -1315,6 +1315,20 @@
       "identityConflict": "检测到 {count} 身份冲突。在继续之前检查玩家姓名和 ID。",
       "ready": "没有检测到冲突。",
       "continue": "继续处理程序设置"
+    },
+    "conflicts": {
+      "title": "局域网身份冲突",
+      "description": "此 PC 上的某些玩家与主机 LAN 会话中已有的玩家共享相同的昵称或 Steam ID。在启动之前更改以下内容。",
+      "hostPlayersLabel": "主机会话中的玩家：",
+      "hostPlayersUnknown": "没有报告球员姓名",
+      "playerLabel": "玩家 {number}",
+      "nicknameInUse": "主机上使用的昵称",
+      "steamIdInUse": "主机上正在使用 Steam ID",
+      "randomize": "随机化",
+      "saveAndContinue": "保存并重新检查",
+      "blockedError": "在启动前解决 LAN 昵称/Steam ID 冲突。",
+      "banner": "{count} LAN 与 {host} 冲突",
+      "resolve": "解决"
     }
   },
   "profiles": {

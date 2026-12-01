@@ -26,14 +26,52 @@ namespace Nucleus.Coop.Services.Lan
             return raw.Select(value => Hash(value!)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         }
 
-        public static LanCheckResult Check(LanSessionInfo remote, GenericGameInfo? local, IEnumerable<string> localIdentityKeys, string localNucleusVersion)
+        public static List<string> PlayerNicknames(SetupSnapshot snapshot) =>
+            snapshot.Players
+                .Select((p, idx) => string.IsNullOrWhiteSpace(p.Nickname) ? $"Player{(p.Number > 0 ? p.Number : idx + 1)}" : p.Nickname.Trim())
+                .ToList();
+
+        public static List<LanIdentityConflict> FindConflicts(LanSessionInfo remote, SetupSnapshot? localSnapshot)
+        {
+            List<LanIdentityConflict> list = new List<LanIdentityConflict>();
+            if (localSnapshot == null || remote?.IdentityKeys == null || remote.IdentityKeys.Count == 0)
+            {
+                return list;
+            }
+
+            HashSet<string> remoteKeys = new HashSet<string>(remote.IdentityKeys, StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < localSnapshot.Players.Count; i++)
+            {
+                SetupPlayer player = localSnapshot.Players[i];
+                string? nameCanon = Canonical("name", player.Nickname);
+                string? steamCanon = Canonical("steam", player.SteamId);
+                bool nameConflict = nameCanon != null && remoteKeys.Contains(Hash(nameCanon));
+                bool steamConflict = steamCanon != null && remoteKeys.Contains(Hash(steamCanon));
+                if (nameConflict || steamConflict)
+                {
+                    list.Add(new LanIdentityConflict
+                    {
+                        PlayerNumber = player.Number > 0 ? player.Number : i + 1,
+                        Nickname = player.Nickname ?? "",
+                        SteamId = player.SteamId ?? "",
+                        NicknameConflict = nameConflict,
+                        SteamIdConflict = steamConflict,
+                    });
+                }
+            }
+
+            return list;
+        }
+
+        public static LanCheckResult Check(LanSessionInfo remote, GenericGameInfo? local, IEnumerable<string> localIdentityKeys, string localNucleusVersion, SetupSnapshot? localSnapshot = null)
         {
             bool installed = local != null;
             int? localHandlerVersion = installed && local!.Hub.Handler.Version >= 0 ? local.Hub.Handler.Version : (int?)null;
             bool? handlerMatch = installed && localHandlerVersion.HasValue && remote.HandlerVersion.HasValue
                 ? localHandlerVersion.Value == remote.HandlerVersion.Value
                 : (bool?)null;
-            int conflicts = remote.IdentityKeys
+            List<LanIdentityConflict> conflicts = FindConflicts(remote, localSnapshot);
+            int overlapCount = remote.IdentityKeys
                 .Intersect(localIdentityKeys ?? Enumerable.Empty<string>(), StringComparer.OrdinalIgnoreCase)
                 .Count();
 
@@ -45,8 +83,9 @@ namespace Nucleus.Coop.Services.Lan
                 NucleusVersionMatch = !string.IsNullOrWhiteSpace(remote.NucleusVersion) &&
                                       string.Equals(remote.NucleusVersion, localNucleusVersion, StringComparison.OrdinalIgnoreCase),
                 LocalNucleusVersion = localNucleusVersion,
-                IdentityConflict = conflicts > 0,
-                ConflictingIdentityCount = conflicts,
+                IdentityConflict = overlapCount > 0 || conflicts.Count > 0,
+                ConflictingIdentityCount = Math.Max(overlapCount, conflicts.Count),
+                Conflicts = conflicts,
                 CanContinue = installed,
             };
         }

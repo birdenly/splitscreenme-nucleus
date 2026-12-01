@@ -108,6 +108,8 @@ namespace Nucleus.Coop.Host
                 {
                     HostLog.Warning($"CLI LAN check: {check.ConflictingIdentityCount} identity fingerprint(s) overlap; continuing with the requested handler setup.");
                 }
+
+                services.LanSession.StartJoin(new LanCheckRequest { Session = selectedLanSession });
             }
 
             if (HostStartup.ProfileId > 0 || !string.IsNullOrWhiteSpace(HostStartup.ProfileTitle))
