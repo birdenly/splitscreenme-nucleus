@@ -15,7 +15,7 @@ import { heroOf, useLibrary } from '@/lib/library';
 import { isSessionLive, useSessionSnapshot, useSetupSnapshot } from '@/lib/live';
 import { useScreenChrome } from '@/shell/chrome';
 import { useCapturedCouchNav, useSharedCouchNav } from '@/shell/couch-nav';
-import { ButtonLink, Dialog, Icon, Pane, Spinner, useToast } from '@/ui';
+import { Button, ButtonLink, Dialog, Icon, Pane, Spinner, useToast } from '@/ui';
 import { Canvas, type ResizeMode } from './Canvas';
 import { useLobbyCommands } from './commands';
 import { spotStillOpen, type WaitingSpot } from './join-rules';

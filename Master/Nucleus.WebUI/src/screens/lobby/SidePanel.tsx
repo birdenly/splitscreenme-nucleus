@@ -455,16 +455,20 @@ export function LaunchPane({
           aria-label={t('setup.launch.saveProfile')}
         />
       </label>
-      <label className="flex items-center justify-between gap-3 text-13 text-ink-2">
-        <span>{t('setup.launch.lanBroadcast')}</span>
-        <Switch
-          checked={lan.data?.broadcast.enabled ?? false}
-          onChange={(enabled) => void run(() => enabled ? bridge.lanSession.startBroadcast() : bridge.lanSession.stopBroadcast())}
-          aria-label={t('setup.launch.lanBroadcast')}
-          disabled={launching}
-        />
-      </label>
-      <p className="-mt-2 text-12 leading-[1.35] text-ink-3">{t('setup.launch.lanBroadcastHint')}</p>
+      {!(lan.data?.joiningSession && lan.data.joiningSession.gameId.toLowerCase() === snap.gameId.toLowerCase()) && (
+        <>
+          <label className="flex items-center justify-between gap-3 text-13 text-ink-2">
+            <span>{t('setup.launch.lanBroadcast')}</span>
+            <Switch
+              checked={lan.data?.broadcast.enabled ?? false}
+              onChange={(enabled) => void run(() => enabled ? bridge.lanSession.startBroadcast() : bridge.lanSession.stopBroadcast())}
+              aria-label={t('setup.launch.lanBroadcast')}
+              disabled={launching}
+            />
+          </label>
+          <p className="-mt-2 text-12 leading-[1.35] text-ink-3">{t('setup.launch.lanBroadcastHint')}</p>
+        </>
+      )}
       {step?.kind !== 'players' && <span className="sr-only">{t('setup.flow.currentStep', { step: step?.title ?? '' })}</span>}
     </Pane>
   );

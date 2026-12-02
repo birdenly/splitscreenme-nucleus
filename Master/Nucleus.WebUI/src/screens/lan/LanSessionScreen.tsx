@@ -137,7 +137,6 @@ function CheckResult({ result, inLibrary }: { result: LanCheckResult; inLibrary:
         <CheckLine ok={false} text={t('lanSession.check.handlerMismatch')} warning />
       )}
       {!result.nucleusVersionMatch && <CheckLine ok={false} text={t('lanSession.check.nucleusMismatch')} warning />}
-      {result.handlerInstalled && <CheckLine ok text={t('lanSession.check.readyToSetup')} />}
     </div>
   );
 }
