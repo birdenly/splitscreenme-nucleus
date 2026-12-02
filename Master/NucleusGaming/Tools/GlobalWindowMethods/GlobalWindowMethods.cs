@@ -1704,7 +1704,10 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                                 {
                                     if (p.GotGame)
                                     {
-                                        handlerInstance.exited++;
+                                        if (OnInstanceExited(handlerInstance, p, players, data))
+                                        {
+                                            handlerInstance.exited++;
+                                        }
                                     }
                                     else
                                     {
