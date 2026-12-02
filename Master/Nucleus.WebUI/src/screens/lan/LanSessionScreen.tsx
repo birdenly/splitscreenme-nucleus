@@ -35,7 +35,10 @@ export default function LanSessionScreen() {
     }
   }, [t]);
 
-  useEffect(() => { void discover(); }, [discover]);
+  useEffect(() => {
+    void bridge.lanSession.stopJoin();
+    void discover();
+  }, [discover]);
 
   useScreenChrome([{ label: t('shell.rail.lanSession') }], {
     base: [{ button: 'A', label: t('common.select') }, { button: 'Y', label: t('lanSession.refresh') }],
@@ -75,7 +78,7 @@ export default function LanSessionScreen() {
       <Pane as="header" className="flex flex-wrap items-end gap-6 px-8 pt-8 pb-7">
         <div className="grid gap-2">
           <h1 className="type-h1">{t('lanSession.title')}</h1>
-          <p className="max-w-[72ch] text-ink-2">{t('lanSession.intro')}</p>
+          <p className="max-w-[72ch] whitespace-pre-line text-ink-2">{t('lanSession.intro')}</p>
         </div>
         <Button className="ml-auto" variant="ghost" onClick={() => void discover()} disabled={loading} data-nav>
           {loading ? <Spinner /> : <Icon name="refresh" />}
@@ -120,7 +123,8 @@ function CheckPanel({
   onContinue: () => void;
 }) {
   const { t } = useI18n();
-  return <Pane as="section" aria-labelledby="lan-check-title" className="px-6 pt-6 pb-5"><h2 id="lan-check-title" className="type-h3">{t('lanSession.check.title')}</h2>{!session ? <p className="mt-3 text-ink-2">{t('lanSession.check.select')}</p> : <div className="mt-4 grid gap-3"><div className="rounded-pane-2 bg-pane-2 px-4 py-3 text-13 text-ink-2"><div className="font-semibold text-ink">{session.gameName}</div><div>{session.machineName} · {session.ipAddress}</div></div>{checking && <div className="flex items-center gap-2 text-ink-2"><Spinner /> {t('lanSession.check.running')}</div>}{result && <CheckResult result={result} inLibrary={inLibrary} />}{result?.canContinue && <Button variant="primary" onClick={onContinue} data-nav>{t('lanSession.check.continue')}</Button>}</div>}</Pane>;
+  const playerCount = session?.playerNicknames?.length ?? 0;
+  return <Pane as="section" aria-labelledby="lan-check-title" className="px-6 pt-6 pb-5"><h2 id="lan-check-title" className="type-h3">{t('lanSession.check.title')}</h2>{!session ? <p className="mt-3 text-ink-2">{t('lanSession.check.select')}</p> : <div className="mt-4 grid gap-3"><div className="rounded-pane-2 bg-pane-2 px-4 py-3 text-13 text-ink-2"><div className="font-semibold text-ink">{session.gameName}</div><div>{t('lanSession.check.playersCount', { count: playerCount })}</div></div>{checking && <div className="flex items-center gap-2 text-ink-2"><Spinner /> {t('lanSession.check.running')}</div>}{result && <CheckResult result={result} inLibrary={inLibrary} />}{result?.canContinue && <Button variant="primary" onClick={onContinue} data-nav>{t('lanSession.check.continue')}</Button>}</div>}</Pane>;
 }
 
 function CheckResult({ result, inLibrary }: { result: LanCheckResult; inLibrary: boolean }) {

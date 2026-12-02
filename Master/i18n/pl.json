@@ -1470,7 +1470,7 @@
   },
   "lanSession": {
     "title": "Sesja LAN",
-    "intro": "Odkryj aktywne sesje Nucleus w swojej sieci lokalnej. Na komputerze-hoście otwórz konfigurację gry i włącz transmisję Nucleus LAN przed uruchomieniem.",
+    "intro": "Odkryj aktywne sesje Nucleus w swojej sieci lokalnej. Na komputerze-hoście otwórz konfigurację gry i włącz transmisję Nucleus LAN przed uruchomieniem.\n\nBawisz się z kimś poza domem?\n• Połącz oba komputery za pomocą narzędzia Virtual LAN (np. Radmin VPN, ZeroTier, Hamachi)\n• Upewnij się, że wszyscy gracze uruchomili grę poprzez Nucleus",
     "available": "Sesje w tej sieci LAN",
     "empty": "Nie znaleziono żadnych sesji transmisji. Poproś hosta o włączenie transmisji Nucleus LAN, a następnie odśwież.",
     "refresh": "Odśwież",
@@ -1480,6 +1480,10 @@
     },
     "check": {
       "title": "Kontrola sesji",
+      "playersCount_one": "{count} gracz w sesji",
+      "playersCount_few": "{count} graczy w sesji",
+      "playersCount_many": "{count} graczy w sesji",
+      "playersCount_other": "{count} graczy w sesji",
       "select": "Wybierz sesję, aby sprawdzić jej procedurę obsługi i wersje.",
       "running": "Sprawdzam tę sesję...",
       "handlerInstalled": "Program obsługi jest zainstalowany na tym komputerze.",

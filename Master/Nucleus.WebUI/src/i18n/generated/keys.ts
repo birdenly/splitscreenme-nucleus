@@ -1942,6 +1942,8 @@ export interface MessageParamsMap {
   'lanSession.check.notInLibrary': undefined;
   /** Nucleus versions do not match. You can still continue. */
   'lanSession.check.nucleusMismatch': undefined;
+  /** {count} players in session */
+  'lanSession.check.playersCount': { count: number };
   /** No conflicts were detected. */
   'lanSession.check.ready': undefined;
   /** Handler verified. Nickname and Steam ID conflicts will be checked when launching. */

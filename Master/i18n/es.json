@@ -1412,7 +1412,7 @@
   },
   "lanSession": {
     "title": "Sesión LAN",
-    "intro": "Descubra sesiones activas de Nucleus en su red local. En la PC host, abra la configuración del juego y active la transmisión LAN de Nucleus antes de iniciarlo.",
+    "intro": "Descubra sesiones activas de Nucleus en su red local. En la PC host, abra la configuración del juego y active la transmisión LAN de Nucleus antes de iniciarlo.\n\n¿Jugar con alguien fuera de tu casa?\n• Conecte ambas PC usando una herramienta de LAN virtual (por ejemplo, Radmin VPN, ZeroTier, Hamachi)\n• Asegúrate de que todos los jugadores inicien el juego a través de Nucleus.",
     "available": "Sesiones en esta LAN",
     "empty": "No se encontraron sesiones de transmisión. Pídale al host que habilite la transmisión LAN de Nucleus y luego actualice.",
     "refresh": "Actualizar",
@@ -1422,6 +1422,9 @@
     },
     "check": {
       "title": "verificación de sesión",
+      "playersCount_one": "{count} jugador en sesión",
+      "playersCount_many": "{count} jugadores en sesión",
+      "playersCount_other": "{count} jugadores en sesión",
       "select": "Seleccione una sesión para verificar su controlador y sus versiones.",
       "running": "Comprobando esta sesión...",
       "handlerInstalled": "Handler está instalado en esta PC.",

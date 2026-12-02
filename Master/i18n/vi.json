@@ -1296,7 +1296,7 @@
   },
   "lanSession": {
     "title": "Phiên mạng LAN",
-    "intro": "Khám phá các phiên Nucleus đang hoạt động trên mạng cục bộ của bạn. Trên PC chủ, hãy mở thiết lập trò chơi và bật tính năng phát sóng Nucleus LAN trước khi khởi chạy.",
+    "intro": "Khám phá các phiên Nucleus đang hoạt động trên mạng cục bộ của bạn. Trên PC chủ, hãy mở thiết lập trò chơi và bật tính năng phát sóng Nucleus LAN trước khi khởi chạy.\n\nChơi với ai đó bên ngoài nhà của bạn?\n• Kết nối cả hai PC bằng công cụ Mạng LAN ảo (ví dụ: Radmin VPN, ZeroTier, Hamachi)\n• Đảm bảo tất cả người chơi khởi chạy trò chơi thông qua Nucleus",
     "available": "Phiên trên mạng LAN này",
     "empty": "Không có phiên phát sóng nào được tìm thấy. Yêu cầu máy chủ bật tính năng phát sóng Nucleus LAN, sau đó làm mới.",
     "refresh": "Làm mới",
@@ -1306,6 +1306,7 @@
     },
     "check": {
       "title": "Kiểm tra phiên",
+      "playersCount_other": "{count} người chơi trong phiên",
       "select": "Chọn một phiên để kiểm tra trình xử lý và phiên bản của nó.",
       "running": "Đang kiểm tra phiên nàyâ€¦",
       "handlerInstalled": "Trình xử lý được cài đặt trên PC này.",

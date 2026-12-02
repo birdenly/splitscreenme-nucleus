@@ -1354,7 +1354,7 @@
   },
   "lanSession": {
     "title": "LAN-Sitzung",
-    "intro": "Entdecken Sie aktive Nucleus-Sitzungen in Ihrem lokalen Netzwerk. Öffnen Sie auf dem Host-PC das Spiel-Setup und schalten Sie vor dem Start die Nucleus LAN-Übertragung ein.",
+    "intro": "Entdecken Sie aktive Nucleus-Sitzungen in Ihrem lokalen Netzwerk. Öffnen Sie auf dem Host-PC das Spiel-Setup und schalten Sie vor dem Start die Nucleus LAN-Übertragung ein.\n\nSpielen Sie mit jemandem außerhalb Ihres Zuhauses?\n• Verbinden Sie beide PCs mit einem Virtual LAN-Tool (z. B. Radmin VPN, ZeroTier, Hamachi).\n• Stellen Sie sicher, dass alle Spieler das Spiel über Nucleus starten",
     "available": "Sitzungen in diesem LAN",
     "empty": "Es wurden keine Broadcast-Sitzungen gefunden. Bitten Sie den Host, die Nucleus LAN-Übertragung zu aktivieren, und führen Sie dann eine Aktualisierung durch.",
     "refresh": "Aktualisieren",
@@ -1364,6 +1364,8 @@
     },
     "check": {
       "title": "Sitzungsprüfung",
+      "playersCount_one": "{count} Spieler in der Sitzung",
+      "playersCount_other": "{count} Spieler in der Sitzung",
       "select": "Wählen Sie eine Sitzung aus, um deren Handler und Versionen zu überprüfen.",
       "running": "Ich überprüfe diese Sitzung…",
       "handlerInstalled": "Handler ist auf diesem PC installiert.",

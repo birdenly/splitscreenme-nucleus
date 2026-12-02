@@ -1402,7 +1402,7 @@
   },
   "lanSession": {
     "title": "Sessão LAN",
-    "intro": "Encontre sessões ativas do Nucleus na sua rede local. No PC host, abra a configuração do jogo e ative o broadcast LAN do Nucleus antes de iniciar.",
+    "intro": "Encontre sessões ativas do Nucleus na sua rede local. No PC host, abra a configuração do jogo e ative o broadcast LAN do Nucleus antes de iniciar.\n\nJogando com alguém fora da sua casa?\n• Conectem os PCs usando uma ferramenta de LAN Virtual (ex.: Radmin VPN, ZeroTier, Hamachi)\n• Todos os jogadores precisam iniciar o jogo pelo Nucleus",
     "available": "Sessões nesta LAN",
     "empty": "Nenhuma sessão foi encontrada. Peça ao host para ativar o broadcast LAN e atualize.",
     "refresh": "Atualizar",
@@ -1412,6 +1412,9 @@
     },
     "check": {
       "title": "Verificação da sessão",
+      "playersCount_one": "{count} jogador na sessão",
+      "playersCount_many": "{count} jogadores na sessão",
+      "playersCount_other": "{count} jogadores na sessão",
       "select": "Selecione uma sessão para verificar handler e versões.",
       "running": "Verificando esta sessãoâ€¦",
       "handlerInstalled": "O handler está instalado neste PC.",

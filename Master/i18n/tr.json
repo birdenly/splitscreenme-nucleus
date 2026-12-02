@@ -1354,7 +1354,7 @@
   },
   "lanSession": {
     "title": "LAN Oturumu",
-    "intro": "Yerel ağınızdaki aktif Nucleus oturumlarını keşfedin. Ana bilgisayarda oyun kurulumunu açın ve başlatmadan önce Nucleus LAN yayınını açın.",
+    "intro": "Yerel ağınızdaki aktif Nucleus oturumlarını keşfedin. Ana bilgisayarda oyun kurulumunu açın ve başlatmadan önce Nucleus LAN yayınını açın.\n\nEvinizin dışında biriyle mi oynuyorsunuz?\n• Her iki bilgisayarı da bir Sanal LAN aracı kullanarak bağlayın (örn. Radmin VPN, ZeroTier, Hamachi)\n• Tüm oyuncuların oyunu Nucleus üzerinden başlattığından emin olun",
     "available": "Bu LAN'daki oturumlar",
     "empty": "Hiçbir yayın oturumu bulunamadı. Toplantı sahibinden Nucleus LAN yayınını etkinleştirmesini isteyin ve ardından yenileyin.",
     "refresh": "Yenile",
@@ -1364,6 +1364,8 @@
     },
     "check": {
       "title": "Oturum kontrolü",
+      "playersCount_one": "{count} oyuncu oturumda",
+      "playersCount_other": "{count} oturumdaki oyuncular",
       "select": "İşleyicisini ve sürümlerini kontrol etmek için bir oturum seçin.",
       "running": "Bu oturum kontrol ediliyor...",
       "handlerInstalled": "İşleyici bu PC'de yüklü.",

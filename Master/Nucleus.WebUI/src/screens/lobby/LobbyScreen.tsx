@@ -15,7 +15,7 @@ import { heroOf, useLibrary } from '@/lib/library';
 import { isSessionLive, useSessionSnapshot, useSetupSnapshot } from '@/lib/live';
 import { useScreenChrome } from '@/shell/chrome';
 import { useCapturedCouchNav, useSharedCouchNav } from '@/shell/couch-nav';
-import { Button, ButtonLink, Dialog, Icon, Pane, Spinner, useToast } from '@/ui';
+import { ButtonLink, Dialog, Icon, Pane, Spinner, useToast } from '@/ui';
 import { Canvas, type ResizeMode } from './Canvas';
 import { useLobbyCommands } from './commands';
 import { spotStillOpen, type WaitingSpot } from './join-rules';
@@ -79,6 +79,15 @@ export default function LobbyScreen() {
   const [launching, setLaunching] = useState(false);
   const [lanConflicts, setLanConflicts] = useState<LanIdentityConflict[]>([]);
   const [lanConflictOpen, setLanConflictOpen] = useState(false);
+  const launchingToSession = useRef(false);
+
+  useEffect(() => {
+    return () => {
+      if (!launchingToSession.current) {
+        void bridge.lanSession.stopJoin();
+      }
+    };
+  }, []);
   const [announcement, setAnnouncement] = useState('');
   const [pings, setPings] = useState<Record<string, number>>({});
   const [flashes, setFlashes] = useState<Record<string, number>>({});
@@ -329,8 +338,12 @@ export default function LobbyScreen() {
     }
     setLaunching(true);
     const started = await commands.play();
-    if (started) navigate('/session');
-    else setLaunching(false);
+    if (started) {
+      launchingToSession.current = true;
+      navigate('/session');
+    } else {
+      setLaunching(false);
+    }
   };
 
   // ---------- Render ----------
@@ -401,20 +414,7 @@ export default function LobbyScreen() {
 
       <aside aria-label={t('lobby.asideLabel')} className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-gutter">
         <SidePanel snap={snap} commands={commands} pings={pings} announce={announce} waitingGuestOf={spot?.guestOf} onWaitGuest={waitGuest} />
-        <div className="grid gap-gutter">
-          {joiningSession && lanConflicts.length > 0 && (
-            <div role="alert" className="flex items-center justify-between gap-2 rounded-pane bg-pane-2 px-4 py-2.5 text-13 text-warn shadow-[inset_0_0_0_1px_var(--color-line)]">
-              <span className="flex items-center gap-2 font-[580]">
-                <Icon name="warning" className="size-4 shrink-0" />
-                {t('lanSession.conflicts.banner', { count: String(lanConflicts.length), host: joiningSession.machineName })}
-              </span>
-              <Button size="sm" variant="primary" onClick={() => setLanConflictOpen(true)} data-nav>
-                {t('lanSession.conflicts.resolve')}
-              </Button>
-            </div>
-          )}
-          <LaunchPane snap={snap} commands={commands} launching={launching} onLaunch={() => void launch()} onOpenSplitTest={() => setSplitTestOpen(true)} />
-        </div>
+        <LaunchPane snap={snap} commands={commands} launching={launching} onLaunch={() => void launch()} onOpenSplitTest={() => setSplitTestOpen(true)} />
       </aside>
 
       <LanConflictDialog

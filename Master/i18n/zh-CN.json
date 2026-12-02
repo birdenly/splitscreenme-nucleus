@@ -1296,7 +1296,7 @@
   },
   "lanSession": {
     "title": "局域网会话",
-    "intro": "发现本地网络上活动的 Nucleus 会话。在主机 PC 上，打开游戏设置并在启动前打开 Nucleus LAN 广播。",
+    "intro": "发现本地网络上活动的 Nucleus 会话。在主机 PC 上，打开游戏设置并在启动前打开 Nucleus LAN 广播。\n\n和你家外面的人一起玩吗？\n• 使用虚拟 LAN 工具（例如 Radmin VPN、ZeroTier、Hamachi）连接两台 PC\n• 确保所有玩家都通过 Nucleus 启动游戏",
     "available": "此 LAN 上的会话",
     "empty": "未找到广播会话。要求主机启用 Nucleus LAN 广播，然后刷新。",
     "refresh": "刷新",
@@ -1306,6 +1306,7 @@
     },
     "check": {
       "title": "会话检查",
+      "playersCount_other": "{count} 会话中的玩家",
       "select": "选择一个会话以检查其处理程序和版本。",
       "running": "检查这个会话……",
       "handlerInstalled": "处理程序安装在此 PC 上。",

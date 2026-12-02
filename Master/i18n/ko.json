@@ -1296,7 +1296,7 @@
   },
   "lanSession": {
     "title": "LAN 세션",
-    "intro": "로컬 네트워크에서 활성 Nucleus 세션을 검색하세요. 호스트 PC에서 게임 설정을 열고 실행하기 전에 Nucleus LAN 브로드캐스트를 켜세요.",
+    "intro": "로컬 네트워크에서 활성 Nucleus 세션을 검색하세요. 호스트 PC에서 게임 설정을 열고 실행하기 전에 Nucleus LAN 브로드캐스트를 켜세요.\n\n집 밖에서 누군가와 놀아요?\n• 가상 LAN 도구(예: Radmin VPN, ZeroTier, Hamachi)를 사용하여 두 PC를 연결합니다.\n• 모든 플레이어가 Nucleus를 통해 게임을 실행하는지 확인하세요.",
     "available": "이 LAN의 세션",
     "empty": "방송 세션을 찾을 수 없습니다. 호스트에 Nucleus LAN 브로드캐스트를 활성화하도록 요청한 다음 새로 고치십시오.",
     "refresh": "새로고침",
@@ -1306,6 +1306,7 @@
     },
     "check": {
       "title": "세션 확인",
+      "playersCount_other": "{count} 세션 중인 플레이어",
       "select": "핸들러와 버전을 확인하려면 세션을 선택하세요.",
       "running": "이 세션을 확인하는 중입니다...",
       "handlerInstalled": "핸들러가 이 PC에 설치되어 있습니다.",
