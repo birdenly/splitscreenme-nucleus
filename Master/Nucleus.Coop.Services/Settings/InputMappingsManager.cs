@@ -20,6 +20,14 @@ internal static class InputMappingsManager
 {
     public static InputMappingsResponse List(NucleusCore core)
     {
+        try
+        {
+            Directory.CreateDirectory(InputMappingStore.MappingsDirectory);
+        }
+        catch
+        {
+        }
+
         var response = new InputMappingsResponse
         {
             MappingsFolder = InputMappingStore.MappingsDirectory,

@@ -1546,6 +1546,10 @@ export interface MessageParamsMap {
   'host.settings.fields.misc.nucleusAccountPassword.description': undefined;
   /** Nucleus user accounts password */
   'host.settings.fields.misc.nucleusAccountPassword.label': undefined;
+  /** This is an experimental option that lets you open multiple Nucleus Co-op instances simultaneously, allowing... */
+  'host.settings.fields.misc.nucleusMultiInstances.description': undefined;
+  /** Multiple Nucleus Co-op instances */
+  'host.settings.fields.misc.nucleusMultiInstances.label': undefined;
   /** Player nicknames are passed to the game when the handler supports it. */
   'host.settings.fields.misc.useNicknames.description': undefined;
   /** Use nicknames in game */
@@ -3480,6 +3484,84 @@ export interface MessageParamsMap {
   'settings.infoTools.description': undefined;
   /** Information & Tools */
   'settings.infoTools.title': undefined;
+  /** Acceleration */
+  'settings.inputMapping.acceleration': undefined;
+  /** Advanced (Pixel Scanner & Static Points) */
+  'settings.inputMapping.advancedTitle': undefined;
+  /** Controller only */
+  'settings.inputMapping.badgeControllerOnly': undefined;
+  /** Custom JSON */
+  'settings.inputMapping.badgeCustomJson': undefined;
+  /** Handler: Controller -> K/M */
+  'settings.inputMapping.badgeHandlerC2K': undefined;
+  /** Handler: K/M -> Controller */
+  'settings.inputMapping.badgeHandlerK2C': undefined;
+  /** K/M only */
+  'settings.inputMapping.badgeKbmOnly': undefined;
+  /** Click a button and press any key to bind it. Press Shift+Esc to cancel. */
+  'settings.inputMapping.bindingsHint': undefined;
+  /** Button & key bindings */
+  'settings.inputMapping.bindingsTitle': undefined;
+  /** Clear binding */
+  'settings.inputMapping.clearKey': undefined;
+  /** Deadzone */
+  'settings.inputMapping.deadzone': undefined;
+  /** Configure ProtoInput Controller to Keyboard/Mouse and Keyboard/Mouse to Controller translation per game. Sa... */
+  'settings.inputMapping.description': undefined;
+  /** Export JSON */
+  'settings.inputMapping.exportJson': undefined;
+  /** Exported {file}. */
+  'settings.inputMapping.exported': { file: ParamValue };
+  /** Search games */
+  'settings.inputMapping.filterGames': undefined;
+  /** Filter by game name or GUID... */
+  'settings.inputMapping.filterPlaceholder': undefined;
+  /** D-Pad & system */
+  'settings.inputMapping.groups.dpadSystem': undefined;
+  /** Face buttons & shoulders */
+  'settings.inputMapping.groups.faceShoulders': undefined;
+  /** Sticks */
+  'settings.inputMapping.groups.sticks': undefined;
+  /** Import JSON */
+  'settings.inputMapping.importJson': undefined;
+  /** Imported input mapping. */
+  'settings.inputMapping.imported': undefined;
+  /** Choose Controller -> Keyboard & Mouse to play K/M-only games with gamepads, or Keyboard & Mouse -> Controll... */
+  'settings.inputMapping.modeHint': undefined;
+  /** Translation mode */
+  'settings.inputMapping.modeLabel': undefined;
+  /** Controller -> Keyboard & Mouse */
+  'settings.inputMapping.modes.controllerToKbm': undefined;
+  /** Disabled */
+  'settings.inputMapping.modes.disabled': undefined;
+  /** Handler default */
+  'settings.inputMapping.modes.handlerDefault': undefined;
+  /** Keyboard & Mouse -> Controller */
+  'settings.inputMapping.modes.kbmToController': undefined;
+  /** Add games to your library first to configure per-game input mappings. */
+  'settings.inputMapping.noGames': undefined;
+  /** Open mappings folder */
+  'settings.inputMapping.openFolder': undefined;
+  /** Press key... */
+  'settings.inputMapping.pressKey': undefined;
+  /** Reset to default */
+  'settings.inputMapping.reset': undefined;
+  /** Reverted to handler defaults. */
+  'settings.inputMapping.resetDone': undefined;
+  /** Save mapping */
+  'settings.inputMapping.save': undefined;
+  /** Input mapping saved. */
+  'settings.inputMapping.saved': undefined;
+  /** Game */
+  'settings.inputMapping.selectGame': undefined;
+  /** Sensitivity */
+  'settings.inputMapping.sensitivity': undefined;
+  /** Swap sticks (left-handed) */
+  'settings.inputMapping.swapSticks': undefined;
+  /** Swaps left and right analog stick roles during translation. */
+  'settings.inputMapping.swapSticksHint': undefined;
+  /** Input Mapping */
+  'settings.inputMapping.title': undefined;
   /** Loading settings */
   'settings.loading': undefined;
   /** Settings sections */

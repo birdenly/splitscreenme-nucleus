@@ -1896,6 +1896,51 @@
       "errorTitle": "サポーターリストは利用できません",
       "keys": "キーボード: <b>{pause}</b> は一時停止、<b>{mute}</b> はミュート、<b>{back}</b> は戻ります",
       "keysStill": "キーボード: <b>{mute}</b> がミュート、<b>{back}</b> が戻る"
+    },
+    "inputMapping": {
+      "title": "Input Mapping",
+      "description": "Configure ProtoInput Controller to Keyboard/Mouse and Keyboard/Mouse to Controller translation per game. Saved as shareable JSON files inside Nucleus's mappings folder, linked by each game's GUID.",
+      "openFolder": "Open mappings folder",
+      "noGames": "Add games to your library first to configure per-game input mappings.",
+      "filterGames": "Search games",
+      "filterPlaceholder": "Filter by game name or GUID...",
+      "selectGame": "Game",
+      "badgeCustomJson": "Custom JSON",
+      "badgeKbmOnly": "K/M only",
+      "badgeControllerOnly": "Controller only",
+      "badgeHandlerC2K": "Handler: Controller -> K/M",
+      "badgeHandlerK2C": "Handler: K/M -> Controller",
+      "modeLabel": "Translation mode",
+      "modeHint": "Choose Controller -> Keyboard & Mouse to play K/M-only games with gamepads, or Keyboard & Mouse -> Controller for controller-only games.",
+      "modes": {
+        "handlerDefault": "Handler default",
+        "controllerToKbm": "Controller -> Keyboard & Mouse",
+        "kbmToController": "Keyboard & Mouse -> Controller",
+        "disabled": "Disabled"
+      },
+      "sensitivity": "Sensitivity",
+      "acceleration": "Acceleration",
+      "deadzone": "Deadzone",
+      "swapSticks": "Swap sticks (left-handed)",
+      "swapSticksHint": "Swaps left and right analog stick roles during translation.",
+      "bindingsTitle": "Button & key bindings",
+      "bindingsHint": "Click a button and press any key to bind it. Press Shift+Esc to cancel.",
+      "groups": {
+        "faceShoulders": "Face buttons & shoulders",
+        "sticks": "Sticks",
+        "dpadSystem": "D-Pad & system"
+      },
+      "pressKey": "Press key...",
+      "clearKey": "Clear binding",
+      "advancedTitle": "Advanced (Pixel Scanner & Static Points)",
+      "save": "Save mapping",
+      "exportJson": "Export JSON",
+      "importJson": "Import JSON",
+      "reset": "Reset to default",
+      "saved": "Input mapping saved.",
+      "resetDone": "Reverted to handler defaults.",
+      "exported": "Exported {file}.",
+      "imported": "Imported input mapping."
     }
   },
   "host": {

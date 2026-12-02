@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = 'b5e063b4d86b49e6';
+export const contractHash = '42dd249752302c63';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -742,6 +742,14 @@ export interface ExecutableContextMismatch {
   handlers: RejectedHandler[];
 }
 
+/** Result of exporting a per-game input mapping as shareable JSON. */
+export interface ExportInputMappingResult {
+  /** Suggested file name (e.g. `<GUID>.json`). */
+  fileName: string;
+  /** Formatted JSON contents. */
+  json: string;
+}
+
 /** A file type filter, for example "Game executable" with extensions ["exe"]. */
 export interface FileFilter {
   /** Label shown in the picker. */
@@ -848,6 +856,88 @@ export interface GameFolders {
   autoSearch?: boolean;
   /** Saved folders, sorted. */
   folders: GameFolder[];
+}
+
+/** Editable ProtoInput translation configuration for one game (serialized as JSON in `mappings\<GUID>.json`). */
+export interface GameInputMappingDto {
+  /** Game GUID. */
+  gameGuid: string;
+  /** Game display name. */
+  gameName: string;
+  /** "handlerDefault", "controllerToKbm", "kbmToController", or "disabled". */
+  mode: string;
+  /** Swap left and right analog sticks (left-handed mode). */
+  swapSticks: boolean;
+  /** Mouse/aim sensitivity (1-100). */
+  sensitivity: number;
+  /** Mouse/aim acceleration (1-50). */
+  acceleration: number;
+  /** Stick deadzone (0-10). */
+  deadzone: number;
+  /** Win32 virtual-key code for A button. */
+  buttonA: number;
+  /** Win32 virtual-key code for B button. */
+  buttonB: number;
+  /** Win32 virtual-key code for X button. */
+  buttonX: number;
+  /** Win32 virtual-key code for Y button. */
+  buttonY: number;
+  /** Win32 virtual-key code for Right Shoulder (RB). */
+  buttonRS: number;
+  /** Win32 virtual-key code for Left Shoulder (LB). */
+  buttonLS: number;
+  /** Win32 virtual-key code for D-Pad Right. */
+  dpadRight: number;
+  /** Win32 virtual-key code for D-Pad Left. */
+  dpadLeft: number;
+  /** Win32 virtual-key code for D-Pad Up. */
+  dpadUp: number;
+  /** Win32 virtual-key code for D-Pad Down. */
+  dpadDown: number;
+  /** Win32 virtual-key code for Right Stick click (RS). */
+  stickR: number;
+  /** Win32 virtual-key code for Left Stick click (LS). */
+  stickL: number;
+  /** Win32 virtual-key code for Stick Right (e.g. D). */
+  stickRight: number;
+  /** Win32 virtual-key code for Stick Left (e.g. A). */
+  stickLeft: number;
+  /** Win32 virtual-key code for Stick Up (e.g. W). */
+  stickUp: number;
+  /** Win32 virtual-key code for Stick Down (e.g. S). */
+  stickDown: number;
+  /** Win32 virtual-key code for Back/View/Option button. */
+  buttonOption: number;
+  /** Win32 virtual-key code for Start/Menu button. */
+  buttonStart: number;
+  /** Enable pixel-scanner overlay mode. */
+  scanner: boolean;
+  /** Use shoulder buttons to cycle scanner points. */
+  shouldersNextPoint: boolean;
+  /** A static point flag. */
+  aStatic: boolean;
+  /** A point click flag. */
+  aPointClick: boolean;
+  /** A point move flag. */
+  aPointMove: boolean;
+  /** B static point flag. */
+  bStatic: boolean;
+  /** B point click flag. */
+  bPointClick: boolean;
+  /** B point move flag. */
+  bPointMove: boolean;
+  /** X static point flag. */
+  xStatic: boolean;
+  /** X point click flag. */
+  xPointClick: boolean;
+  /** X point move flag. */
+  xPointMove: boolean;
+  /** Y static point flag. */
+  yStatic: boolean;
+  /** Y point click flag. */
+  yPointClick: boolean;
+  /** Y point move flag. */
+  yPointMove: boolean;
 }
 
 /** Inputs a handler supports. */
@@ -1026,6 +1116,48 @@ export interface HubHandlerRequest {
 export interface HubStatusChanged {
   /** Whether the hub is reachable. */
   online: boolean;
+}
+
+/** Request to import a shareable JSON input mapping. */
+export interface ImportInputMappingRequest {
+  /** Target game GUID (optional; falls back to `gameGuid` inside the JSON). */
+  gameId?: string;
+  /** Raw JSON text to parse and save. */
+  json: string;
+}
+
+/** One game row in the Input Mapping settings tab. */
+export interface InputMappingGameEntry {
+  /** Game GUID used to link `mappings\<GUID>.json`. */
+  gameId: string;
+  /** Display name of the game. */
+  gameName: string;
+  /** True when a custom JSON file exists in `mappings\` for this game. */
+  hasCustomMapping: boolean;
+  /** True when the handler itself enables Controller -> K/M translation by default. */
+  handlerControllerToKbm: boolean;
+  /** True when the handler itself enables K/M -> Controller translation by default. */
+  handlerKbmToController: boolean;
+  /** True when the handler only supports keyboard/mouse natively (ideal candidate for Controller -> K/M). */
+  isKbmOnly: boolean;
+  /** True when the handler only supports controllers natively (ideal candidate for K/M -> Controller). */
+  isControllerOnly: boolean;
+  /** Current mapping values (saved JSON if present, otherwise handler defaults). */
+  mapping: GameInputMappingDto;
+}
+
+/** Request targeting a single game's input mapping by GUID. */
+export interface InputMappingGameRequest {
+  /** Game GUID. */
+  gameId: string;
+}
+
+/** Response of `settings.listInputMappings`. */
+export interface InputMappingsResponse {
+  /** Absolute path to the `mappings\` folder inside the Nucleus install directory. */
+  mappingsFolder: string;
+  /** Games in the user's library (plus any orphan saved JSON mappings) with their effective mapping. */
+  games: InputMappingGameEntry[];
 }
 
 /** Parameters of `handlers.installFromFile`. */
@@ -1552,6 +1684,14 @@ export interface RunMenuActionRequest {
   itemId: string;
   /** New value, for choice items. */
   value?: string;
+}
+
+/** Result of saving or importing a per-game input mapping. */
+export interface SaveInputMappingResult {
+  /** Saved normalized mapping. */
+  mapping: GameInputMappingDto;
+  /** Full path to the saved JSON file inside `mappings\`. */
+  filePath: string;
 }
 
 /** Current NucleusCoop saves/environment folder state. */
@@ -2488,10 +2628,14 @@ export interface BridgeMethods {
    * Waits for the user to press a gamepad button combination and returns it (for gamepad shortcut fields). Cancel to stop waiting.
    */
   'settings.captureGamepadCombo': { params: CaptureComboRequest; result: string };
+  /** Deletes a game's custom JSON mapping, reverting to handler defaults. */
+  'settings.deleteInputMapping': { params: InputMappingGameRequest; result: GameInputMappingDto };
   /** Deletes the previous saves folder after the user confirms the verified migration. */
   'settings.deleteOldSavesFolder': { params: GameFolderRequest; result: DeleteOldSavesResult };
   /** Exports settings, handlers, profiles and custom covers to a backup zip archive. */
   'settings.exportBackup': { params: void; result: BackupResult };
+  /** Exports a game's current mapping as formatted shareable JSON. */
+  'settings.exportInputMapping': { params: InputMappingGameRequest; result: ExportInputMappingResult };
   /**
    * The game folders of the automatic game search (`library.searchGames`) and whether the search runs after a handler install. The switch itself is the setting `misc.autoSearchGame` (section `gameFolders`).
    */
@@ -2506,12 +2650,18 @@ export interface BridgeMethods {
   'settings.getValues': { params: void; result: Record<string, string> };
   /** Imports a backup zip archive and reports any game executables missing on this PC. */
   'settings.importBackup': { params: void; result: BackupResult };
+  /** Imports a shareable JSON mapping string and links it to the requested game GUID (or the JSON's own gameGuid). */
+  'settings.importInputMapping': { params: ImportInputMappingRequest; result: SaveInputMappingResult };
+  /** Lists all library games and their per-game ProtoInput input translation mappings (`mappings\<GUID>.json`). */
+  'settings.listInputMappings': { params: void; result: InputMappingsResponse };
   /**
    * Copies all files from the current saves folder to a new folder, verifies 100% SHA-256 integrity, and switches Settings.ini only after verification passes. Never deletes the old folder automatically.
    */
   'settings.moveSavesFolder': { params: MoveSavesFolderRequest; result: SavesMigrationResult };
   /** Removes a game folder. Unknown folders are ignored. */
   'settings.removeGameFolder': { params: GameFolderRequest; result: GameFolders };
+  /** Saves a per-game input translation mapping as shareable JSON in `mappings\<GUID>.json`. */
+  'settings.saveInputMapping': { params: GameInputMappingDto; result: SaveInputMappingResult };
   /**
    * Saves global player nicknames and Steam IDs. Returns the invalid fields; nothing is saved when the list is not empty.
    */
@@ -2809,10 +2959,14 @@ export interface BridgeHandlers {
      * Waits for the user to press a gamepad button combination and returns it (for gamepad shortcut fields). Cancel to stop waiting.
      */
     captureGamepadCombo: (params: CaptureComboRequest) => Awaitable<string>;
+    /** Deletes a game's custom JSON mapping, reverting to handler defaults. */
+    deleteInputMapping: (params: InputMappingGameRequest) => Awaitable<GameInputMappingDto>;
     /** Deletes the previous saves folder after the user confirms the verified migration. */
     deleteOldSavesFolder: (params: GameFolderRequest) => Awaitable<DeleteOldSavesResult>;
     /** Exports settings, handlers, profiles and custom covers to a backup zip archive. */
     exportBackup: () => Awaitable<BackupResult>;
+    /** Exports a game's current mapping as formatted shareable JSON. */
+    exportInputMapping: (params: InputMappingGameRequest) => Awaitable<ExportInputMappingResult>;
     /**
      * The game folders of the automatic game search (`library.searchGames`) and whether the search runs after a handler install. The switch itself is the setting `misc.autoSearchGame` (section `gameFolders`).
      */
@@ -2827,12 +2981,18 @@ export interface BridgeHandlers {
     getValues: () => Awaitable<Record<string, string>>;
     /** Imports a backup zip archive and reports any game executables missing on this PC. */
     importBackup: () => Awaitable<BackupResult>;
+    /** Imports a shareable JSON mapping string and links it to the requested game GUID (or the JSON's own gameGuid). */
+    importInputMapping: (params: ImportInputMappingRequest) => Awaitable<SaveInputMappingResult>;
+    /** Lists all library games and their per-game ProtoInput input translation mappings (`mappings\<GUID>.json`). */
+    listInputMappings: () => Awaitable<InputMappingsResponse>;
     /**
      * Copies all files from the current saves folder to a new folder, verifies 100% SHA-256 integrity, and switches Settings.ini only after verification passes. Never deletes the old folder automatically.
      */
     moveSavesFolder: (params: MoveSavesFolderRequest) => Awaitable<SavesMigrationResult>;
     /** Removes a game folder. Unknown folders are ignored. */
     removeGameFolder: (params: GameFolderRequest) => Awaitable<GameFolders>;
+    /** Saves a per-game input translation mapping as shareable JSON in `mappings\<GUID>.json`. */
+    saveInputMapping: (params: GameInputMappingDto) => Awaitable<SaveInputMappingResult>;
     /**
      * Saves global player nicknames and Steam IDs. Returns the invalid fields; nothing is saved when the list is not empty.
      */
@@ -3025,16 +3185,21 @@ export const bridgeServices = {
   settings: {
     addGameFolder: { params: true },
     captureGamepadCombo: { params: true },
+    deleteInputMapping: { params: true },
     deleteOldSavesFolder: { params: true },
     exportBackup: { params: false },
+    exportInputMapping: { params: true },
     getGameFolders: { params: false },
     getPlayers: { params: false },
     getSavesFolder: { params: false },
     getSchema: { params: false },
     getValues: { params: false },
     importBackup: { params: false },
+    importInputMapping: { params: true },
+    listInputMappings: { params: false },
     moveSavesFolder: { params: true },
     removeGameFolder: { params: true },
+    saveInputMapping: { params: true },
     setPlayers: { params: true },
     setValues: { params: true },
   },
@@ -3147,7 +3312,7 @@ export const eventInvalidations: { readonly [E in keyof BridgeEvents]: readonly 
   'session.log': [],
   'session.notice': [],
   'settings.backupProgress': [],
-  'settings.changed': ['settings.getValues', 'settings.getPlayers', 'settings.getGameFolders'],
+  'settings.changed': ['settings.getValues', 'settings.getPlayers', 'settings.getGameFolders', 'settings.listInputMappings'],
   'settings.savesMoveProgress': [],
   'setup.changed': [],
   'setup.deviceActivity': [],

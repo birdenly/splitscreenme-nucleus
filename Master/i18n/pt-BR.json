@@ -2038,6 +2038,51 @@
       "keys": "Teclado: <b>{pause}</b> pausa, <b>{mute}</b> silencia, <b>{back}</b> volta",
       "keysStill": "Teclado: <b>{mute}</b> silencia, <b>{back}</b> volta",
       "count_many": "{count} apoiadores"
+    },
+    "inputMapping": {
+      "title": "Mapeamento de Controles",
+      "description": "Configure a tradução do ProtoInput entre Controle e Teclado/Mouse por jogo. As configurações são salvas como arquivos JSON compartilháveis na pasta mappings do Nucleus, ligados pelo GUID de cada jogo.",
+      "openFolder": "Abrir pasta mappings",
+      "noGames": "Adicione jogos à sua biblioteca primeiro para configurar mapeamentos por jogo.",
+      "filterGames": "Buscar jogos",
+      "filterPlaceholder": "Filtrar por nome do jogo ou GUID...",
+      "selectGame": "Jogo",
+      "badgeCustomJson": "JSON personalizado",
+      "badgeKbmOnly": "Apenas Teclado/Mouse",
+      "badgeControllerOnly": "Apenas Controle",
+      "badgeHandlerC2K": "Handler: Controle -> Teclado/Mouse",
+      "badgeHandlerK2C": "Handler: Teclado/Mouse -> Controle",
+      "modeLabel": "Modo de tradução",
+      "modeHint": "Escolha Controle -> Teclado e Mouse para jogar jogos apenas de Teclado/Mouse com controles, ou Teclado e Mouse -> Controle para jogos apenas de controle.",
+      "modes": {
+        "handlerDefault": "Padrão do handler",
+        "controllerToKbm": "Controle -> Teclado e Mouse",
+        "kbmToController": "Teclado e Mouse -> Controle",
+        "disabled": "Desativado"
+      },
+      "sensitivity": "Sensibilidade",
+      "acceleration": "Aceleração",
+      "deadzone": "Zona morta",
+      "swapSticks": "Inverter analógicos (canhoto)",
+      "swapSticksHint": "Troca as funções dos analógicos esquerdo e direito durante a tradução.",
+      "bindingsTitle": "Mapeamento de botões e teclas",
+      "bindingsHint": "Clique em um botão e pressione qualquer tecla para vincular. Pressione Shift+Esc para cancelar.",
+      "groups": {
+        "faceShoulders": "Botões frontais e ombros",
+        "sticks": "Analógicos",
+        "dpadSystem": "D-Pad e sistema"
+      },
+      "pressKey": "Pressione tecla...",
+      "clearKey": "Limpar tecla",
+      "advancedTitle": "Avançado (Scanner de Pixels e Pontos Estáticos)",
+      "save": "Salvar mapeamento",
+      "exportJson": "Exportar JSON",
+      "importJson": "Importar JSON",
+      "reset": "Restaurar padrão",
+      "saved": "Mapeamento salvo.",
+      "resetDone": "Restaurado para o padrão do handler.",
+      "exported": "Exportado {file}.",
+      "imported": "Mapeamento importado."
     }
   },
   "host": {

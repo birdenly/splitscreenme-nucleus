@@ -17,6 +17,7 @@ export function sectionIcon(id: string): IconName {
     gameFolders: 'folder',
     hotkeys: 'keyboard',
     gamepad: 'pad',
+    inputMapping: 'pad',
     audio: 'speaker',
     layout: 'layers',
     advanced: 'terminal',

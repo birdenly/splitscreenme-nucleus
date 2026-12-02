@@ -426,6 +426,15 @@ namespace Nucleus.Coop.Services.Session
                 lines.Add("-Multi-Nucleus Instances Enabled");
             }
 
+            if (GameProfile.Game != null)
+            {
+                var customMapping = Nucleus.Gaming.Coop.InputManagement.InputMappingStore.Load(GameProfile.Game.GUID);
+                if (customMapping != null)
+                {
+                    lines.Add($"-Input mapping: {customMapping.Mode} ({Path.GetFileName(Nucleus.Gaming.Coop.InputManagement.InputMappingStore.GetFilePath(customMapping.GameGuid))})");
+                }
+            }
+
             if (!isSplitTest)
             {
                 string profileInfo = GameProfile.Loaded
