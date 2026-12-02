@@ -137,11 +137,83 @@ namespace Nucleus.Coop.Services.Lan
 
             if (setup.IsOpen && string.Equals(setup.Game?.GameGuid, remote.GameId, StringComparison.OrdinalIgnoreCase))
             {
+                // Fetch the host's latest session state (including any newly joined PCs) via a fast unicast probe.
+                LanSessionInfo? fresh = TryRefreshHostUnicast(remote);
+                if (fresh != null)
+                {
+                    remote = fresh;
+                    bool updatedJoin = false;
+                    lock (gate)
+                    {
+                        if (pendingJoinSession != null &&
+                            string.Equals(pendingJoinSession.SessionId, fresh.SessionId, StringComparison.OrdinalIgnoreCase))
+                        {
+                            pendingJoinSession = fresh;
+                            updatedJoin = true;
+                        }
+                    }
+
+                    if (updatedJoin)
+                    {
+                        events.Emit(new LanSessionChanged { Snapshot = Snapshot() });
+                    }
+                }
+
                 localSnapshot = SetupSnapshotBuilder.Build(setup);
                 localKeys = LanSessionRules.IdentityKeys(localSnapshot);
             }
 
             return LanSessionRules.Check(remote, local, localKeys, Globals.Version, localSnapshot);
+        }
+
+        private static LanSessionInfo? TryRefreshHostUnicast(LanSessionInfo remote)
+        {
+            if (string.IsNullOrWhiteSpace(remote.SessionId) ||
+                !IPAddress.TryParse(remote.IpAddress, out IPAddress? hostIp) ||
+                hostIp.Equals(IPAddress.Any))
+            {
+                return null;
+            }
+
+            try
+            {
+                byte[] probe = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(new LanEnvelope
+                {
+                    Action = "discover",
+                    TimestampUtcTicks = DateTime.UtcNow.Ticks,
+                }));
+
+                using (UdpClient client = new UdpClient(0))
+                {
+                    client.Client.ReceiveTimeout = 300;
+                    client.Send(probe, probe.Length, new IPEndPoint(hostIp, Port));
+
+                    DateTime deadline = DateTime.UtcNow.AddMilliseconds(300);
+                    while (DateTime.UtcNow < deadline)
+                    {
+                        IPEndPoint ep = new IPEndPoint(IPAddress.Any, 0);
+                        byte[] data = client.Receive(ref ep);
+                        LanEnvelope? env = JsonConvert.DeserializeObject<LanEnvelope>(Encoding.UTF8.GetString(data));
+                        if (env?.Kind == "nucleus-lan-session" &&
+                            env.Protocol == 1 &&
+                            env.Action == "announce" &&
+                            env.Session != null &&
+                            string.Equals(env.Session.SessionId, remote.SessionId, StringComparison.OrdinalIgnoreCase))
+                        {
+                            string sourceIp = ep.Address != null && !ep.Address.Equals(IPAddress.Any)
+                                ? ep.Address.ToString()
+                                : remote.IpAddress;
+                            env.Session.IpAddress = sourceIp;
+                            return env.Session;
+                        }
+                    }
+                }
+            }
+            catch
+            {
+            }
+
+            return null;
         }
 
         public LanDiscoverySnapshot StartJoin(LanCheckRequest request)
