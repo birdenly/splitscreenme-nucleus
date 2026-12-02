@@ -6,6 +6,7 @@ using Nucleus.Gaming.Coop;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Threading = System.Threading;
 using System.Windows.Forms;
 
 namespace Nucleus.Coop.Host
@@ -74,6 +75,11 @@ namespace Nucleus.Coop.Host
 
         private void RunLaunchFlow()
         {
+            LanSessionInfo selectedLanSession = ResolveLanSession();
+            if (!string.IsNullOrWhiteSpace(HostStartup.LanCheckGameId) && selectedLanSession == null)
+            {
+                return;
+            }
             string gameId = ResolveGameId();
             if (gameId == null)
             {
@@ -84,6 +90,28 @@ namespace Nucleus.Coop.Host
             SetupSnapshot snap = services.Setup.Open(new GameRequest { GameId = gameId });
             prompt?.SetGameName(snap.GameName);
 
+            if (selectedLanSession != null)
+            {
+                LanCheckResult check = services.LanSession.Check(new LanCheckRequest { Session = selectedLanSession });
+                if (!check.HandlerInstalled)
+                {
+                    Abort($"The handler for {selectedLanSession.GameName} is not installed on this PC.");
+                    return;
+                }
+
+                if (check.HandlerVersionMatch == false || !check.NucleusVersionMatch)
+                {
+                    HostLog.Warning($"CLI LAN check: version mismatch (handlerMatch={check.HandlerVersionMatch}, nucleusMatch={check.NucleusVersionMatch}); continuing.");
+                }
+
+                if (check.IdentityConflict)
+                {
+                    HostLog.Warning($"CLI LAN check: {check.ConflictingIdentityCount} identity fingerprint(s) overlap; continuing with the requested handler setup.");
+                }
+
+                services.LanSession.StartJoin(new LanCheckRequest { Session = selectedLanSession });
+            }
+
             if (HostStartup.ProfileId > 0 || !string.IsNullOrWhiteSpace(HostStartup.ProfileTitle))
             {
                 LaunchWithProfile(snap);
@@ -92,6 +120,42 @@ namespace Nucleus.Coop.Host
             {
                 LaunchWithPreset(snap);
                 StartSessionMonitor();
+            }
+        }
+
+        private LanSessionInfo ResolveLanSession()
+        {
+            if (string.IsNullOrWhiteSpace(HostStartup.LanCheckGameId))
+            {
+                return null;
+            }
+
+            prompt?.SetStatus("Searching for LAN sessions...");
+            LanDiscoverySnapshot snapshot = services.LanSession.Discover(Threading.CancellationToken.None).GetAwaiter().GetResult();
+            List<LanSessionInfo> matches = snapshot.Sessions
+                .Where(s => string.Equals(s.GameId, HostStartup.LanCheckGameId, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            if (matches.Count == 0)
+            {
+                Abort($"No LAN session was found for \"{HostStartup.LanCheckGameId}\".");
+                return null;
+            }
+
+            if (matches.Count == 1)
+            {
+                return matches[0];
+            }
+
+            using (LanSessionPickerDialog picker = new LanSessionPickerDialog(matches))
+            {
+                if (picker.ShowDialog() != DialogResult.OK)
+                {
+                    Abort("LAN session selection was cancelled.");
+                    return null;
+                }
+
+                return picker.SelectedSession;
             }
         }
 

@@ -324,6 +324,7 @@ namespace Nucleus.Coop.Services.Profiles
                     session.ProfilesChanged();
                 }
 
+                session.CommitCommand();
                 session.RequestRefresh();
             }
 

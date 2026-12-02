@@ -275,6 +275,7 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Host\CliLaunchController.cs" />
+    <Compile Include="Host\LanSessionPickerDialog.cs" />
     <Compile Include="Host\CliLaunchPrompt.cs" />
     <Compile Include="Host\HostLog.cs" />
     <Compile Include="Host\HostNative.cs" />

@@ -143,6 +143,7 @@
       "library": "Library",
       "games": "Get games",
       "downloads": "Downloads",
+      "lanSession": "LAN Session",
       "logs": "Logs",
       "settings": "Settings",
       "inProgress_one": "{label}, {count} in progress",
@@ -1343,7 +1344,51 @@
       "button_zero": "Launch",
       "button_one": "Launch {count} player",
       "button_other": "Launch {count} players",
-      "saveProfile": "Save a profile when the session starts"
+      "saveProfile": "Save a profile when the session starts",
+      "lanBroadcast": "Nucleus LAN broadcast",
+      "lanBroadcastHint": "Lets other PCs find your Nucleus session in the Nucleus menu. Nucleus will prevent configuration conflicts between PCs."
+    }
+  },
+  "lanSession": {
+    "title": "LAN Session",
+    "intro": "Discover active Nucleus sessions on your local network. On the host PC, open the game setup and turn on Nucleus LAN broadcast before launching.\n\nPlaying with someone outside your home?\n• Connect both PCs using a Virtual LAN tool (e.g. Radmin VPN, ZeroTier, Hamachi)\n• Make sure all players launch the game through Nucleus",
+    "available": "Sessions on this LAN",
+    "empty": "No broadcast sessions were found. Ask the host to enable Nucleus LAN broadcast, then refresh.",
+    "refresh": "Refresh",
+    "errors": {
+      "discovery": "LAN discovery failed. Check that both PCs are on the same network.",
+      "check": "The session could not be checked. Try again."
+    },
+    "check": {
+      "title": "Session check",
+      "playersCount_one": "{count} player in session",
+      "playersCount_other": "{count} players in session",
+      "select": "Select a session to check its handler and versions.",
+      "running": "Checking this sessionâ€¦",
+      "handlerInstalled": "Handler is installed on this PC.",
+      "handlerMissing": "Handler is not installed on this PC. You cannot continue.",
+      "handlerMismatch": "Handler versions do not match. You can still continue.",
+      "nucleusMismatch": "Nucleus versions do not match. You can still continue.",
+      "identityConflict": "{count} identity conflict detected. Review player names and IDs before continuing.",
+      "ready": "No conflicts were detected.",
+      "notInLibrary": "Game is not in your library yet. When continuing, select its executable.",
+      "readyToSetup": "Handler verified. Nickname and Steam ID conflicts will be checked when launching.",
+      "continue": "Continue to handler setup"
+    },
+    "conflicts": {
+      "title": "LAN identity conflicts",
+      "description": "Some players on this PC share the same nickname or Steam ID as players already in the host's LAN session. Change them below before launching.",
+      "hostPlayersLabel": "Players in the host session:",
+      "hostPlayersUnknown": "No player names reported",
+      "playerLabel": "Player {number}",
+      "nicknameInUse": "Nickname in use on host",
+      "steamIdInUse": "Steam ID in use by another player",
+      "randomize": "Randomize",
+      "saveAndContinue": "Save & Re-check",
+      "saveProfileHint": "Recommended: keep this enabled to save these updated names and IDs. Some games also save using your name or ID, so launching this profile again lets you keep your save.",
+      "blockedError": "Resolve LAN nickname/Steam ID conflicts before launching.",
+      "banner": "{count} LAN conflict(s) with {host}",
+      "resolve": "Resolve"
     }
   },
   "profiles": {

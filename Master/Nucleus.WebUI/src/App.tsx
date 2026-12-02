@@ -18,6 +18,7 @@ const HandlerScreen = lazy(() => import('@/screens/catalog/HandlerScreen'));
 const DownloadsScreen = lazy(() => import('@/screens/downloads/DownloadsScreen'));
 const SettingsScreen = lazy(() => import('@/screens/settings/SettingsScreen'));
 const SupportersScreen = lazy(() => import('@/screens/settings/SupportersScreen'));
+const LanSessionScreen = lazy(() => import('@/screens/lan/LanSessionScreen'));
 
 // Host data is pushed: events refetch what they make stale (see eventInvalidations). Host errors are not
 // transient, so bridge queries are not retried. Bridge calls never leave the PC, so they run whatever
@@ -42,6 +43,7 @@ const router = createHashRouter([
       { path: 'games', element: <CatalogScreen /> },
       { path: 'games/:handlerId', element: <HandlerScreen /> },
       { path: 'downloads', element: <DownloadsScreen /> },
+      { path: 'lan-session', element: <LanSessionScreen /> },
       { path: 'settings', element: <SettingsScreen /> },
       { path: 'settings/supporters', element: <SupportersScreen /> },
       { path: '*', element: <NotFound /> },

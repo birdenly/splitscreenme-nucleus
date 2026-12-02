@@ -145,6 +145,7 @@
       "library": "Biblioteca",
       "games": "Obtener juegos",
       "downloads": "Descargas",
+      "lanSession": "Sesión LAN",
       "logs": "Registros",
       "settings": "Ajustes",
       "inProgress_one": "{label}, {count} en curso",
@@ -1404,7 +1405,52 @@
       "button_one": "Iniciar con {count} jugador",
       "button_many": "Iniciar con {count} jugadores",
       "button_other": "Iniciar con {count} jugadores",
-      "saveProfile": "Guardar un perfil al empezar la sesión"
+      "saveProfile": "Guardar un perfil al empezar la sesión",
+      "lanBroadcast": "Transmisión LAN del núcleo",
+      "lanBroadcastHint": "Permite que otras PC encuentren su sesión de Nucleus en el menú de Nucleus. Nucleus evitará conflictos de configuración entre PC."
+    }
+  },
+  "lanSession": {
+    "title": "Sesión LAN",
+    "intro": "Descubra sesiones activas de Nucleus en su red local. En la PC host, abra la configuración del juego y active la transmisión LAN de Nucleus antes de iniciarlo.\n\n¿Jugar con alguien fuera de tu casa?\n• Conecte ambas PC usando una herramienta de LAN virtual (por ejemplo, Radmin VPN, ZeroTier, Hamachi)\n• Asegúrate de que todos los jugadores inicien el juego a través de Nucleus.",
+    "available": "Sesiones en esta LAN",
+    "empty": "No se encontraron sesiones de transmisión. Pídale al host que habilite la transmisión LAN de Nucleus y luego actualice.",
+    "refresh": "Actualizar",
+    "errors": {
+      "discovery": "Error al descubrir la LAN. Verifique que ambas PC estén en la misma red.",
+      "check": "No se pudo comprobar la sesión. Intentar otra vez."
+    },
+    "check": {
+      "title": "verificación de sesión",
+      "playersCount_one": "{count} jugador en sesión",
+      "playersCount_many": "{count} jugadores en sesión",
+      "playersCount_other": "{count} jugadores en sesión",
+      "select": "Seleccione una sesión para verificar su controlador y sus versiones.",
+      "running": "Comprobando esta sesión...",
+      "handlerInstalled": "Handler está instalado en esta PC.",
+      "handlerMissing": "Handler no está instalado en esta PC. No puedes continuar.",
+      "handlerMismatch": "Las versiones del controlador no coinciden. Aún puedes continuar.",
+      "nucleusMismatch": "Las versiones del núcleo no coinciden. Aún puedes continuar.",
+      "identityConflict": "{count} conflicto de identidad detectado. Revise los nombres y las identificaciones de los jugadores antes de continuar.",
+      "ready": "No se detectaron conflictos.",
+      "notInLibrary": "El juego aún no está en tu biblioteca. Al continuar, seleccione su ejecutable.",
+      "readyToSetup": "Controlador verificado. Los conflictos de apodo e ID de Steam se comprobarán al iniciar.",
+      "continue": "Continuar con la configuración del controlador"
+    },
+    "conflicts": {
+      "title": "Conflictos de identidad LAN",
+      "description": "Algunos jugadores en esta PC comparten el mismo apodo o ID de Steam que los jugadores que ya están en la sesión LAN del anfitrión. Cámbielos a continuación antes del lanzamiento.",
+      "hostPlayersLabel": "Jugadores en la sesión anfitriona:",
+      "hostPlayersUnknown": "No se informaron nombres de jugadores",
+      "playerLabel": "Jugador {number}",
+      "nicknameInUse": "Apodo en uso en el host",
+      "steamIdInUse": "ID de Steam en uso por otro jugador",
+      "randomize": "Aleatorizar",
+      "saveAndContinue": "Guardar y volver a comprobar",
+      "saveProfileHint": "Recomendado: mantenga esto habilitado para guardar estos nombres e ID actualizados. Algunos juegos también se guardan usando tu nombre o ID, por lo que al iniciar este perfil nuevamente podrás conservar tu guardado.",
+      "blockedError": "Resuelva los conflictos de apodo de LAN/ID de Steam antes del inicio.",
+      "banner": "{count} Conflicto(s) de LAN con {host}",
+      "resolve": "resolver"
     }
   },
   "profiles": {

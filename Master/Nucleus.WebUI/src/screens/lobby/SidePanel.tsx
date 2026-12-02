@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { bridge, type CheckState, type SetupCheck, type SetupPlayer, type SetupSnapshot, type SetupStep, type SetupStepKind } from '@/bridge';
+import { bridge, useBridgeQuery, type CheckState, type SetupCheck, type SetupPlayer, type SetupSnapshot, type SetupStep, type SetupStepKind } from '@/bridge';
 import { useT, type MessageKey, type TFunction } from '@/i18n';
 import { useRun } from '@/lib/bridge-ui';
 import { deviceIcon } from '@/lib/devices';
@@ -340,6 +340,8 @@ export function LaunchPane({
   onOpenSplitTest: () => void;
 }) {
   const t = useT();
+  const run = useRun();
+  const lan = useBridgeQuery('lanSession.get');
   const { flow } = snap;
   const step = flow.steps[flow.current];
   const nextStep = flow.steps[flow.current + 1];
@@ -453,6 +455,20 @@ export function LaunchPane({
           aria-label={t('setup.launch.saveProfile')}
         />
       </label>
+      {!(lan.data?.joiningSession && lan.data.joiningSession.gameId.toLowerCase() === snap.gameId.toLowerCase()) && (
+        <>
+          <label className="flex items-center justify-between gap-3 text-13 text-ink-2">
+            <span>{t('setup.launch.lanBroadcast')}</span>
+            <Switch
+              checked={lan.data?.broadcast.enabled ?? false}
+              onChange={(enabled) => void run(() => enabled ? bridge.lanSession.startBroadcast() : bridge.lanSession.stopBroadcast())}
+              aria-label={t('setup.launch.lanBroadcast')}
+              disabled={launching}
+            />
+          </label>
+          <p className="-mt-2 text-12 leading-[1.35] text-ink-3">{t('setup.launch.lanBroadcastHint')}</p>
+        </>
+      )}
       {step?.kind !== 'players' && <span className="sr-only">{t('setup.flow.currentStep', { step: step?.title ?? '' })}</span>}
     </Pane>
   );

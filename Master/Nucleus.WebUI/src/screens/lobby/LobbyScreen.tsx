@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
-import { bridge, bridgeQueryKey, useBridgeEvent, useBridgeQuery, type SetupPlayer, type SetupSnapshot } from '@/bridge';
+import { bridge, bridgeQueryKey, useBridgeEvent, useBridgeQuery, type LanIdentityConflict, type SetupPlayer, type SetupSnapshot } from '@/bridge';
 import { HandlerNotes } from '@/components/HandlerNotes';
 import { useAddGame } from '@/features/add-game';
 import { SplitTestSetupDialog } from '@/features/split-calculator';
@@ -23,6 +23,7 @@ import { lobbyHints } from './hints';
 import { LobbyHeader, profileTitle } from './LobbyHeader';
 import { deviceById, deviceGroup, placeName, playerName, type DeviceGroup } from './model';
 import { ProfilesManager } from './ProfilesDialog';
+import { LanConflictDialog } from './LanConflictDialog';
 import { LaunchPane, SidePanel } from './SidePanel';
 import { CustomStep, OptionsStep } from './Steps';
 import { usePressToJoin } from './usePressToJoin';
@@ -64,13 +65,29 @@ export default function LobbyScreen() {
   const { data: session, isPending: sessionPending } = useSessionSnapshot();
   const { data: details, error: detailsError } = useBridgeQuery('library.get', { gameId }, { enabled: Boolean(gameId) });
   const { data: library = [] } = useLibrary();
+  const lan = useBridgeQuery('lanSession.get');
   const summary = library.find((g) => g.id === gameId);
   const snap: SetupSnapshot | null = setup && setup.gameId === gameId ? setup : null;
+  const joiningSession =
+    lan.data?.joiningSession && lan.data.joiningSession.gameId.toLowerCase() === gameId.toLowerCase()
+      ? lan.data.joiningSession
+      : null;
 
   const [openError, setOpenError] = useState<string | null>(null);
   const [notesOpen, setNotesOpen] = useState(false);
   const [splitTestOpen, setSplitTestOpen] = useState(false);
   const [launching, setLaunching] = useState(false);
+  const [lanConflicts, setLanConflicts] = useState<LanIdentityConflict[]>([]);
+  const [lanConflictOpen, setLanConflictOpen] = useState(false);
+  const launchingToSession = useRef(false);
+
+  useEffect(() => {
+    return () => {
+      if (!launchingToSession.current) {
+        void bridge.lanSession.stopJoin();
+      }
+    };
+  }, []);
   const [announcement, setAnnouncement] = useState('');
   const [pings, setPings] = useState<Record<string, number>>({});
   const [flashes, setFlashes] = useState<Record<string, number>>({});
@@ -296,12 +313,37 @@ export default function LobbyScreen() {
     ),
   });
 
+  const checkLanConflicts = useCallback(async (): Promise<LanIdentityConflict[]> => {
+    if (!joiningSession || !snap || snap.players.length === 0) {
+      setLanConflicts([]);
+      return [];
+    }
+    try {
+      const result = await bridge.lanSession.check({ session: joiningSession });
+      setLanConflicts(result.conflicts);
+      return result.conflicts;
+    } catch {
+      return [];
+    }
+  }, [joiningSession, snap]);
+
   const launch = async () => {
     if (!snap?.flow.canPlay) return;
+    if (joiningSession) {
+      const current = await checkLanConflicts();
+      if (current.length > 0) {
+        setLanConflictOpen(true);
+        return;
+      }
+    }
     setLaunching(true);
     const started = await commands.play();
-    if (started) navigate('/session');
-    else setLaunching(false);
+    if (started) {
+      launchingToSession.current = true;
+      navigate('/session');
+    } else {
+      setLaunching(false);
+    }
   };
 
   // ---------- Render ----------
@@ -374,6 +416,27 @@ export default function LobbyScreen() {
         <SidePanel snap={snap} commands={commands} pings={pings} announce={announce} waitingGuestOf={spot?.guestOf} onWaitGuest={waitGuest} />
         <LaunchPane snap={snap} commands={commands} launching={launching} onLaunch={() => void launch()} onOpenSplitTest={() => setSplitTestOpen(true)} />
       </aside>
+
+      <LanConflictDialog
+        open={lanConflictOpen}
+        joiningSession={joiningSession}
+        conflicts={lanConflicts}
+        players={snap.players}
+        saveProfileOnLaunch={snap.saveProfileOnLaunch}
+        onToggleSaveProfile={(on) => void commands.setSaveProfileOnLaunch(on)}
+        onResolved={checkLanConflicts}
+        onLaunchAfterResolve={async () => {
+          setLaunching(true);
+          const started = await commands.play();
+          if (started) {
+            launchingToSession.current = true;
+            navigate('/session');
+          } else {
+            setLaunching(false);
+          }
+        }}
+        onClose={() => setLanConflictOpen(false)}
+      />
 
       <SplitTestSetupDialog
         open={splitTestOpen}

@@ -145,6 +145,7 @@
       "library": "Bibliothèque",
       "games": "Catalogue",
       "downloads": "Téléchargements",
+      "lanSession": "Session LAN",
       "logs": "Journaux",
       "settings": "Paramètres",
       "inProgress_one": "{label}, {count} en cours",
@@ -1404,7 +1405,52 @@
       "button_one": "Lancer à {count} joueur",
       "button_many": "Lancer à {count} joueurs",
       "button_other": "Lancer à {count} joueurs",
-      "saveProfile": "Enregistrer un profil au démarrage de la session"
+      "saveProfile": "Enregistrer un profil au démarrage de la session",
+      "lanBroadcast": "Diffusion LAN Nucleus",
+      "lanBroadcastHint": "Permet aux autres PC de trouver votre session Nucleus dans le menu Nucleus. Nucleus empêchera les conflits de configuration entre les PC."
+    }
+  },
+  "lanSession": {
+    "title": "Session LAN",
+    "intro": "Découvrez les sessions Nucleus actives sur votre réseau local. Sur le PC hôte, ouvrez la configuration du jeu et activez la diffusion Nucleus LAN avant de lancer.\n\nJouer avec quelqu'un à l'extérieur de chez vous ?\n• Connectez les deux PC à l'aide d'un outil Virtual LAN (par exemple Radmin VPN, ZeroTier, Hamachi)\n• Assurez-vous que tous les joueurs lancent le jeu via Nucleus.",
+    "available": "Sessions sur ce LAN",
+    "empty": "Aucune session de diffusion n'a été trouvée. Demandez à l'hôte d'activer la diffusion Nucleus LAN, puis actualisez.",
+    "refresh": "Actualiser",
+    "errors": {
+      "discovery": "La découverte du réseau local a échoué. Vérifiez que les deux PC sont sur le même réseau.",
+      "check": "La session n'a pas pu être vérifiée. Essayer à nouveau."
+    },
+    "check": {
+      "title": "Vérification de session",
+      "playersCount_one": "{count} joueur en session",
+      "playersCount_many": "{count} joueurs en session",
+      "playersCount_other": "{count} joueurs en session",
+      "select": "Sélectionnez une session pour vérifier son gestionnaire et ses versions.",
+      "running": "Je vérifie cette session…",
+      "handlerInstalled": "Le gestionnaire est installé sur ce PC.",
+      "handlerMissing": "Le gestionnaire n'est pas installé sur ce PC. Vous ne pouvez pas continuer.",
+      "handlerMismatch": "Les versions du gestionnaire ne correspondent pas. Vous pouvez toujours continuer.",
+      "nucleusMismatch": "Les versions du noyau ne correspondent pas. Vous pouvez toujours continuer.",
+      "identityConflict": "Conflit d'identité {count} détecté. Vérifiez les noms et identifiants des joueurs avant de continuer.",
+      "ready": "Aucun conflit n'a été détecté.",
+      "notInLibrary": "Le jeu n'est pas encore dans votre bibliothèque. En continuant, sélectionnez son exécutable.",
+      "readyToSetup": "Gestionnaire vérifié. Les conflits de pseudo et d’identifiant Steam seront vérifiés lors du lancement.",
+      "continue": "Continuer la configuration du gestionnaire"
+    },
+    "conflicts": {
+      "title": "Conflits d'identité LAN",
+      "description": "Certains joueurs sur ce PC partagent le même surnom ou identifiant Steam que les joueurs déjà présents dans la session LAN de l'hôte. Modifiez-les ci-dessous avant de lancer.",
+      "hostPlayersLabel": "Joueurs de la session hôte :",
+      "hostPlayersUnknown": "Aucun nom de joueur signalé",
+      "playerLabel": "Joueur {number}",
+      "nicknameInUse": "Pseudonyme utilisé sur l'hôte",
+      "steamIdInUse": "ID Steam utilisé par un autre joueur",
+      "randomize": "Randomiser",
+      "saveAndContinue": "Enregistrer et revérifier",
+      "saveProfileHint": "Recommandé : laissez cette option activée pour enregistrer ces noms et identifiants mis à jour. Certains jeux enregistrent également en utilisant votre nom ou votre identifiant, donc relancer ce profil vous permet de conserver votre sauvegarde.",
+      "blockedError": "Résolvez les conflits de surnom LAN/ID Steam avant le lancement.",
+      "banner": "{count} Conflit(s) LAN avec {host}",
+      "resolve": "Résoudre"
     }
   },
   "profiles": {

@@ -166,6 +166,9 @@ namespace Nucleus.Gaming.Coop
         {
             List<ProfileSettingsError> errors = new List<ProfileSettingsError>();
             int cores = Environment.ProcessorCount;
+            int activeCount = GameProfile.AssignedDevices.Count > 0
+                ? Math.Min(GameProfile.AssignedDevices.Count, Slots.Count)
+                : Slots.Count;
 
             for (int i = 0; i < Slots.Count && i < Globals.NucleusMaxPlayers; i++)
             {
@@ -182,7 +185,7 @@ namespace Nucleus.Gaming.Coop
                 {
                     errors.Add(new ProfileSettingsError("slots.steamId", i, T("engine.profileSettings.errors.steamIdFormat", new { example = "76561199075562883" })));
                 }
-                else if (sid != "" && Slots.Where((other, j) => j != i && (other.SteamId ?? "") == sid).Any())
+                else if (sid != "" && i < activeCount && Slots.Where((other, j) => j < activeCount && j != i && (other.SteamId ?? "") == sid).Any())
                 {
                     errors.Add(new ProfileSettingsError("slots.steamId", i, T("engine.profileSettings.errors.steamIdDuplicate")));
                 }
@@ -312,6 +315,16 @@ namespace Nucleus.Gaming.Coop
                 player.IdealProcessor = string.IsNullOrEmpty(slot.IdealProcessor) ? "*" : slot.IdealProcessor;
                 player.Affinity = slot.Affinity ?? "";
                 player.PriorityClass = string.IsNullOrEmpty(slot.PriorityClass) ? "Normal" : slot.PriorityClass;
+
+                if (i < GameProfile.AssignedDevices.Count)
+                {
+                    PlayerInfo assigned = GameProfile.AssignedDevices[i];
+                    assigned.Nickname = player.Nickname;
+                    assigned.SteamID = player.SteamID;
+                    assigned.IdealProcessor = player.IdealProcessor;
+                    assigned.Affinity = player.Affinity;
+                    assigned.PriorityClass = player.PriorityClass;
+                }
             }
 
             PlayersIdentityCache.BackupNicknames();

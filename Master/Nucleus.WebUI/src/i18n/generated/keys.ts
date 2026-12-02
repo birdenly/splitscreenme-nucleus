@@ -1926,6 +1926,72 @@ export interface MessageParamsMap {
   'initialChecks.running': undefined;
   /** System check */
   'initialChecks.title': undefined;
+  /** Sessions on this LAN */
+  'lanSession.available': undefined;
+  /** Continue to handler setup */
+  'lanSession.check.continue': undefined;
+  /** Handler is installed on this PC. */
+  'lanSession.check.handlerInstalled': undefined;
+  /** Handler versions do not match. You can still continue. */
+  'lanSession.check.handlerMismatch': undefined;
+  /** Handler is not installed on this PC. You cannot continue. */
+  'lanSession.check.handlerMissing': undefined;
+  /** {count} identity conflict detected. Review player names and IDs before continuing. */
+  'lanSession.check.identityConflict': { count: ParamValue };
+  /** Game is not in your library yet. When continuing, select its executable. */
+  'lanSession.check.notInLibrary': undefined;
+  /** Nucleus versions do not match. You can still continue. */
+  'lanSession.check.nucleusMismatch': undefined;
+  /** {count} players in session */
+  'lanSession.check.playersCount': { count: number };
+  /** No conflicts were detected. */
+  'lanSession.check.ready': undefined;
+  /** Handler verified. Nickname and Steam ID conflicts will be checked when launching. */
+  'lanSession.check.readyToSetup': undefined;
+  /** Checking this sessionâ€¦ */
+  'lanSession.check.running': undefined;
+  /** Select a session to check its handler and versions. */
+  'lanSession.check.select': undefined;
+  /** Session check */
+  'lanSession.check.title': undefined;
+  /** {count} LAN conflict(s) with {host} */
+  'lanSession.conflicts.banner': { count: ParamValue; host: ParamValue };
+  /** Resolve LAN nickname/Steam ID conflicts before launching. */
+  'lanSession.conflicts.blockedError': undefined;
+  /** Some players on this PC share the same nickname or Steam ID as players already in the host's LAN session. C... */
+  'lanSession.conflicts.description': undefined;
+  /** Players in the host session: */
+  'lanSession.conflicts.hostPlayersLabel': undefined;
+  /** No player names reported */
+  'lanSession.conflicts.hostPlayersUnknown': undefined;
+  /** Nickname in use on host */
+  'lanSession.conflicts.nicknameInUse': undefined;
+  /** Player {number} */
+  'lanSession.conflicts.playerLabel': { number: ParamValue };
+  /** Randomize */
+  'lanSession.conflicts.randomize': undefined;
+  /** Resolve */
+  'lanSession.conflicts.resolve': undefined;
+  /** Save & Re-check */
+  'lanSession.conflicts.saveAndContinue': undefined;
+  /** Recommended: keep this enabled to save these updated names and IDs. Some games also save using your name or... */
+  'lanSession.conflicts.saveProfileHint': undefined;
+  /** Steam ID in use by another player */
+  'lanSession.conflicts.steamIdInUse': undefined;
+  /** LAN identity conflicts */
+  'lanSession.conflicts.title': undefined;
+  /** No broadcast sessions were found. Ask the host to enable Nucleus LAN broadcast, then refresh. */
+  'lanSession.empty': undefined;
+  /** The session could not be checked. Try again. */
+  'lanSession.errors.check': undefined;
+  /** LAN discovery failed. Check that both PCs are on the same network. */
+  'lanSession.errors.discovery': undefined;
+  /** Discover active Nucleus sessions on your local network. On the host PC, open the game setup and turn on Nuc... */
+  'lanSession.intro': undefined;
+  /** Refresh */
+  'lanSession.refresh': undefined;
+  /** LAN Session */
+  'lanSession.title': undefined;
   /** {percent} translated */
   'language.firstRun.completion': { percent: ParamValue };
   /** Continue in {language} */
@@ -3588,6 +3654,10 @@ export interface MessageParamsMap {
   'setup.launch.finishStep': undefined;
   /** Launch */
   'setup.launch.label': undefined;
+  /** Nucleus LAN broadcast */
+  'setup.launch.lanBroadcast': undefined;
+  /** Lets other PCs find your Nucleus session in the Nucleus menu. Nucleus will prevent configuration conflicts ... */
+  'setup.launch.lanBroadcastHint': undefined;
   /** Launching… */
   'setup.launch.launching': undefined;
   /** Next: options. Then launch. */
@@ -3730,6 +3800,8 @@ export interface MessageParamsMap {
   'shell.rail.inProgress': { count: number; label: ParamValue };
   /** Main */
   'shell.rail.label': undefined;
+  /** LAN Session */
+  'shell.rail.lanSession': undefined;
   /** Library */
   'shell.rail.library': undefined;
   /** Logs */

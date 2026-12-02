@@ -143,6 +143,7 @@
       "library": "Bibliothek",
       "games": "Spiele holen",
       "downloads": "Downloads",
+      "lanSession": "LAN-Sitzung",
       "logs": "Protokolle",
       "settings": "Einstellungen",
       "inProgress_one": "{label}, {count} läuft",
@@ -1346,7 +1347,51 @@
       "launching": "Wird gestartet…",
       "button_one": "Mit {count} Spieler starten",
       "button_other": "Mit {count} Spielern starten",
-      "saveProfile": "Beim Start der Sitzung ein Profil speichern"
+      "saveProfile": "Beim Start der Sitzung ein Profil speichern",
+      "lanBroadcast": "Nucleus LAN-Übertragung",
+      "lanBroadcastHint": "Ermöglicht anderen PCs, Ihre Nucleus-Sitzung im Nucleus-Menü zu finden. Nucleus verhindert Konfigurationskonflikte zwischen PCs."
+    }
+  },
+  "lanSession": {
+    "title": "LAN-Sitzung",
+    "intro": "Entdecken Sie aktive Nucleus-Sitzungen in Ihrem lokalen Netzwerk. Öffnen Sie auf dem Host-PC das Spiel-Setup und schalten Sie vor dem Start die Nucleus LAN-Übertragung ein.\n\nSpielen Sie mit jemandem außerhalb Ihres Zuhauses?\n• Verbinden Sie beide PCs mit einem Virtual LAN-Tool (z. B. Radmin VPN, ZeroTier, Hamachi).\n• Stellen Sie sicher, dass alle Spieler das Spiel über Nucleus starten",
+    "available": "Sitzungen in diesem LAN",
+    "empty": "Es wurden keine Broadcast-Sitzungen gefunden. Bitten Sie den Host, die Nucleus LAN-Übertragung zu aktivieren, und führen Sie dann eine Aktualisierung durch.",
+    "refresh": "Aktualisieren",
+    "errors": {
+      "discovery": "LAN-Erkennung fehlgeschlagen. Überprüfen Sie, ob sich beide PCs im selben Netzwerk befinden.",
+      "check": "Die Sitzung konnte nicht überprüft werden. Versuchen Sie es erneut."
+    },
+    "check": {
+      "title": "Sitzungsprüfung",
+      "playersCount_one": "{count} Spieler in der Sitzung",
+      "playersCount_other": "{count} Spieler in der Sitzung",
+      "select": "Wählen Sie eine Sitzung aus, um deren Handler und Versionen zu überprüfen.",
+      "running": "Ich überprüfe diese Sitzung…",
+      "handlerInstalled": "Handler ist auf diesem PC installiert.",
+      "handlerMissing": "Der Handler ist auf diesem PC nicht installiert. Sie können nicht fortfahren.",
+      "handlerMismatch": "Handlerversionen stimmen nicht überein. Sie können trotzdem fortfahren.",
+      "nucleusMismatch": "Nucleus-Versionen stimmen nicht überein. Sie können trotzdem fortfahren.",
+      "identityConflict": "{count} Identitätskonflikt erkannt. Überprüfen Sie die Namen und IDs der Spieler, bevor Sie fortfahren.",
+      "ready": "Es wurden keine Konflikte festgestellt.",
+      "notInLibrary": "Das Spiel befindet sich noch nicht in Ihrer Bibliothek. Wenn Sie fortfahren, wählen Sie die ausführbare Datei aus.",
+      "readyToSetup": "Handler verifiziert. Konflikte zwischen Spitznamen und Steam-ID werden beim Start überprüft.",
+      "continue": "Fahren Sie mit der Handler-Einrichtung fort"
+    },
+    "conflicts": {
+      "title": "LAN-Identitätskonflikte",
+      "description": "Einige Spieler auf diesem PC haben denselben Spitznamen oder dieselbe Steam-ID wie Spieler, die sich bereits in der LAN-Sitzung des Hosts befinden. Ändern Sie sie unten vor dem Start.",
+      "hostPlayersLabel": "Spieler in der Host-Sitzung:",
+      "hostPlayersUnknown": "Keine Spielernamen gemeldet",
+      "playerLabel": "Spieler {number}",
+      "nicknameInUse": "Spitzname, der auf dem Host verwendet wird",
+      "steamIdInUse": "Steam-ID wird von einem anderen Spieler verwendet",
+      "randomize": "Randomisieren",
+      "saveAndContinue": "Speichern und erneut prüfen",
+      "saveProfileHint": "Empfohlen: Lassen Sie diese Option aktiviert, um diese aktualisierten Namen und IDs zu speichern. Einige Spiele speichern auch unter Ihrem Namen oder Ihrer ID. Wenn Sie also dieses Profil erneut starten, können Sie Ihren Speicherstand behalten.",
+      "blockedError": "Lösen Sie Konflikte zwischen LAN-Spitznamen und Steam-ID vor dem Start.",
+      "banner": "{count} LAN-Konflikt(e) mit {host}",
+      "resolve": "Lösen"
     }
   },
   "profiles": {

@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = '3a14fd45df57b713';
+export const contractHash = 'b5e063b4d86b49e6';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -1096,6 +1096,94 @@ export interface InstalledHandler {
 export interface KillLockingProcessRequest {
   /** Process ID to terminate. */
   pid: number;
+}
+
+/** State of this installation's opt-in advertisement. */
+export interface LanBroadcastState {
+  /** True while the periodic beacon is active. */
+  enabled: boolean;
+  /** The advertised session, when enabled. */
+  session?: LanSessionInfo;
+}
+
+/** Selected remote session to validate. */
+export interface LanCheckRequest {
+  /** Remote session data returned by discovery. */
+  session: LanSessionInfo;
+}
+
+/** Local validation result for a remote session. */
+export interface LanCheckResult {
+  /** Whether the handler GUID exists locally. */
+  handlerInstalled: boolean;
+  /** Installed local handler version, when known. */
+  localHandlerVersion?: number;
+  /** Handler versions match, or null when one side is unknown. */
+  handlerVersionMatch?: boolean;
+  /** Whether product versions match. */
+  nucleusVersionMatch: boolean;
+  /** Local product version used by the comparison. */
+  localNucleusVersion: string;
+  /** Whether opaque identity fingerprints overlap. */
+  identityConflict: boolean;
+  /** Number of overlapping fingerprints. */
+  conflictingIdentityCount: number;
+  /** Per-player conflict details when the local setup has players configured. */
+  conflicts: LanIdentityConflict[];
+  /** Missing handlers block; version mismatches do not. */
+  canContinue: boolean;
+}
+
+/** LAN sessions returned by discovery and the local broadcast state. */
+export interface LanDiscoverySnapshot {
+  /** Whether this installation is advertising. */
+  broadcast: LanBroadcastState;
+  /** Remote LAN session this installation is currently joining, if any. */
+  joiningSession?: LanSessionInfo;
+  /** Deduplicated sessions visible during the last discovery. */
+  sessions: LanSessionInfo[];
+}
+
+/** One local player whose nickname and/or Steam ID collides with the remote LAN session. */
+export interface LanIdentityConflict {
+  /** 1-based local player slot number. */
+  playerNumber: number;
+  /** Current local player nickname. */
+  nickname: string;
+  /** Current local player Steam ID. */
+  steamId: string;
+  /** Whether the nickname collides with a player in the host session. */
+  nicknameConflict: boolean;
+  /** Whether the Steam ID collides with a player in the host session. */
+  steamIdConflict: boolean;
+}
+
+/** LAN discovery or broadcast state changed. */
+export interface LanSessionChanged {
+  /** New host-owned LAN snapshot. */
+  snapshot: LanDiscoverySnapshot;
+}
+
+/** Information intentionally safe to show to another PC on the same LAN. */
+export interface LanSessionInfo {
+  /** Stable identifier for one broadcast lifetime. */
+  sessionId: string;
+  /** Host machine name. */
+  machineName: string;
+  /** Host IPv4 address. */
+  ipAddress: string;
+  /** Handler/game GUID. */
+  gameId: string;
+  /** Display name of the game. */
+  gameName: string;
+  /** Nucleus product version. */
+  nucleusVersion: string;
+  /** Handler package version, when known. */
+  handlerVersion?: number;
+  /** Display nicknames of the players currently in the host session. */
+  playerNicknames: string[];
+  /** SHA-256 fingerprints; raw IDs never cross the LAN. */
+  identityKeys: string[];
 }
 
 /**
@@ -2284,6 +2372,20 @@ export interface BridgeMethods {
    * Saves the user's choice in Settings.ini and switches to it; emits `LanguageChanged` when the language in use changes. `invalidParams` for a language that is not available.
    */
   'i18n.setLanguage': { params: SetLanguageRequest; result: void };
+  /** Checks a discovered session against this installation and open setup. */
+  'lanSession.check': { params: LanCheckRequest; result: LanCheckResult };
+  /** List active sessions visible on the local IPv4 LAN. */
+  'lanSession.discover': { params: void; result: LanDiscoverySnapshot };
+  /** Current broadcast state, active join target, and the last discovery result. */
+  'lanSession.get': { params: void; result: LanDiscoverySnapshot };
+  /** Starts advertising the currently open setup. */
+  'lanSession.startBroadcast': { params: void; result: LanBroadcastState };
+  /** Marks this installation as joining the selected LAN session when configuring/launching. */
+  'lanSession.startJoin': { params: LanCheckRequest; result: LanDiscoverySnapshot };
+  /** Stops advertising the current setup. */
+  'lanSession.stopBroadcast': { params: void; result: LanBroadcastState };
+  /** Clears the active LAN join target. */
+  'lanSession.stopJoin': { params: void; result: LanDiscoverySnapshot };
   /**
    * Adds a game from its executable. When several handlers match, returns them and adds nothing: call again with `AddGameRequest.handlerGameId`. Throws `notFound` with reason `noHandler` when no installed handler expects that file name, and with reason `contextMissing` and `ExecutableContextMismatch` data when handlers expect it but none accepts the folder it is in (with `AddGameRequest.handlerGameId`, that handler only; `handlerMismatch` when it doesn't expect that file name).
    */
@@ -2570,6 +2672,23 @@ export interface BridgeHandlers {
      */
     setLanguage: (params: SetLanguageRequest) => Awaitable<void>;
   };
+  /** Opt-in LAN session discovery and conflict checks. */
+  lanSession: {
+    /** Checks a discovered session against this installation and open setup. */
+    check: (params: LanCheckRequest) => Awaitable<LanCheckResult>;
+    /** List active sessions visible on the local IPv4 LAN. */
+    discover: () => Awaitable<LanDiscoverySnapshot>;
+    /** Current broadcast state, active join target, and the last discovery result. */
+    get: () => Awaitable<LanDiscoverySnapshot>;
+    /** Starts advertising the currently open setup. */
+    startBroadcast: () => Awaitable<LanBroadcastState>;
+    /** Marks this installation as joining the selected LAN session when configuring/launching. */
+    startJoin: (params: LanCheckRequest) => Awaitable<LanDiscoverySnapshot>;
+    /** Stops advertising the current setup. */
+    stopBroadcast: () => Awaitable<LanBroadcastState>;
+    /** Clears the active LAN join target. */
+    stopJoin: () => Awaitable<LanDiscoverySnapshot>;
+  };
   /** The user's games: list, details, favourites, the per-game menu, adding and removing games, artwork. */
   library: {
     /**
@@ -2848,6 +2967,15 @@ export const bridgeServices = {
     getStrings: { params: true },
     setLanguage: { params: true },
   },
+  lanSession: {
+    check: { params: true },
+    discover: { params: false },
+    get: { params: false },
+    startBroadcast: { params: false },
+    startJoin: { params: true },
+    stopBroadcast: { params: false },
+    stopJoin: { params: false },
+  },
   library: {
     addGame: { params: true },
     downloadArtwork: { params: true },
@@ -2963,6 +3091,8 @@ export interface BridgeEvents {
    * The language in use changed (Settings, first-launch picker). The UI loads the new strings and refetches every bridge query, since host texts are built in the language in use.
    */
   'i18n.languageChanged': LanguageChanged;
+  /** LAN discovery or broadcast state changed. */
+  'lanSession.changed': LanSessionChanged;
   /** Progress of `library.downloadArtwork`. */
   'library.artworkProgress': ArtworkProgress;
   /** Games were added, removed, reloaded or changed (favourite, update found, play time, artwork). */
@@ -3005,6 +3135,7 @@ export const eventInvalidations: { readonly [E in keyof BridgeEvents]: readonly 
   'handlers.changed': ['handlers.listInstalled', 'handlers.listErrors', 'library.list', 'library.get'],
   'handlers.progress': [],
   'i18n.languageChanged': ['i18n.getState', 'i18n.getStrings'],
+  'lanSession.changed': ['lanSession.get'],
   'library.artworkProgress': [],
   'library.changed': ['library.list', 'library.get', 'library.getMenu', 'handlers.listInstalled'],
   'library.searchProgress': [],

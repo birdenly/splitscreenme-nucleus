@@ -147,6 +147,7 @@
       "library": "Biblioteka",
       "games": "Zdobądź gry",
       "downloads": "Pliki do pobrania",
+      "lanSession": "Sesja LAN",
       "logs": "Dzienniki",
       "settings": "Ustawienia",
       "inProgress_one": "{label}, {count} w toku",
@@ -1462,7 +1463,53 @@
       "button_few": "Uruchom odtwarzacze {count}",
       "button_many": "Uruchom odtwarzacze {count}",
       "button_other": "Uruchom odtwarzacze {count}",
-      "saveProfile": "Zapisz profil po rozpoczęciu sesji"
+      "saveProfile": "Zapisz profil po rozpoczęciu sesji",
+      "lanBroadcast": "Transmisja w Nucleus LAN",
+      "lanBroadcastHint": "Umożliwia innym komputerom znalezienie Twojej sesji Nucleus w menu Nucleus. Nucleus zapobiegnie konfliktom konfiguracyjnym pomiędzy komputerami."
+    }
+  },
+  "lanSession": {
+    "title": "Sesja LAN",
+    "intro": "Odkryj aktywne sesje Nucleus w swojej sieci lokalnej. Na komputerze-hoście otwórz konfigurację gry i włącz transmisję Nucleus LAN przed uruchomieniem.\n\nBawisz się z kimś poza domem?\n• Połącz oba komputery za pomocą narzędzia Virtual LAN (np. Radmin VPN, ZeroTier, Hamachi)\n• Upewnij się, że wszyscy gracze uruchomili grę poprzez Nucleus",
+    "available": "Sesje w tej sieci LAN",
+    "empty": "Nie znaleziono żadnych sesji transmisji. Poproś hosta o włączenie transmisji Nucleus LAN, a następnie odśwież.",
+    "refresh": "Odśwież",
+    "errors": {
+      "discovery": "Wykrycie sieci LAN nie powiodło się. Sprawdź, czy oba komputery znajdują się w tej samej sieci.",
+      "check": "Nie można sprawdzić sesji. Spróbuj ponownie."
+    },
+    "check": {
+      "title": "Kontrola sesji",
+      "playersCount_one": "{count} gracz w sesji",
+      "playersCount_few": "{count} graczy w sesji",
+      "playersCount_many": "{count} graczy w sesji",
+      "playersCount_other": "{count} graczy w sesji",
+      "select": "Wybierz sesję, aby sprawdzić jej procedurę obsługi i wersje.",
+      "running": "Sprawdzam tę sesję...",
+      "handlerInstalled": "Program obsługi jest zainstalowany na tym komputerze.",
+      "handlerMissing": "Program obsługi nie jest zainstalowany na tym komputerze. Nie możesz kontynuować.",
+      "handlerMismatch": "Wersje modułu obsługi nie są zgodne. Nadal możesz kontynuować.",
+      "nucleusMismatch": "Wersje jądra nie są zgodne. Nadal możesz kontynuować.",
+      "identityConflict": "{count} Wykryto konflikt tożsamości. Zanim przejdziesz dalej, przejrzyj nazwy i identyfikatory graczy.",
+      "ready": "Nie wykryto żadnych konfliktów.",
+      "notInLibrary": "Gra nie jest jeszcze w Twojej bibliotece. Kontynuując, wybierz plik wykonywalny.",
+      "readyToSetup": "Handlowiec zweryfikowany. Konflikty pseudonimu i Steam ID zostaną sprawdzone podczas uruchamiania.",
+      "continue": "Kontynuuj konfigurację modułu obsługi"
+    },
+    "conflicts": {
+      "title": "Konflikty tożsamości LAN",
+      "description": "Niektórzy gracze na tym komputerze mają ten sam pseudonim lub identyfikator Steam, co gracze już w sesji LAN hosta. Zmień je poniżej przed uruchomieniem.",
+      "hostPlayersLabel": "Gracze w sesji gospodarza:",
+      "hostPlayersUnknown": "Nie zgłoszono żadnych nazwisk graczy",
+      "playerLabel": "Gracz {number}",
+      "nicknameInUse": "Pseudonim używany na hoście",
+      "steamIdInUse": "Identyfikator Steam używany przez innego gracza",
+      "randomize": "Losuj",
+      "saveAndContinue": "Zapisz i sprawdź ponownie",
+      "saveProfileHint": "Zalecane: pozostaw tę opcję włączoną, aby zapisać zaktualizowane nazwy i identyfikatory. Niektóre gry zapisują także przy użyciu Twojego imienia i nazwiska lub identyfikatora, więc ponowne uruchomienie tego profilu pozwoli Ci zachować zapisany zapis.",
+      "blockedError": "Rozwiąż konflikty dotyczące pseudonimu LAN/identyfikatora Steam przed uruchomieniem.",
+      "banner": "{count} Konflikt(y) sieci LAN z {host}",
+      "resolve": "Rozwiąż"
     }
   },
   "profiles": {

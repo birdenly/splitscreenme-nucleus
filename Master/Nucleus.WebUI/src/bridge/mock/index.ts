@@ -7,6 +7,7 @@ import { seedHandlerErrors } from './game-search.ts';
 import { createHandlersMock } from './handlers.ts';
 import { createI18nMock } from './i18n.ts';
 import { createLibraryMock } from './library.ts';
+import { createLanSessionMock } from './lan-session.ts';
 import { createNoticesMock, seedNotices } from './notices.ts';
 import { createProfilesMock } from './profiles.ts';
 import { createSessionMock, parseInstanceQuit } from './session.ts';
@@ -52,6 +53,7 @@ export function createMockBridgeTransport({ notices = readNoticesFlag(), hub = r
       handlers: createHandlersMock(context, state),
       i18n: createI18nMock(context, state),
       library: createLibraryMock(context, state),
+      lanSession: createLanSessionMock(context),
       notices: createNoticesMock(context, state),
       profiles: createProfilesMock(context, state),
       session: createSessionMock(context, state),

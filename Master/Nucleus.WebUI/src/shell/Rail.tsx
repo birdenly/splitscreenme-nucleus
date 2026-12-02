@@ -17,6 +17,7 @@ const TOP: RailItem[] = [
   { to: '/library', label: 'shell.rail.library', icon: 'library', also: ['/session'] },
   { to: '/games', label: 'shell.rail.games', icon: 'compass' },
   { to: '/downloads', label: 'shell.rail.downloads', icon: 'download' },
+  { to: '/lan-session', label: 'shell.rail.lanSession', icon: 'network' },
 ];
 const BOTTOM: RailItem[] = [{ to: '/settings', label: 'shell.rail.settings', icon: 'sliders' }];
 

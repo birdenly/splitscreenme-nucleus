@@ -14,6 +14,7 @@ namespace Nucleus.Coop.Services
         public Bridge.Contracts.ISetupService Setup { get; internal set; } = null!;
         public Bridge.Contracts.IProfilesService Profiles { get; internal set; } = null!;
         public Bridge.Contracts.ISessionService Session { get; internal set; } = null!;
+        public Bridge.Contracts.ILanSessionService LanSession { get; internal set; } = null!;
     }
 
     /// <summary>Registers the app services on the bridge. Called once by the host's composition root, on the UI thread.</summary>
@@ -57,6 +58,7 @@ namespace Nucleus.Coop.Services
             bridge.RegisterDeferred(Select<Bridge.Contracts.ISetupService>(services, s => s.Setup));
             bridge.RegisterDeferred(Select<Bridge.Contracts.IProfilesService>(services, s => s.Profiles));
             bridge.RegisterDeferred(Select<Bridge.Contracts.ISessionService>(services, s => s.Session));
+            bridge.RegisterDeferred(Select<Bridge.Contracts.ILanSessionService>(services, s => s.LanSession));
         }
 
         private static Task<T> Select<T>(Task<NucleusServiceSet> services, Func<NucleusServiceSet, T> pick) =>
@@ -73,6 +75,7 @@ namespace Nucleus.Coop.Services
                 HandlerUpdater = handlerUpdater,
                 SuppressAutoPlay = suppressAutoPlay,
             };
+            var lanSession = new Lan.LanSessionService(bridge.Events, setupSession);
 
             return new NucleusServiceSet
             {
@@ -81,7 +84,8 @@ namespace Nucleus.Coop.Services
                 Settings = new Settings.SettingsService(core),
                 Setup = new Setup.SetupService(setupSession),
                 Profiles = new Profiles.ProfilesService(setupSession),
-                Session = new Session.SessionService(setupSession, bridge.Events, shell, notices),
+                Session = new Session.SessionService(setupSession, bridge.Events, shell, notices, lanSession),
+                LanSession = lanSession,
             };
         }
     }

@@ -11,6 +11,7 @@ using Newtonsoft.Json;
 using Nucleus.Bridge;
 using Nucleus.Bridge.Contracts;
 using Nucleus.Coop.Services.Notices;
+using Nucleus.Coop.Services.Lan;
 using Nucleus.Coop.Services.Setup;
 using Nucleus.Coop.Services.Startup;
 using Nucleus.Gaming;
@@ -35,6 +36,7 @@ namespace Nucleus.Coop.Services.Session
         private readonly IBridgeEvents events;
         private readonly IHostShell shell;
         private readonly NoticeBoard? notices;
+        private readonly LanSessionService? lanSession;
         private readonly SessionLog log;
         private readonly Timer pollTimer;
 
@@ -60,12 +62,13 @@ namespace Nucleus.Coop.Services.Session
         private bool stopRequestedByUser;
         private DateTime lastSplitTopMostUtc = DateTime.MinValue;
 
-        public SessionService(SetupSession setup, IBridgeEvents events, IHostShell shell, NoticeBoard? notices = null)
+        public SessionService(SetupSession setup, IBridgeEvents events, IHostShell shell, NoticeBoard? notices = null, LanSessionService? lanSession = null)
         {
             this.setup = setup;
             this.events = events;
             this.shell = shell;
             this.notices = notices;
+            this.lanSession = lanSession;
             log = new SessionLog(events);
             pollTimer = new Timer(_ => OnPoll(), null, Timeout.Infinite, Timeout.Infinite);
 
@@ -105,6 +108,11 @@ namespace Nucleus.Coop.Services.Session
                     throw SetupSession.Conflict("cannotPlay", I18n.T("host.session.errors.notReady"));
                 }
 
+                if (lanSession != null && lanSession.GetActiveJoinConflicts(snapshot).Count > 0)
+                {
+                    throw SetupSession.Conflict("lanIdentityConflict", I18n.T("lanSession.conflicts.blockedError"));
+                }
+
                 lastError = null;
                 lastErrorDetails = null;
                 lastSession = null;
@@ -140,6 +148,7 @@ namespace Nucleus.Coop.Services.Session
                 }
 
                 shell.MinimizeWindow();
+                lanSession?.OnSessionStarted(snapshot);
                 pollTimer.Change(500, 500);
                 EmitIfChanged(force: true);
 
@@ -603,6 +612,7 @@ namespace Nucleus.Coop.Services.Session
         /// <summary>Handler Ended event: raised on the thread that ended the session (worker, hotkey, update tick).</summary>
         private void OnHandlerEnded()
         {
+            lanSession?.OnSessionEnded();
             if (Interlocked.Exchange(ref endedOnce, 1) == 0)
             {
                 setup.Post(Finish);

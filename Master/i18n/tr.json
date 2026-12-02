@@ -143,6 +143,7 @@
       "library": "Kütüphane",
       "games": "Oyunları al",
       "downloads": "İndirilenler",
+      "lanSession": "LAN Oturumu",
       "logs": "Günlükler",
       "settings": "Ayarlar",
       "inProgress_one": "{label}, {count} devam ediyor",
@@ -1346,7 +1347,51 @@
       "launching": "Başlatılıyor…",
       "button_one": "{count} oynatıcısını başlat",
       "button_other": "{count} oyuncularını başlat",
-      "saveProfile": "Oturum başladığında profili kaydetme"
+      "saveProfile": "Oturum başladığında profili kaydetme",
+      "lanBroadcast": "Nucleus LAN yayını",
+      "lanBroadcastHint": "Diğer bilgisayarların Nucleus oturumunuzu Nucleus menüsünde bulmasını sağlar. Nucleus, bilgisayarlar arasındaki yapılandırma çakışmalarını önleyecektir."
+    }
+  },
+  "lanSession": {
+    "title": "LAN Oturumu",
+    "intro": "Yerel ağınızdaki aktif Nucleus oturumlarını keşfedin. Ana bilgisayarda oyun kurulumunu açın ve başlatmadan önce Nucleus LAN yayınını açın.\n\nEvinizin dışında biriyle mi oynuyorsunuz?\n• Her iki bilgisayarı da bir Sanal LAN aracı kullanarak bağlayın (örn. Radmin VPN, ZeroTier, Hamachi)\n• Tüm oyuncuların oyunu Nucleus üzerinden başlattığından emin olun",
+    "available": "Bu LAN'daki oturumlar",
+    "empty": "Hiçbir yayın oturumu bulunamadı. Toplantı sahibinden Nucleus LAN yayınını etkinleştirmesini isteyin ve ardından yenileyin.",
+    "refresh": "Yenile",
+    "errors": {
+      "discovery": "LAN keşfi başarısız oldu. Her iki bilgisayarın da aynı ağda olup olmadığını kontrol edin.",
+      "check": "Oturum kontrol edilemedi. Tekrar deneyin."
+    },
+    "check": {
+      "title": "Oturum kontrolü",
+      "playersCount_one": "{count} oyuncu oturumda",
+      "playersCount_other": "{count} oturumdaki oyuncular",
+      "select": "İşleyicisini ve sürümlerini kontrol etmek için bir oturum seçin.",
+      "running": "Bu oturum kontrol ediliyor...",
+      "handlerInstalled": "İşleyici bu PC'de yüklü.",
+      "handlerMissing": "İşleyici bu bilgisayarda yüklü değil. Devam edemezsiniz.",
+      "handlerMismatch": "İşleyici sürümleri eşleşmiyor. Hala devam edebilirsiniz.",
+      "nucleusMismatch": "Nucleus sürümleri eşleşmiyor. Hala devam edebilirsiniz.",
+      "identityConflict": "{count} kimlik çakışması algılandı. Devam etmeden önce oyuncu adlarını ve kimliklerini inceleyin.",
+      "ready": "Hiçbir çakışma tespit edilmedi.",
+      "notInLibrary": "Oyun henüz kütüphanenizde değil. Devam ederken yürütülebilir dosyayı seçin.",
+      "readyToSetup": "İşleyici doğrulandı. Başlatma sırasında takma ad ve Steam ID çakışmaları kontrol edilecektir.",
+      "continue": "İşleyici kurulumuna devam edin"
+    },
+    "conflicts": {
+      "title": "LAN kimlik çakışmaları",
+      "description": "Bu bilgisayardaki bazı oyuncular, halihazırda sunucunun LAN oturumunda bulunan oyuncularla aynı takma adı veya Steam kimliğini paylaşıyor. Başlatmadan önce bunları aşağıda değiştirin.",
+      "hostPlayersLabel": "Toplantı sahibi oturumundaki oyuncular:",
+      "hostPlayersUnknown": "Hiçbir oyuncu adı bildirilmedi",
+      "playerLabel": "Oyuncu {number}",
+      "nicknameInUse": "Ana makinede kullanılan takma ad",
+      "steamIdInUse": "Steam ID başka bir oyuncu tarafından kullanılıyor",
+      "randomize": "Rastgeleleştir",
+      "saveAndContinue": "Kaydet ve Yeniden Kontrol Et",
+      "saveProfileHint": "Önerilen: Güncellenen bu adları ve kimlikleri kaydetmek için bunu etkin tutun. Bazı oyunlar adınızı veya kimliğinizi kullanarak da kaydeder; dolayısıyla bu profili tekrar başlatmak, kaydetmenizi korumanıza olanak tanır.",
+      "blockedError": "Başlatmadan önce LAN takma adı/Steam ID çakışmalarını çözün.",
+      "banner": "{count} LAN çakışmaları {host} ile",
+      "resolve": "Çöz"
     }
   },
   "profiles": {
