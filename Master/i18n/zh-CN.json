@@ -1979,6 +1979,10 @@
             "label": "禁用游戏配置文件",
             "description": "Nucleus 使用这些全局设置而不是每个游戏的配置文件。"
           },
+          "nucleusMultiInstances": {
+            "label": "多个 Nucleus Co-op 实例",
+            "description": "这是一个实验性选项，允许您同时打开多个 Nucleus Co-op 实例，从而同时运行不同的游戏。这样一来，不同喜好的玩家就可以并行游玩各自喜欢的游戏，而不必为所有人只选一款游戏。例如，您可以在运行 2 个 Elden Ring 实例的同时启动 2 个 Call of Duty: Black Ops 2 实例。"
+          },
           "autoSearchGame": {
             "label": "安装处理程序后搜索这些文件夹",
             "description": "当您安装处理程序时，Nucleus 会在下面的文件夹中查找其游戏，然后询问您可执行文件在哪里。"

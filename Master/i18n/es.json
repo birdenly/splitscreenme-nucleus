@@ -2131,6 +2131,10 @@
             "label": "Desactivar perfiles de juego",
             "description": "Nucleus usa estos ajustes globales en lugar de perfiles por juego."
           },
+          "nucleusMultiInstances": {
+            "label": "Múltiples instancias de Nucleus Co-op",
+            "description": "Esta es una opción experimental que permite abrir varias instancias de Nucleus Co-op simultáneamente, posibilitando ejecutar diferentes juegos al mismo tiempo. Así, personas con gustos distintos pueden jugar sus propios juegos en paralelo sin tener que elegir un solo juego para todos. Por ejemplo, es posible iniciar 2 instancias de Call of Duty: Black Ops 2 mientras también se ejecutan 2 instancias de Elden Ring."
+          },
           "autoSearchGame": {
             "label": "Buscar en estas carpetas tras instalar un handler",
             "description": "Cuando instalas un handler, Nucleus busca su juego en las carpetas de abajo antes de preguntarte dónde está el ejecutable."

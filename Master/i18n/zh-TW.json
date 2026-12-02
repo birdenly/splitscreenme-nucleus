@@ -1979,6 +1979,10 @@
             "label": "停用遊戲設定檔",
             "description": "Nucleus 使用這些全域設定而不是每個遊戲的設定檔。"
           },
+          "nucleusMultiInstances": {
+            "label": "多個 Nucleus Co-op 實例",
+            "description": "這是一個實驗性選項，允許您同時開啟多個 Nucleus Co-op 實例，從而同時執行不同的遊戲。這樣一來，不同喜好的玩家就可以並行遊玩各自喜歡的遊戲，而不必為所有人只選一款遊戲。例如，您可以在執行 2 個 Elden Ring 實例的同時啟動 2 個 Call of Duty: Black Ops 2 實例。"
+          },
           "autoSearchGame": {
             "label": "安裝處理程序後搜尋這些資料夾",
             "description": "當您安裝處理程序時，Nucleus 會在下面的資料夾中尋找其遊戲，然後詢問您執行檔在哪裡。"

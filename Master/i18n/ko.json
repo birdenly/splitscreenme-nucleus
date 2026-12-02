@@ -1979,6 +1979,10 @@
             "label": "게임 프로필 비활성화",
             "description": "Nucleus는 게임별 프로필 대신 이러한 전역 설정을 사용합니다."
           },
+          "nucleusMultiInstances": {
+            "label": "다중 Nucleus Co-op 인스턴스",
+            "description": "이 옵션은 여러 개의 Nucleus Co-op 인스턴스를 동시에 열어 서로 다른 게임을 함께 실행할 수 있게 해주는 실험적 기능입니다. 따라서 취향이 다른 사람들도 모두를 위한 하나의 게임을 고를 필요 없이 각자의 게임을 병행해서 플레이할 수 있습니다. 예를 들어, Elden Ring 인스턴스 2개를 실행하면서 Call of Duty: Black Ops 2 인스턴스 2개도 동시에 실행할 수 있습니다."
+          },
           "autoSearchGame": {
             "label": "핸들러 설치 후 이 폴더 검색",
             "description": "핸들러를 설치하면 Nucleus는 실행 파일이 어디에 있는지 묻기 전에 아래 폴더에서 해당 게임을 찾습니다."

@@ -414,6 +414,11 @@ namespace Nucleus.Coop.Services.Session
             {
             }
 
+            if (App_Misc.NucleusMultiInstances)
+            {
+                lines.Add("-Multi-Nucleus Instances Enabled");
+            }
+
             if (!isSplitTest)
             {
                 string profileInfo = GameProfile.Loaded

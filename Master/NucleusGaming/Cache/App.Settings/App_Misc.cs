@@ -295,7 +295,7 @@ namespace Nucleus.Gaming.App.Settings
             customSavesFolder = Globals.ini.IniReadValue("Misc", "CustomSavesFolder")?.Trim() ?? string.Empty;
             ignoreInputLockReminder = bool.Parse(Globals.ini.IniReadValue("Misc", "IgnoreInputLockReminder"));
             autoDesktopScaling = bool.Parse(Globals.ini.IniReadValue("Misc", "AutoDesktopScaling"));
-            nucleusMultiInstances = bool.Parse(Globals.ini.IniReadValue("Misc", "NucleusMultiInstances"));
+            nucleusMultiInstances = bool.TryParse(Globals.ini.IniReadValue("Misc", "NucleusMultiInstances"), out bool multiInstances) && multiInstances;
             disableGameProfiles = bool.Parse(Globals.ini.IniReadValue("Misc", "DisableGameProfiles"));
             hostWindowPlacement = Globals.ini.IniReadValue("Misc", "HostWindowPlacement");
             //Tolerant on purpose: Settings.ini files older than the key must keep loading (missing = on, the default).

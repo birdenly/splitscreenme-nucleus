@@ -1979,6 +1979,10 @@
             "label": "Vô hiệu hóa hồ sơ trò chơi",
             "description": "Nucleus sử dụng các cài đặt chung này thay vì hồ sơ mỗi trò chơi."
           },
+          "nucleusMultiInstances": {
+            "label": "Nhiều phiên bản Nucleus Co-op",
+            "description": "Đây là tùy chọn thử nghiệm cho phép bạn mở nhiều cửa sổ Nucleus Co-op cùng lúc, giúp chạy nhiều trò chơi khác nhau đồng thời. Nhờ đó, những người có sở thích khác nhau có thể chơi trò chơi riêng của mình song song mà không cần phải chọn một trò chơi duy nhất cho tất cả mọi người. Ví dụ, bạn có thể khởi chạy 2 phiên bản Call of Duty: Black Ops 2 trong khi vẫn chạy 2 phiên bản Elden Ring."
+          },
           "autoSearchGame": {
             "label": "Tìm kiếm các thư mục này sau khi cài đặt trình xử lý",
             "description": "Khi bạn cài đặt một trình xử lý, Nucleus sẽ tìm kiếm trò chơi của nó trong các thư mục bên dưới trước khi hỏi bạn tệp thực thi ở đâu."
