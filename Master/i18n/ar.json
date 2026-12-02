@@ -159,7 +159,8 @@
       "inProgress_two": "{label}، {count} قيد التقدم",
       "inProgress_few": "{label}، {count} قيد التقدم",
       "inProgress_many": "{label}، {count} قيد التقدم",
-      "inProgress_other": "{label}، {count} قيد التقدم"
+      "inProgress_other": "{label}، {count} قيد التقدم",
+      "inputMapping": "التعيين"
     },
     "palette": {
       "label": "بحث",
@@ -2320,7 +2321,8 @@
       "saved": "Input mapping saved.",
       "resetDone": "Reverted to handler defaults.",
       "exported": "Exported {file}.",
-      "imported": "Imported input mapping."
+      "imported": "Imported input mapping.",
+      "whenUsed": "Use this screen when a game only supports Keyboard & Mouse and you want to play with controllers (Controller -> Keyboard & Mouse), or when a game only supports controllers and you want to use Keyboard & Mouse (Keyboard & Mouse -> Controller). You can also customize bindings for games whose handler already enables ProtoInput translation.\nEach config is saved as a shareable JSON file in Nucleus's mappings folder, linked by the game's GUID."
     }
   },
   "host": {

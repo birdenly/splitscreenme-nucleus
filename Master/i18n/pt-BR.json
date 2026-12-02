@@ -147,7 +147,8 @@
       "settings": "Configurações",
       "inProgress_one": "{label}, {count} em andamento",
       "inProgress_other": "{label}, {count} em andamento",
-      "inProgress_many": "{label}, {count} em andamento"
+      "inProgress_many": "{label}, {count} em andamento",
+      "inputMapping": "Mapeamento"
     },
     "palette": {
       "label": "Pesquisar",
@@ -2082,7 +2083,8 @@
       "saved": "Mapeamento salvo.",
       "resetDone": "Restaurado para o padrão do handler.",
       "exported": "Exportado {file}.",
-      "imported": "Mapeamento importado."
+      "imported": "Mapeamento importado.",
+      "whenUsed": "Use esta tela quando um jogo suportar apenas Teclado/Mouse e você quiser jogar com controles (Controle -> Teclado e Mouse), ou quando um jogo suportar apenas controles e você quiser jogar com Teclado/Mouse (Teclado e Mouse -> Controle). Também permite personalizar os botões de jogos cujo handler já usa tradução do ProtoInput.\nCada configuração é salva como um arquivo JSON compartilhável na pasta mappings do Nucleus, ligado pelo GUID do jogo."
     }
   },
   "host": {

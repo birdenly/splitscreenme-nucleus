@@ -3562,6 +3562,8 @@ export interface MessageParamsMap {
   'settings.inputMapping.swapSticksHint': undefined;
   /** Input Mapping */
   'settings.inputMapping.title': undefined;
+  /** Use this screen when a game only supports Keyboard & Mouse and you want to play with controllers (Controlle... */
+  'settings.inputMapping.whenUsed': undefined;
   /** Loading settings */
   'settings.loading': undefined;
   /** Settings sections */
@@ -3880,6 +3882,8 @@ export interface MessageParamsMap {
   'shell.rail.games': undefined;
   /** {label}, {count} in progress */
   'shell.rail.inProgress': { count: number; label: ParamValue };
+  /** Mapping */
+  'shell.rail.inputMapping': undefined;
   /** Main */
   'shell.rail.label': undefined;
   /** LAN Session */

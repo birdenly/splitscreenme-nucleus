@@ -9,6 +9,7 @@ import {
 } from '@/bridge';
 import { useT } from '@/i18n';
 import { useRun } from '@/lib/bridge-ui';
+import { useScreenChrome } from '@/shell/chrome';
 import { Button, cn, Icon, Pane, Select, Spinner, Switch, useToast } from '@/ui';
 
 type ButtonFieldKey =
@@ -32,7 +33,7 @@ type ButtonFieldKey =
   | 'buttonOption';
 
 const VK_NAMES: Record<number, string> = {
-  0: '—',
+  0: '-',
   8: 'Backspace',
   9: 'Tab',
   13: 'Enter',
@@ -121,7 +122,7 @@ const DPAD_AND_SYSTEM: BindingSpec[] = [
   { key: 'buttonOption', label: 'Back / Option' },
 ];
 
-export function InputMappingSection() {
+export default function InputMappingScreen() {
   const t = useT();
   const run = useRun();
   const toast = useToast();
@@ -135,6 +136,10 @@ export function InputMappingSection() {
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [saving, setSaving] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useScreenChrome([{ label: t('shell.rail.inputMapping') }], {
+    base: [{ button: 'A', label: t('common.select') }],
+  });
 
   const games = data?.games ?? [];
   const filteredGames = useMemo(() => {
@@ -158,7 +163,6 @@ export function InputMappingSection() {
     }
   }, [selectedEntry?.gameId, selectedEntry?.mapping]);
 
-  // Capture a keyboard key (Win32 VK code via e.keyCode) when a binding button is active.
   useEffect(() => {
     if (!capturing) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -166,7 +170,6 @@ export function InputMappingSection() {
       e.stopPropagation();
       const vk = e.keyCode || e.which;
       if (vk === 27 && e.shiftKey) {
-        // Shift+Esc cancels capture so plain Esc can still be bound (e.g. Back/Option = Esc).
         setCapturing(null);
         return;
       }
@@ -235,20 +238,18 @@ export function InputMappingSection() {
   };
 
   return (
-    <Pane as="section" id="set-inputMapping" aria-labelledby="set-inputMapping-title" className="scroll-mt-0 px-7 pt-6 pb-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 id="set-inputMapping-title" className="type-h3">
-            {t('settings.inputMapping.title')}
-          </h2>
-          <p className="mt-1 max-w-[70ch] text-small text-ink-3">
-            {t('settings.inputMapping.description')}
+    <div className="grid content-start gap-gutter">
+      <Pane as="header" className="flex flex-wrap items-end gap-6 px-8 pt-8 pb-7">
+        <div className="grid gap-2">
+          <h1 className="type-h1">{t('settings.inputMapping.title')}</h1>
+          <p className="max-w-[78ch] whitespace-pre-line text-ink-2">
+            {t('settings.inputMapping.whenUsed')}
           </p>
         </div>
         {data?.mappingsFolder && (
           <Button
+            className="ml-auto"
             variant="ghost"
-            size="sm"
             data-nav
             onClick={() => void run(() => bridge.app.openPath({ path: data.mappingsFolder }))}
           >
@@ -256,86 +257,93 @@ export function InputMappingSection() {
             {t('settings.inputMapping.openFolder')}
           </Button>
         )}
-      </div>
+      </Pane>
 
       {isPending ? (
-        <div className="mt-5 flex items-center gap-2 text-small text-ink-3">
+        <Pane className="flex items-center gap-2.5 px-8 py-10 text-ink-2">
           <Spinner /> {t('settings.loading')}
-        </div>
+        </Pane>
       ) : games.length === 0 ? (
-        <p className="mt-5 rounded-ctl bg-pane-2 px-4 py-3 text-small text-ink-3">
-          {t('settings.inputMapping.noGames')}
-        </p>
+        <Pane className="px-8 py-10 text-ink-2">{t('settings.inputMapping.noGames')}</Pane>
       ) : (
-        <div className="mt-5 grid gap-5">
-          {/* Game picker */}
-          <div className="grid gap-3 rounded-ctl bg-pane-2 p-4">
-            <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-              <div className="grid gap-1.5">
-                <label className="text-12 font-[620] text-ink-2">
-                  {t('settings.inputMapping.filterGames')}
-                </label>
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder={t('settings.inputMapping.filterPlaceholder')}
-                  className="h-9 w-full rounded-ctl border border-line bg-pane-1 px-3 text-13 text-ink outline-none focus:border-accent"
-                />
-              </div>
-              <div className="grid gap-1.5">
-                <label className="text-12 font-[620] text-ink-2">
-                  {t('settings.inputMapping.selectGame')}
-                </label>
-                <Select
-                  value={selectedEntry?.gameId ?? ''}
-                  onChange={(e) => setSelectedId(e.target.value)}
-                >
-                  {filteredGames.map((g) => (
-                    <option key={g.gameId} value={g.gameId}>
-                      {g.gameName}
-                      {g.hasCustomMapping ? ' ★' : ''}
-                      {g.isKbmOnly ? ' (K/M)' : ''}
-                    </option>
-                  ))}
-                </Select>
-              </div>
-            </div>
+        <div className="grid items-start gap-gutter lg:grid-cols-[minmax(250px,310px)_minmax(0,1fr)]">
+          {/* Left pane: game selector list */}
+          <Pane as="aside" aria-label={t('settings.inputMapping.selectGame')} className="grid gap-3 p-4">
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={t('settings.inputMapping.filterPlaceholder')}
+              className="h-9 w-full rounded-ctl border border-line bg-pane-2 px-3 text-13 text-ink outline-none focus:border-accent"
+            />
+            <ul className="m-0 grid max-h-[65vh] list-none gap-1.5 overflow-auto p-0">
+              {filteredGames.map((g) => {
+                const isSelected = g.gameId === selectedEntry?.gameId;
+                return (
+                  <li key={g.gameId}>
+                    <button
+                      type="button"
+                      data-nav
+                      onClick={() => setSelectedId(g.gameId)}
+                      className={cn(
+                        'grid w-full gap-1 rounded-ctl border-0 px-3 py-2.5 text-left',
+                        isSelected
+                          ? 'bg-ink text-on-light'
+                          : 'bg-pane-2 text-ink hover:bg-pane-3',
+                      )}
+                    >
+                      <span className="truncate text-13 font-[650]">{g.gameName}</span>
+                      <span className="flex flex-wrap gap-1.5 text-11 opacity-80">
+                        {g.hasCustomMapping && <span>★ {t('settings.inputMapping.badgeCustomJson')}</span>}
+                        {g.isKbmOnly && <span>{t('settings.inputMapping.badgeKbmOnly')}</span>}
+                        {g.isControllerOnly && <span>{t('settings.inputMapping.badgeControllerOnly')}</span>}
+                        {g.handlerControllerToKbm && <span>{t('settings.inputMapping.badgeHandlerC2K')}</span>}
+                        {g.handlerKbmToController && <span>{t('settings.inputMapping.badgeHandlerK2C')}</span>}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </Pane>
 
-            {selectedEntry && (
-              <div className="flex flex-wrap items-center gap-2 text-12 text-ink-3">
-                <span className="font-mono text-ink-2">GUID: {selectedEntry.gameId}</span>
-                {selectedEntry.hasCustomMapping && (
-                  <span className="rounded bg-accent/18 px-2 py-0.5 font-[620] text-accent">
-                    {t('settings.inputMapping.badgeCustomJson')}
-                  </span>
-                )}
-                {selectedEntry.isKbmOnly && (
-                  <span className="rounded bg-pane-3 px-2 py-0.5 text-ink-2">
-                    {t('settings.inputMapping.badgeKbmOnly')}
-                  </span>
-                )}
-                {selectedEntry.isControllerOnly && (
-                  <span className="rounded bg-pane-3 px-2 py-0.5 text-ink-2">
-                    {t('settings.inputMapping.badgeControllerOnly')}
-                  </span>
-                )}
-                {selectedEntry.handlerControllerToKbm && (
-                  <span className="rounded bg-ok/16 px-2 py-0.5 text-ok">
-                    {t('settings.inputMapping.badgeHandlerC2K')}
-                  </span>
-                )}
-                {selectedEntry.handlerKbmToController && (
-                  <span className="rounded bg-ok/16 px-2 py-0.5 text-ok">
-                    {t('settings.inputMapping.badgeHandlerK2C')}
-                  </span>
-                )}
+          {/* Right pane: editor for selected game */}
+          {selectedEntry && draft && (
+            <Pane as="section" className="grid gap-5 p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+                <div>
+                  <h2 className="type-h3">{selectedEntry.gameName}</h2>
+                  <p className="mt-0.5 font-mono text-12 text-ink-3">GUID: {selectedEntry.gameId}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 text-12">
+                  {selectedEntry.hasCustomMapping && (
+                    <span className="rounded bg-accent/18 px-2.5 py-1 font-[620] text-accent">
+                      {t('settings.inputMapping.badgeCustomJson')}
+                    </span>
+                  )}
+                  {selectedEntry.isKbmOnly && (
+                    <span className="rounded bg-pane-2 px-2.5 py-1 text-ink-2">
+                      {t('settings.inputMapping.badgeKbmOnly')}
+                    </span>
+                  )}
+                  {selectedEntry.isControllerOnly && (
+                    <span className="rounded bg-pane-2 px-2.5 py-1 text-ink-2">
+                      {t('settings.inputMapping.badgeControllerOnly')}
+                    </span>
+                  )}
+                  {selectedEntry.handlerControllerToKbm && (
+                    <span className="rounded bg-ok/16 px-2.5 py-1 text-ok">
+                      {t('settings.inputMapping.badgeHandlerC2K')}
+                    </span>
+                  )}
+                  {selectedEntry.handlerKbmToController && (
+                    <span className="rounded bg-ok/16 px-2.5 py-1 text-ok">
+                      {t('settings.inputMapping.badgeHandlerK2C')}
+                    </span>
+                  )}
+                </div>
               </div>
-            )}
-          </div>
 
-          {draft && (
-            <>
               {/* Mode & tuning */}
               <div className="grid gap-4 rounded-ctl bg-pane-2 p-4">
                 <div className="grid gap-1.5">
@@ -462,7 +470,7 @@ export function InputMappingSection() {
                   <Icon name={showAdvanced ? 'chev-d' : 'chev-r'} className="size-4" />
                 </button>
                 {showAdvanced && (
-                  <div className="mt-3 grid gap-2.5 border-t border-line pt-3 sm:grid-cols-2">
+                  <div className="mt-3 grid gap-2.5 border-t border-line pt-3 sm:grid-cols-2 lg:grid-cols-3">
                     {(
                       [
                         ['scanner', 'Pixel Scanner'],
@@ -525,18 +533,18 @@ export function InputMappingSection() {
                     }}
                   />
                 </div>
-                {selectedEntry?.hasCustomMapping && (
+                {selectedEntry.hasCustomMapping && (
                   <Button variant="ghost" disabled={saving} onClick={() => void handleReset()} data-nav>
                     <Icon name="trash" />
                     {t('settings.inputMapping.reset')}
                   </Button>
                 )}
               </div>
-            </>
+            </Pane>
           )}
         </div>
       )}
-    </Pane>
+    </div>
   );
 }
 
@@ -559,7 +567,7 @@ function BindingGroup({
   return (
     <div className="grid gap-2">
       <div className="text-12 font-[650] uppercase tracking-wider text-ink-3">{title}</div>
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
         {specs.map((spec) => {
           const active = capturing === spec.key;
           const vk = draft[spec.key];

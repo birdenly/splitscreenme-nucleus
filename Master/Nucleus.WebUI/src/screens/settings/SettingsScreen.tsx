@@ -8,7 +8,6 @@ import { cn, Icon, Pane, Spinner } from '@/ui';
 import { About } from './About';
 import { BackupSection } from './BackupSection';
 import { InformationTools } from './InformationTools';
-import { InputMappingSection } from './InputMappingSection';
 import { SettingRow } from './fields';
 import { GameFoldersEditor } from './GameFoldersEditor';
 import { holds, sectionIcon, useSettingsSaver } from './model';
@@ -47,13 +46,6 @@ export default function SettingsScreen() {
     if (!list.some((e) => e.id === 'players')) {
       const at = list.findIndex((e) => e.id === 'general');
       list.splice(at + 1, 0, { id: 'players', title: t('settings.players.title'), description: t('settings.players.description') });
-    }
-    const gamepadIdx = list.findIndex((e) => e.id === 'gamepad');
-    const mappingEntry: NavEntry = { id: 'inputMapping', title: t('settings.inputMapping.title') };
-    if (gamepadIdx >= 0) {
-      list.splice(gamepadIdx + 1, 0, mappingEntry);
-    } else {
-      list.push(mappingEntry);
     }
     return [
       ...list,
@@ -145,7 +137,6 @@ export default function SettingsScreen() {
 
       <div className="grid min-w-0 gap-gutter">
         {entries.map((entry) => {
-          if (entry.id === 'inputMapping') return <InputMappingSection key="inputMapping" />;
           if (entry.id === 'backup') return <BackupSection key="backup" />;
           if (entry.id === 'infoTools') return <InformationTools key="infoTools" />;
           if (entry.id === 'about') return <About key="about" />;
