@@ -1314,6 +1314,8 @@
       "nucleusMismatch": "Nucles 版本不符。您仍然可以繼續。",
       "identityConflict": "偵測到 {count} 身份衝突。在繼續之前檢查玩家姓名和 ID。",
       "ready": "沒有偵測到衝突。",
+      "notInLibrary": "遊戲尚未在您的庫中。繼續時，選擇其可執行檔。",
+      "readyToSetup": "處理程序已驗證。啟動時將檢查暱稱和 Steam ID 衝突。",
       "continue": "繼續處理程序設定"
     },
     "conflicts": {

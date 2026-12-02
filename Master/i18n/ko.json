@@ -1314,6 +1314,8 @@
       "nucleusMismatch": "Nucleus 버전이 일치하지 않습니다. 계속할 수 있습니다.",
       "identityConflict": "{count} 신원 충돌이 감지되었습니다. 계속하기 전에 플레이어 이름과 ID를 검토하세요.",
       "ready": "충돌이 감지되지 않았습니다.",
+      "notInLibrary": "게임이 아직 라이브러리에 없습니다. 계속할 때 실행 파일을 선택하십시오.",
+      "readyToSetup": "핸들러가 확인되었습니다. 닉네임과 Steam ID 충돌은 실행 시 확인됩니다.",
       "continue": "계속해서 핸들러 설정"
     },
     "conflicts": {

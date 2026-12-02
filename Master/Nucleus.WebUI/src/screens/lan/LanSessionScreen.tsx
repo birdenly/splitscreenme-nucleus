@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { bridge, type LanCheckResult, type LanSessionInfo } from '@/bridge';
+import { useAddGame } from '@/features/add-game';
 import { useI18n } from '@/i18n';
+import { useLibrary } from '@/lib/library';
 import { useScreenChrome } from '@/shell/chrome';
 import { Button, Icon, Pane, Spinner, cn, useToast } from '@/ui';
 
@@ -9,6 +11,8 @@ export default function LanSessionScreen() {
   const { t } = useI18n();
   const navigate = useNavigate();
   const toast = useToast();
+  const { data: library = [] } = useLibrary();
+  const { pickExecutable, addGameAt } = useAddGame();
   const [sessions, setSessions] = useState<LanSessionInfo[]>([]);
   const [selected, setSelected] = useState<LanSessionInfo | null>(null);
   const [check, setCheck] = useState<LanCheckResult | null>(null);
@@ -50,6 +54,22 @@ export default function LanSessionScreen() {
     }
   };
 
+  const selectedInLibrary = Boolean(
+    selected && library.some((g) => g.id.toLowerCase() === selected.gameId.toLowerCase()),
+  );
+
+  const handleContinue = async () => {
+    if (!selected) return;
+    if (!selectedInLibrary) {
+      const exePath = await pickExecutable({ gameName: selected.gameName });
+      if (!exePath) return;
+      const added = await addGameAt(exePath, { handlerGameId: selected.gameId });
+      if (!added) return;
+    }
+    await bridge.lanSession.startJoin({ session: selected });
+    navigate(`/library/${encodeURIComponent(selected.gameId)}/setup`);
+  };
+
   return (
     <div className="grid content-start gap-gutter">
       <Pane as="header" className="flex flex-wrap items-end gap-6 px-8 pt-8 pb-7">
@@ -77,26 +97,49 @@ export default function LanSessionScreen() {
         <CheckPanel
           session={selected}
           result={check}
+          inLibrary={selectedInLibrary}
           checking={checking}
-          onContinue={async () => {
-            if (!selected) return;
-            await bridge.lanSession.startJoin({ session: selected });
-            navigate(`/library/${encodeURIComponent(selected.gameId)}/setup`);
-          }}
+          onContinue={() => void handleContinue()}
         />
       </div>
     </div>
   );
 }
 
-function CheckPanel({ session, result, checking, onContinue }: { session: LanSessionInfo | null; result: LanCheckResult | null; checking: boolean; onContinue: () => void }) {
+function CheckPanel({
+  session,
+  result,
+  inLibrary,
+  checking,
+  onContinue,
+}: {
+  session: LanSessionInfo | null;
+  result: LanCheckResult | null;
+  inLibrary: boolean;
+  checking: boolean;
+  onContinue: () => void;
+}) {
   const { t } = useI18n();
-  return <Pane as="section" aria-labelledby="lan-check-title" className="px-6 pt-6 pb-5"><h2 id="lan-check-title" className="type-h3">{t('lanSession.check.title')}</h2>{!session ? <p className="mt-3 text-ink-2">{t('lanSession.check.select')}</p> : <div className="mt-4 grid gap-3"><div className="rounded-pane-2 bg-pane-2 px-4 py-3 text-13 text-ink-2"><div className="font-semibold text-ink">{session.gameName}</div><div>{session.machineName} · {session.ipAddress}</div></div>{checking && <div className="flex items-center gap-2 text-ink-2"><Spinner /> {t('lanSession.check.running')}</div>}{result && <CheckResult result={result} />}{result?.canContinue && <Button variant="primary" onClick={onContinue} data-nav>{t('lanSession.check.continue')}</Button>}</div>}</Pane>;
+  return <Pane as="section" aria-labelledby="lan-check-title" className="px-6 pt-6 pb-5"><h2 id="lan-check-title" className="type-h3">{t('lanSession.check.title')}</h2>{!session ? <p className="mt-3 text-ink-2">{t('lanSession.check.select')}</p> : <div className="mt-4 grid gap-3"><div className="rounded-pane-2 bg-pane-2 px-4 py-3 text-13 text-ink-2"><div className="font-semibold text-ink">{session.gameName}</div><div>{session.machineName} · {session.ipAddress}</div></div>{checking && <div className="flex items-center gap-2 text-ink-2"><Spinner /> {t('lanSession.check.running')}</div>}{result && <CheckResult result={result} inLibrary={inLibrary} />}{result?.canContinue && <Button variant="primary" onClick={onContinue} data-nav>{t('lanSession.check.continue')}</Button>}</div>}</Pane>;
 }
 
-function CheckResult({ result }: { result: LanCheckResult }) {
+function CheckResult({ result, inLibrary }: { result: LanCheckResult; inLibrary: boolean }) {
   const { t } = useI18n();
-  return <div className="grid gap-2 text-13" role="status"><CheckLine ok={result.handlerInstalled} text={result.handlerInstalled ? t('lanSession.check.handlerInstalled') : t('lanSession.check.handlerMissing')} blocking={!result.handlerInstalled} />{result.handlerInstalled && result.handlerVersionMatch === false && <CheckLine ok={false} text={t('lanSession.check.handlerMismatch')} warning />}{!result.nucleusVersionMatch && <CheckLine ok={false} text={t('lanSession.check.nucleusMismatch')} warning />}{result.identityConflict && <CheckLine ok={false} text={t('lanSession.check.identityConflict', { count: String(result.conflictingIdentityCount) })} warning />}{result.handlerInstalled && result.handlerVersionMatch !== false && result.nucleusVersionMatch && !result.identityConflict && <CheckLine ok text={t('lanSession.check.ready')} />}</div>;
+  return (
+    <div className="grid gap-2 text-13" role="status">
+      <CheckLine
+        ok={result.handlerInstalled}
+        text={result.handlerInstalled ? t('lanSession.check.handlerInstalled') : t('lanSession.check.handlerMissing')}
+        blocking={!result.handlerInstalled}
+      />
+      {result.handlerInstalled && !inLibrary && <CheckLine ok={false} text={t('lanSession.check.notInLibrary')} warning />}
+      {result.handlerInstalled && result.handlerVersionMatch === false && (
+        <CheckLine ok={false} text={t('lanSession.check.handlerMismatch')} warning />
+      )}
+      {!result.nucleusVersionMatch && <CheckLine ok={false} text={t('lanSession.check.nucleusMismatch')} warning />}
+      {result.handlerInstalled && <CheckLine ok text={t('lanSession.check.readyToSetup')} />}
+    </div>
+  );
 }
 
 function CheckLine({ ok, text, warning = false, blocking = false }: { ok: boolean; text: string; warning?: boolean; blocking?: boolean }) {

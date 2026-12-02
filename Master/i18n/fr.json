@@ -1430,6 +1430,8 @@
       "nucleusMismatch": "Les versions du noyau ne correspondent pas. Vous pouvez toujours continuer.",
       "identityConflict": "Conflit d'identité {count} détecté. Vérifiez les noms et identifiants des joueurs avant de continuer.",
       "ready": "Aucun conflit n'a été détecté.",
+      "notInLibrary": "Le jeu n'est pas encore dans votre bibliothèque. En continuant, sélectionnez son exécutable.",
+      "readyToSetup": "Gestionnaire vérifié. Les conflits de pseudo et d’identifiant Steam seront vérifiés lors du lancement.",
       "continue": "Continuer la configuration du gestionnaire"
     },
     "conflicts": {

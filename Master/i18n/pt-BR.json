@@ -1420,6 +1420,8 @@
       "nucleusMismatch": "As versões do Nucleus não correspondem. Ainda é possível continuar.",
       "identityConflict": "Conflito de identidade detectado ({count}). Revise nomes e IDs antes de continuar.",
       "ready": "Nenhum conflito foi detectado.",
+      "notInLibrary": "O jogo ainda não está na sua biblioteca. Ao continuar, selecione o executável dele.",
+      "readyToSetup": "Handler verificado. Os conflitos de apelido e Steam ID serão verificados ao iniciar.",
       "continue": "Continuar para a configuração do handler"
     },
     "conflicts": {

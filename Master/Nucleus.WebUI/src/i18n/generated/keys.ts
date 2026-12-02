@@ -1938,10 +1938,14 @@ export interface MessageParamsMap {
   'lanSession.check.handlerMissing': undefined;
   /** {count} identity conflict detected. Review player names and IDs before continuing. */
   'lanSession.check.identityConflict': { count: ParamValue };
+  /** Game is not in your library yet. When continuing, select its executable. */
+  'lanSession.check.notInLibrary': undefined;
   /** Nucleus versions do not match. You can still continue. */
   'lanSession.check.nucleusMismatch': undefined;
   /** No conflicts were detected. */
   'lanSession.check.ready': undefined;
+  /** Handler verified. Nickname and Steam ID conflicts will be checked when launching. */
+  'lanSession.check.readyToSetup': undefined;
   /** Checking this sessionâ€¦ */
   'lanSession.check.running': undefined;
   /** Select a session to check its handler and versions. */

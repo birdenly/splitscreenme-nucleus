@@ -1430,6 +1430,8 @@
       "nucleusMismatch": "Las versiones del núcleo no coinciden. Aún puedes continuar.",
       "identityConflict": "{count} conflicto de identidad detectado. Revise los nombres y las identificaciones de los jugadores antes de continuar.",
       "ready": "No se detectaron conflictos.",
+      "notInLibrary": "El juego aún no está en tu biblioteca. Al continuar, seleccione su ejecutable.",
+      "readyToSetup": "Controlador verificado. Los conflictos de apodo e ID de Steam se comprobarán al iniciar.",
       "continue": "Continuar con la configuración del controlador"
     },
     "conflicts": {

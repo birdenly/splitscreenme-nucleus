@@ -1314,6 +1314,8 @@
       "nucleusMismatch": "Các phiên bản hạt nhân không khớp. Bạn vẫn có thể tiếp tục.",
       "identityConflict": "{count} đã phát hiện thấy xung đột danh tính. Xem lại tên và ID người chơi trước khi tiếp tục.",
       "ready": "Không có xung đột nào được phát hiện.",
+      "notInLibrary": "Trò chơi chưa có trong thư viện của bạn. Khi tiếp tục, hãy chọn tệp thực thi của nó.",
+      "readyToSetup": "Đã xác minh trình xử lý. Xung đột tên và ID Steam sẽ được kiểm tra khi khởi chạy.",
       "continue": "Tiếp tục thiết lập trình xử lý"
     },
     "conflicts": {

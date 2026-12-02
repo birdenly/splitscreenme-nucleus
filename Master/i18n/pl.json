@@ -1488,6 +1488,8 @@
       "nucleusMismatch": "Wersje jądra nie są zgodne. Nadal możesz kontynuować.",
       "identityConflict": "{count} Wykryto konflikt tożsamości. Zanim przejdziesz dalej, przejrzyj nazwy i identyfikatory graczy.",
       "ready": "Nie wykryto żadnych konfliktów.",
+      "notInLibrary": "Gra nie jest jeszcze w Twojej bibliotece. Kontynuując, wybierz plik wykonywalny.",
+      "readyToSetup": "Handlowiec zweryfikowany. Konflikty pseudonimu i Steam ID zostaną sprawdzone podczas uruchamiania.",
       "continue": "Kontynuuj konfigurację modułu obsługi"
     },
     "conflicts": {

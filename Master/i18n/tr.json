@@ -1372,6 +1372,8 @@
       "nucleusMismatch": "Nucleus sürümleri eşleşmiyor. Hala devam edebilirsiniz.",
       "identityConflict": "{count} kimlik çakışması algılandı. Devam etmeden önce oyuncu adlarını ve kimliklerini inceleyin.",
       "ready": "Hiçbir çakışma tespit edilmedi.",
+      "notInLibrary": "Oyun henüz kütüphanenizde değil. Devam ederken yürütülebilir dosyayı seçin.",
+      "readyToSetup": "İşleyici doğrulandı. Başlatma sırasında takma ad ve Steam ID çakışmaları kontrol edilecektir.",
       "continue": "İşleyici kurulumuna devam edin"
     },
     "conflicts": {

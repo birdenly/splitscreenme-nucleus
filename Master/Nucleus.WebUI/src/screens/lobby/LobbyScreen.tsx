@@ -79,7 +79,6 @@ export default function LobbyScreen() {
   const [launching, setLaunching] = useState(false);
   const [lanConflicts, setLanConflicts] = useState<LanIdentityConflict[]>([]);
   const [lanConflictOpen, setLanConflictOpen] = useState(false);
-  const lastPromptedSig = useRef<string>('');
   const [announcement, setAnnouncement] = useState('');
   const [pings, setPings] = useState<Record<string, number>>({});
   const [flashes, setFlashes] = useState<Record<string, number>>({});
@@ -318,19 +317,6 @@ export default function LobbyScreen() {
       return [];
     }
   }, [joiningSession, snap]);
-
-  const playersSig = snap?.players.map((p) => `${p.number}:${p.nickname ?? ''}:${p.steamId ?? ''}`).join('|') ?? '';
-
-  useEffect(() => {
-    void checkLanConflicts();
-  }, [joiningSession?.sessionId, playersSig, checkLanConflicts]);
-
-  useEffect(() => {
-    if (!joiningSession || !snap?.flow.canPlay || lanConflicts.length === 0) return;
-    if (lastPromptedSig.current === playersSig) return;
-    lastPromptedSig.current = playersSig;
-    setLanConflictOpen(true);
-  }, [joiningSession, snap?.flow.canPlay, lanConflicts.length, playersSig]);
 
   const launch = async () => {
     if (!snap?.flow.canPlay) return;

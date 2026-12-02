@@ -1372,6 +1372,8 @@
       "nucleusMismatch": "Nucleus-Versionen stimmen nicht überein. Sie können trotzdem fortfahren.",
       "identityConflict": "{count} Identitätskonflikt erkannt. Überprüfen Sie die Namen und IDs der Spieler, bevor Sie fortfahren.",
       "ready": "Es wurden keine Konflikte festgestellt.",
+      "notInLibrary": "Das Spiel befindet sich noch nicht in Ihrer Bibliothek. Wenn Sie fortfahren, wählen Sie die ausführbare Datei aus.",
+      "readyToSetup": "Handler verifiziert. Konflikte zwischen Spitznamen und Steam-ID werden beim Start überprüft.",
       "continue": "Fahren Sie mit der Handler-Einrichtung fort"
     },
     "conflicts": {
