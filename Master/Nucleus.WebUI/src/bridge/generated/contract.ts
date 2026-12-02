@@ -1722,6 +1722,8 @@ export interface SessionSnapshot {
   error?: string;
   /** Crash report of the last failed launch (exception, hints, report file), shown with `SessionSnapshot.error`. */
   errorDetails?: string;
+  /** Direct FAQ link matching `SessionSnapshot.error`, when available. */
+  errorHelpUrl?: string;
   /** Actions and their hotkeys. */
   actions: SessionActionInfo[];
   /** Hotkey that stops the session, for example "Ctrl+E". */

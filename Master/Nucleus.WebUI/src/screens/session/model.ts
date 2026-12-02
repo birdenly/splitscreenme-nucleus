@@ -13,6 +13,8 @@ export interface SessionView {
   error?: string;
   /** Crash report of the failed launch, shown on demand. */
   errorDetails?: string;
+  /** Direct FAQ link matching the failure reason, when available. */
+  errorHelpUrl?: string;
   /** The host's summary of the session that ended. */
   summary?: SessionSummary;
 }
