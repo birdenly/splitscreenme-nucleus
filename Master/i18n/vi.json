@@ -1329,7 +1329,7 @@
       "steamIdInUse": "Steam ID đang được sử dụng trên máy chủ",
       "randomize": "Chọn ngẫu nhiên",
       "saveAndContinue": "Lưu và kiểm tra lại",
-      "saveProfileHint": "Khuyến nghị: hãy bật tính năng này để lưu các tên và ID đã cập nhật này vào một hồ sơ để bạn không phải thay đổi chúng lần sau.",
+      "saveProfileHint": "Khuyến nghị: hãy bật tính năng này để lưu các tên và ID đã cập nhật này. Một số trò chơi cũng lưu bằng tên hoặc ID của bạn, vì vậy việc khởi chạy lại hồ sơ này sẽ cho phép bạn tiếp tục lưu.",
       "blockedError": "Giải quyết xung đột biệt hiệu LAN/Steam ID trước khi khởi chạy.",
       "banner": "{count} Xung đột mạng LAN với {host}",
       "resolve": "giải quyết"

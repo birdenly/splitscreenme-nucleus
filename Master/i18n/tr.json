@@ -1388,7 +1388,7 @@
       "steamIdInUse": "Ana bilgisayarda kullanılan Steam ID",
       "randomize": "Rastgeleleştir",
       "saveAndContinue": "Kaydet ve Yeniden Kontrol Et",
-      "saveProfileHint": "Önerilir: Bir dahaki sefere bunları tekrar değiştirmenize gerek kalmaması için bu güncellenmiş adları ve kimlikleri bir profile kaydetmek için bunu etkin tutun.",
+      "saveProfileHint": "Önerilen: Güncellenen bu adları ve kimlikleri kaydetmek için bunu etkin tutun. Bazı oyunlar adınızı veya kimliğinizi kullanarak da kaydeder; dolayısıyla bu profili tekrar başlatmak, kaydetmenizi korumanıza olanak tanır.",
       "blockedError": "Başlatmadan önce LAN takma adı/Steam ID çakışmalarını çözün.",
       "banner": "{count} LAN çakışmaları {host} ile",
       "resolve": "Çöz"

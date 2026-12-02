@@ -1385,7 +1385,7 @@
       "steamIdInUse": "Steam ID in use on host",
       "randomize": "Randomize",
       "saveAndContinue": "Save & Re-check",
-      "saveProfileHint": "Recommended: keep this enabled to save these updated names and IDs to a profile so you don't have to change them again next time.",
+      "saveProfileHint": "Recommended: keep this enabled to save these updated names and IDs. Some games also save using your name or ID, so launching this profile again lets you keep your save.",
       "blockedError": "Resolve LAN nickname/Steam ID conflicts before launching.",
       "banner": "{count} LAN conflict(s) with {host}",
       "resolve": "Resolve"

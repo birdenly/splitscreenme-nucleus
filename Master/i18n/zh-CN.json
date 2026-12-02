@@ -1329,7 +1329,7 @@
       "steamIdInUse": "主机上正在使用 Steam ID",
       "randomize": "随机化",
       "saveAndContinue": "保存并重新检查",
-      "saveProfileHint": "建议：保持启用状态以将这些更新的名称和 ID 保存到配置文件中，这样您下次就不必再次更改它们。",
+      "saveProfileHint": "建议：保持启用状态以保存这些更新的名称和 ID。有些游戏还会使用您的姓名或 ID 进行保存，因此再次启动此配置文件可以让您保留保存的内容。",
       "blockedError": "在启动前解决 LAN 昵称/Steam ID 冲突。",
       "banner": "{count} LAN 与 {host} 冲突",
       "resolve": "解决"

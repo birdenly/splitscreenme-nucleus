@@ -1506,7 +1506,7 @@
       "steamIdInUse": "Identyfikator Steam używany na hoście",
       "randomize": "Losuj",
       "saveAndContinue": "Zapisz i sprawdź ponownie",
-      "saveProfileHint": "Zalecane: włącz tę opcję, aby zapisać zaktualizowane nazwy i identyfikatory w profilu, dzięki czemu nie będziesz musiał ich ponownie zmieniać następnym razem.",
+      "saveProfileHint": "Zalecane: pozostaw tę opcję włączoną, aby zapisać zaktualizowane nazwy i identyfikatory. Niektóre gry zapisują także przy użyciu Twojego imienia i nazwiska lub identyfikatora, więc ponowne uruchomienie tego profilu pozwoli Ci zachować zapisany zapis.",
       "blockedError": "Rozwiąż konflikty dotyczące pseudonimu LAN/identyfikatora Steam przed uruchomieniem.",
       "banner": "{count} Konflikt(y) sieci LAN z {host}",
       "resolve": "Rozwiąż"

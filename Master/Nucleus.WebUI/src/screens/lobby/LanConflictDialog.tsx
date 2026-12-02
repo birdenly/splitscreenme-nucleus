@@ -81,7 +81,7 @@ export function LanConflictDialog({
         slots: updatedSlots,
       });
       if (validation.length > 0) {
-        setError(validation.map((v) => v.message).join(' '));
+        setError(Array.from(new Set(validation.map((v) => v.message))).join(' '));
         return;
       }
 
