@@ -2055,6 +2055,10 @@
             "label": "Oyun profillerini devre dışı bırak",
             "description": "Nucleus, oyun başına profiller yerine bu genel ayarları kullanır."
           },
+          "nucleusMultiInstances": {
+            "label": "Birden fazla Nucleus Co-op örneği",
+            "description": "Bu, aynı anda birden fazla Nucleus Co-op örneği açmanıza ve farklı oyunları eş zamanlı çalıştırmanıza olanak tanıyan deneysel bir seçenektir. Böylece farklı zevklere sahip kişiler herkes için tek bir oyun seçmek zorunda kalmadan kendi oyunlarını paralel olarak oynayabilir. Örneğin, 2 Elden Ring örneği çalışırken aynı anda 2 Call of Duty: Black Ops 2 örneği başlatabilirsiniz."
+          },
           "autoSearchGame": {
             "label": "Bir işleyici kurulumundan sonra bu klasörleri arayın",
             "description": "Bir işleyici yüklediğinizde Nucleus, yürütülebilir dosyanın nerede olduğunu sormadan önce aşağıdaki klasörlerde oyununu arar."

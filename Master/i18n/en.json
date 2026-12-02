@@ -2053,6 +2053,10 @@
             "label": "Disable game profiles",
             "description": "Nucleus uses these global settings instead of per-game profiles."
           },
+          "nucleusMultiInstances": {
+            "label": "Multiple Nucleus Co-op instances",
+            "description": "This is an experimental option that lets you open multiple Nucleus Co-op instances simultaneously, allowing different games to run at the same time. That way, people with different tastes can play their own games in parallel without having to pick a single game for everyone. For example, you can launch 2 instances of Call of Duty: Black Ops 2 while also running 2 instances of Elden Ring."
+          },
           "autoSearchGame": {
             "label": "Search these folders after a handler install",
             "description": "When you install a handler, Nucleus looks for its game in the folders below before asking you where the executable is."

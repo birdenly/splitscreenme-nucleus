@@ -2207,6 +2207,10 @@
             "label": "Wyłącz profile gier",
             "description": "Nucleus używa tych ustawień globalnych zamiast profili dla poszczególnych gier."
           },
+          "nucleusMultiInstances": {
+            "label": "Wiele instancji Nucleus Co-op",
+            "description": "To opcja eksperymentalna, która pozwala otwierać wiele instancji Nucleus Co-op jednocześnie, umożliwiając uruchamianie różnych gier w tym samym czasie. Dzięki temu osoby o różnych gustach mogą grać w swoje gry równolegle, bez konieczności wybierania jednej wspólnej gry. Na przykład można uruchomić 2 instancje Call of Duty: Black Ops 2 podczas jednoczesnego działania 2 instancji Elden Ring."
+          },
           "autoSearchGame": {
             "label": "Przeszukaj te foldery po zainstalowaniu modułu obsługi",
             "description": "Kiedy instalujesz moduł obsługi, Nucleus szuka swojej gry w poniższych folderach, zanim zapyta Cię, gdzie znajduje się plik wykonywalny."

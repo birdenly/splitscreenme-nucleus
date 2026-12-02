@@ -238,6 +238,9 @@ public static class SettingsCatalog
             () => App_Misc.DisableGameProfiles, v => App_Misc.DisableGameProfiles = v);
         profiles.Effects = SettingEffects.GameProfiles;
         list.Add(profiles);
+        list.Add(Toggle("general", "misc.nucleusMultiInstances", T("host.settings.fields.misc.nucleusMultiInstances.label"),
+            T("host.settings.fields.misc.nucleusMultiInstances.description"), false,
+            () => App_Misc.NucleusMultiInstances, v => App_Misc.NucleusMultiInstances = v));
 
         // ---- Players tab options ----
         list.Add(Toggle("players", "players.assignGamepadsByIndex", T("host.settings.fields.players.assignGamepadsByIndex.label"),
