@@ -1329,6 +1329,7 @@
       "steamIdInUse": "主機上正在使用 Steam ID",
       "randomize": "隨機化",
       "saveAndContinue": "儲存並重新檢查",
+      "saveProfileHint": "",
       "blockedError": "在啟動前解決 LAN 暱稱/Steam ID 衝突。",
       "banner": "{count} LAN 與 {host} 衝突",
       "resolve": "解決"

@@ -421,6 +421,8 @@ export default function LobbyScreen() {
         open={lanConflictOpen}
         joiningSession={joiningSession}
         conflicts={lanConflicts}
+        saveProfileOnLaunch={snap.saveProfileOnLaunch}
+        onToggleSaveProfile={(on) => void commands.setSaveProfileOnLaunch(on)}
         onResolved={checkLanConflicts}
         onClose={() => setLanConflictOpen(false)}
       />

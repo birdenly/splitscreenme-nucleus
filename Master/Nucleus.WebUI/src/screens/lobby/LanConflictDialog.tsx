@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { bridge, type LanIdentityConflict, type LanSessionInfo } from '@/bridge';
 import { useI18n } from '@/i18n';
-import { Button, Dialog, Icon, PlayerTag, Spinner, cn } from '@/ui';
+import { Button, Dialog, Icon, PlayerTag, Spinner, Switch, cn } from '@/ui';
 
 interface LanConflictDialogProps {
   open: boolean;
   joiningSession: LanSessionInfo | null;
   conflicts: LanIdentityConflict[];
+  saveProfileOnLaunch: boolean;
+  onToggleSaveProfile: (enabled: boolean) => void;
   onResolved: () => Promise<LanIdentityConflict[]>;
   onClose: () => void;
 }
@@ -21,7 +23,15 @@ function randomSteamId(): string {
   return `76561199${suffix}`;
 }
 
-export function LanConflictDialog({ open, joiningSession, conflicts, onResolved, onClose }: LanConflictDialogProps) {
+export function LanConflictDialog({
+  open,
+  joiningSession,
+  conflicts,
+  saveProfileOnLaunch,
+  onToggleSaveProfile,
+  onResolved,
+  onClose,
+}: LanConflictDialogProps) {
   const { t } = useI18n();
   const [edits, setEdits] = useState<Record<number, DraftEdit>>({});
   const [saving, setSaving] = useState(false);
@@ -181,6 +191,18 @@ export function LanConflictDialog({ open, joiningSession, conflicts, onResolved,
             {error}
           </p>
         )}
+
+        <div className="grid gap-1.5 rounded-pane-2 bg-pane-2 px-4 py-3">
+          <label className="flex items-center justify-between gap-3 text-13 font-[580] text-ink">
+            <span>{t('setup.launch.saveProfile')}</span>
+            <Switch
+              checked={saveProfileOnLaunch}
+              onChange={onToggleSaveProfile}
+              aria-label={t('setup.launch.saveProfile')}
+            />
+          </label>
+          <p className="text-12 leading-[1.4] text-ink-3">{t('lanSession.conflicts.saveProfileHint')}</p>
+        </div>
 
         <div className="flex justify-end gap-2">
           <Button variant="ghost" onClick={onClose} disabled={saving} data-nav>

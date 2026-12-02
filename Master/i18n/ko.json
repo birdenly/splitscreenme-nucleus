@@ -1329,6 +1329,7 @@
       "steamIdInUse": "호스트에서 사용 중인 Steam ID",
       "randomize": "무작위화",
       "saveAndContinue": "저장하고 다시 확인하세요",
+      "saveProfileHint": "권장 사항: 업데이트된 이름과 ID를 프로필에 저장하여 다음에 다시 변경할 필요가 없도록 하려면 이 기능을 활성화된 상태로 유지하세요.",
       "blockedError": "실행하기 전에 LAN 닉네임/Steam ID 충돌을 해결하세요.",
       "banner": "{count} {host}과(와) LAN 충돌",
       "resolve": "해결"

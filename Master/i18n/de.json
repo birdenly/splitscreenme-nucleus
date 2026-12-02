@@ -1388,6 +1388,7 @@
       "steamIdInUse": "Steam-ID wird auf dem Host verwendet",
       "randomize": "Randomisieren",
       "saveAndContinue": "Speichern und erneut prüfen",
+      "saveProfileHint": "Empfohlen: Lassen Sie diese Option aktiviert, um diese aktualisierten Namen und IDs in einem Profil zu speichern, damit Sie sie beim nächsten Mal nicht erneut ändern müssen.",
       "blockedError": "Lösen Sie Konflikte zwischen LAN-Spitznamen und Steam-ID vor dem Start.",
       "banner": "{count} LAN-Konflikt(e) mit {host}",
       "resolve": "Lösen"

@@ -1329,6 +1329,7 @@
       "steamIdInUse": "ホストで使用中の Steam ID",
       "randomize": "ランダム化",
       "saveAndContinue": "保存して再確認する",
+      "saveProfileHint": "推奨: これを有効にして、これらの更新された名前と ID をプロファイルに保存し、次回再度変更する必要がないようにします。",
       "blockedError": "起動する前に、LAN ニックネーム/Steam ID の競合を解決してください。",
       "banner": "{count} LAN と {host} の競合",
       "resolve": "解決する"

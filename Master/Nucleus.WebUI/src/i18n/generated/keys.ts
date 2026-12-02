@@ -1974,6 +1974,8 @@ export interface MessageParamsMap {
   'lanSession.conflicts.resolve': undefined;
   /** Save & Re-check */
   'lanSession.conflicts.saveAndContinue': undefined;
+  /** Recommended: keep this enabled to save these updated names and IDs to a profile so you don't have to change... */
+  'lanSession.conflicts.saveProfileHint': undefined;
   /** Steam ID in use on host */
   'lanSession.conflicts.steamIdInUse': undefined;
   /** LAN identity conflicts */

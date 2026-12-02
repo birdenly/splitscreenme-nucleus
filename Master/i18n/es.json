@@ -1447,6 +1447,7 @@
       "steamIdInUse": "ID de Steam en uso en el host",
       "randomize": "Aleatorizar",
       "saveAndContinue": "Guardar y volver a comprobar",
+      "saveProfileHint": "Recomendado: mantenga esto habilitado para guardar estos nombres e ID actualizados en un perfil para no tener que cambiarlos nuevamente la próxima vez.",
       "blockedError": "Resuelva los conflictos de apodo de LAN/ID de Steam antes del inicio.",
       "banner": "{count} Conflicto(s) de LAN con {host}",
       "resolve": "resolver"

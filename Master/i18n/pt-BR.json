@@ -1437,6 +1437,7 @@
       "steamIdInUse": "Steam ID já em uso no host",
       "randomize": "Gerar outro",
       "saveAndContinue": "Salvar e verificar",
+      "saveProfileHint": "Recomendado: mantenha ativado para salvar estes nomes e IDs em um perfil e não precisar alterá-los novamente na próxima vez.",
       "blockedError": "Resolva os conflitos de apelido/Steam ID na LAN antes de iniciar.",
       "banner": "{count} conflito(s) LAN com {host}",
       "resolve": "Resolver"
