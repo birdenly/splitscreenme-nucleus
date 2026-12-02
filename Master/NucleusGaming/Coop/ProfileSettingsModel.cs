@@ -315,6 +315,16 @@ namespace Nucleus.Gaming.Coop
                 player.IdealProcessor = string.IsNullOrEmpty(slot.IdealProcessor) ? "*" : slot.IdealProcessor;
                 player.Affinity = slot.Affinity ?? "";
                 player.PriorityClass = string.IsNullOrEmpty(slot.PriorityClass) ? "Normal" : slot.PriorityClass;
+
+                if (i < GameProfile.AssignedDevices.Count)
+                {
+                    PlayerInfo assigned = GameProfile.AssignedDevices[i];
+                    assigned.Nickname = player.Nickname;
+                    assigned.SteamID = player.SteamID;
+                    assigned.IdealProcessor = player.IdealProcessor;
+                    assigned.Affinity = player.Affinity;
+                    assigned.PriorityClass = player.PriorityClass;
+                }
             }
 
             PlayersIdentityCache.BackupNicknames();

@@ -421,9 +421,20 @@ export default function LobbyScreen() {
         open={lanConflictOpen}
         joiningSession={joiningSession}
         conflicts={lanConflicts}
+        players={snap.players}
         saveProfileOnLaunch={snap.saveProfileOnLaunch}
         onToggleSaveProfile={(on) => void commands.setSaveProfileOnLaunch(on)}
         onResolved={checkLanConflicts}
+        onLaunchAfterResolve={async () => {
+          setLaunching(true);
+          const started = await commands.play();
+          if (started) {
+            launchingToSession.current = true;
+            navigate('/session');
+          } else {
+            setLaunching(false);
+          }
+        }}
         onClose={() => setLanConflictOpen(false)}
       />
 

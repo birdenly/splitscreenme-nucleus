@@ -1444,7 +1444,7 @@
       "hostPlayersUnknown": "Aucun nom de joueur signalé",
       "playerLabel": "Joueur {number}",
       "nicknameInUse": "Pseudonyme utilisé sur l'hôte",
-      "steamIdInUse": "ID Steam utilisé sur l'hôte",
+      "steamIdInUse": "ID Steam utilisé par un autre joueur",
       "randomize": "Randomiser",
       "saveAndContinue": "Enregistrer et revérifier",
       "saveProfileHint": "Recommandé : laissez cette option activée pour enregistrer ces noms et identifiants mis à jour. Certains jeux enregistrent également en utilisant votre nom ou votre identifiant, donc relancer ce profil vous permet de conserver votre sauvegarde.",

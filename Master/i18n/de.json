@@ -1385,7 +1385,7 @@
       "hostPlayersUnknown": "Keine Spielernamen gemeldet",
       "playerLabel": "Spieler {number}",
       "nicknameInUse": "Spitzname, der auf dem Host verwendet wird",
-      "steamIdInUse": "Steam-ID wird auf dem Host verwendet",
+      "steamIdInUse": "Steam-ID wird von einem anderen Spieler verwendet",
       "randomize": "Randomisieren",
       "saveAndContinue": "Speichern und erneut prüfen",
       "saveProfileHint": "Empfohlen: Lassen Sie diese Option aktiviert, um diese aktualisierten Namen und IDs zu speichern. Einige Spiele speichern auch unter Ihrem Namen oder Ihrer ID. Wenn Sie also dieses Profil erneut starten, können Sie Ihren Speicherstand behalten.",

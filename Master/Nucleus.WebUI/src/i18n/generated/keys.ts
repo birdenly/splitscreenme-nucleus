@@ -1976,7 +1976,7 @@ export interface MessageParamsMap {
   'lanSession.conflicts.saveAndContinue': undefined;
   /** Recommended: keep this enabled to save these updated names and IDs. Some games also save using your name or... */
   'lanSession.conflicts.saveProfileHint': undefined;
-  /** Steam ID in use on host */
+  /** Steam ID in use by another player */
   'lanSession.conflicts.steamIdInUse': undefined;
   /** LAN identity conflicts */
   'lanSession.conflicts.title': undefined;

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { bridge, type LanIdentityConflict, type LanSessionInfo } from '@/bridge';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { bridge, type LanIdentityConflict, type LanSessionInfo, type SetupPlayer } from '@/bridge';
 import { useI18n } from '@/i18n';
 import { Button, Dialog, Icon, PlayerTag, Spinner, Switch, cn } from '@/ui';
 
@@ -7,9 +7,11 @@ interface LanConflictDialogProps {
   open: boolean;
   joiningSession: LanSessionInfo | null;
   conflicts: LanIdentityConflict[];
+  players: SetupPlayer[];
   saveProfileOnLaunch: boolean;
   onToggleSaveProfile: (enabled: boolean) => void;
   onResolved: () => Promise<LanIdentityConflict[]>;
+  onLaunchAfterResolve: () => Promise<void>;
   onClose: () => void;
 }
 
@@ -27,29 +29,53 @@ export function LanConflictDialog({
   open,
   joiningSession,
   conflicts,
+  players,
   saveProfileOnLaunch,
   onToggleSaveProfile,
   onResolved,
+  onLaunchAfterResolve,
   onClose,
 }: LanConflictDialogProps) {
   const { t } = useI18n();
   const [edits, setEdits] = useState<Record<number, DraftEdit>>({});
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
-    if (!open) return;
-    const next: Record<number, DraftEdit> = {};
-    for (const c of conflicts) {
-      next[c.playerNumber] = { nickname: c.nickname, steamId: c.steamId };
+    if (open && !wasOpen.current) {
+      const next: Record<number, DraftEdit> = {};
+      for (const c of conflicts) {
+        next[c.playerNumber] = { nickname: c.nickname, steamId: c.steamId };
+      }
+      setEdits(next);
+      setError(null);
     }
-    setEdits(next);
-    setError(null);
+    wasOpen.current = open;
   }, [open, conflicts]);
+
+  const localDuplicatePlayers = useMemo(() => {
+    const bySid = new Map<string, number[]>();
+    for (const p of players) {
+      const sid = (edits[p.number]?.steamId ?? p.steamId ?? '').trim();
+      if (!sid) continue;
+      const list = bySid.get(sid) ?? [];
+      list.push(p.number);
+      bySid.set(sid, list);
+    }
+    const dupes = new Set<number>();
+    for (const list of bySid.values()) {
+      if (list.length > 1) {
+        for (const num of list) dupes.add(num);
+      }
+    }
+    return dupes;
+  }, [players, edits]);
 
   if (!joiningSession) return null;
 
   const setField = (playerNumber: number, field: keyof DraftEdit, value: string) => {
+    setError(null);
     setEdits((prev) => ({
       ...prev,
       [playerNumber]: {
@@ -61,7 +87,7 @@ export function LanConflictDialog({
   };
 
   const applyAndRecheck = async () => {
-    if (saving) return;
+    if (saving || localDuplicatePlayers.size > 0) return;
     setSaving(true);
     setError(null);
     try {
@@ -88,6 +114,7 @@ export function LanConflictDialog({
       const remaining = await onResolved();
       if (remaining.length === 0) {
         onClose();
+        await onLaunchAfterResolve();
       }
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : t('lanSession.errors.check'));
@@ -130,6 +157,7 @@ export function LanConflictDialog({
         <ul className="m-0 grid max-h-[42vh] list-none gap-2.5 overflow-y-auto p-0 pr-1">
           {conflicts.map((c) => {
             const draft = edits[c.playerNumber] ?? { nickname: c.nickname, steamId: c.steamId };
+            const isLocalSteamDupe = localDuplicatePlayers.has(c.playerNumber);
             return (
               <li key={c.playerNumber} className="grid gap-2.5 rounded-ctl bg-pane-2 px-4 py-3">
                 <div className="flex items-center gap-2.5">
@@ -155,7 +183,7 @@ export function LanConflictDialog({
                   </div>
                 )}
 
-                {c.steamIdConflict && (
+                {(c.steamIdConflict || isLocalSteamDupe) && (
                   <div className="grid gap-1">
                     <div className="flex items-center justify-between text-12">
                       <span className="font-[580] text-ink-2">{t('profiles.settings.slots.steamId')}</span>
@@ -208,7 +236,12 @@ export function LanConflictDialog({
           <Button variant="ghost" onClick={onClose} disabled={saving} data-nav>
             {t('common.cancel')}
           </Button>
-          <Button variant="primary" onClick={() => void applyAndRecheck()} disabled={saving || conflicts.length === 0} data-nav>
+          <Button
+            variant="primary"
+            onClick={() => void applyAndRecheck()}
+            disabled={saving || conflicts.length === 0 || localDuplicatePlayers.size > 0}
+            data-nav
+          >
             {saving && <Spinner />}
             {t('lanSession.conflicts.saveAndContinue')}
           </Button>

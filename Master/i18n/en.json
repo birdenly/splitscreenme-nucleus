@@ -1382,7 +1382,7 @@
       "hostPlayersUnknown": "No player names reported",
       "playerLabel": "Player {number}",
       "nicknameInUse": "Nickname in use on host",
-      "steamIdInUse": "Steam ID in use on host",
+      "steamIdInUse": "Steam ID in use by another player",
       "randomize": "Randomize",
       "saveAndContinue": "Save & Re-check",
       "saveProfileHint": "Recommended: keep this enabled to save these updated names and IDs. Some games also save using your name or ID, so launching this profile again lets you keep your save.",

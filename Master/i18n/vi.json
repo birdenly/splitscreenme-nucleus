@@ -1326,7 +1326,7 @@
       "hostPlayersUnknown": "Không có tên người chơi được báo cáo",
       "playerLabel": "Người chơi {number}",
       "nicknameInUse": "Biệt danh được sử dụng trên máy chủ",
-      "steamIdInUse": "Steam ID đang được sử dụng trên máy chủ",
+      "steamIdInUse": "Steam ID đang được người chơi khác sử dụng",
       "randomize": "Chọn ngẫu nhiên",
       "saveAndContinue": "Lưu và kiểm tra lại",
       "saveProfileHint": "Khuyến nghị: hãy bật tính năng này để lưu các tên và ID đã cập nhật này. Một số trò chơi cũng lưu bằng tên hoặc ID của bạn, vì vậy việc khởi chạy lại hồ sơ này sẽ cho phép bạn tiếp tục lưu.",

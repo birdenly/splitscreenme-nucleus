@@ -1326,7 +1326,7 @@
       "hostPlayersUnknown": "没有报告球员姓名",
       "playerLabel": "玩家 {number}",
       "nicknameInUse": "主机上使用的昵称",
-      "steamIdInUse": "主机上正在使用 Steam ID",
+      "steamIdInUse": "Steam ID 已被其他玩家使用",
       "randomize": "随机化",
       "saveAndContinue": "保存并重新检查",
       "saveProfileHint": "建议：保持启用状态以保存这些更新的名称和 ID。有些游戏还会使用您的姓名或 ID 进行保存，因此再次启动此配置文件可以让您保留保存的内容。",

@@ -1385,7 +1385,7 @@
       "hostPlayersUnknown": "Hiçbir oyuncu adı bildirilmedi",
       "playerLabel": "Oyuncu {number}",
       "nicknameInUse": "Ana makinede kullanılan takma ad",
-      "steamIdInUse": "Ana bilgisayarda kullanılan Steam ID",
+      "steamIdInUse": "Steam ID başka bir oyuncu tarafından kullanılıyor",
       "randomize": "Rastgeleleştir",
       "saveAndContinue": "Kaydet ve Yeniden Kontrol Et",
       "saveProfileHint": "Önerilen: Güncellenen bu adları ve kimlikleri kaydetmek için bunu etkin tutun. Bazı oyunlar adınızı veya kimliğinizi kullanarak da kaydeder; dolayısıyla bu profili tekrar başlatmak, kaydetmenizi korumanıza olanak tanır.",

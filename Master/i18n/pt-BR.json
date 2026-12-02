@@ -1434,7 +1434,7 @@
       "hostPlayersUnknown": "Nenhum nome de jogador informado",
       "playerLabel": "Jogador {number}",
       "nicknameInUse": "Apelido já em uso no host",
-      "steamIdInUse": "Steam ID já em uso no host",
+      "steamIdInUse": "Steam ID já em uso por outro jogador",
       "randomize": "Gerar outro",
       "saveAndContinue": "Salvar e verificar",
       "saveProfileHint": "Recomendado: mantenha ativado para salvar estes nomes e IDs atualizados. Alguns jogos também salvam usando seu nome ou ID, então iniciar este perfil novamente permite manter seu progresso.",

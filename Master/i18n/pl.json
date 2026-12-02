@@ -1503,7 +1503,7 @@
       "hostPlayersUnknown": "Nie zgłoszono żadnych nazwisk graczy",
       "playerLabel": "Gracz {number}",
       "nicknameInUse": "Pseudonim używany na hoście",
-      "steamIdInUse": "Identyfikator Steam używany na hoście",
+      "steamIdInUse": "Identyfikator Steam używany przez innego gracza",
       "randomize": "Losuj",
       "saveAndContinue": "Zapisz i sprawdź ponownie",
       "saveProfileHint": "Zalecane: pozostaw tę opcję włączoną, aby zapisać zaktualizowane nazwy i identyfikatory. Niektóre gry zapisują także przy użyciu Twojego imienia i nazwiska lub identyfikatora, więc ponowne uruchomienie tego profilu pozwoli Ci zachować zapisany zapis.",

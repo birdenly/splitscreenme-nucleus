@@ -1444,7 +1444,7 @@
       "hostPlayersUnknown": "No se informaron nombres de jugadores",
       "playerLabel": "Jugador {number}",
       "nicknameInUse": "Apodo en uso en el host",
-      "steamIdInUse": "ID de Steam en uso en el host",
+      "steamIdInUse": "ID de Steam en uso por otro jugador",
       "randomize": "Aleatorizar",
       "saveAndContinue": "Guardar y volver a comprobar",
       "saveProfileHint": "Recomendado: mantenga esto habilitado para guardar estos nombres e ID actualizados. Algunos juegos también se guardan usando tu nombre o ID, por lo que al iniciar este perfil nuevamente podrás conservar tu guardado.",
