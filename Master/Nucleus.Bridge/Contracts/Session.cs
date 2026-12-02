@@ -366,6 +366,9 @@ namespace Nucleus.Bridge.Contracts
         /// <summary>Crash report of the last failed launch (exception, hints, report file), shown with <see cref="Error"/>.</summary>
         public string? ErrorDetails { get; set; }
 
+        /// <summary>Direct FAQ link matching <see cref="Error"/>, when available.</summary>
+        public string? ErrorHelpUrl { get; set; }
+
         /// <summary>Actions and their hotkeys.</summary>
         public List<SessionActionInfo> Actions { get; set; } = new List<SessionActionInfo>();
 

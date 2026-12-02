@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
-import { useBridgeEvent, type SessionLogEntry, type SessionSnapshot, type SessionSummary } from '@/bridge';
+import { bridge, useBridgeEvent, type SessionLogEntry, type SessionSnapshot, type SessionSummary } from '@/bridge';
 import { T, useT } from '@/i18n';
 import { heroOf, setupPath, useLibrary } from '@/lib/library';
 import { isSessionLive, useSessionSnapshot, useSetupSnapshot } from '@/lib/live';
 import { useScreenChrome, type Hint } from '@/shell/chrome';
 import { useSuspendCouchNav } from '@/shell/couch-nav';
-import { ButtonLink, cn, Icon, Pane, Spinner, useToast } from '@/ui';
+import { Button, ButtonLink, cn, Icon, Pane, Spinner, useToast } from '@/ui';
 import { EventLog } from './EventLog';
 import type { SessionView } from './model';
 import { ScreenPreview } from './ScreenPreview';
@@ -48,6 +48,7 @@ export default function SessionScreen() {
             endedAt: last.endedAt,
             error: session?.lastSession?.error ?? session?.error,
             errorDetails: session?.errorDetails,
+            errorHelpUrl: session?.errorHelpUrl,
             summary: session?.lastSession,
           }
         : null;
@@ -172,7 +173,17 @@ function EndedNotice({ view }: { view: SessionView }) {
         </h3>
         <p className="mb-3 text-small text-ink-2">{failed ? view.error : closed}</p>
         {failed && view.errorDetails && <ErrorDetails text={view.errorDetails} className="mb-3 justify-items-center" />}
-        <div className="flex justify-center gap-2">
+        <div className="flex flex-wrap justify-center gap-2">
+          {failed && view.errorHelpUrl && (
+            <Button
+              variant="ghost"
+              data-nav
+              onClick={() => void bridge.app.openExternal({ url: view.errorHelpUrl! })}
+            >
+              <Icon name="external" />
+              {t('settings.about.links.faq')}
+            </Button>
+          )}
           {s.gameId && (
             <ButtonLink ref={primary} variant="primary" to={setupPath(s.gameId)} data-nav>
               <Icon name="users" />
@@ -202,12 +213,31 @@ function Loading() {
 
 /** No session: send the user to the lobby they were setting up, or to the library. */
 function NoSession({ session, log }: { session: SessionSnapshot | undefined; log: SessionLogEntry[] }) {
-  if (session?.lastSession) return <LastSession summary={session.lastSession} errorDetails={session.errorDetails} log={log} />;
+  if (session?.lastSession) {
+    return (
+      <LastSession
+        summary={session.lastSession}
+        errorDetails={session.errorDetails}
+        errorHelpUrl={session.errorHelpUrl}
+        log={log}
+      />
+    );
+  }
   return <Idle session={session} />;
 }
 
 /** No session running, but one ended: how it went, its log, and the way back. */
-function LastSession({ summary, errorDetails, log }: { summary: SessionSummary; errorDetails?: string; log: SessionLogEntry[] }) {
+function LastSession({
+  summary,
+  errorDetails,
+  errorHelpUrl,
+  log,
+}: {
+  summary: SessionSummary;
+  errorDetails?: string;
+  errorHelpUrl?: string;
+  log: SessionLogEntry[];
+}) {
   const navigate = useNavigate();
   const t = useT();
   const { data: library = [] } = useLibrary();
@@ -234,7 +264,7 @@ function LastSession({ summary, errorDetails, log }: { summary: SessionSummary; 
             style={{ backgroundImage: `url("${art}")` }}
           />
         )}
-        <SessionSummaryCard summary={summary} errorDetails={errorDetails} className="relative" />
+        <SessionSummaryCard summary={summary} errorDetails={errorDetails} errorHelpUrl={errorHelpUrl} className="relative" />
       </Pane>
       <EventLog entries={log} />
     </div>

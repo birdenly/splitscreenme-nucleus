@@ -33,6 +33,9 @@ namespace Nucleus.Coop.Services.Setup
         public const string InputLock = "inputLock";
         public const string Overlays = "overlays";
 
+        private const string InstallLocationFaqUrl = "https://www.splitscreen.me/docs/faq/#6--where-should-i-place-the-nucleus-co-op-folder";
+        private const string DevicesFaqUrl = "https://www.splitscreen.me/docs/faq/#21--why-is-my-keyboardgamepad-not-showing-in-the-nucleus-co-op-ui";
+
         private static readonly Lazy<bool> IsAdministrator = new Lazy<bool>(() =>
         {
             try
@@ -119,15 +122,24 @@ namespace Nucleus.Coop.Services.Setup
 
             if ((otherUsers || gen.ChangeIPPerInstanceAlt) && ForcedBadPath.Value && IsAdministrator.Value)
             {
-                checks.Add(Check(NucleusLocation, CheckState.Blocking, I18n.T("host.setup.checks.nucleusLocation.title"), I18n.T("host.setup.checks.nucleusLocation.detail")));
+                SetupCheck loc = Check(NucleusLocation, CheckState.Blocking, I18n.T("host.setup.checks.nucleusLocation.title"), I18n.T("host.setup.checks.nucleusLocation.detail"));
+                loc.HelpUrl = InstallLocationFaqUrl;
+                checks.Add(loc);
             }
 
             List<PlayerInfo> devices = GameProfile.Instance?.DevicesList ?? new List<PlayerInfo>();
             int physical = devices.Count(d => !DeviceIds.IsVirtual(d.HIDDeviceID?.FirstOrDefault()));
 
-            checks.Add(physical == 0
-                ? Check(Devices, CheckState.Warning, I18n.T("host.setup.checks.devices.none"), I18n.T("host.setup.checks.devices.noneDetail"))
-                : Check(Devices, CheckState.Ok, I18n.T("host.setup.checks.devices.count", new { count = physical })));
+            if (physical == 0)
+            {
+                SetupCheck noDevices = Check(Devices, CheckState.Warning, I18n.T("host.setup.checks.devices.none"), I18n.T("host.setup.checks.devices.noneDetail"));
+                noDevices.HelpUrl = DevicesFaqUrl;
+                checks.Add(noDevices);
+            }
+            else
+            {
+                checks.Add(Check(Devices, CheckState.Ok, I18n.T("host.setup.checks.devices.count", new { count = physical })));
+            }
 
             if (SetupSession.PlayersValid())
             {

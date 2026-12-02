@@ -18,6 +18,7 @@ namespace Nucleus.Coop.Services.Startup;
 public static class EnvironmentChecker
 {
     private const string AntivirusFaqUrl = "https://www.splitscreen.me/docs/faq/#8--does-nucleus-co-op-have-any-malware";
+    private const string InstallLocationFaqUrl = "https://www.splitscreen.me/docs/faq/#6--where-should-i-place-the-nucleus-co-op-folder";
     private const string VcRedistUrl = "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist";
     private const string DirectXUrl = "https://www.microsoft.com/en-us/download/details.aspx?id=35";
 
@@ -62,6 +63,8 @@ public static class EnvironmentChecker
                 Status = EnvironmentCheckStatus.Problem,
                 Title = I18n.T("host.app.envChecks.installLocation.title"),
                 Detail = I18n.T("host.app.envChecks.installLocation.problem", new { path = installFolder }),
+                ActionUrl = InstallLocationFaqUrl,
+                ActionLabel = I18n.T("host.app.envChecks.learnMore"),
             };
         }
 

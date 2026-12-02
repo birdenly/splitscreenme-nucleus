@@ -45,6 +45,8 @@ namespace Nucleus.Coop.Services.Session
         private DateTime? startedAt;
         private string? lastError;
         private string? lastErrorDetails;
+        private string? lastErrorHelpUrl;
+        private Exception? lastException;
         private string? lastSignature;
         private int endedOnce;
         private int pollQueued;
@@ -115,6 +117,8 @@ namespace Nucleus.Coop.Services.Session
 
                 lastError = null;
                 lastErrorDetails = null;
+                lastErrorHelpUrl = null;
+                lastException = null;
                 lastSession = null;
                 stopRequestedByUser = false;
                 sessionGameId = snapshot.GameId;
@@ -143,6 +147,7 @@ namespace Nucleus.Coop.Services.Session
                 {
                     ServiceLog.Error($"session: launch failed\n{e.StackTrace}", e);
                     lastError = e.Message;
+                    lastException = e;
                     Finish();
                     throw new BridgeException(BridgeErrorKind.Unavailable, I18n.T("host.session.errors.startFailed", new { error = e.Message }), new { reason = "launchFailed" });
                 }
@@ -287,6 +292,8 @@ namespace Nucleus.Coop.Services.Session
 
                 lastError = null;
                 lastErrorDetails = null;
+                lastErrorHelpUrl = null;
+                lastException = null;
                 lastSession = null;
                 stopRequestedByUser = false;
                 sessionGameId = game.GameGuid;
@@ -642,6 +649,9 @@ namespace Nucleus.Coop.Services.Session
                 lastError ??= I18n.T("host.session.errors.launchFailed");
             }
 
+            lastErrorHelpUrl = lastError != null ? ResolveErrorHelpUrl(lastException, lastError, lastErrorDetails) : null;
+            lastException = null;
+
             lastSession = SessionSummaryBuilder.Build(
                 sessionGameId,
                 sessionGameName,
@@ -912,6 +922,7 @@ namespace Nucleus.Coop.Services.Session
                 InputsLocked = LockInputRuntime.IsLocked,
                 Error = lastError,
                 ErrorDetails = lastError != null ? lastErrorDetails : null,
+                ErrorHelpUrl = lastError != null ? lastErrorHelpUrl : null,
                 Actions = Actions(),
                 StopHotkey = Hotkey(App_Hotkeys.StopSession),
                 LockInputsKey = string.IsNullOrEmpty(App_Hotkeys.LockInputs) ? "End" : App_Hotkeys.LockInputs,
@@ -1020,6 +1031,32 @@ namespace Nucleus.Coop.Services.Session
             }
 
             return data != null && (data.Setted || data.Finished) ? InstanceStage.Ready : InstanceStage.Starting;
+        }
+
+        private const string MissingFileFaqUrl = "https://www.splitscreen.me/docs/faq/#25--why-is-nucleus-co-op-showing-an-error-message-that-it-can-not-find-a-file-when-launching-a-handler";
+        private const string HandlerLaunchFaqUrl = "https://www.splitscreen.me/docs/faq/#19--a-nucleus-co-op-handler-doesnt-launchis-not-working-why";
+
+        internal static string ResolveErrorHelpUrl(Exception? ex, string? error, string? details)
+        {
+            for (Exception? cur = ex; cur != null; cur = cur.InnerException)
+            {
+                if (cur is FileNotFoundException || cur is DirectoryNotFoundException)
+                {
+                    return MissingFileFaqUrl;
+                }
+            }
+
+            string combined = $"{error}\n{details}";
+            if (combined.IndexOf("FileNotFoundException", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                combined.IndexOf("DirectoryNotFoundException", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                combined.IndexOf("Could not find file", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                combined.IndexOf("Could not find a part of the path", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                combined.IndexOf("cannot find the file", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return MissingFileFaqUrl;
+            }
+
+            return HandlerLaunchFaqUrl;
         }
 
         private void EmitIfChanged(bool force)

@@ -1,7 +1,7 @@
 // How the last session went, from the host's summary (`SessionSnapshot.lastSession`): shown when it ends, and on the
 // session screen until the next one starts.
 import { useEffect, useId, useRef, useState } from 'react';
-import type { SessionLogEntry, SessionSummary } from '@/bridge';
+import { bridge, type SessionLogEntry, type SessionSummary } from '@/bridge';
 import { useI18n, useT } from '@/i18n';
 import { deviceIcon } from '@/lib/devices';
 import { setupPath } from '@/lib/library';
@@ -12,7 +12,17 @@ import { errorsLabel, summaryDevices, summaryDuration, summaryOutcome, summaryPl
  * The summary card: what ended and how, the players with their colour and devices, the errors, and the way back.
  * `errorDetails` is the crash report of a failed launch, behind "Show details".
  */
-export function SessionSummaryCard({ summary, errorDetails, className }: { summary: SessionSummary; errorDetails?: string; className?: string }) {
+export function SessionSummaryCard({
+  summary,
+  errorDetails,
+  errorHelpUrl,
+  className,
+}: {
+  summary: SessionSummary;
+  errorDetails?: string;
+  errorHelpUrl?: string;
+  className?: string;
+}) {
   const { t, format } = useI18n();
   const primary = useRef<HTMLAnchorElement>(null);
   const titleId = useId();
@@ -80,7 +90,7 @@ export function SessionSummaryCard({ summary, errorDetails, className }: { summa
         </ul>
       )}
 
-      <Problems summary={summary} errorDetails={errorDetails} />
+      <Problems summary={summary} errorDetails={errorDetails} errorHelpUrl={errorHelpUrl} />
 
       <div className="flex flex-wrap gap-2">
         {summary.gameId && (
@@ -99,7 +109,7 @@ export function SessionSummaryCard({ summary, errorDetails, className }: { summa
 }
 
 /** The error of a failed launch and the error lines of the log; a plain "No errors" otherwise. */
-function Problems({ summary, errorDetails }: { summary: SessionSummary; errorDetails?: string }) {
+function Problems({ summary, errorDetails, errorHelpUrl }: { summary: SessionSummary; errorDetails?: string; errorHelpUrl?: string }) {
   const t = useT();
   if (!summary.error && summary.errorCount === 0) {
     return (
@@ -132,6 +142,19 @@ function Problems({ summary, errorDetails }: { summary: SessionSummary; errorDet
         </>
       )}
       {errorDetails && <ErrorDetails text={errorDetails} onRaised />}
+      {summary.error && errorHelpUrl && (
+        <div>
+          <Button
+            variant="ghost"
+            size="sm"
+            data-nav
+            onClick={() => void bridge.app.openExternal({ url: errorHelpUrl })}
+          >
+            <Icon name="external" />
+            {t('settings.about.links.faq')}
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
