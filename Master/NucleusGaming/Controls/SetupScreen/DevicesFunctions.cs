@@ -271,7 +271,7 @@ namespace Nucleus.Gaming.Controls.SetupScreen
                 }
 
                 //Using OpenXinput with more than 4 players means we can use more than 4 xinput controllers
-                if ((g.Hook.XInputEnabled && !g.Hook.XInputReroute && !g.ProtoInput.DinputDeviceHook) || g.ProtoInput.XinputHook)
+                if ((g.Hook.XInputEnabled && !g.Hook.XInputReroute && !g.ProtoInput.DinputDeviceHook) || g.ProtoInput.XinputHook || g.ProtoInput.TranslateXinputtoMKB)
                 {
                     changed |= CheckConnectedGamepads();
 
@@ -861,7 +861,7 @@ namespace Nucleus.Gaming.Controls.SetupScreen
                     playerData.Add(kbPlayer);
                 }
 
-                if (userGameInfo.Game.SupportsMultipleKeyboardsAndMice)///Raw mice/keyboards
+                if (userGameInfo.Game.SupportsMultipleKeyboardsAndMice || userGameInfo.Game.ProtoInput.TranslateMKBtoXinput)///Raw mice/keyboards
                 {
                     playerData.AddRange(RawInputManager.GetDeviceInputInfos());
                 }

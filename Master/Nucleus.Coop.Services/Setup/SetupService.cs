@@ -527,7 +527,7 @@ namespace Nucleus.Coop.Services.Setup
             //Rescanning replaces device objects: assigned DirectInput pads come back unassigned, like a hot-plug.
             session.SuppressDeviceLost(TimeSpan.FromSeconds(3));
 
-            if (gen.Hook.DInputEnabled || gen.Hook.XInputReroute || gen.ProtoInput.DinputDeviceHook || gen.Hook.XInputEnabled || gen.Hook.SDL2Enabled || gen.Hook.SDL3Enabled)
+            if (gen.Hook.DInputEnabled || gen.Hook.XInputReroute || gen.ProtoInput.DinputDeviceHook || gen.Hook.XInputEnabled || gen.Hook.SDL2Enabled || gen.Hook.SDL3Enabled || gen.ProtoInput.TranslateXinputtoMKB)
             {
                 DevicesFunctions.RefreshDInput(SynchronizationContext.Current ?? new SynchronizationContext());
             }
@@ -537,7 +537,7 @@ namespace Nucleus.Coop.Services.Setup
                 DevicesFunctions.RequestSdlRefresh();//on the SDL helper thread: the 1 s pause doesn't block the UI
             }
 
-            if (gen.SupportsMultipleKeyboardsAndMice)
+            if (gen.SupportsMultipleKeyboardsAndMice || gen.ProtoInput.TranslateMKBtoXinput)
             {
                 foreach (PlayerInfo raw in GameProfile.Instance.DevicesList.Where(d => (d.IsRawKeyboard || d.IsRawMouse) && d.ScreenIndex != -1).ToList())
                 {

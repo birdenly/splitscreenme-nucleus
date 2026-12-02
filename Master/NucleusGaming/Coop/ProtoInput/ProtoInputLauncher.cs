@@ -169,6 +169,8 @@ namespace Nucleus.Gaming.Coop.ProtoInput
                 ProtoInput.protoInput.AddSelectedKeyboardHandle(instanceHandle, (uint)keyboardHandle);
             }
 
+            InputMappingStore.ApplyToGame(gen);
+
             ProtoInput.protoInput.SetTranslateXinputtoMKB(instanceHandle, gen.ProtoInput.TranslateXinputtoMKB);
 
             if (gen.ProtoInput.RegisterRawInputHook)

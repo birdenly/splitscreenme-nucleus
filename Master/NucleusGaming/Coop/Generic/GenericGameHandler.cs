@@ -202,6 +202,8 @@ namespace Nucleus.Gaming
                 return false;
             }
 
+            InputMappingStore.ApplyToGame(gen);
+
             RawInputProcessor.CurrentGameInfo = gen;
 
             try

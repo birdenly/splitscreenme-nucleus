@@ -122,9 +122,9 @@ namespace Nucleus.Coop.Services.Setup
                 {
                     MaxPlayers = gen.MaxPlayers,
                     Gamepads = gen.Hook.DInputEnabled || gen.Hook.XInputEnabled || gen.Hook.XInputReroute || gen.Hook.SDL2Enabled || gen.Hook.SDL3Enabled ||
-                               gen.ProtoInput.XinputHook || gen.ProtoInput.DinputDeviceHook,
+                               gen.ProtoInput.XinputHook || gen.ProtoInput.DinputDeviceHook || gen.ProtoInput.TranslateXinputtoMKB,
                     Keyboard = gen.SupportsKeyboard,
-                    MultipleKeyboardsAndMice = gen.SupportsMultipleKeyboardsAndMice,
+                    MultipleKeyboardsAndMice = gen.SupportsMultipleKeyboardsAndMice || gen.ProtoInput.TranslateMKBtoXinput,
                     PlayersPerInstance = Math.Max(1, gen.PlayersPerInstance),
                 },
             };

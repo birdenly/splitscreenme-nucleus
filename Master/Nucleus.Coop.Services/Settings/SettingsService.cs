@@ -499,6 +499,16 @@ public sealed class SettingsService : ISettingsService
     public DeleteOldSavesResult DeleteOldSavesFolder(GameFolderRequest request) =>
         SavesFolderMigration.DeleteOldFolder(request?.Path ?? string.Empty);
 
+    public InputMappingsResponse ListInputMappings() => InputMappingsManager.List(core);
+
+    public SaveInputMappingResult SaveInputMapping(GameInputMappingDto mapping) => InputMappingsManager.Save(core, mapping);
+
+    public GameInputMappingDto DeleteInputMapping(InputMappingGameRequest request) => InputMappingsManager.Delete(core, request?.GameId ?? string.Empty);
+
+    public SaveInputMappingResult ImportInputMapping(ImportInputMappingRequest request) => InputMappingsManager.Import(core, request);
+
+    public ExportInputMappingResult ExportInputMapping(InputMappingGameRequest request) => InputMappingsManager.Export(core, request?.GameId ?? string.Empty);
+
     private void RenderRemindersInBackground(bool keyboard, bool gamepad) =>
         Task.Run(() => RenderReminders(keyboard, gamepad));
 

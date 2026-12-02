@@ -1868,7 +1868,7 @@ namespace Nucleus.Gaming.Coop
         {
             DevicesList.RemoveAll(p => p.IsRawMouse || p.IsRawKeyboard);
 
-            if (Game.SupportsMultipleKeyboardsAndMice)//Raw mice/keyboards
+            if (Game.SupportsMultipleKeyboardsAndMice || Game.ProtoInput.TranslateMKBtoXinput)//Raw mice/keyboards
             {
                 DevicesList.AddRange(RawInputManager.GetDeviceInputInfos());
             }

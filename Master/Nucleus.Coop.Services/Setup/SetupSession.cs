@@ -166,6 +166,7 @@ namespace Nucleus.Coop.Services.Setup
             GameProfile.Game = game.Game;
 
             GenericGameInfo gen = game.Game;
+            Nucleus.Gaming.Coop.InputManagement.InputMappingStore.ApplyToGame(gen);
 
             if (!gen.KeepSymLinkOnExit && !gen.MetaInfo.KeepSymLink)
             {
