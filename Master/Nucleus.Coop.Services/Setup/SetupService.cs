@@ -537,7 +537,8 @@ namespace Nucleus.Coop.Services.Setup
                 DevicesFunctions.RequestSdlRefresh();//on the SDL helper thread: the 1 s pause doesn't block the UI
             }
 
-            if (gen.SupportsMultipleKeyboardsAndMice || gen.ProtoInput.TranslateMKBtoXinput)
+            bool supportsRawKbm = gen.SupportsMultipleKeyboardsAndMice || gen.ProtoInput.TranslateMKBtoXinput;
+            if (supportsRawKbm || GameProfile.Instance.DevicesList.Any(d => d.IsRawKeyboard || d.IsRawMouse))
             {
                 foreach (PlayerInfo raw in GameProfile.Instance.DevicesList.Where(d => (d.IsRawKeyboard || d.IsRawMouse) && d.ScreenIndex != -1).ToList())
                 {
@@ -545,6 +546,21 @@ namespace Nucleus.Coop.Services.Setup
                 }
 
                 GameProfile.Instance.RefreshKeyboardAndMouse();
+            }
+
+            bool supportsXInput = (gen.Hook.XInputEnabled && !gen.Hook.XInputReroute && !gen.ProtoInput.DinputDeviceHook) ||
+                                  gen.ProtoInput.XinputHook ||
+                                  gen.ProtoInput.TranslateXinputtoMKB;
+            if (!supportsXInput)
+            {
+                foreach (PlayerInfo xpad in GameProfile.Instance.DevicesList.Where(d => d.IsXInput).ToList())
+                {
+                    if (xpad.ScreenIndex != -1)
+                    {
+                        BoundsFunctions.Unassign(xpad);
+                    }
+                    GameProfile.Instance.DevicesList.Remove(xpad);
+                }
             }
 
             DevicesFunctions.UpdateDevices();

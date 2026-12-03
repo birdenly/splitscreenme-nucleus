@@ -129,6 +129,7 @@ function InputTranslationControl({ gameId }: { gameId: string }) {
       }
 
       await run(() => bridge.settings.saveInputMapping({ ...entry.mapping, mode: nextMode }));
+      await run(() => bridge.setup.clearAll());
       await run(() => bridge.setup.refreshDevices());
       void queryClient.invalidateQueries({ queryKey: bridgeQueryKey('settings.listInputMappings') });
     } finally {

@@ -280,6 +280,42 @@ export default function InputMappingScreen() {
         </Pane>
       ) : (
         <Pane as="section" className="grid gap-5 p-6">
+          {/* Actions */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-2">
+              <Button variant="primary" disabled={saving} onClick={() => void handleSave()} data-nav>
+                <Icon name="check" />
+                {t('settings.inputMapping.save')}
+              </Button>
+              <Button
+                variant="ghost"
+                disabled={saving}
+                onClick={() => fileInputRef.current?.click()}
+                data-nav
+              >
+                <Icon name="folder" />
+                {t('settings.inputMapping.importJson')}
+              </Button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".json,application/json"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) void handleImportFile(f);
+                  e.target.value = '';
+                }}
+              />
+            </div>
+            {selectedEntry.hasCustomMapping && (
+              <Button variant="ghost" disabled={saving} onClick={() => void handleReset()} data-nav>
+                <Icon name="refresh" />
+                {t('settings.inputMapping.reset')}
+              </Button>
+            )}
+          </div>
+
           {/* Mode & tuning */}
           <div className="grid gap-4 rounded-ctl bg-pane-2 p-4">
             <div className="grid gap-1.5">
@@ -437,42 +473,6 @@ export default function InputMappingScreen() {
                   </label>
                 ))}
               </div>
-            )}
-          </div>
-
-          {/* Actions */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap gap-2">
-              <Button variant="primary" disabled={saving} onClick={() => void handleSave()} data-nav>
-                <Icon name="check" />
-                {t('settings.inputMapping.save')}
-              </Button>
-              <Button
-                variant="ghost"
-                disabled={saving}
-                onClick={() => fileInputRef.current?.click()}
-                data-nav
-              >
-                <Icon name="folder" />
-                {t('settings.inputMapping.importJson')}
-              </Button>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".json,application/json"
-                className="hidden"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (f) void handleImportFile(f);
-                  e.target.value = '';
-                }}
-              />
-            </div>
-            {selectedEntry.hasCustomMapping && (
-              <Button variant="ghost" disabled={saving} onClick={() => void handleReset()} data-nav>
-                <Icon name="refresh" />
-                {t('settings.inputMapping.reset')}
-              </Button>
             )}
           </div>
         </Pane>
