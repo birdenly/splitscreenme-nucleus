@@ -144,7 +144,8 @@
       "lanSession": "LAN 세션",
       "logs": "로그",
       "settings": "설정",
-      "inProgress_other": "{label}, {count} 진행 중"
+      "inProgress_other": "{label}, {count} 진행 중",
+      "inputMapping": "매핑"
     },
     "palette": {
       "label": "검색",
@@ -1896,6 +1897,57 @@
       "errorTitle": "서포터즈 목록을 볼 수 없습니다",
       "keys": "키보드: <b>{pause}</b> 일시 중지, <b>{mute}</b> 음소거, <b>{back}</b> 뒤로 이동",
       "keysStill": "키보드: <b>{mute}</b> 음소거, <b>{back}</b> 뒤로 이동"
+    },
+    "inputMapping": {
+      "title": "입력 매핑",
+      "description": "게임별로 ProtoInput 컨트롤러와 키보드/마우스 간 변환을 설정합니다. Nucleus의 mappings 폴더에 공유 가능한 JSON 파일로 저장되며 각 게임의 GUID와 연결됩니다.",
+      "openFolder": "mappings 폴더 열기",
+      "noGames": "게임별 입력 매핑을 설정하려면 먼저 라이브러리에 게임을 추가하세요.",
+      "filterGames": "게임 검색",
+      "filterPlaceholder": "게임 이름 또는 GUID로 필터...",
+      "selectGame": "게임",
+      "badgeCustomJson": "사용자 지정 JSON",
+      "badgeKbmOnly": "키보드/마우스 전용",
+      "badgeControllerOnly": "컨트롤러 전용",
+      "badgeHandlerC2K": "핸들러: 컨트롤러 -> K/M",
+      "badgeHandlerK2C": "핸들러: K/M -> 컨트롤러",
+      "modeLabel": "변환 모드",
+      "modeHint": "K/M 전용 게임을 컨트롤러로 플레이하려면 컨트롤러 -> 키보드 및 마우스를, 컨트롤러 전용 게임에는 키보드 및 마우스 -> 컨트롤러를 선택하세요.",
+      "modes": {
+        "handlerDefault": "핸들러 기본값",
+        "controllerToKbm": "컨트롤러 -> 키보드 및 마우스",
+        "kbmToController": "키보드 및 마우스 -> 컨트롤러",
+        "disabled": "비활성화"
+      },
+      "sensitivity": "감도",
+      "acceleration": "가속도",
+      "deadzone": "데드존",
+      "swapSticks": "스틱 전환 (왼손잡이)",
+      "swapSticksHint": "변환 중 왼쪽과 오른쪽 아날로그 스틱의 역할을 서로 바꿉니다.",
+      "bindingsTitle": "버튼 및 키 바인딩",
+      "bindingsHint": "버튼을 클릭한 뒤 원하는 키를 눌러 할당하세요. 취소하려면 Shift+Esc를 누르세요.",
+      "groups": {
+        "faceShoulders": "전면 버튼 및 숄더",
+        "sticks": "스틱",
+        "dpadSystem": "방향키 및 시스템"
+      },
+      "pressKey": "키를 누르세요...",
+      "clearKey": "바인딩 지우기",
+      "advancedTitle": "고급 (픽셀 스캐너 및 정적 포인트)",
+      "save": "매핑 저장",
+      "exportJson": "JSON 내보내기",
+      "importJson": "JSON 가져오기",
+      "reset": "기본값으로 재설정",
+      "saved": "입력 매핑이 저장되었습니다.",
+      "resetDone": "핸들러 기본값으로 되돌렸습니다.",
+      "exported": "{file} 내보내기 완료.",
+      "imported": "입력 매핑을 가져왔습니다.",
+      "whenUsed": "이 게임에서 컨트롤러와 키보드/마우스 간 입력을 변환합니다. 키보드/마우스 전용 게임을 컨트롤러로 플레이하거나 그 반대의 경우에 이상적입니다.\n설정은 Nucleus의 mappings 폴더에 JSON 파일로 저장되어 커뮤니티와 쉽게 공유할 수 있습니다.",
+      "lobbyToggleLabel": "입력 변환 (ProtoInput)",
+      "lobbyToggleHint": "K/M 전용 게임을 컨트롤러로, 또는 컨트롤러 전용 게임을 K/M으로 플레이합니다.",
+      "configure": "매핑 설정",
+      "backToSetup": "설정으로 돌아가기",
+      "fixedControlsInfo": "고정 마우스 조작: 오른쪽 스틱이 마우스 이동을 제어하며('스틱 전환' 활성화 시 왼쪽 스틱), RT는 왼쪽 클릭, LT는 오른쪽 클릭입니다. 카메라나 커서가 저절로 움직이면 데드존을 높이세요."
     }
   },
   "host": {

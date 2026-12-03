@@ -144,7 +144,8 @@
       "lanSession": "區域網路會話",
       "logs": "紀錄",
       "settings": "設定",
-      "inProgress_other": "{label}、{count} 正在進行中"
+      "inProgress_other": "{label}、{count} 正在進行中",
+      "inputMapping": "按鍵映射"
     },
     "palette": {
       "label": "搜尋",
@@ -1896,6 +1897,57 @@
       "errorTitle": "支持者名單不可用",
       "keys": "鍵盤：<b>{pause}</b> 暫停，<b>{mute}</b> 靜音，<b>{back}</b> 返回",
       "keysStill": "鍵盤：<b>{mute}</b> 靜音，<b>{back}</b> 返回"
+    },
+    "inputMapping": {
+      "title": "輸入映射",
+      "description": "為每款遊戲設定 ProtoInput 控制器與鍵盤/滑鼠之間的轉換。以可分享的 JSON 檔案儲存在 Nucleus 的 mappings 資料夾中，並依各遊戲的 GUID 連結。",
+      "openFolder": "開啟 mappings 資料夾",
+      "noGames": "請先將遊戲加入遊戲庫，再設定個別遊戲的輸入映射。",
+      "filterGames": "搜尋遊戲",
+      "filterPlaceholder": "依遊戲名稱或 GUID 篩選...",
+      "selectGame": "遊戲",
+      "badgeCustomJson": "自訂 JSON",
+      "badgeKbmOnly": "僅鍵鼠",
+      "badgeControllerOnly": "僅控制器",
+      "badgeHandlerC2K": "Handler: 控制器 -> 鍵鼠",
+      "badgeHandlerK2C": "Handler: 鍵鼠 -> 控制器",
+      "modeLabel": "轉換模式",
+      "modeHint": "選擇「控制器 -> 鍵盤與滑鼠」即可用控制器遊玩僅支援鍵鼠的遊戲，或選擇「鍵盤與滑鼠 -> 控制器」遊玩僅支援控制器的遊戲。",
+      "modes": {
+        "handlerDefault": "Handler 預設",
+        "controllerToKbm": "控制器 -> 鍵盤與滑鼠",
+        "kbmToController": "鍵盤與滑鼠 -> 控制器",
+        "disabled": "已停用"
+      },
+      "sensitivity": "靈敏度",
+      "acceleration": "加速度",
+      "deadzone": "死區",
+      "swapSticks": "互換搖桿（左手模式）",
+      "swapSticksHint": "在轉換期間互換左、右類比搖桿的功能。",
+      "bindingsTitle": "按鈕與按鍵綁定",
+      "bindingsHint": "點擊按鈕後按下任意鍵即可綁定。按 Shift+Esc 取消。",
+      "groups": {
+        "faceShoulders": "主要按鈕與肩鍵",
+        "sticks": "搖桿",
+        "dpadSystem": "方向鍵與系統鍵"
+      },
+      "pressKey": "請按鍵...",
+      "clearKey": "清除綁定",
+      "advancedTitle": "進階（像素掃描器與靜態點）",
+      "save": "儲存映射",
+      "exportJson": "匯出 JSON",
+      "importJson": "匯入 JSON",
+      "reset": "重設為預設值",
+      "saved": "已儲存輸入映射。",
+      "resetDone": "已還原為 Handler 預設值。",
+      "exported": "已匯出 {file}。",
+      "imported": "已匯入輸入映射。",
+      "whenUsed": "為這款遊戲在控制器與鍵盤/滑鼠之間轉換輸入。非常適合用控制器遊玩僅支援鍵鼠的作品，反之亦然。\n您的設定會以 JSON 檔案儲存在 Nucleus 的 mappings 資料夾中，方便與社群分享。",
+      "lobbyToggleLabel": "輸入轉換 (ProtoInput)",
+      "lobbyToggleHint": "使用控制器遊玩僅支援鍵鼠的遊戲，或使用鍵鼠遊玩僅支援控制器的遊戲。",
+      "configure": "設定映射",
+      "backToSetup": "返回設定",
+      "fixedControlsInfo": "固定滑鼠控制：右搖桿控制滑鼠移動（啟用「互換搖桿」時為左搖桿），RT 為滑鼠左鍵，LT 為滑鼠右鍵。如果鏡頭或游標自行飄移，請調高死區。"
     }
   },
   "host": {

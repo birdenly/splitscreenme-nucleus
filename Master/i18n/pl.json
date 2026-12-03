@@ -153,7 +153,8 @@
       "inProgress_one": "{label}, {count} w toku",
       "inProgress_few": "{label}, {count} w toku",
       "inProgress_many": "{label}, {count} w toku",
-      "inProgress_other": "{label}, {count} w toku"
+      "inProgress_other": "{label}, {count} w toku",
+      "inputMapping": "Mapowanie"
     },
     "palette": {
       "label": "Szukaj",
@@ -2124,6 +2125,57 @@
       "errorTitle": "Lista zwolenników nie jest dostępna",
       "keys": "Klawiatura: <b>{pause}</b> pauza, <b>{mute}</b> wycisza, <b>{back}</b> wraca",
       "keysStill": "Klawiatura: <b>{mute}</b> wycisza, <b>{back}</b> wraca"
+    },
+    "inputMapping": {
+      "title": "Mapowanie wejścia",
+      "description": "Skonfiguruj tłumaczenie ProtoInput między kontrolerem a klawiaturą/myszą dla każdej gry. Zapisywane jako pliki JSON w folderze mappings programu Nucleus, powiązane z GUID gry.",
+      "openFolder": "Otwórz folder mappings",
+      "noGames": "Najpierw dodaj gry do biblioteki, aby skonfigurować mapowanie wejścia.",
+      "filterGames": "Szukaj gier",
+      "filterPlaceholder": "Filtruj według nazwy gry lub GUID...",
+      "selectGame": "Gra",
+      "badgeCustomJson": "Własny JSON",
+      "badgeKbmOnly": "Tylko K/M",
+      "badgeControllerOnly": "Tylko kontroler",
+      "badgeHandlerC2K": "Handler: Kontroler -> K/M",
+      "badgeHandlerK2C": "Handler: K/M -> Kontroler",
+      "modeLabel": "Tryb tłumaczenia",
+      "modeHint": "Wybierz Kontroler -> Klawiatura i mysz, aby grać w gry tylko dla K/M na padach, lub Klawiatura i mysz -> Kontroler dla gier tylko na padach.",
+      "modes": {
+        "handlerDefault": "Domyślne handlera",
+        "controllerToKbm": "Kontroler -> Klawiatura i mysz",
+        "kbmToController": "Klawiatura i mysz -> Kontroler",
+        "disabled": "Wyłączone"
+      },
+      "sensitivity": "Czułość",
+      "acceleration": "Przyspieszenie",
+      "deadzone": "Martwa strefa",
+      "swapSticks": "Zamień drążki (leworęczni)",
+      "swapSticksHint": "Zamienia role lewego i prawego drążka analogowego podczas tłumaczenia.",
+      "bindingsTitle": "Przypisania przycisków i klawiszy",
+      "bindingsHint": "Kliknij przycisk i naciśnij dowolny klawisz, aby go przypisać. Naciśnij Shift+Esc, aby anulować.",
+      "groups": {
+        "faceShoulders": "Przyciski główne i bumpery",
+        "sticks": "Drążki",
+        "dpadSystem": "Krzyżak i systemowe"
+      },
+      "pressKey": "Naciśnij klawisz...",
+      "clearKey": "Wyczyść przypisanie",
+      "advancedTitle": "Zaawansowane (Skaner pikseli i punkty statyczne)",
+      "save": "Zapisz mapowanie",
+      "exportJson": "Eksportuj JSON",
+      "importJson": "Importuj JSON",
+      "reset": "Przywróć domyślne",
+      "saved": "Zapisano mapowanie wejścia.",
+      "resetDone": "Przywrócono ustawienia domyślne handlera.",
+      "exported": "Wyeksportowano {file}.",
+      "imported": "Zaimportowano mapowanie wejścia.",
+      "whenUsed": "Tłumacz wejście między kontrolerem a klawiaturą/myszą dla tej gry. Idealne do grania w tytuły tylko na klawiaturę/mysz za pomocą padów lub odwrotnie.\nTwoja konfiguracja jest zapisywana jako plik JSON w folderze mappings programu Nucleus, dzięki czemu możesz łatwo dzielić się nią ze społecznością.",
+      "lobbyToggleLabel": "Tłumaczenie wejścia (ProtoInput)",
+      "lobbyToggleHint": "Graj w gry tylko K/M na kontrolerach lub w gry tylko na kontroler na K/M.",
+      "configure": "Konfiguruj mapowanie",
+      "backToSetup": "Powrót do konfiguracji",
+      "fixedControlsInfo": "Stałe sterowanie myszą: prawy drążek steruje ruchem myszy (lub lewy po włączeniu 'Zamień drążki'), RT to lewy klik, a LT to prawy klik. Jeśli kamera lub kursor dryfują samoczynnie, zwiększ Martwą strefę."
     }
   },
   "host": {

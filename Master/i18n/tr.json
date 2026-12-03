@@ -147,7 +147,8 @@
       "logs": "Günlükler",
       "settings": "Ayarlar",
       "inProgress_one": "{label}, {count} devam ediyor",
-      "inProgress_other": "{label}, {count} devam ediyor"
+      "inProgress_other": "{label}, {count} devam ediyor",
+      "inputMapping": "Tuş Atama"
     },
     "palette": {
       "label": "Ara",
@@ -1972,6 +1973,57 @@
       "errorTitle": "Destekçi listesi mevcut değil",
       "keys": "Klavye: <b>{pause}</b> duraklar, <b>{mute}</b> sesi kapatır, <b>{back}</b> geri döner",
       "keysStill": "Klavye: <b>{mute}</b> sesi kapatır, <b>{back}</b> geri döner"
+    },
+    "inputMapping": {
+      "title": "Giriş Eşleme",
+      "description": "Her oyun için ProtoInput kontrolcü ile klavye/fare çevirisini yapılandırın. Her oyunun GUID'ine bağlı olarak Nucleus'un mappings klasöründe paylaşılabilir JSON dosyaları olarak kaydedilir.",
+      "openFolder": "Mappings klasörünü aç",
+      "noGames": "Oyun bazlı giriş eşlemesi yapılandırmak için önce kütüphanenize oyun ekleyin.",
+      "filterGames": "Oyun ara",
+      "filterPlaceholder": "Oyun adı veya GUID ile filtrele...",
+      "selectGame": "Oyun",
+      "badgeCustomJson": "Özel JSON",
+      "badgeKbmOnly": "Yalnızca K/F",
+      "badgeControllerOnly": "Yalnızca Kontrolcü",
+      "badgeHandlerC2K": "Handler: Kontrolcü -> K/F",
+      "badgeHandlerK2C": "Handler: K/F -> Kontrolcü",
+      "modeLabel": "Çeviri modu",
+      "modeHint": "Yalnızca K/F destekleyen oyunları kontrolcüyle oynamak için Kontrolcü -> Klavye ve Fare, yalnızca kontrolcü destekleyen oyunlar için Klavye ve Fare -> Kontrolcü seçin.",
+      "modes": {
+        "handlerDefault": "Handler varsayılanı",
+        "controllerToKbm": "Kontrolcü -> Klavye ve Fare",
+        "kbmToController": "Klavye ve Fare -> Kontrolcü",
+        "disabled": "Devre dışı"
+      },
+      "sensitivity": "Hassasiyet",
+      "acceleration": "İvmelenme",
+      "deadzone": "Ölü bölge",
+      "swapSticks": "Çubukları değiştir (solak)",
+      "swapSticksHint": "Çeviri sırasında sol ve sağ analog çubukların görevlerini değiştirir.",
+      "bindingsTitle": "Düğme ve tuş atamaları",
+      "bindingsHint": "Bir düğmeye tıklayın ve atamak için herhangi bir tuşa basın. İptal etmek için Shift+Esc tuşlarına basın.",
+      "groups": {
+        "faceShoulders": "Yüz düğmeleri ve omuz tuşları",
+        "sticks": "Çubuklar",
+        "dpadSystem": "Yön tuşları ve sistem"
+      },
+      "pressKey": "Tuşa basın...",
+      "clearKey": "Atamayı temizle",
+      "advancedTitle": "Gelişmiş (Piksel Tarayıcı ve Sabit Noktalar)",
+      "save": "Eşlemeyi kaydet",
+      "exportJson": "JSON dışa aktar",
+      "importJson": "JSON içe aktar",
+      "reset": "Varsayılana sıfırla",
+      "saved": "Giriş eşlemesi kaydedildi.",
+      "resetDone": "Handler varsayılanlarına döndürüldü.",
+      "exported": "{file} dışa aktarıldı.",
+      "imported": "Giriş eşlemesi içe aktarıldı.",
+      "whenUsed": "Bu oyun için kontrolcü ile klavye/fare arasında giriş çevirisi yapın. Yalnızca klavye/fare destekleyen oyunları kontrolcüyle oynamak veya tam tersi için idealdir.\nAyarlarınız Nucleus'un mappings klasörüne JSON dosyası olarak kaydedilir, böylece toplulukla kolayca paylaşabilirsiniz.",
+      "lobbyToggleLabel": "Giriş çevirisi (ProtoInput)",
+      "lobbyToggleHint": "Yalnızca K/F oyunlarını kontrolcüyle veya yalnızca kontrolcü oyunlarını K/F ile oynayın.",
+      "configure": "Eşlemeyi yapılandır",
+      "backToSetup": "Kuruluma dön",
+      "fixedControlsInfo": "Sabit fare kontrolleri: Sağ çubuk fare hareketini kontrol eder ('Çubukları değiştir' açıksa sol çubuk), RT Sol Tık ve LT Sağ Tık'tır. Kamera veya imleç kendi kendine kayıyorsa Ölü bölge değerini artırın."
     }
   },
   "host": {

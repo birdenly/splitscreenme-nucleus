@@ -147,7 +147,8 @@
       "logs": "Protokolle",
       "settings": "Einstellungen",
       "inProgress_one": "{label}, {count} läuft",
-      "inProgress_other": "{label}, {count} laufen"
+      "inProgress_other": "{label}, {count} laufen",
+      "inputMapping": "Belegung"
     },
     "palette": {
       "label": "Suche",
@@ -1972,6 +1973,57 @@
       "errorTitle": "Die Unterstützerliste ist nicht verfügbar",
       "keys": "Tastatur: <b>{pause}</b> pausiert, <b>{mute}</b> schaltet stumm, <b>{back}</b> geht zurück",
       "keysStill": "Tastatur: <b>{mute}</b> schaltet stumm, <b>{back}</b> geht zurück"
+    },
+    "inputMapping": {
+      "title": "Eingabe-Belegung",
+      "description": "Konfiguriere die ProtoInput-Übersetzung zwischen Controller und Tastatur/Maus pro Spiel. Wird als teilbare JSON-Datei im mappings-Ordner von Nucleus gespeichert und über die GUID des Spiels verknüpft.",
+      "openFolder": "Mappings-Ordner öffnen",
+      "noGames": "Füge zuerst Spiele zu deiner Bibliothek hinzu, um spielspezifische Eingabe-Belegungen zu konfigurieren.",
+      "filterGames": "Spiele suchen",
+      "filterPlaceholder": "Nach Spielname oder GUID filtern...",
+      "selectGame": "Spiel",
+      "badgeCustomJson": "Eigene JSON",
+      "badgeKbmOnly": "Nur T/M",
+      "badgeControllerOnly": "Nur Controller",
+      "badgeHandlerC2K": "Handler: Controller -> T/M",
+      "badgeHandlerK2C": "Handler: T/M -> Controller",
+      "modeLabel": "Übersetzungsmodus",
+      "modeHint": "Wähle Controller -> Tastatur & Maus, um reine T/M-Spiele mit Gamepads zu spielen, oder Tastatur & Maus -> Controller für reine Controller-Spiele.",
+      "modes": {
+        "handlerDefault": "Handler-Standard",
+        "controllerToKbm": "Controller -> Tastatur & Maus",
+        "kbmToController": "Tastatur & Maus -> Controller",
+        "disabled": "Deaktiviert"
+      },
+      "sensitivity": "Empfindlichkeit",
+      "acceleration": "Beschleunigung",
+      "deadzone": "Totzone",
+      "swapSticks": "Sticks tauschen (Linkshänder)",
+      "swapSticksHint": "Tauscht die Rollen von linkem und rechtem Analog-Stick während der Übersetzung.",
+      "bindingsTitle": "Tasten- & Button-Belegung",
+      "bindingsHint": "Klicke auf einen Button und drücke eine beliebige Taste zum Belegen. Drücke Shift+Esc zum Abbrechen.",
+      "groups": {
+        "faceShoulders": "Aktionstasten & Schultertasten",
+        "sticks": "Sticks",
+        "dpadSystem": "Steuerkreuz & System"
+      },
+      "pressKey": "Taste drücken...",
+      "clearKey": "Belegung löschen",
+      "advancedTitle": "Erweitert (Pixel-Scanner & Statische Punkte)",
+      "save": "Belegung speichern",
+      "exportJson": "JSON exportieren",
+      "importJson": "JSON importieren",
+      "reset": "Auf Standard zurücksetzen",
+      "saved": "Eingabe-Belegung gespeichert.",
+      "resetDone": "Auf Handler-Standard zurückgesetzt.",
+      "exported": "{file} exportiert.",
+      "imported": "Eingabe-Belegung importiert.",
+      "whenUsed": "Übersetze Eingaben zwischen Controller und Tastatur/Maus für dieses Spiel. Ideal, um reine Tastatur/Maus-Spiele mit Controllern zu spielen oder umgekehrt.\nDeine Konfiguration wird als JSON-Datei im mappings-Ordner von Nucleus gespeichert, damit du sie einfach mit der Community teilen kannst.",
+      "lobbyToggleLabel": "Eingabe-Übersetzung (ProtoInput)",
+      "lobbyToggleHint": "Spiele reine T/M-Spiele mit Controllern oder reine Controller-Spiele mit T/M.",
+      "configure": "Belegung konfigurieren",
+      "backToSetup": "Zurück zum Setup",
+      "fixedControlsInfo": "Feste Maussteuerung: Der rechte Stick steuert die Mausbewegung (oder der linke Stick, wenn 'Sticks tauschen' aktiviert ist), RT ist Linksklick und LT ist Rechtsklick. Wenn Kamera oder Zeiger von selbst driften, erhöhe die Totzone."
     }
   },
   "host": {

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { bridge, useBridgeQuery, type CheckState, type SetupCheck, type SetupPlayer, type SetupSnapshot, type SetupStep, type SetupStepKind } from '@/bridge';
+import { useNavigate } from 'react-router';
+import { useQueryClient } from '@tanstack/react-query';
+import { bridge, bridgeQueryKey, useBridgeQuery, type CheckState, type SetupCheck, type SetupPlayer, type SetupSnapshot, type SetupStep, type SetupStepKind } from '@/bridge';
 import { useT, type MessageKey, type TFunction } from '@/i18n';
 import { useRun } from '@/lib/bridge-ui';
 import { deviceIcon } from '@/lib/devices';
@@ -69,6 +71,7 @@ export function SidePanel({ snap, commands, pings, announce, waitingGuestOf, onW
             />
           </label>
         )}
+        <InputTranslationControl gameId={snap.gameId} />
       </section>
 
       <section aria-labelledby="lobby-checks-title" className="px-[18px] py-4">
@@ -82,6 +85,86 @@ export function SidePanel({ snap, commands, pings, announce, waitingGuestOf, onW
         </ul>
       </section>
     </Pane>
+  );
+}
+
+function InputTranslationControl({ gameId }: { gameId: string }) {
+  const t = useT();
+  const run = useRun();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { data } = useBridgeQuery('settings.listInputMappings', undefined);
+  const [busy, setBusy] = useState(false);
+
+  const entry = data?.games.find((g) => g.gameId.toLowerCase() === gameId.toLowerCase());
+  if (!entry) return null;
+
+  const mode = entry.mapping.mode;
+  const isEnabled =
+    mode === 'controllerToKbm' ||
+    mode === 'kbmToController' ||
+    (mode === 'handlerDefault' && (entry.handlerControllerToKbm || entry.handlerKbmToController));
+
+  const effectiveModeLabel =
+    mode === 'controllerToKbm' || (mode === 'handlerDefault' && entry.handlerControllerToKbm)
+      ? t('settings.inputMapping.modes.controllerToKbm')
+      : mode === 'kbmToController' || (mode === 'handlerDefault' && entry.handlerKbmToController)
+        ? t('settings.inputMapping.modes.kbmToController')
+        : null;
+
+  const toggle = async (on: boolean) => {
+    setBusy(true);
+    try {
+      let nextMode: string;
+      if (on) {
+        if (entry.handlerControllerToKbm || entry.handlerKbmToController) {
+          nextMode = 'handlerDefault';
+        } else if (entry.isControllerOnly) {
+          nextMode = 'kbmToController';
+        } else {
+          nextMode = 'controllerToKbm';
+        }
+      } else {
+        nextMode = entry.handlerControllerToKbm || entry.handlerKbmToController ? 'disabled' : 'handlerDefault';
+      }
+
+      await run(() => bridge.settings.saveInputMapping({ ...entry.mapping, mode: nextMode }));
+      await run(() => bridge.setup.clearAll());
+      await run(() => bridge.setup.refreshDevices());
+      void queryClient.invalidateQueries({ queryKey: bridgeQueryKey('settings.listInputMappings') });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="mt-3 grid gap-2 border-t border-line pt-3">
+      <label className="flex items-start justify-between gap-3 text-13 leading-[1.4] text-ink-2">
+        <span>
+          <b className="block font-[650] text-ink">{t('settings.inputMapping.lobbyToggleLabel')}</b>
+          {isEnabled && effectiveModeLabel ? effectiveModeLabel : t('settings.inputMapping.lobbyToggleHint')}
+        </span>
+        <Switch
+          checked={isEnabled}
+          disabled={busy}
+          onChange={(on) => void toggle(on)}
+          aria-label={t('settings.inputMapping.lobbyToggleLabel')}
+          className="mt-0.5"
+        />
+      </label>
+      {isEnabled && (
+        <Button
+          variant="ghost"
+          size="sm"
+          data-nav
+          onClick={() => navigate(`/library/${encodeURIComponent(gameId)}/input-mapping`)}
+          className="justify-start"
+        >
+          <Icon name="pad" />
+          {t('settings.inputMapping.configure')}
+        </Button>
+      )}
+    </div>
   );
 }
 

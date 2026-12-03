@@ -150,7 +150,8 @@
       "settings": "Paramètres",
       "inProgress_one": "{label}, {count} en cours",
       "inProgress_many": "{label}, {count} en cours",
-      "inProgress_other": "{label}, {count} en cours"
+      "inProgress_other": "{label}, {count} en cours",
+      "inputMapping": "Mappage"
     },
     "palette": {
       "label": "Rechercher",
@@ -2048,6 +2049,57 @@
       "errorTitle": "La liste des soutiens n’est pas disponible",
       "keys": "Clavier : <b>{pause}</b> pour mettre en pause, <b>{mute}</b> pour couper le son, <b>{back}</b> pour revenir",
       "keysStill": "Clavier : <b>{mute}</b> pour couper le son, <b>{back}</b> pour revenir"
+    },
+    "inputMapping": {
+      "title": "Mappage des entrées",
+      "description": "Configurez la traduction ProtoInput entre manette et clavier/souris pour chaque jeu. Enregistrée sous forme de fichiers JSON partageables dans le dossier mappings de Nucleus, liés par le GUID de chaque jeu.",
+      "openFolder": "Ouvrir le dossier mappings",
+      "noGames": "Ajoutez d'abord des jeux à votre bibliothèque pour configurer le mappage par jeu.",
+      "filterGames": "Rechercher des jeux",
+      "filterPlaceholder": "Filtrer par nom de jeu ou GUID...",
+      "selectGame": "Jeu",
+      "badgeCustomJson": "JSON personnalisé",
+      "badgeKbmOnly": "Clavier/Souris uniquement",
+      "badgeControllerOnly": "Manette uniquement",
+      "badgeHandlerC2K": "Handler : Manette -> C/S",
+      "badgeHandlerK2C": "Handler : C/S -> Manette",
+      "modeLabel": "Mode de traduction",
+      "modeHint": "Choisissez Manette -> Clavier et souris pour jouer aux jeux clavier/souris avec des manettes, ou Clavier et souris -> Manette pour les jeux manette uniquement.",
+      "modes": {
+        "handlerDefault": "Par défaut du handler",
+        "controllerToKbm": "Manette -> Clavier et souris",
+        "kbmToController": "Clavier et souris -> Manette",
+        "disabled": "Désactivé"
+      },
+      "sensitivity": "Sensibilité",
+      "acceleration": "Accélération",
+      "deadzone": "Zone morte",
+      "swapSticks": "Inverser les sticks (gaucher)",
+      "swapSticksHint": "Inverse les rôles des sticks analogiques gauche et droit pendant la traduction.",
+      "bindingsTitle": "Attribution des boutons et touches",
+      "bindingsHint": "Cliquez sur un bouton et appuyez sur une touche pour l'attribuer. Appuyez sur Maj+Échap pour annuler.",
+      "groups": {
+        "faceShoulders": "Boutons principaux et gâchettes",
+        "sticks": "Sticks",
+        "dpadSystem": "Croix directionnelle et système"
+      },
+      "pressKey": "Appuyez sur une touche...",
+      "clearKey": "Effacer l'attribution",
+      "advancedTitle": "Avancé (Scanner de pixels et points statiques)",
+      "save": "Enregistrer le mappage",
+      "exportJson": "Exporter JSON",
+      "importJson": "Importer JSON",
+      "reset": "Réinitialiser par défaut",
+      "saved": "Mappage des entrées enregistré.",
+      "resetDone": "Rétabli aux paramètres par défaut du handler.",
+      "exported": "{file} exporté.",
+      "imported": "Mappage des entrées importé.",
+      "whenUsed": "Traduisez les entrées entre manette et clavier/souris pour ce jeu. Idéal pour jouer aux titres clavier/souris uniquement avec des manettes, ou inversement.\nVotre configuration est enregistrée sous forme de fichier JSON dans le dossier mappings de Nucleus afin de la partager facilement avec la communauté.",
+      "lobbyToggleLabel": "Traduction des entrées (ProtoInput)",
+      "lobbyToggleHint": "Jouez aux jeux C/S uniquement avec des manettes, ou aux jeux manette uniquement avec C/S.",
+      "configure": "Configurer le mappage",
+      "backToSetup": "Retour à la configuration",
+      "fixedControlsInfo": "Commandes fixes de la souris : le stick droit contrôle le mouvement de la souris (ou le stick gauche si 'Inverser les sticks' est activé), RT est le clic gauche et LT est le clic droit. Si la caméra ou le curseur dérive tout seul, augmentez la Zone morte."
     }
   },
   "host": {

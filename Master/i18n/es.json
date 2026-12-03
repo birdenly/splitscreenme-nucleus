@@ -150,7 +150,8 @@
       "settings": "Ajustes",
       "inProgress_one": "{label}, {count} en curso",
       "inProgress_many": "{label}, {count} en curso",
-      "inProgress_other": "{label}, {count} en curso"
+      "inProgress_other": "{label}, {count} en curso",
+      "inputMapping": "Mapeo"
     },
     "palette": {
       "label": "Buscar",
@@ -2048,6 +2049,57 @@
       "errorTitle": "La lista de mecenas no está disponible",
       "keys": "Teclado: <b>{pause}</b> pausa, <b>{mute}</b> silencia, <b>{back}</b> vuelve",
       "keysStill": "Teclado: <b>{mute}</b> silencia, <b>{back}</b> vuelve"
+    },
+    "inputMapping": {
+      "title": "Mapeo de controles",
+      "description": "Configura la traducción de ProtoInput entre mando y teclado/ratón por juego. Se guarda como archivos JSON compartibles en la carpeta mappings de Nucleus, vinculados por el GUID de cada juego.",
+      "openFolder": "Abrir carpeta de mapeos",
+      "noGames": "Añade juegos a tu biblioteca primero para configurar mapeos de controles por juego.",
+      "filterGames": "Buscar juegos",
+      "filterPlaceholder": "Filtrar por nombre del juego o GUID...",
+      "selectGame": "Juego",
+      "badgeCustomJson": "JSON personalizado",
+      "badgeKbmOnly": "Solo T/R",
+      "badgeControllerOnly": "Solo mando",
+      "badgeHandlerC2K": "Handler: Mando -> T/R",
+      "badgeHandlerK2C": "Handler: T/R -> Mando",
+      "modeLabel": "Modo de traducción",
+      "modeHint": "Elige Mando -> Teclado y ratón para jugar títulos solo de T/R con mandos, o Teclado y ratón -> Mando para juegos solo de mando.",
+      "modes": {
+        "handlerDefault": "Predeterminado del handler",
+        "controllerToKbm": "Mando -> Teclado y ratón",
+        "kbmToController": "Teclado y ratón -> Mando",
+        "disabled": "Desactivado"
+      },
+      "sensitivity": "Sensibilidad",
+      "acceleration": "Aceleración",
+      "deadzone": "Zona muerta",
+      "swapSticks": "Intercambiar joysticks (zurdos)",
+      "swapSticksHint": "Intercambia las funciones de los joysticks izquierdo y derecho durante la traducción.",
+      "bindingsTitle": "Asignación de botones y teclas",
+      "bindingsHint": "Haz clic en un botón y pulsa cualquier tecla para asignarla. Pulsa Shift+Esc para cancelar.",
+      "groups": {
+        "faceShoulders": "Botones frontales y superiores",
+        "sticks": "Joysticks",
+        "dpadSystem": "Cruceta y sistema"
+      },
+      "pressKey": "Pulsa una tecla...",
+      "clearKey": "Borrar asignación",
+      "advancedTitle": "Avanzado (Escáner de píxeles y puntos estáticos)",
+      "save": "Guardar mapeo",
+      "exportJson": "Exportar JSON",
+      "importJson": "Importar JSON",
+      "reset": "Restablecer predeterminado",
+      "saved": "Mapeo de controles guardado.",
+      "resetDone": "Restaurado a los valores predeterminados del handler.",
+      "exported": "Exportado {file}.",
+      "imported": "Mapeo de controles importado.",
+      "whenUsed": "Traduce entradas entre mando y teclado/ratón para este juego. Ideal para jugar títulos solo de teclado/ratón con mandos, o viceversa.\nTu configuración se guarda como un archivo JSON en la carpeta mappings de Nucleus para que puedas compartirla fácilmente con la comunidad.",
+      "lobbyToggleLabel": "Traducción de entrada (ProtoInput)",
+      "lobbyToggleHint": "Juega títulos solo de T/R con mandos, o títulos solo de mando con T/R.",
+      "configure": "Configurar mapeo",
+      "backToSetup": "Volver a la configuración",
+      "fixedControlsInfo": "Controles fijos del ratón: el joystick derecho controla el movimiento del ratón (o el izquierdo si 'Intercambiar joysticks' está activado), RT es clic izquierdo y LT es clic derecho. Si la cámara o el cursor se mueven solos, aumenta la Zona muerta."
     }
   },
   "host": {

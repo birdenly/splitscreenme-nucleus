@@ -144,7 +144,8 @@
       "lanSession": "Phiên mạng LAN",
       "logs": "Nhật ký",
       "settings": "Cài đặt",
-      "inProgress_other": "{label}, {count} đang tiến hành"
+      "inProgress_other": "{label}, {count} đang tiến hành",
+      "inputMapping": "Ánh xạ nút"
     },
     "palette": {
       "label": "Tìm kiếm",
@@ -1896,6 +1897,57 @@
       "errorTitle": "Danh sách ủng hộ không có sẵn",
       "keys": "Keyboard: <b>{pause}</b> pauses, <b>{mute}</b> mutes, <b>{back}</b> goes back",
       "keysStill": "Keyboard: <b>{mute}</b> mutes, <b>{back}</b> goes back"
+    },
+    "inputMapping": {
+      "title": "Ánh xạ đầu vào",
+      "description": "Cấu hình chuyển đổi ProtoInput giữa tay cầm và bàn phím/chuột cho từng trò chơi. Được lưu dưới dạng tệp JSON có thể chia sẻ trong thư mục mappings của Nucleus, liên kết theo GUID của từng trò chơi.",
+      "openFolder": "Mở thư mục mappings",
+      "noGames": "Hãy thêm trò chơi vào thư viện trước để cấu hình ánh xạ đầu vào cho từng trò chơi.",
+      "filterGames": "Tìm trò chơi",
+      "filterPlaceholder": "Lọc theo tên trò chơi hoặc GUID...",
+      "selectGame": "Trò chơi",
+      "badgeCustomJson": "JSON tùy chỉnh",
+      "badgeKbmOnly": "Chỉ K/M",
+      "badgeControllerOnly": "Chỉ tay cầm",
+      "badgeHandlerC2K": "Handler: Tay cầm -> K/M",
+      "badgeHandlerK2C": "Handler: K/M -> Tay cầm",
+      "modeLabel": "Chế độ chuyển đổi",
+      "modeHint": "Chọn Tay cầm -> Bàn phím & Chuột để chơi game chỉ hỗ trợ K/M bằng tay cầm, hoặc Bàn phím & Chuột -> Tay cầm cho game chỉ hỗ trợ tay cầm.",
+      "modes": {
+        "handlerDefault": "Mặc định của handler",
+        "controllerToKbm": "Tay cầm -> Bàn phím & Chuột",
+        "kbmToController": "Bàn phím & Chuột -> Tay cầm",
+        "disabled": "Đã tắt"
+      },
+      "sensitivity": "Độ nhạy",
+      "acceleration": "Gia tốc",
+      "deadzone": "Vùng chết",
+      "swapSticks": "Đổi cần analog (thuận tay trái)",
+      "swapSticksHint": "Hoán đổi vai trò của cần analog trái và phải trong quá trình chuyển đổi.",
+      "bindingsTitle": "Gán nút & phím",
+      "bindingsHint": "Nhấp vào một nút rồi nhấn phím bất kỳ để gán. Nhấn Shift+Esc để hủy.",
+      "groups": {
+        "faceShoulders": "Nút mặt & nút vai",
+        "sticks": "Cần analog",
+        "dpadSystem": "D-Pad & hệ thống"
+      },
+      "pressKey": "Nhấn phím...",
+      "clearKey": "Xóa gán phím",
+      "advancedTitle": "Nâng cao (Trình quét điểm ảnh & Điểm tĩnh)",
+      "save": "Lưu ánh xạ",
+      "exportJson": "Xuất JSON",
+      "importJson": "Nhập JSON",
+      "reset": "Đặt lại mặc định",
+      "saved": "Đã lưu ánh xạ đầu vào.",
+      "resetDone": "Đã khôi phục về mặc định của handler.",
+      "exported": "Đã xuất {file}.",
+      "imported": "Đã nhập ánh xạ đầu vào.",
+      "whenUsed": "Chuyển đổi đầu vào giữa tay cầm và bàn phím/chuột cho trò chơi này. Lý tưởng để chơi các tựa game chỉ hỗ trợ bàn phím/chuột bằng tay cầm, hoặc ngược lại.\nCấu hình của bạn được lưu thành tệp JSON trong thư mục mappings của Nucleus để dễ dàng chia sẻ với cộng đồng.",
+      "lobbyToggleLabel": "Chuyển đổi đầu vào (ProtoInput)",
+      "lobbyToggleHint": "Chơi game chỉ hỗ trợ K/M bằng tay cầm, hoặc game chỉ hỗ trợ tay cầm bằng K/M.",
+      "configure": "Cấu hình ánh xạ",
+      "backToSetup": "Quay lại thiết lập",
+      "fixedControlsInfo": "Điều khiển chuột cố định: cần phải điều khiển di chuyển chuột (hoặc cần trái khi bật 'Đổi cần analog'), RT là Chuột trái và LT là Chuột phải. Nếu camera hoặc con trỏ tự trôi, hãy tăng Vùng chết."
     }
   },
   "host": {

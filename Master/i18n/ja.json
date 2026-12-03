@@ -144,7 +144,8 @@
       "lanSession": "LANセッション",
       "logs": "ログ",
       "settings": "設定",
-      "inProgress_other": "{label}、{count} が進行中です"
+      "inProgress_other": "{label}、{count} が進行中です",
+      "inputMapping": "マッピング"
     },
     "palette": {
       "label": "検索",
@@ -1896,6 +1897,57 @@
       "errorTitle": "サポーターリストは利用できません",
       "keys": "キーボード: <b>{pause}</b> は一時停止、<b>{mute}</b> はミュート、<b>{back}</b> は戻ります",
       "keysStill": "キーボード: <b>{mute}</b> がミュート、<b>{back}</b> が戻る"
+    },
+    "inputMapping": {
+      "title": "入力マッピング",
+      "description": "ゲームごとにProtoInputのコントローラーとキーボード/マウス間の変換を設定します。Nucleusのmappingsフォルダーに共有可能なJSONファイルとして保存され、各ゲームのGUIDに紐づきます。",
+      "openFolder": "mappingsフォルダーを開く",
+      "noGames": "ゲームごとの入力マッピングを設定するには、まずライブラリにゲームを追加してください。",
+      "filterGames": "ゲームを検索",
+      "filterPlaceholder": "ゲーム名またはGUIDで絞り込み...",
+      "selectGame": "ゲーム",
+      "badgeCustomJson": "カスタムJSON",
+      "badgeKbmOnly": "K/M専用",
+      "badgeControllerOnly": "コントローラー専用",
+      "badgeHandlerC2K": "ハンドラー: コントローラー -> K/M",
+      "badgeHandlerK2C": "ハンドラー: K/M -> コントローラー",
+      "modeLabel": "変換モード",
+      "modeHint": "K/M専用ゲームをコントローラーで遊ぶ場合は「コントローラー -> キーボード＆マウス」、コントローラー専用ゲームには「キーボード＆マウス -> コントローラー」を選択してください。",
+      "modes": {
+        "handlerDefault": "ハンドラー既定",
+        "controllerToKbm": "コントローラー -> キーボード＆マウス",
+        "kbmToController": "キーボード＆マウス -> コントローラー",
+        "disabled": "無効"
+      },
+      "sensitivity": "感度",
+      "acceleration": "加速度",
+      "deadzone": "デッドゾーン",
+      "swapSticks": "スティックを入れ替え（左利き）",
+      "swapSticksHint": "変換中に左スティックと右スティックの役割を入れ替えます。",
+      "bindingsTitle": "ボタンとキーの割り当て",
+      "bindingsHint": "ボタンをクリックして任意のキーを押すと割り当てられます。キャンセルはShift+Escです。",
+      "groups": {
+        "faceShoulders": "フェイスボタン＆ショルダー",
+        "sticks": "スティック",
+        "dpadSystem": "十字キー＆システム"
+      },
+      "pressKey": "キーを押してください...",
+      "clearKey": "割り当てを解除",
+      "advancedTitle": "詳細設定（ピクセルスキャナー＆静的ポイント）",
+      "save": "マッピングを保存",
+      "exportJson": "JSONをエクスポート",
+      "importJson": "JSONをインポート",
+      "reset": "デフォルトに戻す",
+      "saved": "入力マッピングを保存しました。",
+      "resetDone": "ハンドラーの既定値に戻しました。",
+      "exported": "{file} をエクスポートしました。",
+      "imported": "入力マッピングをインポートしました。",
+      "whenUsed": "このゲームでコントローラーとキーボード/マウスの入力を相互変換します。キーボード/マウス専用タイトルをコントローラーで遊ぶ場合や、その逆に最適です。\n設定はNucleusのmappingsフォルダーにJSONファイルとして保存され、コミュニティと簡単に共有できます。",
+      "lobbyToggleLabel": "入力変換 (ProtoInput)",
+      "lobbyToggleHint": "K/M専用ゲームをコントローラーで、またはコントローラー専用ゲームをK/Mでプレイします。",
+      "configure": "マッピングを設定",
+      "backToSetup": "セットアップに戻る",
+      "fixedControlsInfo": "固定マウス操作: 右スティックでマウス移動（「スティックを入れ替え」有効時は左スティック）、RTで左クリック、LTで右クリックします。カメラやカーソルが勝手に動く場合は、デッドゾーンを上げてください。"
     }
   },
   "host": {

@@ -58,6 +58,21 @@ namespace Nucleus.Bridge.Contracts
 
         /// <summary>Deletes the previous saves folder after the user confirms the verified migration.</summary>
         DeleteOldSavesResult DeleteOldSavesFolder(GameFolderRequest request);
+
+        /// <summary>Lists all library games and their per-game ProtoInput input translation mappings (<c>mappings\&lt;GUID&gt;.json</c>).</summary>
+        InputMappingsResponse ListInputMappings();
+
+        /// <summary>Saves a per-game input translation mapping as shareable JSON in <c>mappings\&lt;GUID&gt;.json</c>.</summary>
+        SaveInputMappingResult SaveInputMapping(GameInputMappingDto mapping);
+
+        /// <summary>Deletes a game's custom JSON mapping, reverting to handler defaults.</summary>
+        GameInputMappingDto DeleteInputMapping(InputMappingGameRequest request);
+
+        /// <summary>Imports a shareable JSON mapping string and links it to the requested game GUID (or the JSON's own gameGuid).</summary>
+        SaveInputMappingResult ImportInputMapping(ImportInputMappingRequest request);
+
+        /// <summary>Exports a game's current mapping as formatted shareable JSON.</summary>
+        ExportInputMappingResult ExportInputMapping(InputMappingGameRequest request);
     }
 
     /// <summary>Current NucleusCoop saves/environment folder state.</summary>
@@ -329,10 +344,206 @@ namespace Nucleus.Bridge.Contracts
     }
 
     /// <summary>Settings were saved.</summary>
-    [BridgeEvent("settings.changed", Invalidates = new[] { "settings.getValues", "settings.getPlayers", "settings.getGameFolders" })]
+    [BridgeEvent("settings.changed", Invalidates = new[] { "settings.getValues", "settings.getPlayers", "settings.getGameFolders", "settings.listInputMappings" })]
     public sealed class SettingsChanged
     {
         /// <summary>Keys that changed (<c>players</c> for the player slots, <c>gameFolders</c> for the game folders).</summary>
         public List<string> Keys { get; set; } = new List<string>();
+    }
+
+    /// <summary>Request targeting a single game's input mapping by GUID.</summary>
+    public sealed class InputMappingGameRequest
+    {
+        /// <summary>Game GUID.</summary>
+        public string GameId { get; set; } = "";
+    }
+
+    /// <summary>Request to import a shareable JSON input mapping.</summary>
+    public sealed class ImportInputMappingRequest
+    {
+        /// <summary>Target game GUID (optional; falls back to <c>gameGuid</c> inside the JSON).</summary>
+        public string? GameId { get; set; }
+
+        /// <summary>Raw JSON text to parse and save.</summary>
+        public string Json { get; set; } = "";
+    }
+
+    /// <summary>Result of saving or importing a per-game input mapping.</summary>
+    public sealed class SaveInputMappingResult
+    {
+        /// <summary>Saved normalized mapping.</summary>
+        public GameInputMappingDto Mapping { get; set; } = new GameInputMappingDto();
+
+        /// <summary>Full path to the saved JSON file inside <c>mappings\</c>.</summary>
+        public string FilePath { get; set; } = "";
+    }
+
+    /// <summary>Result of exporting a per-game input mapping as shareable JSON.</summary>
+    public sealed class ExportInputMappingResult
+    {
+        /// <summary>Suggested file name (e.g. <c>&lt;GUID&gt;.json</c>).</summary>
+        public string FileName { get; set; } = "";
+
+        /// <summary>Formatted JSON contents.</summary>
+        public string Json { get; set; } = "";
+    }
+
+    /// <summary>Response of <see cref="ISettingsService.ListInputMappings"/>.</summary>
+    public sealed class InputMappingsResponse
+    {
+        /// <summary>Absolute path to the <c>mappings\</c> folder inside the Nucleus install directory.</summary>
+        public string MappingsFolder { get; set; } = "";
+
+        /// <summary>Games in the user's library (plus any orphan saved JSON mappings) with their effective mapping.</summary>
+        public List<InputMappingGameEntry> Games { get; set; } = new List<InputMappingGameEntry>();
+    }
+
+    /// <summary>One game row in the Input Mapping settings tab.</summary>
+    public sealed class InputMappingGameEntry
+    {
+        /// <summary>Game GUID used to link <c>mappings\&lt;GUID&gt;.json</c>.</summary>
+        public string GameId { get; set; } = "";
+
+        /// <summary>Display name of the game.</summary>
+        public string GameName { get; set; } = "";
+
+        /// <summary>True when a custom JSON file exists in <c>mappings\</c> for this game.</summary>
+        public bool HasCustomMapping { get; set; }
+
+        /// <summary>True when the handler itself enables Controller -> K/M translation by default.</summary>
+        public bool HandlerControllerToKbm { get; set; }
+
+        /// <summary>True when the handler itself enables K/M -> Controller translation by default.</summary>
+        public bool HandlerKbmToController { get; set; }
+
+        /// <summary>True when the handler only supports keyboard/mouse natively (ideal candidate for Controller -> K/M).</summary>
+        public bool IsKbmOnly { get; set; }
+
+        /// <summary>True when the handler only supports controllers natively (ideal candidate for K/M -> Controller).</summary>
+        public bool IsControllerOnly { get; set; }
+
+        /// <summary>Current mapping values (saved JSON if present, otherwise handler defaults).</summary>
+        public GameInputMappingDto Mapping { get; set; } = new GameInputMappingDto();
+    }
+
+    /// <summary>Editable ProtoInput translation configuration for one game (serialized as JSON in <c>mappings\&lt;GUID&gt;.json</c>).</summary>
+    public sealed class GameInputMappingDto
+    {
+        /// <summary>Game GUID.</summary>
+        public string GameGuid { get; set; } = "";
+
+        /// <summary>Game display name.</summary>
+        public string GameName { get; set; } = "";
+
+        /// <summary>"handlerDefault", "controllerToKbm", "kbmToController", or "disabled".</summary>
+        public string Mode { get; set; } = "handlerDefault";
+
+        /// <summary>Swap left and right analog sticks (left-handed mode).</summary>
+        public bool SwapSticks { get; set; }
+
+        /// <summary>Mouse/aim sensitivity (1-100).</summary>
+        public int Sensitivity { get; set; } = 12;
+
+        /// <summary>Mouse/aim acceleration (1-50).</summary>
+        public int Acceleration { get; set; } = 4;
+
+        /// <summary>Stick deadzone (0-10, each step = 5% radial deadzone).</summary>
+        public int Deadzone { get; set; } = 4;
+
+        /// <summary>Win32 virtual-key code for A button.</summary>
+        public int ButtonA { get; set; } = 0x52;
+
+        /// <summary>Win32 virtual-key code for B button.</summary>
+        public int ButtonB { get; set; } = 0x43;
+
+        /// <summary>Win32 virtual-key code for X button.</summary>
+        public int ButtonX { get; set; } = 0x45;
+
+        /// <summary>Win32 virtual-key code for Y button.</summary>
+        public int ButtonY { get; set; } = 0x47;
+
+        /// <summary>Win32 virtual-key code for Right Shoulder (RB).</summary>
+        public int ButtonRS { get; set; } = 0x20;
+
+        /// <summary>Win32 virtual-key code for Left Shoulder (LB).</summary>
+        public int ButtonLS { get; set; } = 0x11;
+
+        /// <summary>Win32 virtual-key code for D-Pad Right.</summary>
+        public int DpadRight { get; set; } = 0x27;
+
+        /// <summary>Win32 virtual-key code for D-Pad Left.</summary>
+        public int DpadLeft { get; set; } = 0x25;
+
+        /// <summary>Win32 virtual-key code for D-Pad Up.</summary>
+        public int DpadUp { get; set; } = 0x26;
+
+        /// <summary>Win32 virtual-key code for D-Pad Down.</summary>
+        public int DpadDown { get; set; } = 0x28;
+
+        /// <summary>Win32 virtual-key code for Right Stick click (RS).</summary>
+        public int StickR { get; set; }
+
+        /// <summary>Win32 virtual-key code for Left Stick click (LS).</summary>
+        public int StickL { get; set; }
+
+        /// <summary>Win32 virtual-key code for Stick Right (e.g. D).</summary>
+        public int StickRight { get; set; } = 0x44;
+
+        /// <summary>Win32 virtual-key code for Stick Left (e.g. A).</summary>
+        public int StickLeft { get; set; } = 0x41;
+
+        /// <summary>Win32 virtual-key code for Stick Up (e.g. W).</summary>
+        public int StickUp { get; set; } = 0x57;
+
+        /// <summary>Win32 virtual-key code for Stick Down (e.g. S).</summary>
+        public int StickDown { get; set; } = 0x53;
+
+        /// <summary>Win32 virtual-key code for Back/View/Option button.</summary>
+        public int ButtonOption { get; set; } = 0x1B;
+
+        /// <summary>Win32 virtual-key code for Start/Menu button.</summary>
+        public int ButtonStart { get; set; } = 0x0D;
+
+        /// <summary>Enable pixel-scanner overlay mode.</summary>
+        public bool Scanner { get; set; }
+
+        /// <summary>Use shoulder buttons to cycle scanner points.</summary>
+        public bool ShouldersNextPoint { get; set; }
+
+        /// <summary>A static point flag.</summary>
+        public bool AStatic { get; set; }
+
+        /// <summary>A point click flag.</summary>
+        public bool APointClick { get; set; }
+
+        /// <summary>A point move flag.</summary>
+        public bool APointMove { get; set; }
+
+        /// <summary>B static point flag.</summary>
+        public bool BStatic { get; set; }
+
+        /// <summary>B point click flag.</summary>
+        public bool BPointClick { get; set; }
+
+        /// <summary>B point move flag.</summary>
+        public bool BPointMove { get; set; }
+
+        /// <summary>X static point flag.</summary>
+        public bool XStatic { get; set; }
+
+        /// <summary>X point click flag.</summary>
+        public bool XPointClick { get; set; }
+
+        /// <summary>X point move flag.</summary>
+        public bool XPointMove { get; set; }
+
+        /// <summary>Y static point flag.</summary>
+        public bool YStatic { get; set; }
+
+        /// <summary>Y point click flag.</summary>
+        public bool YPointClick { get; set; }
+
+        /// <summary>Y point move flag.</summary>
+        public bool YPointMove { get; set; }
     }
 }
