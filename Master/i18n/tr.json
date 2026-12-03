@@ -2018,7 +2018,7 @@
       "resetDone": "Reverted to handler defaults.",
       "exported": "Exported {file}.",
       "imported": "Imported input mapping.",
-      "whenUsed": "Here you can configure translation between keyboard/mouse <> controller. That means if a handler only supports keyboard and mouse, turn this option on and configure your controller (and vice versa)!\nEach configuration is saved as a shareable JSON file in Nucleus's mappings folder, share it with the community!",
+      "whenUsed": "Translate inputs between controller and keyboard/mouse for this game. Ideal for playing keyboard/mouse-only titles with controllers, or vice versa.\nYour setup is saved as a JSON file in Nucleus's mappings folder so you can easily share it with the community.",
       "lobbyToggleLabel": "Input translation (ProtoInput)",
       "lobbyToggleHint": "Play K/M-only games with controllers, or controller-only games with K/M.",
       "configure": "Configure mapping",

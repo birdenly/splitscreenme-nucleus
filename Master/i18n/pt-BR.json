@@ -2084,7 +2084,7 @@
       "resetDone": "Restaurado para o padrão do handler.",
       "exported": "Exportado {file}.",
       "imported": "Mapeamento importado.",
-      "whenUsed": "Aqui é possível configurar a tradução entre teclado/mouse <> controle. Ou seja, se o handler tem suporte apenas a teclado e mouse, deixe a opção ligada e configure seu controle (e vice-versa)!\nCada configuração é salva como um arquivo JSON compartilhável na pasta mappings do Nucleus, compartilhe com a comunidade!",
+      "whenUsed": "Traduza entradas entre controle e teclado/mouse para este jogo. Ideal para jogar títulos apenas de teclado/mouse usando controles, ou o contrário.\nSuas configurações são salvas como um arquivo JSON na pasta mappings do Nucleus para você compartilhar facilmente com a comunidade.",
       "lobbyToggleLabel": "Tradução de controles (ProtoInput)",
       "lobbyToggleHint": "Jogue jogos de Teclado/Mouse com controles, ou jogos de controle com Teclado/Mouse.",
       "configure": "Configurar mapeamento",

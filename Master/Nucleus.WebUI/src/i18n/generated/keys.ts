@@ -3572,7 +3572,7 @@ export interface MessageParamsMap {
   'settings.inputMapping.swapSticksHint': undefined;
   /** Input Mapping */
   'settings.inputMapping.title': undefined;
-  /** Here you can configure translation between keyboard/mouse <> controller. That means if a handler only suppo... */
+  /** Translate inputs between controller and keyboard/mouse for this game. Ideal for playing keyboard/mouse-only... */
   'settings.inputMapping.whenUsed': undefined;
   /** Loading settings */
   'settings.loading': undefined;

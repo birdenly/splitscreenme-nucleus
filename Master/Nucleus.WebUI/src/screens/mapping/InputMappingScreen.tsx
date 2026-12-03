@@ -165,7 +165,14 @@ export default function InputMappingScreen() {
 
   useEffect(() => {
     if (selectedEntry) {
-      setDraft({ ...selectedEntry.mapping });
+      let effectiveMode = selectedEntry.mapping.mode;
+      if (effectiveMode !== 'controllerToKbm' && effectiveMode !== 'kbmToController') {
+        effectiveMode =
+          selectedEntry.handlerKbmToController || (!selectedEntry.handlerControllerToKbm && selectedEntry.isControllerOnly)
+            ? 'kbmToController'
+            : 'controllerToKbm';
+      }
+      setDraft({ ...selectedEntry.mapping, mode: effectiveMode });
       setCapturing(null);
     }
   }, [selectedEntry?.gameId, selectedEntry?.mapping]);
@@ -254,14 +261,10 @@ export default function InputMappingScreen() {
               {t('settings.inputMapping.backToSetup')}
             </Button>
             {selectedEntry && (
-              <span className="font-mono text-12 text-ink-3">GUID: {selectedEntry.gameId}</span>
+              <span className="font-mono text-12 text-ink-3">mappings\{selectedEntry.gameId}.json</span>
             )}
           </div>
-          <h1 className="type-h1">
-            {selectedEntry
-              ? `${selectedEntry.gameName} — ${t('settings.inputMapping.title')}`.replace(' — ', ': ')
-              : t('settings.inputMapping.title')}
-          </h1>
+          <h1 className="type-h1">{t('settings.inputMapping.title')}</h1>
           <p className="max-w-[82ch] whitespace-pre-line text-ink-2">
             {t('settings.inputMapping.whenUsed')}
           </p>
@@ -301,10 +304,8 @@ export default function InputMappingScreen() {
                 value={draft.mode}
                 onChange={(e) => setDraft({ ...draft, mode: e.target.value })}
               >
-                <option value="handlerDefault">{t('settings.inputMapping.modes.handlerDefault')}</option>
                 <option value="controllerToKbm">{t('settings.inputMapping.modes.controllerToKbm')}</option>
                 <option value="kbmToController">{t('settings.inputMapping.modes.kbmToController')}</option>
-                <option value="disabled">{t('settings.inputMapping.modes.disabled')}</option>
               </Select>
               <p className="text-12 text-ink-3">{t('settings.inputMapping.modeHint')}</p>
             </div>
