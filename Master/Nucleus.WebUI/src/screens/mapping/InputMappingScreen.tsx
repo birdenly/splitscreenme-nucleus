@@ -291,35 +291,6 @@ export default function InputMappingScreen() {
         </Pane>
       ) : (
         <Pane as="section" className="grid gap-5 p-6">
-          {/* Status badges */}
-          <div className="flex flex-wrap items-center gap-2 text-12">
-            {selectedEntry.hasCustomMapping && (
-              <span className="rounded bg-accent/18 px-2.5 py-1 font-[620] text-accent">
-                {t('settings.inputMapping.badgeCustomJson')}
-              </span>
-            )}
-            {selectedEntry.isKbmOnly && (
-              <span className="rounded bg-pane-2 px-2.5 py-1 text-ink-2">
-                {t('settings.inputMapping.badgeKbmOnly')}
-              </span>
-            )}
-            {selectedEntry.isControllerOnly && (
-              <span className="rounded bg-pane-2 px-2.5 py-1 text-ink-2">
-                {t('settings.inputMapping.badgeControllerOnly')}
-              </span>
-            )}
-            {selectedEntry.handlerControllerToKbm && (
-              <span className="rounded bg-ok/16 px-2.5 py-1 text-ok">
-                {t('settings.inputMapping.badgeHandlerC2K')}
-              </span>
-            )}
-            {selectedEntry.handlerKbmToController && (
-              <span className="rounded bg-ok/16 px-2.5 py-1 text-ok">
-                {t('settings.inputMapping.badgeHandlerK2C')}
-              </span>
-            )}
-          </div>
-
           {/* Mode & tuning */}
           <div className="grid gap-4 rounded-ctl bg-pane-2 p-4">
             <div className="grid gap-1.5">
