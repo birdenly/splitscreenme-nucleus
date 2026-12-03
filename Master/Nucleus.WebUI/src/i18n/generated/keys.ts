@@ -3488,6 +3488,8 @@ export interface MessageParamsMap {
   'settings.inputMapping.acceleration': undefined;
   /** Advanced (Pixel Scanner & Static Points) */
   'settings.inputMapping.advancedTitle': undefined;
+  /** Back to setup */
+  'settings.inputMapping.backToSetup': undefined;
   /** Controller only */
   'settings.inputMapping.badgeControllerOnly': undefined;
   /** Custom JSON */
@@ -3504,6 +3506,8 @@ export interface MessageParamsMap {
   'settings.inputMapping.bindingsTitle': undefined;
   /** Clear binding */
   'settings.inputMapping.clearKey': undefined;
+  /** Configure mapping */
+  'settings.inputMapping.configure': undefined;
   /** Deadzone */
   'settings.inputMapping.deadzone': undefined;
   /** Configure ProtoInput Controller to Keyboard/Mouse and Keyboard/Mouse to Controller translation per game. Sa... */
@@ -3526,6 +3530,10 @@ export interface MessageParamsMap {
   'settings.inputMapping.importJson': undefined;
   /** Imported input mapping. */
   'settings.inputMapping.imported': undefined;
+  /** Play K/M-only games with controllers, or controller-only games with K/M. */
+  'settings.inputMapping.lobbyToggleHint': undefined;
+  /** Input translation (ProtoInput) */
+  'settings.inputMapping.lobbyToggleLabel': undefined;
   /** Choose Controller -> Keyboard & Mouse to play K/M-only games with gamepads, or Keyboard & Mouse -> Controll... */
   'settings.inputMapping.modeHint': undefined;
   /** Translation mode */

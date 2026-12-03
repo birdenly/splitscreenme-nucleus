@@ -2170,7 +2170,11 @@
       "resetDone": "Reverted to handler defaults.",
       "exported": "Exported {file}.",
       "imported": "Imported input mapping.",
-      "whenUsed": "Use this screen when a game only supports Keyboard & Mouse and you want to play with controllers (Controller -> Keyboard & Mouse), or when a game only supports controllers and you want to use Keyboard & Mouse (Keyboard & Mouse -> Controller). You can also customize bindings for games whose handler already enables ProtoInput translation.\nEach config is saved as a shareable JSON file in Nucleus's mappings folder, linked by the game's GUID."
+      "whenUsed": "Use this screen when a game only supports Keyboard & Mouse and you want to play with controllers (Controller -> Keyboard & Mouse), or when a game only supports controllers and you want to use Keyboard & Mouse (Keyboard & Mouse -> Controller). You can also customize bindings for games whose handler already enables ProtoInput translation.\nEach config is saved as a shareable JSON file in Nucleus's mappings folder, linked by the game's GUID.",
+      "lobbyToggleLabel": "Input translation (ProtoInput)",
+      "lobbyToggleHint": "Play K/M-only games with controllers, or controller-only games with K/M.",
+      "configure": "Configure mapping",
+      "backToSetup": "Back to setup"
     }
   },
   "host": {

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   bridge,
@@ -9,6 +10,7 @@ import {
 } from '@/bridge';
 import { useT } from '@/i18n';
 import { useRun } from '@/lib/bridge-ui';
+import { setupPath } from '@/lib/library';
 import { useScreenChrome } from '@/shell/chrome';
 import { Button, cn, Icon, Pane, Select, Spinner, Switch, useToast } from '@/ui';
 
@@ -123,41 +125,46 @@ const DPAD_AND_SYSTEM: BindingSpec[] = [
 ];
 
 export default function InputMappingScreen() {
+  const { gameId = '' } = useParams<{ gameId: string }>();
+  const navigate = useNavigate();
   const t = useT();
   const run = useRun();
   const toast = useToast();
   const queryClient = useQueryClient();
   const { data, isPending } = useBridgeQuery('settings.listInputMappings', undefined);
 
-  const [selectedId, setSelectedId] = useState<string>('');
-  const [search, setSearch] = useState('');
   const [draft, setDraft] = useState<GameInputMappingDto | null>(null);
   const [capturing, setCapturing] = useState<ButtonFieldKey | null>(null);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [saving, setSaving] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  useScreenChrome([{ label: t('shell.rail.inputMapping') }], {
-    base: [{ button: 'A', label: t('common.select') }],
-  });
-
-  const games = data?.games ?? [];
-  const filteredGames = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    if (!q) return games;
-    return games.filter(
-      (g) => g.gameName.toLowerCase().includes(q) || g.gameId.toLowerCase().includes(q),
-    );
-  }, [games, search]);
-
   const selectedEntry: InputMappingGameEntry | undefined = useMemo(() => {
-    if (!games.length) return undefined;
-    return games.find((g) => g.gameId === selectedId) ?? filteredGames[0] ?? games[0];
-  }, [games, filteredGames, selectedId]);
+    const games = data?.games ?? [];
+    return games.find((g) => g.gameId.toLowerCase() === gameId.toLowerCase());
+  }, [data?.games, gameId]);
+
+  const goBack = () => {
+    if (gameId) navigate(setupPath(gameId));
+    else navigate('/library');
+  };
+
+  useScreenChrome(
+    [
+      { label: t('shell.rail.library'), to: '/library' },
+      ...(selectedEntry ? [{ label: selectedEntry.gameName, to: setupPath(selectedEntry.gameId) }] : []),
+      { label: t('settings.inputMapping.title') },
+    ],
+    {
+      base: [
+        { button: 'A', label: t('common.select') },
+        { button: 'B', label: t('settings.inputMapping.backToSetup'), action: goBack },
+      ],
+    },
+  );
 
   useEffect(() => {
     if (selectedEntry) {
-      setSelectedId(selectedEntry.gameId);
       setDraft({ ...selectedEntry.mapping });
       setCapturing(null);
     }
@@ -239,16 +246,28 @@ export default function InputMappingScreen() {
 
   return (
     <div className="grid content-start gap-gutter">
-      <Pane as="header" className="flex flex-wrap items-end gap-6 px-8 pt-8 pb-7">
+      <Pane as="header" className="flex flex-wrap items-end justify-between gap-4 px-8 pt-7 pb-6">
         <div className="grid gap-2">
-          <h1 className="type-h1">{t('settings.inputMapping.title')}</h1>
-          <p className="max-w-[78ch] whitespace-pre-line text-ink-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <Button variant="ghost" size="sm" data-nav onClick={goBack}>
+              <Icon name="arrow-l" />
+              {t('settings.inputMapping.backToSetup')}
+            </Button>
+            {selectedEntry && (
+              <span className="font-mono text-12 text-ink-3">GUID: {selectedEntry.gameId}</span>
+            )}
+          </div>
+          <h1 className="type-h1">
+            {selectedEntry
+              ? `${selectedEntry.gameName} — ${t('settings.inputMapping.title')}`.replace(' — ', ': ')
+              : t('settings.inputMapping.title')}
+          </h1>
+          <p className="max-w-[82ch] whitespace-pre-line text-ink-2">
             {t('settings.inputMapping.whenUsed')}
           </p>
         </div>
         {data?.mappingsFolder && (
           <Button
-            className="ml-auto"
             variant="ghost"
             data-nav
             onClick={() => void run(() => bridge.app.openPath({ path: data.mappingsFolder }))}
@@ -263,286 +282,241 @@ export default function InputMappingScreen() {
         <Pane className="flex items-center gap-2.5 px-8 py-10 text-ink-2">
           <Spinner /> {t('settings.loading')}
         </Pane>
-      ) : games.length === 0 ? (
-        <Pane className="px-8 py-10 text-ink-2">{t('settings.inputMapping.noGames')}</Pane>
+      ) : !selectedEntry || !draft ? (
+        <Pane className="grid justify-items-start gap-3 px-8 py-10 text-ink-2">
+          <p>{t('settings.inputMapping.noGames')}</p>
+          <Button variant="primary" data-nav onClick={goBack}>
+            {t('settings.inputMapping.backToSetup')}
+          </Button>
+        </Pane>
       ) : (
-        <div className="grid items-start gap-gutter lg:grid-cols-[minmax(250px,310px)_minmax(0,1fr)]">
-          {/* Left pane: game selector list */}
-          <Pane as="aside" aria-label={t('settings.inputMapping.selectGame')} className="grid gap-3 p-4">
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={t('settings.inputMapping.filterPlaceholder')}
-              className="h-9 w-full rounded-ctl border border-line bg-pane-2 px-3 text-13 text-ink outline-none focus:border-accent"
+        <Pane as="section" className="grid gap-5 p-6">
+          {/* Status badges */}
+          <div className="flex flex-wrap items-center gap-2 text-12">
+            {selectedEntry.hasCustomMapping && (
+              <span className="rounded bg-accent/18 px-2.5 py-1 font-[620] text-accent">
+                {t('settings.inputMapping.badgeCustomJson')}
+              </span>
+            )}
+            {selectedEntry.isKbmOnly && (
+              <span className="rounded bg-pane-2 px-2.5 py-1 text-ink-2">
+                {t('settings.inputMapping.badgeKbmOnly')}
+              </span>
+            )}
+            {selectedEntry.isControllerOnly && (
+              <span className="rounded bg-pane-2 px-2.5 py-1 text-ink-2">
+                {t('settings.inputMapping.badgeControllerOnly')}
+              </span>
+            )}
+            {selectedEntry.handlerControllerToKbm && (
+              <span className="rounded bg-ok/16 px-2.5 py-1 text-ok">
+                {t('settings.inputMapping.badgeHandlerC2K')}
+              </span>
+            )}
+            {selectedEntry.handlerKbmToController && (
+              <span className="rounded bg-ok/16 px-2.5 py-1 text-ok">
+                {t('settings.inputMapping.badgeHandlerK2C')}
+              </span>
+            )}
+          </div>
+
+          {/* Mode & tuning */}
+          <div className="grid gap-4 rounded-ctl bg-pane-2 p-4">
+            <div className="grid gap-1.5">
+              <label className="text-13 font-[650] text-ink">
+                {t('settings.inputMapping.modeLabel')}
+              </label>
+              <Select
+                value={draft.mode}
+                onChange={(e) => setDraft({ ...draft, mode: e.target.value })}
+              >
+                <option value="handlerDefault">{t('settings.inputMapping.modes.handlerDefault')}</option>
+                <option value="controllerToKbm">{t('settings.inputMapping.modes.controllerToKbm')}</option>
+                <option value="kbmToController">{t('settings.inputMapping.modes.kbmToController')}</option>
+                <option value="disabled">{t('settings.inputMapping.modes.disabled')}</option>
+              </Select>
+              <p className="text-12 text-ink-3">{t('settings.inputMapping.modeHint')}</p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-1">
+                <label className="flex justify-between text-12 font-[620] text-ink-2">
+                  <span>{t('settings.inputMapping.sensitivity')}</span>
+                  <span className="font-mono text-ink">{draft.sensitivity}</span>
+                </label>
+                <input
+                  type="range"
+                  min={1}
+                  max={100}
+                  value={draft.sensitivity}
+                  onChange={(e) => setDraft({ ...draft, sensitivity: Number(e.target.value) })}
+                  className="accent-accent"
+                />
+              </div>
+              <div className="grid gap-1">
+                <label className="flex justify-between text-12 font-[620] text-ink-2">
+                  <span>{t('settings.inputMapping.acceleration')}</span>
+                  <span className="font-mono text-ink">{draft.acceleration}</span>
+                </label>
+                <input
+                  type="range"
+                  min={1}
+                  max={50}
+                  value={draft.acceleration}
+                  onChange={(e) => setDraft({ ...draft, acceleration: Number(e.target.value) })}
+                  className="accent-accent"
+                />
+              </div>
+              <div className="grid gap-1">
+                <label className="flex justify-between text-12 font-[620] text-ink-2">
+                  <span>{t('settings.inputMapping.deadzone')}</span>
+                  <span className="font-mono text-ink">{draft.deadzone}</span>
+                </label>
+                <input
+                  type="range"
+                  min={0}
+                  max={10}
+                  value={draft.deadzone}
+                  onChange={(e) => setDraft({ ...draft, deadzone: Number(e.target.value) })}
+                  className="accent-accent"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-4 border-t border-line pt-3">
+              <div>
+                <div className="text-13 font-[620] text-ink">{t('settings.inputMapping.swapSticks')}</div>
+                <div className="text-12 text-ink-3">{t('settings.inputMapping.swapSticksHint')}</div>
+              </div>
+              <Switch
+                checked={draft.swapSticks}
+                onChange={(checked) => setDraft({ ...draft, swapSticks: checked })}
+              />
+            </div>
+          </div>
+
+          {/* Key bindings */}
+          <div className="grid gap-4 rounded-ctl bg-pane-2 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-14 font-[680] text-ink">{t('settings.inputMapping.bindingsTitle')}</h2>
+                <p className="text-12 text-ink-3">{t('settings.inputMapping.bindingsHint')}</p>
+              </div>
+              {capturing && (
+                <Button variant="ghost" size="sm" onClick={() => setCapturing(null)}>
+                  {t('common.cancel')}
+                </Button>
+              )}
+            </div>
+
+            <BindingGroup
+              title={t('settings.inputMapping.groups.faceShoulders')}
+              specs={FACE_AND_SHOULDERS}
+              draft={draft}
+              capturing={capturing}
+              onCapture={setCapturing}
+              onClear={(k) => setDraft({ ...draft, [k]: 0 })}
             />
-            <ul className="m-0 grid max-h-[65vh] list-none gap-1.5 overflow-auto p-0">
-              {filteredGames.map((g) => {
-                const isSelected = g.gameId === selectedEntry?.gameId;
-                return (
-                  <li key={g.gameId}>
-                    <button
-                      type="button"
-                      data-nav
-                      onClick={() => setSelectedId(g.gameId)}
-                      className={cn(
-                        'grid w-full gap-1 rounded-ctl border-0 px-3 py-2.5 text-left',
-                        isSelected
-                          ? 'bg-ink text-on-light'
-                          : 'bg-pane-2 text-ink hover:bg-pane-3',
-                      )}
-                    >
-                      <span className="truncate text-13 font-[650]">{g.gameName}</span>
-                      <span className="flex flex-wrap gap-1.5 text-11 opacity-80">
-                        {g.hasCustomMapping && <span>★ {t('settings.inputMapping.badgeCustomJson')}</span>}
-                        {g.isKbmOnly && <span>{t('settings.inputMapping.badgeKbmOnly')}</span>}
-                        {g.isControllerOnly && <span>{t('settings.inputMapping.badgeControllerOnly')}</span>}
-                        {g.handlerControllerToKbm && <span>{t('settings.inputMapping.badgeHandlerC2K')}</span>}
-                        {g.handlerKbmToController && <span>{t('settings.inputMapping.badgeHandlerK2C')}</span>}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </Pane>
+            <BindingGroup
+              title={t('settings.inputMapping.groups.sticks')}
+              specs={STICK_BINDINGS}
+              draft={draft}
+              capturing={capturing}
+              onCapture={setCapturing}
+              onClear={(k) => setDraft({ ...draft, [k]: 0 })}
+            />
+            <BindingGroup
+              title={t('settings.inputMapping.groups.dpadSystem')}
+              specs={DPAD_AND_SYSTEM}
+              draft={draft}
+              capturing={capturing}
+              onCapture={setCapturing}
+              onClear={(k) => setDraft({ ...draft, [k]: 0 })}
+            />
+          </div>
 
-          {/* Right pane: editor for selected game */}
-          {selectedEntry && draft && (
-            <Pane as="section" className="grid gap-5 p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-                <div>
-                  <h2 className="type-h3">{selectedEntry.gameName}</h2>
-                  <p className="mt-0.5 font-mono text-12 text-ink-3">GUID: {selectedEntry.gameId}</p>
-                </div>
-                <div className="flex flex-wrap items-center gap-2 text-12">
-                  {selectedEntry.hasCustomMapping && (
-                    <span className="rounded bg-accent/18 px-2.5 py-1 font-[620] text-accent">
-                      {t('settings.inputMapping.badgeCustomJson')}
-                    </span>
-                  )}
-                  {selectedEntry.isKbmOnly && (
-                    <span className="rounded bg-pane-2 px-2.5 py-1 text-ink-2">
-                      {t('settings.inputMapping.badgeKbmOnly')}
-                    </span>
-                  )}
-                  {selectedEntry.isControllerOnly && (
-                    <span className="rounded bg-pane-2 px-2.5 py-1 text-ink-2">
-                      {t('settings.inputMapping.badgeControllerOnly')}
-                    </span>
-                  )}
-                  {selectedEntry.handlerControllerToKbm && (
-                    <span className="rounded bg-ok/16 px-2.5 py-1 text-ok">
-                      {t('settings.inputMapping.badgeHandlerC2K')}
-                    </span>
-                  )}
-                  {selectedEntry.handlerKbmToController && (
-                    <span className="rounded bg-ok/16 px-2.5 py-1 text-ok">
-                      {t('settings.inputMapping.badgeHandlerK2C')}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {/* Mode & tuning */}
-              <div className="grid gap-4 rounded-ctl bg-pane-2 p-4">
-                <div className="grid gap-1.5">
-                  <label className="text-13 font-[650] text-ink">
-                    {t('settings.inputMapping.modeLabel')}
+          {/* Advanced pixel scanner options */}
+          <div className="rounded-ctl bg-pane-2 px-4 py-3">
+            <button
+              type="button"
+              onClick={() => setShowAdvanced((v) => !v)}
+              className="flex w-full items-center justify-between text-left text-13 font-[620] text-ink-2 hover:text-ink"
+            >
+              <span>{t('settings.inputMapping.advancedTitle')}</span>
+              <Icon name={showAdvanced ? 'chev-d' : 'chev-r'} className="size-4" />
+            </button>
+            {showAdvanced && (
+              <div className="mt-3 grid gap-2.5 border-t border-line pt-3 sm:grid-cols-2 lg:grid-cols-3">
+                {(
+                  [
+                    ['scanner', 'Pixel Scanner'],
+                    ['shouldersNextPoint', 'Shoulders Next Point'],
+                    ['aStatic', 'A Static'],
+                    ['aPointClick', 'A Point Click'],
+                    ['aPointMove', 'A Point Move'],
+                    ['bStatic', 'B Static'],
+                    ['bPointClick', 'B Point Click'],
+                    ['bPointMove', 'B Point Move'],
+                    ['xStatic', 'X Static'],
+                    ['xPointClick', 'X Point Click'],
+                    ['xPointMove', 'X Point Move'],
+                    ['yStatic', 'Y Static'],
+                    ['yPointClick', 'Y Point Click'],
+                    ['yPointMove', 'Y Point Move'],
+                  ] as const
+                ).map(([prop, label]) => (
+                  <label key={prop} className="flex items-center justify-between gap-2 text-12 text-ink-2">
+                    <span>{label}</span>
+                    <Switch
+                      checked={Boolean(draft[prop])}
+                      onChange={(checked) => setDraft({ ...draft, [prop]: checked })}
+                    />
                   </label>
-                  <Select
-                    value={draft.mode}
-                    onChange={(e) => setDraft({ ...draft, mode: e.target.value })}
-                  >
-                    <option value="handlerDefault">{t('settings.inputMapping.modes.handlerDefault')}</option>
-                    <option value="controllerToKbm">{t('settings.inputMapping.modes.controllerToKbm')}</option>
-                    <option value="kbmToController">{t('settings.inputMapping.modes.kbmToController')}</option>
-                    <option value="disabled">{t('settings.inputMapping.modes.disabled')}</option>
-                  </Select>
-                  <p className="text-12 text-ink-3">{t('settings.inputMapping.modeHint')}</p>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-3">
-                  <div className="grid gap-1">
-                    <label className="flex justify-between text-12 font-[620] text-ink-2">
-                      <span>{t('settings.inputMapping.sensitivity')}</span>
-                      <span className="font-mono text-ink">{draft.sensitivity}</span>
-                    </label>
-                    <input
-                      type="range"
-                      min={1}
-                      max={100}
-                      value={draft.sensitivity}
-                      onChange={(e) => setDraft({ ...draft, sensitivity: Number(e.target.value) })}
-                      className="accent-accent"
-                    />
-                  </div>
-                  <div className="grid gap-1">
-                    <label className="flex justify-between text-12 font-[620] text-ink-2">
-                      <span>{t('settings.inputMapping.acceleration')}</span>
-                      <span className="font-mono text-ink">{draft.acceleration}</span>
-                    </label>
-                    <input
-                      type="range"
-                      min={1}
-                      max={50}
-                      value={draft.acceleration}
-                      onChange={(e) => setDraft({ ...draft, acceleration: Number(e.target.value) })}
-                      className="accent-accent"
-                    />
-                  </div>
-                  <div className="grid gap-1">
-                    <label className="flex justify-between text-12 font-[620] text-ink-2">
-                      <span>{t('settings.inputMapping.deadzone')}</span>
-                      <span className="font-mono text-ink">{draft.deadzone}</span>
-                    </label>
-                    <input
-                      type="range"
-                      min={0}
-                      max={10}
-                      value={draft.deadzone}
-                      onChange={(e) => setDraft({ ...draft, deadzone: Number(e.target.value) })}
-                      className="accent-accent"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-4 border-t border-line pt-3">
-                  <div>
-                    <div className="text-13 font-[620] text-ink">{t('settings.inputMapping.swapSticks')}</div>
-                    <div className="text-12 text-ink-3">{t('settings.inputMapping.swapSticksHint')}</div>
-                  </div>
-                  <Switch
-                    checked={draft.swapSticks}
-                    onChange={(checked) => setDraft({ ...draft, swapSticks: checked })}
-                  />
-                </div>
+                ))}
               </div>
+            )}
+          </div>
 
-              {/* Key bindings */}
-              <div className="grid gap-4 rounded-ctl bg-pane-2 p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h3 className="text-14 font-[680] text-ink">{t('settings.inputMapping.bindingsTitle')}</h3>
-                    <p className="text-12 text-ink-3">{t('settings.inputMapping.bindingsHint')}</p>
-                  </div>
-                  {capturing && (
-                    <Button variant="ghost" size="sm" onClick={() => setCapturing(null)}>
-                      {t('common.cancel')}
-                    </Button>
-                  )}
-                </div>
-
-                <BindingGroup
-                  title={t('settings.inputMapping.groups.faceShoulders')}
-                  specs={FACE_AND_SHOULDERS}
-                  draft={draft}
-                  capturing={capturing}
-                  onCapture={setCapturing}
-                  onClear={(k) => setDraft({ ...draft, [k]: 0 })}
-                />
-                <BindingGroup
-                  title={t('settings.inputMapping.groups.sticks')}
-                  specs={STICK_BINDINGS}
-                  draft={draft}
-                  capturing={capturing}
-                  onCapture={setCapturing}
-                  onClear={(k) => setDraft({ ...draft, [k]: 0 })}
-                />
-                <BindingGroup
-                  title={t('settings.inputMapping.groups.dpadSystem')}
-                  specs={DPAD_AND_SYSTEM}
-                  draft={draft}
-                  capturing={capturing}
-                  onCapture={setCapturing}
-                  onClear={(k) => setDraft({ ...draft, [k]: 0 })}
-                />
-              </div>
-
-              {/* Advanced pixel scanner options */}
-              <div className="rounded-ctl bg-pane-2 px-4 py-3">
-                <button
-                  type="button"
-                  onClick={() => setShowAdvanced((v) => !v)}
-                  className="flex w-full items-center justify-between text-left text-13 font-[620] text-ink-2 hover:text-ink"
-                >
-                  <span>{t('settings.inputMapping.advancedTitle')}</span>
-                  <Icon name={showAdvanced ? 'chev-d' : 'chev-r'} className="size-4" />
-                </button>
-                {showAdvanced && (
-                  <div className="mt-3 grid gap-2.5 border-t border-line pt-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {(
-                      [
-                        ['scanner', 'Pixel Scanner'],
-                        ['shouldersNextPoint', 'Shoulders Next Point'],
-                        ['aStatic', 'A Static'],
-                        ['aPointClick', 'A Point Click'],
-                        ['aPointMove', 'A Point Move'],
-                        ['bStatic', 'B Static'],
-                        ['bPointClick', 'B Point Click'],
-                        ['bPointMove', 'B Point Move'],
-                        ['xStatic', 'X Static'],
-                        ['xPointClick', 'X Point Click'],
-                        ['xPointMove', 'X Point Move'],
-                        ['yStatic', 'Y Static'],
-                        ['yPointClick', 'Y Point Click'],
-                        ['yPointMove', 'Y Point Move'],
-                      ] as const
-                    ).map(([prop, label]) => (
-                      <label key={prop} className="flex items-center justify-between gap-2 text-12 text-ink-2">
-                        <span>{label}</span>
-                        <Switch
-                          checked={Boolean(draft[prop])}
-                          onChange={(checked) => setDraft({ ...draft, [prop]: checked })}
-                        />
-                      </label>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap gap-2">
-                  <Button variant="primary" disabled={saving} onClick={() => void handleSave()} data-nav>
-                    <Icon name="check" />
-                    {t('settings.inputMapping.save')}
-                  </Button>
-                  <Button variant="ghost" disabled={saving} onClick={() => void handleExport()} data-nav>
-                    <Icon name="download" />
-                    {t('settings.inputMapping.exportJson')}
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    disabled={saving}
-                    onClick={() => fileInputRef.current?.click()}
-                    data-nav
-                  >
-                    <Icon name="folder" />
-                    {t('settings.inputMapping.importJson')}
-                  </Button>
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept=".json,application/json"
-                    className="hidden"
-                    onChange={(e) => {
-                      const f = e.target.files?.[0];
-                      if (f) void handleImportFile(f);
-                      e.target.value = '';
-                    }}
-                  />
-                </div>
-                {selectedEntry.hasCustomMapping && (
-                  <Button variant="ghost" disabled={saving} onClick={() => void handleReset()} data-nav>
-                    <Icon name="trash" />
-                    {t('settings.inputMapping.reset')}
-                  </Button>
-                )}
-              </div>
-            </Pane>
-          )}
-        </div>
+          {/* Actions */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-2">
+              <Button variant="primary" disabled={saving} onClick={() => void handleSave()} data-nav>
+                <Icon name="check" />
+                {t('settings.inputMapping.save')}
+              </Button>
+              <Button variant="ghost" disabled={saving} onClick={() => void handleExport()} data-nav>
+                <Icon name="download" />
+                {t('settings.inputMapping.exportJson')}
+              </Button>
+              <Button
+                variant="ghost"
+                disabled={saving}
+                onClick={() => fileInputRef.current?.click()}
+                data-nav
+              >
+                <Icon name="folder" />
+                {t('settings.inputMapping.importJson')}
+              </Button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".json,application/json"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) void handleImportFile(f);
+                  e.target.value = '';
+                }}
+              />
+            </div>
+            {selectedEntry.hasCustomMapping && (
+              <Button variant="ghost" disabled={saving} onClick={() => void handleReset()} data-nav>
+                <Icon name="trash" />
+                {t('settings.inputMapping.reset')}
+              </Button>
+            )}
+          </div>
+        </Pane>
       )}
     </div>
   );
@@ -567,7 +541,7 @@ function BindingGroup({
   return (
     <div className="grid gap-2">
       <div className="text-12 font-[650] uppercase tracking-wider text-ink-3">{title}</div>
-      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {specs.map((spec) => {
           const active = capturing === spec.key;
           const vk = draft[spec.key];

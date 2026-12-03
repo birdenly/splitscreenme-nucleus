@@ -2084,7 +2084,11 @@
       "resetDone": "Restaurado para o padrão do handler.",
       "exported": "Exportado {file}.",
       "imported": "Mapeamento importado.",
-      "whenUsed": "Use esta tela quando um jogo suportar apenas Teclado/Mouse e você quiser jogar com controles (Controle -> Teclado e Mouse), ou quando um jogo suportar apenas controles e você quiser jogar com Teclado/Mouse (Teclado e Mouse -> Controle). Também permite personalizar os botões de jogos cujo handler já usa tradução do ProtoInput.\nCada configuração é salva como um arquivo JSON compartilhável na pasta mappings do Nucleus, ligado pelo GUID do jogo."
+      "whenUsed": "Use esta tela quando um jogo suportar apenas Teclado/Mouse e você quiser jogar com controles (Controle -> Teclado e Mouse), ou quando um jogo suportar apenas controles e você quiser jogar com Teclado/Mouse (Teclado e Mouse -> Controle). Também permite personalizar os botões de jogos cujo handler já usa tradução do ProtoInput.\nCada configuração é salva como um arquivo JSON compartilhável na pasta mappings do Nucleus, ligado pelo GUID do jogo.",
+      "lobbyToggleLabel": "Tradução de controles (ProtoInput)",
+      "lobbyToggleHint": "Jogue jogos de Teclado/Mouse com controles, ou jogos de controle com Teclado/Mouse.",
+      "configure": "Configurar mapeamento",
+      "backToSetup": "Voltar para a configuração"
     }
   },
   "host": {
