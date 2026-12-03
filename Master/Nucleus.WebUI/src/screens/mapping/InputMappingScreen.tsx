@@ -224,20 +224,6 @@ export default function InputMappingScreen() {
     }
   };
 
-  const handleExport = async () => {
-    if (!selectedEntry) return;
-    const res = await run(() => bridge.settings.exportInputMapping({ gameId: selectedEntry.gameId }));
-    if (!res) return;
-    const blob = new Blob([res.json], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = res.fileName || `${selectedEntry.gameId}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    toast(t('settings.inputMapping.exported', { file: res.fileName }), { icon: 'check' });
-  };
-
   const handleImportFile = async (file: File) => {
     if (!selectedEntry) return;
     const json = await file.text();
@@ -261,7 +247,7 @@ export default function InputMappingScreen() {
               {t('settings.inputMapping.backToSetup')}
             </Button>
             {selectedEntry && (
-              <span className="font-mono text-12 text-ink-3">mappings\{selectedEntry.gameId}.json</span>
+              <span className="font-mono text-12 text-ink-3">{selectedEntry.gameId}.json</span>
             )}
           </div>
           <h1 className="type-h1">{t('settings.inputMapping.title')}</h1>
@@ -461,10 +447,6 @@ export default function InputMappingScreen() {
                 <Icon name="check" />
                 {t('settings.inputMapping.save')}
               </Button>
-              <Button variant="ghost" disabled={saving} onClick={() => void handleExport()} data-nav>
-                <Icon name="download" />
-                {t('settings.inputMapping.exportJson')}
-              </Button>
               <Button
                 variant="ghost"
                 disabled={saving}
@@ -488,7 +470,7 @@ export default function InputMappingScreen() {
             </div>
             {selectedEntry.hasCustomMapping && (
               <Button variant="ghost" disabled={saving} onClick={() => void handleReset()} data-nav>
-                <Icon name="trash" />
+                <Icon name="refresh" />
                 {t('settings.inputMapping.reset')}
               </Button>
             )}
