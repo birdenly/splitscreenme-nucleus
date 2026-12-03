@@ -200,28 +200,39 @@ export default function InputMappingScreen() {
     void queryClient.invalidateQueries({ queryKey: bridgeQueryKey('settings.listInputMappings') });
   };
 
+  const syncOpenSetup = async () => {
+    try {
+      await bridge.setup.clearAll();
+      await bridge.setup.refreshDevices();
+    } catch {
+      // Ignore if setup is not currently open.
+    }
+  };
+
   const handleSave = async () => {
     if (!draft) return;
     setSaving(true);
     const res = await run(() => bridge.settings.saveInputMapping(draft));
-    setSaving(false);
     if (res) {
+      await syncOpenSetup();
       setDraft({ ...res.mapping });
       invalidate();
       toast(t('settings.inputMapping.saved'), { icon: 'check' });
     }
+    setSaving(false);
   };
 
   const handleReset = async () => {
     if (!selectedEntry) return;
     setSaving(true);
     const res = await run(() => bridge.settings.deleteInputMapping({ gameId: selectedEntry.gameId }));
-    setSaving(false);
     if (res) {
+      await syncOpenSetup();
       setDraft({ ...res });
       invalidate();
       toast(t('settings.inputMapping.resetDone'), { icon: 'check' });
     }
+    setSaving(false);
   };
 
   const handleImportFile = async (file: File) => {
@@ -231,6 +242,7 @@ export default function InputMappingScreen() {
       bridge.settings.importInputMapping({ gameId: selectedEntry.gameId, json }),
     );
     if (res) {
+      await syncOpenSetup();
       setDraft({ ...res.mapping });
       invalidate();
       toast(t('settings.inputMapping.imported'), { icon: 'check' });
