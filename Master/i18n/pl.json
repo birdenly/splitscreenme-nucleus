@@ -2170,11 +2170,12 @@
       "resetDone": "Reverted to handler defaults.",
       "exported": "Exported {file}.",
       "imported": "Imported input mapping.",
-      "whenUsed": "Use this screen when a game only supports Keyboard & Mouse and you want to play with controllers (Controller -> Keyboard & Mouse), or when a game only supports controllers and you want to use Keyboard & Mouse (Keyboard & Mouse -> Controller). You can also customize bindings for games whose handler already enables ProtoInput translation.\nEach config is saved as a shareable JSON file in Nucleus's mappings folder, linked by the game's GUID.",
+      "whenUsed": "Here you can configure translation between keyboard/mouse <> controller. That means if a handler only supports keyboard and mouse, turn this option on and configure your controller (and vice versa)!\nEach configuration is saved as a shareable JSON file in Nucleus's mappings folder, share it with the community!",
       "lobbyToggleLabel": "Input translation (ProtoInput)",
       "lobbyToggleHint": "Play K/M-only games with controllers, or controller-only games with K/M.",
       "configure": "Configure mapping",
-      "backToSetup": "Back to setup"
+      "backToSetup": "Back to setup",
+      "fixedControlsInfo": "Fixed mouse controls: the right stick controls mouse movement (or the left stick when 'Swap sticks' is enabled), RT is Left Click, and LT is Right Click. If the camera or cursor drifts on its own, increase the Deadzone."
     }
   },
   "host": {

@@ -3520,6 +3520,8 @@ export interface MessageParamsMap {
   'settings.inputMapping.filterGames': undefined;
   /** Filter by game name or GUID... */
   'settings.inputMapping.filterPlaceholder': undefined;
+  /** Fixed mouse controls: the right stick controls mouse movement (or the left stick when 'Swap sticks' is enab... */
+  'settings.inputMapping.fixedControlsInfo': undefined;
   /** D-Pad & system */
   'settings.inputMapping.groups.dpadSystem': undefined;
   /** Face buttons & shoulders */
@@ -3570,7 +3572,7 @@ export interface MessageParamsMap {
   'settings.inputMapping.swapSticksHint': undefined;
   /** Input Mapping */
   'settings.inputMapping.title': undefined;
-  /** Use this screen when a game only supports Keyboard & Mouse and you want to play with controllers (Controlle... */
+  /** Here you can configure translation between keyboard/mouse <> controller. That means if a handler only suppo... */
   'settings.inputMapping.whenUsed': undefined;
   /** Loading settings */
   'settings.loading': undefined;

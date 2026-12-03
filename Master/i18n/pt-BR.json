@@ -2084,11 +2084,12 @@
       "resetDone": "Restaurado para o padrão do handler.",
       "exported": "Exportado {file}.",
       "imported": "Mapeamento importado.",
-      "whenUsed": "Use esta tela quando um jogo suportar apenas Teclado/Mouse e você quiser jogar com controles (Controle -> Teclado e Mouse), ou quando um jogo suportar apenas controles e você quiser jogar com Teclado/Mouse (Teclado e Mouse -> Controle). Também permite personalizar os botões de jogos cujo handler já usa tradução do ProtoInput.\nCada configuração é salva como um arquivo JSON compartilhável na pasta mappings do Nucleus, ligado pelo GUID do jogo.",
+      "whenUsed": "Aqui é possível configurar a tradução entre teclado/mouse <> controle. Ou seja, se o handler tem suporte apenas a teclado e mouse, deixe a opção ligada e configure seu controle (e vice-versa)!\nCada configuração é salva como um arquivo JSON compartilhável na pasta mappings do Nucleus, compartilhe com a comunidade!",
       "lobbyToggleLabel": "Tradução de controles (ProtoInput)",
       "lobbyToggleHint": "Jogue jogos de Teclado/Mouse com controles, ou jogos de controle com Teclado/Mouse.",
       "configure": "Configurar mapeamento",
-      "backToSetup": "Voltar para a configuração"
+      "backToSetup": "Voltar para a configuração",
+      "fixedControlsInfo": "Controles fixos do mouse: o analógico direito controla o movimento do mouse (ou o esquerdo se 'Inverter analógicos' estiver ligado), RT faz o clique esquerdo e LT faz o clique direito. Se a câmera ou o cursor virar sozinho, aumente a Zona morta."
     }
   },
   "host": {

@@ -58,7 +58,7 @@ namespace Nucleus.Gaming.Coop.InputManagement
         public int Acceleration { get; set; } = 4;
 
         [JsonProperty("deadzone")]
-        public int Deadzone { get; set; } = 1;
+        public int Deadzone { get; set; } = 4;
 
         // Virtual-Key codes (Win32 VK_*). Defaults match ProtoInputLauncher standard values.
         [JsonProperty("buttonA")]

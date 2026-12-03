@@ -176,7 +176,7 @@ export function createSettingsMock(context: MockContext, state: MockState): Brid
       swapSticks: false,
       sensitivity: 12,
       acceleration: 4,
-      deadzone: 1,
+      deadzone: 4,
       buttonA: 0x52,
       buttonB: 0x43,
       buttonX: 0x45,

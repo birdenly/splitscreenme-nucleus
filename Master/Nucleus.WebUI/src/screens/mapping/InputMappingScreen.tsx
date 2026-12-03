@@ -367,11 +367,11 @@ export default function InputMappingScreen() {
                   className="accent-accent"
                 />
               </div>
-              <div className="grid gap-1">
-                <label className="flex justify-between text-12 font-[620] text-ink-2">
-                  <span>{t('settings.inputMapping.deadzone')}</span>
-                  <span className="font-mono text-ink">{draft.deadzone}</span>
-                </label>
+                  <div className="grid gap-1">
+                    <label className="flex justify-between text-12 font-[620] text-ink-2">
+                      <span>{t('settings.inputMapping.deadzone')}</span>
+                      <span className="font-mono text-ink">{draft.deadzone} ({draft.deadzone * 5}%)</span>
+                    </label>
                 <input
                   type="range"
                   min={0}
@@ -407,6 +407,11 @@ export default function InputMappingScreen() {
                   {t('common.cancel')}
                 </Button>
               )}
+            </div>
+
+            <div className="flex items-start gap-2.5 rounded-ctl border border-line bg-pane-1 px-3.5 py-2.5 text-12 text-ink-2">
+              <Icon name="info" className="mt-0.5 size-4 shrink-0 text-accent" />
+              <span>{t('settings.inputMapping.fixedControlsInfo')}</span>
             </div>
 
             <BindingGroup

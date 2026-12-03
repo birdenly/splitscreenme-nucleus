@@ -447,8 +447,8 @@ namespace Nucleus.Bridge.Contracts
         /// <summary>Mouse/aim acceleration (1-50).</summary>
         public int Acceleration { get; set; } = 4;
 
-        /// <summary>Stick deadzone (0-10).</summary>
-        public int Deadzone { get; set; } = 1;
+        /// <summary>Stick deadzone (0-10, each step = 5% radial deadzone).</summary>
+        public int Deadzone { get; set; } = 4;
 
         /// <summary>Win32 virtual-key code for A button.</summary>
         public int ButtonA { get; set; } = 0x52;
