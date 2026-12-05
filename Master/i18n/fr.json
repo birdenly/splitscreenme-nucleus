@@ -151,7 +151,8 @@
       "inProgress_one": "{label}, {count} en cours",
       "inProgress_many": "{label}, {count} en cours",
       "inProgress_other": "{label}, {count} en cours",
-      "inputMapping": "Mappage"
+      "inputMapping": "Mappage",
+      "steamBridge": "Steam Bridge"
     },
     "palette": {
       "label": "Rechercher",
@@ -2656,6 +2657,17 @@
           "title": "Appuyez sur {key} pour verrouiller les entrées",
           "detail": "Certains handlers ont besoin que le clavier et la souris soient verrouillés sur les fenêtres du jeu. Appuyez de nouveau sur {key} quand vous avez fini de jouer.",
           "action": "Ne plus afficher"
+        },
+        "steamBridge": {
+          "compatible": "Compatible Steam Bridge",
+          "compatibleOwnedDetail": "Steam AppID {appId} (détecté dans votre bibliothèque Steam). Activez-le dans l'onglet Steam Bridge.",
+          "compatibleNotOwnedDetail": "Steam AppID {appId} (introuvable dans votre bibliothèque Steam locale).",
+          "steamClosed": "Steam Bridge activé, mais Steam est fermé",
+          "steamClosedDetail": "Ouvrez Steam avant de lancer pour suivre le temps de jeu et synchroniser les succès.",
+          "notOwned": "Steam Bridge : jeu introuvable dans votre bibliothèque Steam",
+          "notOwnedDetail": "L'AppID {appId} n'est pas installé dans Steam. Steam Bridge sera ignoré pour éviter les erreurs de licence.",
+          "active": "Steam Bridge actif",
+          "activeDetail": "Le temps de jeu et les succès du Joueur 1 seront synchronisés avec Steam (AppID {appId})."
         }
       },
       "hints": {
@@ -2727,7 +2739,9 @@
         "cannotVibrate": "Ce périphérique ne peut pas vibrer.",
         "deviceNotFound": "Périphérique introuvable.",
         "playerNotFound": "Joueur introuvable.",
-        "optionNotFound": "Option introuvable."
+        "optionNotFound": "Option introuvable.",
+        "steamNotRunning": "Steam doit être ouvert pour activer Steam Bridge.",
+        "steamBridgeUnavailable": "Ce handler ne possède pas de Steam AppID valide pour Steam Bridge."
       }
     },
     "profiles": {
@@ -3155,5 +3169,28 @@
       "avgIncrease": "Augmentation moyenne par instance : CPU {cpu} · RAM {ram} · GPU {gpu}",
       "stopAndClose": "Arrêter et fermer les instances de test"
     }
+  },
+  "steamBridge": {
+    "title": "Steam Bridge",
+    "subtitle": "Suivez le temps de jeu sur Steam et synchronisez les succès du Joueur 1 pour les handlers compatibles.",
+    "steamOpen": "Steam ouvert",
+    "steamClosed": "Steam fermé",
+    "refresh": "Actualiser",
+    "toggleLabel": "Activer Steam Bridge globalement",
+    "toggleDescription": "S'applique automatiquement aux jeux Steam compatibles que vous possédez au lancement.",
+    "toggleSteamRequired": "Ouvrez d'abord Steam pour activer Steam Bridge.",
+    "eligibleGames": "Jeux éligibles",
+    "noEligibleGames": "Aucun jeu de votre bibliothèque ne dispose d'un handler avec un Steam AppID valide.",
+    "selectGamePrompt": "Sélectionnez un jeu éligible pour voir ses succès.",
+    "owned": "Dans Steam",
+    "notOwned": "Absent de Steam",
+    "notOwnedWarning": "Ce jeu n'a pas été trouvé dans votre bibliothèque Steam locale. Steam Bridge l'ignorera automatiquement pour éviter les erreurs de licence.",
+    "syncFromSteam": "Synchroniser depuis Steam",
+    "noAchievementsYet": "Aucun succès chargé pour le moment. Lancez le jeu une fois avec Steam Bridge activé ou cliquez sur Synchroniser depuis Steam.",
+    "unlocked": "Débloqué",
+    "locked": "Verrouillé",
+    "warningTitle": "Désactivez Steam Overlay et Steam Input",
+    "warningBody": "Avant de lancer, veuillez désactiver Steam Overlay et Steam Input dans les paramètres de Steam afin qu'ils n'interfèrent pas avec Nucleus Co-op.",
+    "warningConfirm": "Compris"
   }
 }

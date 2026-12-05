@@ -163,6 +163,17 @@ namespace Nucleus.Gaming.App.Settings
             }
         }
 
+        private static bool steamBridge;
+        public static bool SteamBridge
+        {
+            get => steamBridge;
+            set
+            {
+                steamBridge = value;
+                Globals.ini.IniWriteValue("Misc", "SteamBridge", value.ToString());
+            }
+        }
+
         private static bool disableGameProfiles;
         public static bool DisableGameProfiles
         {
@@ -296,6 +307,7 @@ namespace Nucleus.Gaming.App.Settings
             ignoreInputLockReminder = bool.Parse(Globals.ini.IniReadValue("Misc", "IgnoreInputLockReminder"));
             autoDesktopScaling = bool.Parse(Globals.ini.IniReadValue("Misc", "AutoDesktopScaling"));
             nucleusMultiInstances = bool.TryParse(Globals.ini.IniReadValue("Misc", "NucleusMultiInstances"), out bool multiInstances) && multiInstances;
+            steamBridge = bool.TryParse(Globals.ini.IniReadValue("Misc", "SteamBridge"), out bool steamBridgeVal) && steamBridgeVal;
             disableGameProfiles = bool.Parse(Globals.ini.IniReadValue("Misc", "DisableGameProfiles"));
             hostWindowPlacement = Globals.ini.IniReadValue("Misc", "HostWindowPlacement");
             //Tolerant on purpose: Settings.ini files older than the key must keep loading (missing = on, the default).

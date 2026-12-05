@@ -13,6 +13,7 @@ import { createProfilesMock } from './profiles.ts';
 import { createSessionMock, parseInstanceQuit } from './session.ts';
 import { createSettingsMock } from './settings.ts';
 import { createSetupMock } from './setup.ts';
+import { createSteamBridgeMock } from './steam-bridge.ts';
 import { createMockState } from './state.ts';
 import { createSupportersMock } from './supporters.ts';
 import { createWindowMock } from './window.ts';
@@ -59,6 +60,7 @@ export function createMockBridgeTransport({ notices = readNoticesFlag(), hub = r
       session: createSessionMock(context, state),
       settings: createSettingsMock(context, state),
       setup: createSetupMock(context, state),
+      steamBridge: createSteamBridgeMock(state),
       supporters: createSupportersMock(),
       window: createWindowMock(context),
     },

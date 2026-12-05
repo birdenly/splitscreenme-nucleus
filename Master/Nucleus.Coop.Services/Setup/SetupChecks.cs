@@ -32,6 +32,7 @@ namespace Nucleus.Coop.Services.Setup
         public const string Players = "players";
         public const string InputLock = "inputLock";
         public const string Overlays = "overlays";
+        public const string SteamBridge = "steamBridge";
 
         private const string InstallLocationFaqUrl = "https://www.splitscreen.me/docs/faq/#6--where-should-i-place-the-nucleus-co-op-folder";
         private const string DevicesFaqUrl = "https://www.splitscreen.me/docs/faq/#21--why-is-my-keyboardgamepad-not-showing-in-the-nucleus-co-op-ui";
@@ -166,6 +167,50 @@ namespace Nucleus.Coop.Services.Setup
                 : Check(Overlays, CheckState.Warning, I18n.T("host.app.envChecks.overlays.title"),
                     I18n.T("host.app.envChecks.overlays.warning", new { apps = string.Join(", ", overlays) }),
                     I18n.T("initialChecks.recheck")));
+
+            if (Nucleus.Gaming.Tools.Steam.SteamBridgeManager.HasValidSteamAppId(gen))
+            {
+                string appId = gen.SteamID.Trim();
+                bool owned = Nucleus.Gaming.Tools.Steam.SteamBridgeManager.IsAppOwnedInLocalSteam(appId);
+                bool enabled = Nucleus.Gaming.Tools.Steam.SteamBridgeManager.EnabledForSession;
+                bool steamRunning = Nucleus.Gaming.Tools.Steam.SteamBridgeManager.IsSteamRunning();
+
+                if (!enabled)
+                {
+                    checks.Add(Check(
+                        SteamBridge,
+                        CheckState.Ok,
+                        I18n.T("host.setup.checks.steamBridge.compatible"),
+                        owned
+                            ? I18n.T("host.setup.checks.steamBridge.compatibleOwnedDetail", new { appId })
+                            : I18n.T("host.setup.checks.steamBridge.compatibleNotOwnedDetail", new { appId })));
+                }
+                else if (!steamRunning)
+                {
+                    checks.Add(Check(
+                        SteamBridge,
+                        CheckState.Warning,
+                        I18n.T("host.setup.checks.steamBridge.steamClosed"),
+                        I18n.T("host.setup.checks.steamBridge.steamClosedDetail"),
+                        I18n.T("initialChecks.recheck")));
+                }
+                else if (!owned)
+                {
+                    checks.Add(Check(
+                        SteamBridge,
+                        CheckState.Warning,
+                        I18n.T("host.setup.checks.steamBridge.notOwned"),
+                        I18n.T("host.setup.checks.steamBridge.notOwnedDetail", new { appId })));
+                }
+                else
+                {
+                    checks.Add(Check(
+                        SteamBridge,
+                        CheckState.Ok,
+                        I18n.T("host.setup.checks.steamBridge.active"),
+                        I18n.T("host.setup.checks.steamBridge.activeDetail", new { appId })));
+                }
+            }
 
             //blocking first, then warnings, information, busy and fine checks (stable within a state)
             return checks.Select((c, i) => (c, i)).OrderBy(x => Rank(x.c.State)).ThenBy(x => x.i).Select(x => x.c).ToList();

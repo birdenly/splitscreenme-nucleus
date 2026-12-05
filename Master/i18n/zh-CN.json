@@ -145,7 +145,8 @@
       "logs": "日志",
       "settings": "设置",
       "inProgress_other": "{label}、{count} 正在进行中",
-      "inputMapping": "按键映射"
+      "inputMapping": "按键映射",
+      "steamBridge": "Steam Bridge"
     },
     "palette": {
       "label": "搜索",
@@ -2494,6 +2495,17 @@
           "title": "按 {key} 锁定输入",
           "detail": "一些处理程序需要将键盘和鼠标锁定到游戏窗口。播放完毕后再次按 {key}。",
           "action": "不再显示"
+        },
+        "steamBridge": {
+          "compatible": "兼容 Steam Bridge",
+          "compatibleOwnedDetail": "Steam AppID {appId} (已在你的 Steam 库中检测到)。可在 Steam Bridge 标签页中启用。",
+          "compatibleNotOwnedDetail": "Steam AppID {appId} (未在本地 Steam 库中找到)。",
+          "steamClosed": "Steam Bridge 已启用，但 Steam 未运行",
+          "steamClosedDetail": "请在启动前打开 Steam，以记录游戏时长并同步成就。",
+          "notOwned": "Steam Bridge: 未在你的 Steam 库中找到此游戏",
+          "notOwnedDetail": "AppID {appId} 未在 Steam 中安装。为避免 Steam 许可错误，将跳过 Steam Bridge。",
+          "active": "Steam Bridge 已激活",
+          "activeDetail": "游戏时长和玩家 1 的成就将同步至 Steam (AppID {appId})。"
         }
       },
       "hints": {
@@ -2563,7 +2575,9 @@
         "cannotVibrate": "该设备无法振动。",
         "deviceNotFound": "未找到设备。",
         "playerNotFound": "未找到播放器。",
-        "optionNotFound": "未找到选项。"
+        "optionNotFound": "未找到选项。",
+        "steamNotRunning": "必须先打开 Steam 才能启用 Steam Bridge。",
+        "steamBridgeUnavailable": "此处理器没有可用于 Steam Bridge 的有效 Steam AppID。"
       }
     },
     "profiles": {
@@ -2983,5 +2997,28 @@
       "avgIncrease": "每个实例平均增加：CPU {cpu} · RAM {ram} · GPU {gpu}",
       "stopAndClose": "停止并关闭测试实例"
     }
+  },
+  "steamBridge": {
+    "title": "Steam Bridge",
+    "subtitle": "为兼容的处理器记录 Steam 游戏时长并同步玩家 1 的成就。",
+    "steamOpen": "Steam 已打开",
+    "steamClosed": "Steam 未打开",
+    "refresh": "刷新",
+    "toggleLabel": "全局启用 Steam Bridge",
+    "toggleDescription": "启动你拥有的兼容 Steam 游戏时自动生效。",
+    "toggleSteamRequired": "请先打开 Steam 再启用 Steam Bridge。",
+    "eligibleGames": "可用游戏",
+    "noEligibleGames": "你的游戏库中没有包含有效 Steam AppID 的处理器。",
+    "selectGamePrompt": "选择一个可用游戏以查看其成就。",
+    "owned": "在 Steam 库中",
+    "notOwned": "不在 Steam 中",
+    "notOwnedWarning": "未在你的本地 Steam 库中找到此游戏。Steam Bridge 将自动跳过它以避免许可错误。",
+    "syncFromSteam": "从 Steam 同步",
+    "noAchievementsYet": "尚未加载成就。启用 Steam Bridge 运行一次游戏，或点击从 Steam 同步。",
+    "unlocked": "已解锁",
+    "locked": "未解锁",
+    "warningTitle": "请禁用 Steam 覆盖界面和 Steam 输入",
+    "warningBody": "启动前请在 Steam 设置中禁用 Steam 覆盖界面 (Overlay) 和 Steam 输入 (Steam Input)，以免干扰 Nucleus Co-op 运行。",
+    "warningConfirm": "知道了"
   }
 }

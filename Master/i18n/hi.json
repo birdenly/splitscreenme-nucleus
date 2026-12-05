@@ -148,7 +148,8 @@
       "settings": "सेटिंग्स",
       "inProgress_one": "{label}, {count} प्रगति पर है",
       "inProgress_other": "{label}, {count} प्रगति पर है",
-      "inputMapping": "मैपिंग"
+      "inputMapping": "मैपिंग",
+      "steamBridge": "Steam Bridge"
     },
     "palette": {
       "label": "खोजें",
@@ -2575,6 +2576,17 @@
           "title": "इनपुट लॉक करने के लिए {key} दबाएँ",
           "detail": "कुछ संचालकों को कीबोर्ड और माउस को गेम विंडो में लॉक करने की आवश्यकता होती है। जब आप खेलना समाप्त कर लें तो {key} फिर से दबाएँ।",
           "action": "दोबारा मत दिखाना"
+        },
+        "steamBridge": {
+          "compatible": "Steam Bridge समर्थित",
+          "compatibleOwnedDetail": "Steam AppID {appId} (आपकी Steam लाइब्रेरी में मिला)। Steam Bridge टैब में सक्षम करें।",
+          "compatibleNotOwnedDetail": "Steam AppID {appId} (आपकी स्थानीय Steam लाइब्रेरी में नहीं मिला)।",
+          "steamClosed": "Steam Bridge चालू है, लेकिन Steam बंद है",
+          "steamClosedDetail": "प्लेटाइम और उपलब्धियां सिंक करने के लिए लॉन्च से पहले Steam खोलें।",
+          "notOwned": "Steam Bridge: गेम आपकी Steam लाइब्रेरी में नहीं मिला",
+          "notOwnedDetail": "AppID {appId} Steam में इंस्टॉल नहीं है। लाइसेंस त्रुटियों से बचने के लिए Steam Bridge छोड़ दिया जाएगा।",
+          "active": "Steam Bridge सक्रिय",
+          "activeDetail": "प्लेटाइम और प्लेयर 1 की उपलब्धियां Steam के साथ सिंक होंगी (AppID {appId})।"
         }
       },
       "hints": {
@@ -2645,7 +2657,9 @@
         "cannotVibrate": "यह उपकरण कंपन नहीं कर सकता.",
         "deviceNotFound": "युक्ति नहीं मिला।",
         "playerNotFound": "खिलाड़ी नहीं मिला।",
-        "optionNotFound": "विकल्प नहीं मिला."
+        "optionNotFound": "विकल्प नहीं मिला.",
+        "steamNotRunning": "Steam Bridge चालु करने के लिए Steam खुला होना चाहिए।",
+        "steamBridgeUnavailable": "इस हैंडलर में Steam Bridge के लिए मान्य Steam AppID नहीं है।"
       }
     },
     "profiles": {
@@ -3069,5 +3083,28 @@
       "avgIncrease": "प्रति उदाहरण औसत वृद्धि: CPU {cpu} · RAM {ram} · GPU {gpu}",
       "stopAndClose": "परीक्षण उदाहरण रोकें और बंद करें"
     }
+  },
+  "steamBridge": {
+    "title": "Steam Bridge",
+    "subtitle": "समर्थित हैंडलर्स के लिए Steam प्लेटाइम ट्रैक करें और प्लेयर 1 की उपलब्धियां सिंक करें।",
+    "steamOpen": "Steam खुला है",
+    "steamClosed": "Steam बंद है",
+    "refresh": "रिफ्रेश करें",
+    "toggleLabel": "Steam Bridge को वैश्विक रूप से सक्षम करें",
+    "toggleDescription": "लॉन्च करते समय आपके स्वामित्व वाले समर्थित Steam गेम्स पर स्वतः लागू होता है।",
+    "toggleSteamRequired": "Steam Bridge सक्षम करने के लिए पहले Steam खोलें।",
+    "eligibleGames": "योग्य गेम्स",
+    "noEligibleGames": "आपकी लाइब्रेरी में वैध Steam AppID वाले हैंडलर का कोई गेम नहीं है।",
+    "selectGamePrompt": "उपलब्धियां देखने के लिए एक योग्य गेम चुनें।",
+    "owned": "Steam लाइब्रेरी में",
+    "notOwned": "Steam में नहीं",
+    "notOwnedWarning": "यह गेम आपकी स्थानीय Steam लाइब्रेरी में नहीं मिला। लाइसेंस त्रुटियों से बचने के लिए Steam Bridge इसे स्वतः छोड़ देगा।",
+    "syncFromSteam": "Steam से सिंक करें",
+    "noAchievementsYet": "अभी कोई उपलब्धि लोड नहीं हुई है। Steam Bridge के साथ गेम को एक बार चलाएं या Steam से सिंक करें पर क्लिक करें।",
+    "unlocked": "अनलॉक",
+    "locked": "लॉक",
+    "warningTitle": "Steam Overlay और Steam Input बंद करें",
+    "warningBody": "लॉन्च करने से पहले कृपया Steam सेटिंग्स में Steam Overlay और Steam Input बंद कर दें ताकि वे Nucleus Co-op में हस्तक्षेप न करें।",
+    "warningConfirm": "ठीक है"
   }
 }

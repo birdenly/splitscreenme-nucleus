@@ -145,7 +145,8 @@
       "logs": "로그",
       "settings": "설정",
       "inProgress_other": "{label}, {count} 진행 중",
-      "inputMapping": "매핑"
+      "inputMapping": "매핑",
+      "steamBridge": "Steam Bridge"
     },
     "palette": {
       "label": "검색",
@@ -2494,6 +2495,17 @@
           "title": "입력을 잠그려면 {key}을 누르세요.",
           "detail": "일부 핸들러는 게임 창에 키보드와 마우스를 고정해야 합니다. 재생이 끝나면 {key}을 다시 누르세요.",
           "action": "다시 표시하지 않음"
+        },
+        "steamBridge": {
+          "compatible": "Steam Bridge 호환",
+          "compatibleOwnedDetail": "Steam AppID {appId} (Steam 라이브러리에서 감지됨). Steam Bridge 탭에서 활성화하세요.",
+          "compatibleNotOwnedDetail": "Steam AppID {appId} (로컬 Steam 라이브러리에서 찾을 수 없음).",
+          "steamClosed": "Steam Bridge가 켜져 있지만 Steam이 닫혀 있습니다",
+          "steamClosedDetail": "플레이 시간과 도전 과제를 동기화하려면 실행 전에 Steam을 여세요.",
+          "notOwned": "Steam Bridge: Steam 라이브러리에서 게임을 찾을 수 없음",
+          "notOwnedDetail": "AppID {appId}가 Steam에 설치되어 있지 않습니다. 라이선스 오류를 방지하기 위해 Steam Bridge를 건너뜁니다.",
+          "active": "Steam Bridge 활성",
+          "activeDetail": "플레이 시간과 플레이어 1의 도전 과제가 Steam과 동기화됩니다 (AppID {appId})."
         }
       },
       "hints": {
@@ -2563,7 +2575,9 @@
         "cannotVibrate": "이 기기는 진동할 수 없습니다.",
         "deviceNotFound": "장치를 찾을 수 없습니다.",
         "playerNotFound": "플레이어를 찾을 수 없습니다.",
-        "optionNotFound": "옵션을 찾을 수 없습니다."
+        "optionNotFound": "옵션을 찾을 수 없습니다.",
+        "steamNotRunning": "Steam Bridge를 활성화하려면 Steam이 실행 중이어야 합니다.",
+        "steamBridgeUnavailable": "이 핸들러에는 Steam Bridge에 유효한 Steam AppID가 없습니다."
       }
     },
     "profiles": {
@@ -2983,5 +2997,28 @@
       "avgIncrease": "인스턴스당 평균 증가: CPU {cpu} · RAM {ram} · GPU {gpu}",
       "stopAndClose": "테스트 인스턴스 중지 및 닫기"
     }
+  },
+  "steamBridge": {
+    "title": "Steam Bridge",
+    "subtitle": "호환되는 핸들러의 Steam 플레이 시간을 기록하고 플레이어 1의 도전 과제를 동기화합니다.",
+    "steamOpen": "Steam 실행 중",
+    "steamClosed": "Steam 꺼짐",
+    "refresh": "새로고침",
+    "toggleLabel": "Steam Bridge 전역 활성화",
+    "toggleDescription": "보유한 호환 Steam 게임 실행 시 자동으로 적용됩니다.",
+    "toggleSteamRequired": "Steam Bridge를 켜려면 먼저 Steam을 여세요.",
+    "eligibleGames": "지원 게임",
+    "noEligibleGames": "유효한 Steam AppID를 가진 핸들러 게임이 라이브러리에 없습니다.",
+    "selectGamePrompt": "도전 과제를 볼 게임을 선택하세요.",
+    "owned": "Steam 라이브러리 보유",
+    "notOwned": "Steam에 없음",
+    "notOwnedWarning": "이 게임은 로컬 Steam 라이브러리에서 찾을 수 없습니다. 라이선스 오류를 방지하기 위해 Steam Bridge가 자동으로 건너뜁니다.",
+    "syncFromSteam": "Steam에서 동기화",
+    "noAchievementsYet": "아직 불러온 도전 과제가 없습니다. Steam Bridge를 켜고 게임을 한 번 실행하거나 Steam에서 동기화를 클릭하세요.",
+    "unlocked": "달성함",
+    "locked": "잠김",
+    "warningTitle": "Steam 오버레이 및 Steam 입력 비활성화",
+    "warningBody": "실행하기 전에 Nucleus Co-op 동작에 간섭하지 않도록 Steam 설정에서 Steam 오버레이와 Steam 입력을 비활성화하세요.",
+    "warningConfirm": "확인"
   }
 }

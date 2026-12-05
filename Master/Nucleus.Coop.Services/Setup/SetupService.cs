@@ -435,6 +435,7 @@ namespace Nucleus.Coop.Services.Setup
                     return session.CommitCommand();
 
                 case SetupChecks.Overlays:
+                case SetupChecks.SteamBridge:
                     return session.CommitCommand();
 
                 default:

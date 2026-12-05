@@ -160,7 +160,8 @@
       "inProgress_few": "{label}، {count} قيد التقدم",
       "inProgress_many": "{label}، {count} قيد التقدم",
       "inProgress_other": "{label}، {count} قيد التقدم",
-      "inputMapping": "تعيين الأزرار"
+      "inputMapping": "تعيين الأزرار",
+      "steamBridge": "Steam Bridge"
     },
     "palette": {
       "label": "بحث",
@@ -2899,6 +2900,17 @@
           "title": "اضغط {key} لقفل المدخلات",
           "detail": "يحتاج بعض المعالجات إلى قفل لوحة المفاتيح والماوس في نوافذ اللعبة. اضغط {key} مرة أخرى عند الانتهاء من اللعب.",
           "action": "لا تظهر مرة أخرى"
+        },
+        "steamBridge": {
+          "compatible": "متوافق مع Steam Bridge",
+          "compatibleOwnedDetail": "معرف Steam AppID {appId} (موجود في مكتبة Steam الخاصة بك). قم بتفعيله من تبويب Steam Bridge.",
+          "compatibleNotOwnedDetail": "معرف Steam AppID {appId} (غير موجود في مكتبة Steam المحلية).",
+          "steamClosed": "Steam Bridge مفعل ولكن Steam مغلق",
+          "steamClosedDetail": "افتح Steam قبل التشغيل لتتبع وقت اللعب ومزامنة الانجازات.",
+          "notOwned": "Steam Bridge: اللعبة غير موجودة في مكتبة Steam",
+          "notOwnedDetail": "AppID {appId} غير مثبت في Steam. سيتم تخطي Steam Bridge لتجنب اخطاء الترخيص.",
+          "active": "Steam Bridge نشط",
+          "activeDetail": "سيتم مزامنة وقت اللعب وانجازات اللاعب 1 مع Steam (AppID {appId})."
         }
       },
       "hints": {
@@ -2973,7 +2985,9 @@
         "cannotVibrate": "لا يمكن لهذا الجهاز أن يهتز.",
         "deviceNotFound": "لم يتم العثور على الجهاز.",
         "playerNotFound": "لم يتم العثور على اللاعب.",
-        "optionNotFound": "لم يتم العثور على الخيار."
+        "optionNotFound": "لم يتم العثور على الخيار.",
+        "steamNotRunning": "يجب فتح Steam اولا لتفعيل Steam Bridge.",
+        "steamBridgeUnavailable": "لا يحتوي هذا المعالج على Steam AppID صالح لاستخدام Steam Bridge."
       }
     },
     "profiles": {
@@ -3413,5 +3427,28 @@
       "avgIncrease": "متوسط الزيادة لكل مثيل: وحدة المعالجة المركزية {cpu} · ذاكرة الوصول العشوائي {ram} · وحدة معالجة الرسومات {gpu}",
       "stopAndClose": "إيقاف وإغلاق حالات الاختبار"
     }
+  },
+  "steamBridge": {
+    "title": "Steam Bridge",
+    "subtitle": "تتبع وقت اللعب على Steam ومزامنة انجازات اللاعب 1 للمعالجات المتوافقة.",
+    "steamOpen": "Steam مفتوح",
+    "steamClosed": "Steam مغلق",
+    "refresh": "تحديث",
+    "toggleLabel": "تفعيل Steam Bridge بشكل عام",
+    "toggleDescription": "يطبق تلقائيا عند تشغيل العاب Steam المتوافقة التي تمتلكها.",
+    "toggleSteamRequired": "افتح Steam اولا لتفعيل Steam Bridge.",
+    "eligibleGames": "الالعاب المؤهلة",
+    "noEligibleGames": "لا توجد العاب في مكتبتك تحتوي على معالج بمعرف Steam AppID صالح.",
+    "selectGamePrompt": "اختر لعبة مؤهلة لعرض انجازاتها.",
+    "owned": "في مكتبة Steam",
+    "notOwned": "غير موجودة في Steam",
+    "notOwnedWarning": "لم يتم العثور على هذه اللعبة في مكتبة Steam المحلية. سيتخطاها Steam Bridge تلقائيا لتجنب اخطاء الترخيص.",
+    "syncFromSteam": "مزامنة من Steam",
+    "noAchievementsYet": "لم يتم تحميل اي انجازات بعد. شغل اللعبة مرة مع تفعيل Steam Bridge او اضغط مزامنة من Steam.",
+    "unlocked": "مفتوح",
+    "locked": "مقفل",
+    "warningTitle": "قم بتعطيل Steam Overlay و Steam Input",
+    "warningBody": "قبل التشغيل، يرجى تعطيل Steam Overlay و Steam Input في اعدادات Steam حتى لا تتعارض مع Nucleus Co-op.",
+    "warningConfirm": "حسنا"
   }
 }

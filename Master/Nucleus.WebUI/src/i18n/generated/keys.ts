@@ -1710,6 +1710,24 @@ export interface MessageParamsMap {
   'host.setup.checks.players.profileMatched': { matched: ParamValue; total: ParamValue };
   /** Waiting for the profile's players */
   'host.setup.checks.players.waitingForProfile': undefined;
+  /** Steam Bridge active */
+  'host.setup.checks.steamBridge.active': undefined;
+  /** Playtime and Player 1 achievements will sync with Steam (AppID {appId}). */
+  'host.setup.checks.steamBridge.activeDetail': { appId: ParamValue };
+  /** Steam Bridge compatible */
+  'host.setup.checks.steamBridge.compatible': undefined;
+  /** Steam AppID {appId} (not found in your local Steam library). */
+  'host.setup.checks.steamBridge.compatibleNotOwnedDetail': { appId: ParamValue };
+  /** Steam AppID {appId} (detected in your Steam library). Enable in the Steam Bridge tab. */
+  'host.setup.checks.steamBridge.compatibleOwnedDetail': { appId: ParamValue };
+  /** Steam Bridge: game not found in your Steam library */
+  'host.setup.checks.steamBridge.notOwned': undefined;
+  /** AppID {appId} is not installed in Steam. Steam Bridge will be skipped to avoid Steam license errors. */
+  'host.setup.checks.steamBridge.notOwnedDetail': { appId: ParamValue };
+  /** Steam Bridge enabled, but Steam is closed */
+  'host.setup.checks.steamBridge.steamClosed': undefined;
+  /** Open Steam before launching to track playtime and sync achievements. */
+  'host.setup.checks.steamBridge.steamClosedDetail': undefined;
   /** Controller */
   'host.setup.devices.controller': undefined;
   /** Controller {number} */
@@ -1774,12 +1792,16 @@ export interface MessageParamsMap {
   'host.setup.errors.playerNotFound': undefined;
   /** A session is running. */
   'host.setup.errors.sessionRunning': undefined;
+  /** This handler does not have a valid Steam AppID for Steam Bridge. */
+  'host.setup.errors.steamBridgeUnavailable': undefined;
   /** A Steam ID must be 17 digits, for example 76561199075562883. */
   'host.setup.errors.steamIdFormat': undefined;
   /** Another player slot uses this Steam ID. */
   'host.setup.errors.steamIdInUse': undefined;
   /** This handler sets the Steam IDs. */
   'host.setup.errors.steamIdLocked': undefined;
+  /** Steam must be open to enable Steam Bridge. */
+  'host.setup.errors.steamNotRunning': undefined;
   /** The handler is already being updated. */
   'host.setup.errors.updateBusy': undefined;
   /** Handler updates are not available. */
@@ -3904,6 +3926,8 @@ export interface MessageParamsMap {
   'shell.rail.logs': undefined;
   /** Settings */
   'shell.rail.settings': undefined;
+  /** Steam Bridge */
+  'shell.rail.steamBridge': undefined;
   /** Skip to content */
   'shell.skipToContent': undefined;
   /** Details: {error} */
@@ -4026,6 +4050,48 @@ export interface MessageParamsMap {
   'splitCalculator.summary.safeResult': { safe: ParamValue; unsafe: ParamValue };
   /** Stop & close test instances */
   'splitCalculator.summary.stopAndClose': undefined;
+  /** Eligible games */
+  'steamBridge.eligibleGames': undefined;
+  /** Locked */
+  'steamBridge.locked': undefined;
+  /** No achievements loaded yet. Launch the game once with Steam Bridge enabled or click Sync from Steam. */
+  'steamBridge.noAchievementsYet': undefined;
+  /** No games in your library have a handler with a valid Steam AppID. */
+  'steamBridge.noEligibleGames': undefined;
+  /** Not in Steam */
+  'steamBridge.notOwned': undefined;
+  /** This game was not found in your local Steam library. Steam Bridge will skip it automatically to avoid Steam... */
+  'steamBridge.notOwnedWarning': undefined;
+  /** In Steam library */
+  'steamBridge.owned': undefined;
+  /** Refresh */
+  'steamBridge.refresh': undefined;
+  /** Select an eligible game to view its achievements. */
+  'steamBridge.selectGamePrompt': undefined;
+  /** Steam closed */
+  'steamBridge.steamClosed': undefined;
+  /** Steam open */
+  'steamBridge.steamOpen': undefined;
+  /** Track playtime on Steam and sync Player 1 achievements for compatible handlers. */
+  'steamBridge.subtitle': undefined;
+  /** Sync from Steam */
+  'steamBridge.syncFromSteam': undefined;
+  /** Steam Bridge */
+  'steamBridge.title': undefined;
+  /** Applies automatically to eligible Steam games you own when launching. */
+  'steamBridge.toggleDescription': undefined;
+  /** Enable Steam Bridge globally */
+  'steamBridge.toggleLabel': undefined;
+  /** Open Steam first to enable Steam Bridge. */
+  'steamBridge.toggleSteamRequired': undefined;
+  /** Unlocked */
+  'steamBridge.unlocked': undefined;
+  /** Before launching, please disable Steam Overlay and Steam Input in Steam settings so they do not interfere w... */
+  'steamBridge.warningBody': undefined;
+  /** Got it */
+  'steamBridge.warningConfirm': undefined;
+  /** Disable Steam Overlay and Steam Input */
+  'steamBridge.warningTitle': undefined;
   /** controllers */
   'ui.compat.inputsInList.controllers': undefined;
   /** keyboard and mouse */

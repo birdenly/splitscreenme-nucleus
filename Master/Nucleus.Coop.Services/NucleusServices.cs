@@ -15,6 +15,7 @@ namespace Nucleus.Coop.Services
         public Bridge.Contracts.IProfilesService Profiles { get; internal set; } = null!;
         public Bridge.Contracts.ISessionService Session { get; internal set; } = null!;
         public Bridge.Contracts.ILanSessionService LanSession { get; internal set; } = null!;
+        public Bridge.Contracts.ISteamBridgeService SteamBridge { get; internal set; } = null!;
     }
 
     /// <summary>Registers the app services on the bridge. Called once by the host's composition root, on the UI thread.</summary>
@@ -59,6 +60,7 @@ namespace Nucleus.Coop.Services
             bridge.RegisterDeferred(Select<Bridge.Contracts.IProfilesService>(services, s => s.Profiles));
             bridge.RegisterDeferred(Select<Bridge.Contracts.ISessionService>(services, s => s.Session));
             bridge.RegisterDeferred(Select<Bridge.Contracts.ILanSessionService>(services, s => s.LanSession));
+            bridge.RegisterDeferred(Select<Bridge.Contracts.ISteamBridgeService>(services, s => s.SteamBridge));
         }
 
         private static Task<T> Select<T>(Task<NucleusServiceSet> services, Func<NucleusServiceSet, T> pick) =>
@@ -86,6 +88,7 @@ namespace Nucleus.Coop.Services
                 Profiles = new Profiles.ProfilesService(setupSession),
                 Session = new Session.SessionService(setupSession, bridge.Events, shell, notices, lanSession),
                 LanSession = lanSession,
+                SteamBridge = new SteamBridge.SteamBridgeService(),
             };
         }
     }

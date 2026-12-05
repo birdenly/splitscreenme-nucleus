@@ -145,7 +145,8 @@
       "logs": "ログ",
       "settings": "設定",
       "inProgress_other": "{label}、{count} が進行中です",
-      "inputMapping": "マッピング"
+      "inputMapping": "マッピング",
+      "steamBridge": "Steam Bridge"
     },
     "palette": {
       "label": "検索",
@@ -2494,6 +2495,17 @@
           "title": "{key} を押して入力をロックします",
           "detail": "一部のハンドラーでは、キーボードとマウスをゲーム ウィンドウにロックする必要があります。再生が終了したら、もう一度 {key} を押します。",
           "action": "二度と表示しないでください"
+        },
+        "steamBridge": {
+          "compatible": "Steam Bridge 対応",
+          "compatibleOwnedDetail": "Steam AppID {appId} (Steamライブラリで検出済み)。Steam Bridgeタブで有効化できます。",
+          "compatibleNotOwnedDetail": "Steam AppID {appId} (ローカルのSteamライブラリに見つかりません)。",
+          "steamClosed": "Steam Bridgeは有効ですがSteamが閉じています",
+          "steamClosedDetail": "プレイ時間と実績を同期するには起動前にSteamを開いてください。",
+          "notOwned": "Steam Bridge: Steamライブラリにゲームが見つかりません",
+          "notOwnedDetail": "AppID {appId} はSteamにインストールされていません。ライセンスエラーを防ぐためSteam Bridgeはスキップされます。",
+          "active": "Steam Bridge 有効",
+          "activeDetail": "プレイ時間とプレイヤー1の実績がSteamと同期されます (AppID {appId})。"
         }
       },
       "hints": {
@@ -2563,7 +2575,9 @@
         "cannotVibrate": "このデバイスは振動できません。",
         "deviceNotFound": "デバイスが見つかりません。",
         "playerNotFound": "プレーヤーが見つかりません。",
-        "optionNotFound": "オプションが見つかりません。"
+        "optionNotFound": "オプションが見つかりません。",
+        "steamNotRunning": "Steam Bridgeを有効にするにはSteamを起動している必要があります。",
+        "steamBridgeUnavailable": "このハンドラーにはSteam Bridge用の有効なSteam AppIDがありません。"
       }
     },
     "profiles": {
@@ -2983,5 +2997,28 @@
       "avgIncrease": "インスタンスあたりの平均増加量: CPU {cpu} · RAM {ram} · GPU {gpu}",
       "stopAndClose": "テストインスタンスを停止して閉じる"
     }
+  },
+  "steamBridge": {
+    "title": "Steam Bridge",
+    "subtitle": "対応ハンドラーのSteamプレイ時間記録とプレイヤー1の実績同期を行います。",
+    "steamOpen": "Steam 起動中",
+    "steamClosed": "Steam 未起動",
+    "refresh": "更新",
+    "toggleLabel": "Steam Bridgeをグローバルに有効化",
+    "toggleDescription": "所有している対応Steamゲームの起動時に自動的に適用されます。",
+    "toggleSteamRequired": "Steam Bridgeを有効にするにはまずSteamを開いてください。",
+    "eligibleGames": "対応ゲーム",
+    "noEligibleGames": "有効なSteam AppIDを持つハンドラーのゲームがライブラリにありません。",
+    "selectGamePrompt": "実績を表示する対応ゲームを選択してください。",
+    "owned": "Steamライブラリ内",
+    "notOwned": "Steamに未登録",
+    "notOwnedWarning": "このゲームはローカルのSteamライブラリに見つかりませんでした。ライセンスエラーを防ぐためSteam Bridgeは自動的にスキップされます。",
+    "syncFromSteam": "Steamから同期",
+    "noAchievementsYet": "実績はまだ読み込まれていません。Steam Bridgeを有効にして一度ゲームを起動するか、Steamから同期をクリックしてください。",
+    "unlocked": "解除済み",
+    "locked": "未解除",
+    "warningTitle": "SteamオーバーレイとSteam入力を無効にしてください",
+    "warningBody": "起動する前に、Nucleus Co-opの動作に干渉しないようSteam設定でSteamオーバーレイとSteam入力を無効にしてください。",
+    "warningConfirm": "了解"
   }
 }

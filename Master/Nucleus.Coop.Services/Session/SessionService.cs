@@ -115,6 +115,11 @@ namespace Nucleus.Coop.Services.Session
                     throw SetupSession.Conflict("lanIdentityConflict", I18n.T("lanSession.conflicts.blockedError"));
                 }
 
+                if (Nucleus.Gaming.Tools.Steam.SteamBridgeManager.CliForceEnabled && !Nucleus.Gaming.Tools.Steam.SteamBridgeManager.IsSteamRunning())
+                {
+                    throw SetupSession.Conflict("steamNotRunning", I18n.T("host.setup.errors.steamNotRunning"));
+                }
+
                 lastError = null;
                 lastErrorDetails = null;
                 lastErrorHelpUrl = null;
@@ -426,6 +431,11 @@ namespace Nucleus.Coop.Services.Session
                 lines.Add("-Multi-Nucleus Instances Enabled");
             }
 
+            if (!isSplitTest && Nucleus.Gaming.Tools.Steam.SteamBridgeManager.EnabledForSession && GameProfile.Game != null)
+            {
+                lines.Add($"-Steam Bridge Enabled (AppID: {GameProfile.Game.SteamID})");
+            }
+
             if (GameProfile.Game != null)
             {
                 var customMapping = Nucleus.Gaming.Coop.InputManagement.InputMappingStore.Load(GameProfile.Game.GUID);
@@ -644,6 +654,8 @@ namespace Nucleus.Coop.Services.Session
         private void Finish()
         {
             pollTimer.Change(Timeout.Infinite, Timeout.Infinite);
+            Nucleus.Gaming.Tools.Steam.SteamBridgeManager.StopSession(null);
+            Nucleus.Gaming.Tools.Steam.SteamBridgeManager.CliForceEnabled = false;
 
             if (handler is GenericGameHandler generic && !string.IsNullOrEmpty(generic.error))
             {

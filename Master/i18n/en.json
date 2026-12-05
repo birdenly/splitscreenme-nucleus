@@ -148,7 +148,8 @@
       "settings": "Settings",
       "inProgress_one": "{label}, {count} in progress",
       "inProgress_other": "{label}, {count} in progress",
-      "inputMapping": "Mapping"
+      "inputMapping": "Mapping",
+      "steamBridge": "Steam Bridge"
     },
     "palette": {
       "label": "Search",
@@ -2573,6 +2574,17 @@
           "title": "Press {key} to lock inputs",
           "detail": "Some handlers need the keyboard and mouse locked to the game windows. Press {key} again when you finish playing.",
           "action": "Don't show again"
+        },
+        "steamBridge": {
+          "compatible": "Steam Bridge compatible",
+          "compatibleOwnedDetail": "Steam AppID {appId} (detected in your Steam library). Enable in the Steam Bridge tab.",
+          "compatibleNotOwnedDetail": "Steam AppID {appId} (not found in your local Steam library).",
+          "steamClosed": "Steam Bridge enabled, but Steam is closed",
+          "steamClosedDetail": "Open Steam before launching to track playtime and sync achievements.",
+          "notOwned": "Steam Bridge: game not found in your Steam library",
+          "notOwnedDetail": "AppID {appId} is not installed in Steam. Steam Bridge will be skipped to avoid Steam license errors.",
+          "active": "Steam Bridge active",
+          "activeDetail": "Playtime and Player 1 achievements will sync with Steam (AppID {appId})."
         }
       },
       "hints": {
@@ -2643,7 +2655,9 @@
         "cannotVibrate": "This device can't vibrate.",
         "deviceNotFound": "Device not found.",
         "playerNotFound": "Player not found.",
-        "optionNotFound": "Option not found."
+        "optionNotFound": "Option not found.",
+        "steamNotRunning": "Steam must be open to enable Steam Bridge.",
+        "steamBridgeUnavailable": "This handler does not have a valid Steam AppID for Steam Bridge."
       }
     },
     "profiles": {
@@ -3067,5 +3081,28 @@
       "avgIncrease": "Average increase per instance: CPU {cpu} · RAM {ram} · GPU {gpu}",
       "stopAndClose": "Stop & close test instances"
     }
+  },
+  "steamBridge": {
+    "title": "Steam Bridge",
+    "subtitle": "Track playtime on Steam and sync Player 1 achievements for compatible handlers.",
+    "steamOpen": "Steam open",
+    "steamClosed": "Steam closed",
+    "refresh": "Refresh",
+    "toggleLabel": "Enable Steam Bridge globally",
+    "toggleDescription": "Applies automatically to eligible Steam games you own when launching.",
+    "toggleSteamRequired": "Open Steam first to enable Steam Bridge.",
+    "eligibleGames": "Eligible games",
+    "noEligibleGames": "No games in your library have a handler with a valid Steam AppID.",
+    "selectGamePrompt": "Select an eligible game to view its achievements.",
+    "owned": "In Steam library",
+    "notOwned": "Not in Steam",
+    "notOwnedWarning": "This game was not found in your local Steam library. Steam Bridge will skip it automatically to avoid Steam license errors.",
+    "syncFromSteam": "Sync from Steam",
+    "noAchievementsYet": "No achievements loaded yet. Launch the game once with Steam Bridge enabled or click Sync from Steam.",
+    "unlocked": "Unlocked",
+    "locked": "Locked",
+    "warningTitle": "Disable Steam Overlay and Steam Input",
+    "warningBody": "Before launching, please disable Steam Overlay and Steam Input in Steam settings so they do not interfere with Nucleus Co-op.",
+    "warningConfirm": "Got it"
   }
 }

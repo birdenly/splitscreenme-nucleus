@@ -399,6 +399,17 @@ namespace Nucleus.Gaming.Tools.Steam
                 }
             }
 
+            if (SteamBridgeManager.IsActive)
+            {
+                SteamBridgeManager.PrepareGoldbergInstance(
+                    string.IsNullOrEmpty(instanceSteamDllFolder) ? Path.GetDirectoryName(handlerInstance.exePath) : instanceSteamDllFolder,
+                    instanceSteamSettingsFolder,
+                    i,
+                    player,
+                    handlerInstance.CurrentGameInfo,
+                    handlerInstance.Log);
+            }
+
             handlerInstance.Log("Goldberg setup complete");
         }
 
@@ -759,6 +770,17 @@ namespace Nucleus.Gaming.Tools.Steam
                         UserPrompts.Notice(T("engine.titles.warning"), T("engine.goldberg.steamApiMissing"), false);
                     }
                 }
+            }
+
+            if (SteamBridgeManager.IsActive)
+            {
+                SteamBridgeManager.PrepareGoldbergInstance(
+                    string.IsNullOrEmpty(instanceSteamDllFolder) ? Path.GetDirectoryName(handlerInstance.exePath) : instanceSteamDllFolder,
+                    instanceSteamSettingsFolder,
+                    i,
+                    player,
+                    handlerInstance.CurrentGameInfo,
+                    handlerInstance.Log);
             }
 
             handlerInstance.Log("Goldberg setup complete");
