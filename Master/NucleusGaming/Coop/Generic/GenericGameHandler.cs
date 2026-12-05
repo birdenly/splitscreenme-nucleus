@@ -2764,6 +2764,11 @@ namespace Nucleus.Gaming
                     EACBypass.UseEACBypass(linkFolder, setupDll);
                 }
 
+                if (i == 0 && SteamBridgeManager.EnabledForSession)
+                {
+                    SteamBridgeManager.StartSession(gen, rootFolder, Log);
+                }
+
                 if (gen.UseGoldberg)
                 {
                     SteamFunctions.UseGoldberg(rootFolder, NucleusFolderPath, linkFolder, i, player, players, setupDll);
@@ -2836,6 +2841,11 @@ namespace Nucleus.Gaming
                 {
                     gen.PrePlay(player);
                     ProtoInputLauncher.SetProtoControllersIndex(player, gen);
+                }
+
+                if (SteamBridgeManager.IsActive)
+                {
+                    SteamBridgeManager.EnsureInstancePreparedFromFolder(linkFolder, i, player, gen, Log);
                 }
 
                 if (gen.AltEpicEmuArgs)
@@ -4058,6 +4068,8 @@ namespace Nucleus.Gaming
             Thread.Sleep(1000);
 
             RawInputManager.EndSplitScreen();
+
+            SteamBridgeManager.StopSession(Log);
 
             BackupDatas.ProceedBackup();
 

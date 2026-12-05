@@ -348,6 +348,7 @@
     <Compile Include="Tools\HexEdit\HexEdit.cs" />
     <Compile Include="Tools\HexEdit\HexPattern.cs" />
     <Compile Include="Tools\Network\Network.cs" />
+    <Compile Include="Tools\Steam\SteamBridgeManager.cs" />
     <Compile Include="Tools\Steam\SteamFunctions.cs" />
     <Compile Include="Tools\MonitorsDpiScaling\MonitorsDpiScaling.cs" />
     <Compile Include="Tools\NemirtingasEpicEmu\NemirtingasEpicEmu.cs" />
