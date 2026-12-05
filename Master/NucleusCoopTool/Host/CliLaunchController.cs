@@ -90,6 +90,17 @@ namespace Nucleus.Coop.Host
             SetupSnapshot snap = services.Setup.Open(new GameRequest { GameId = gameId });
             prompt?.SetGameName(snap.GameName);
 
+            if (HostStartup.SteamBridge)
+            {
+                if (!Nucleus.Gaming.Tools.Steam.SteamBridgeManager.IsSteamRunning())
+                {
+                    Abort("Steam must be open to launch with --steam-bridge.");
+                    return;
+                }
+
+                Nucleus.Gaming.Tools.Steam.SteamBridgeManager.CliForceEnabled = true;
+            }
+
             if (selectedLanSession != null)
             {
                 LanCheckResult check = services.LanSession.Check(new LanCheckRequest { Session = selectedLanSession });

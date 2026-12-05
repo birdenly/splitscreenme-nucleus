@@ -34,6 +34,9 @@ namespace Nucleus.Coop.Host
         /// <summary>Game GUID to discover on the LAN before a CLI launch.</summary>
         public static string LanCheckGameId { get; private set; }
 
+        /// <summary>When true, enables Steam Bridge (playtime and achievement sync) for the launch; aborts if Steam is not running.</summary>
+        public static bool SteamBridge { get; private set; }
+
         /// <summary>True when a game was passed on the command line.</summary>
         public static bool IsCliLaunch => !string.IsNullOrWhiteSpace(GameId);
 
@@ -68,6 +71,7 @@ namespace Nucleus.Coop.Host
             Players = 0;
             Layout = null;
             LanCheckGameId = null;
+            SteamBridge = false;
 
             List<string> positional = new List<string>();
 
@@ -118,6 +122,9 @@ namespace Nucleus.Coop.Host
                         break;
                     case "--lan-check":
                         if (next != null) { LanCheckGameId = next.Trim(); i++; }
+                        break;
+                    case "--steam-bridge":
+                        SteamBridge = true;
                         break;
                     default:
                         if (!raw.StartsWith("-", StringComparison.Ordinal))
