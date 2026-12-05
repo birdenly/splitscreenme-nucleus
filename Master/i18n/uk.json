@@ -154,7 +154,8 @@
       "inProgress_few": "{label}, {count} в процесі",
       "inProgress_many": "{label}, {count} в процесі",
       "inProgress_other": "{label}, {count} в процесі",
-      "inputMapping": "Призначення"
+      "inputMapping": "Призначення",
+      "steamBridge": "Steam Bridge"
     },
     "palette": {
       "label": "Пошук",
@@ -2737,6 +2738,17 @@
           "title": "Натисніть {key}, щоб заблокувати входи",
           "detail": "Деякі обробники потребують прив’язки клавіатури та миші до вікон гри. Натисніть {key} знову, коли закінчите грати.",
           "action": "Більше не показувати"
+        },
+        "steamBridge": {
+          "compatible": "Сумісно зі Steam Bridge",
+          "compatibleOwnedDetail": "Steam AppID {appId} (знайдено у вашій бібліотеці Steam). Увімкніть на вкладці Steam Bridge.",
+          "compatibleNotOwnedDetail": "Steam AppID {appId} (не знайдено у вашій локальній бібліотеці Steam).",
+          "steamClosed": "Steam Bridge увімкнено, але Steam закрито",
+          "steamClosedDetail": "Відкрийте Steam перед запуском для обліку часу гри та синхронізації досягнень.",
+          "notOwned": "Steam Bridge: гру не знайдено у вашій бібліотеці Steam",
+          "notOwnedDetail": "AppID {appId} не встановлено у Steam. Steam Bridge буде пропущено, щоб уникнути помилок ліцензії.",
+          "active": "Steam Bridge активний",
+          "activeDetail": "Час гри та досягнення Гравця 1 синхронізуватимуться зі Steam (AppID {appId})."
         }
       },
       "hints": {
@@ -2809,7 +2821,9 @@
         "cannotVibrate": "Цей пристрій не може вібрувати.",
         "deviceNotFound": "Пристрій не знайдено.",
         "playerNotFound": "Гравець не знайдений.",
-        "optionNotFound": "Варіант не знайдено."
+        "optionNotFound": "Варіант не знайдено.",
+        "steamNotRunning": "Steam має бути відкритим, щоб увімкнути Steam Bridge.",
+        "steamBridgeUnavailable": "Цей обробник не має дійсного Steam AppID для Steam Bridge."
       }
     },
     "profiles": {
@@ -3241,5 +3255,28 @@
       "avgIncrease": "Середнє збільшення на екземпляр: CPU {cpu} · RAM {ram} · GPU {gpu}",
       "stopAndClose": "Зупинити та закрити тестові екземпляри"
     }
+  },
+  "steamBridge": {
+    "title": "Steam Bridge",
+    "subtitle": "Відстежуйте час гри у Steam і синхронізуйте досягнення Гравця 1 для сумісних обробників.",
+    "steamOpen": "Steam відкрито",
+    "steamClosed": "Steam закрито",
+    "refresh": "Оновити",
+    "toggleLabel": "Увімкнути Steam Bridge глобально",
+    "toggleDescription": "Автоматично застосовується під час запуску сумісних ігор з вашої бібліотеки Steam.",
+    "toggleSteamRequired": "Спочатку відкрийте Steam, щоб увімкнути Steam Bridge.",
+    "eligibleGames": "Сумісні ігри",
+    "noEligibleGames": "У вашій бібліотеці немає ігор з обробником, що має дійсний Steam AppID.",
+    "selectGamePrompt": "Виберіть сумісну гру, щоб переглянути її досягнення.",
+    "owned": "У бібліотеці Steam",
+    "notOwned": "Немає у Steam",
+    "notOwnedWarning": "Цю гру не знайдено у вашій локальній бібліотеці Steam. Steam Bridge автоматично пропустить її, щоб уникнути помилок ліцензії.",
+    "syncFromSteam": "Синхронізувати зі Steam",
+    "noAchievementsYet": "Досягнення ще не завантажено. Запустіть гру один раз із увімкненим Steam Bridge або натисніть Синхронізувати зі Steam.",
+    "unlocked": "Відкрито",
+    "locked": "Закрито",
+    "warningTitle": "Вимкніть Steam Overlay і Steam Input",
+    "warningBody": "Перед запуском вимкніть Steam Overlay і Steam Input у налаштуваннях Steam, щоб вони не заважали роботі Nucleus Co-op.",
+    "warningConfirm": "Зрозуміло"
   }
 }

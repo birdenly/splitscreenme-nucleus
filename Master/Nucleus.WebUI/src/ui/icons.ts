@@ -75,6 +75,7 @@ export const ICONS = {
   globe: { d: "M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" },
   offline: { d: "M2 9.5a14 14 0 0 1 4.5-3M9.5 5.3A14 14 0 0 1 22 9.5M5 12.5a10 10 0 0 1 3-2M12.5 9.6a10 10 0 0 1 6.5 2.9M8 15.5a6 6 0 0 1 6.5-1.2M12 19h.01M3 3l18 18" },
   eye: { d: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" },
+  bridge: { d: "M2 15h20M6 6v13M18 6v13M2 11c1.5 0 3-2 4-5 2 3 4 5 6 5s4-2 6-5c1 3 2.5 5 4 5M12 11v4" },
 } as const satisfies Record<string, IconDef>;
 
 export type IconName = keyof typeof ICONS;

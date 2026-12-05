@@ -148,7 +148,8 @@
       "settings": "Ayarlar",
       "inProgress_one": "{label}, {count} devam ediyor",
       "inProgress_other": "{label}, {count} devam ediyor",
-      "inputMapping": "Tuş Atama"
+      "inputMapping": "Tuş Atama",
+      "steamBridge": "Steam Bridge"
     },
     "palette": {
       "label": "Ara",
@@ -2575,6 +2576,17 @@
           "title": "Girişleri kilitlemek için {key} tuşuna basın",
           "detail": "Bazı işleyicilerin klavye ve farenin oyun pencerelerine kilitlenmesi gerekir. Oynamayı bitirdiğinizde tekrar {key} tuşuna basın.",
           "action": "Bir daha gösterme"
+        },
+        "steamBridge": {
+          "compatible": "Steam Bridge uyumlu",
+          "compatibleOwnedDetail": "Steam AppID {appId} (Steam kütüphanenizde algılandı). Steam Bridge sekmesinden etkinleştirin.",
+          "compatibleNotOwnedDetail": "Steam AppID {appId} (yerel Steam kütüphanenizde bulunamadı).",
+          "steamClosed": "Steam Bridge etkin, ancak Steam kapalı",
+          "steamClosedDetail": "Oynama süresini kaydetmek ve başarımları senkronize etmek için başlatmadan önce Steam'i açın.",
+          "notOwned": "Steam Bridge: oyun Steam kütüphanenizde bulunamadı",
+          "notOwnedDetail": "AppID {appId} Steam'de kurulu değil. Steam lisans hatalarını önlemek için Steam Bridge atlanacak.",
+          "active": "Steam Bridge aktif",
+          "activeDetail": "Oynama süresi ve 1. Oyuncu başarımları Steam ile senkronize edilecek (AppID {appId})."
         }
       },
       "hints": {
@@ -2645,7 +2657,9 @@
         "cannotVibrate": "Bu cihaz titreşemez.",
         "deviceNotFound": "Cihaz bulunamadı.",
         "playerNotFound": "Oyuncu bulunamadı.",
-        "optionNotFound": "Seçenek bulunamadı."
+        "optionNotFound": "Seçenek bulunamadı.",
+        "steamNotRunning": "Steam Bridge özelliğini açmak için Steam açık olmalıdır.",
+        "steamBridgeUnavailable": "Bu handler Steam Bridge için geçerli bir Steam AppID içermiyor."
       }
     },
     "profiles": {
@@ -3069,5 +3083,28 @@
       "avgIncrease": "Örnek başına ortalama artış: CPU {cpu} · RAM {ram} · GPU {gpu}",
       "stopAndClose": "Test örneklerini durdurun ve kapatın"
     }
+  },
+  "steamBridge": {
+    "title": "Steam Bridge",
+    "subtitle": "Uyumlu handler'lar için Steam oynama süresini kaydedin ve 1. Oyuncu başarımlarını senkronize edin.",
+    "steamOpen": "Steam açık",
+    "steamClosed": "Steam kapalı",
+    "refresh": "Yenile",
+    "toggleLabel": "Steam Bridge'i genel olarak etkinleştir",
+    "toggleDescription": "Başlatırken sahip olduğunuz uyumlu Steam oyunlarına otomatik olarak uygulanır.",
+    "toggleSteamRequired": "Steam Bridge'i etkinleştirmek için önce Steam'i açın.",
+    "eligibleGames": "Uygun oyunlar",
+    "noEligibleGames": "Kütüphanenizde geçerli Steam AppID'ye sahip handler içeren oyun yok.",
+    "selectGamePrompt": "Başarımlarını görüntülemek için uygun bir oyun seçin.",
+    "owned": "Steam kütüphanesinde",
+    "notOwned": "Steam'de yok",
+    "notOwnedWarning": "Bu oyun yerel Steam kütüphanenizde bulunamadı. Steam Bridge lisans hatalarını önlemek için bunu otomatik olarak atlayacaktır.",
+    "syncFromSteam": "Steam'den senkronize et",
+    "noAchievementsYet": "Henüz başarım yüklenmedi. Oyunu Steam Bridge etkinken bir kez başlatın veya Steam'den senkronize et seçeneğine tıklayın.",
+    "unlocked": "Açık",
+    "locked": "Kilitli",
+    "warningTitle": "Steam Arayüzü ve Steam Girdisini Devre Dışı Bırakın",
+    "warningBody": "Başlatmadan önce Nucleus Co-op ile çakışmaması için Steam ayarlarından Steam Arayüzü (Overlay) ve Steam Girdisi (Steam Input) seçeneklerini devre dışı bırakın.",
+    "warningConfirm": "Anladım"
   }
 }

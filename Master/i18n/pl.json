@@ -154,7 +154,8 @@
       "inProgress_few": "{label}, {count} w toku",
       "inProgress_many": "{label}, {count} w toku",
       "inProgress_other": "{label}, {count} w toku",
-      "inputMapping": "Mapowanie"
+      "inputMapping": "Mapowanie",
+      "steamBridge": "Steam Bridge"
     },
     "palette": {
       "label": "Szukaj",
@@ -2737,6 +2738,17 @@
           "title": "Naciśnij {key}, aby zablokować wejścia",
           "detail": "Niektóre programy obsługi wymagają, aby klawiatura i mysz były połączone z oknami gry. Po zakończeniu odtwarzania naciśnij ponownie {key}.",
           "action": "Nie pokazuj więcej"
+        },
+        "steamBridge": {
+          "compatible": "Zgodne ze Steam Bridge",
+          "compatibleOwnedDetail": "Steam AppID {appId} (wykryto w bibliotece Steam). Włącz w zakładce Steam Bridge.",
+          "compatibleNotOwnedDetail": "Steam AppID {appId} (nie znaleziono w lokalnej bibliotece Steam).",
+          "steamClosed": "Steam Bridge włączony, ale Steam jest zamknięty",
+          "steamClosedDetail": "Otwórz Steam przed uruchomieniem, aby rejestrować czas gry i synchronizować osiągnięcia.",
+          "notOwned": "Steam Bridge: gry nie znaleziono w bibliotece Steam",
+          "notOwnedDetail": "AppID {appId} nie jest zainstalowane w Steam. Steam Bridge zostanie pominięty, aby uniknąć błędów licencji.",
+          "active": "Steam Bridge aktywny",
+          "activeDetail": "Czas gry i osiągnięcia Gracza 1 będą synchronizowane ze Steam (AppID {appId})."
         }
       },
       "hints": {
@@ -2809,7 +2821,9 @@
         "cannotVibrate": "To urządzenie nie może wibrować.",
         "deviceNotFound": "Nie znaleziono urządzenia.",
         "playerNotFound": "Nie znaleziono gracza.",
-        "optionNotFound": "Nie znaleziono opcji."
+        "optionNotFound": "Nie znaleziono opcji.",
+        "steamNotRunning": "Steam musi być otwarty, aby włączyć Steam Bridge.",
+        "steamBridgeUnavailable": "Ten handler nie posiada prawidłowego Steam AppID dla Steam Bridge."
       }
     },
     "profiles": {
@@ -3241,5 +3255,28 @@
       "avgIncrease": "Średni wzrost na instancję: CPU {cpu} · RAM {ram} · GPU {gpu}",
       "stopAndClose": "Zatrzymaj i zamknij instancje testowe"
     }
+  },
+  "steamBridge": {
+    "title": "Steam Bridge",
+    "subtitle": "Rejestruj czas gry na Steam i synchronizuj osiągnięcia Gracza 1 dla zgodnych handlerów.",
+    "steamOpen": "Steam otwarty",
+    "steamClosed": "Steam zamknięty",
+    "refresh": "Odśwież",
+    "toggleLabel": "Włącz Steam Bridge globalnie",
+    "toggleDescription": "Działa automatycznie dla zgodnych gier Steam w twojej bibliotece przy uruchomieniu.",
+    "toggleSteamRequired": "Najpierw otwórz Steam, aby włączyć Steam Bridge.",
+    "eligibleGames": "Zgodne gry",
+    "noEligibleGames": "Żadna gra w bibliotece nie ma handlera z prawidłowym Steam AppID.",
+    "selectGamePrompt": "Wybierz zgodną grę, aby zobaczyć jej osiągnięcia.",
+    "owned": "W bibliotece Steam",
+    "notOwned": "Brak w Steam",
+    "notOwnedWarning": "Tej gry nie znaleziono w lokalnej bibliotece Steam. Steam Bridge automatycznie ją pominie, aby uniknąć błędów licencji.",
+    "syncFromSteam": "Synchronizuj ze Steam",
+    "noAchievementsYet": "Nie załadowano jeszcze osiągnięć. Uruchom grę raz z włączonym Steam Bridge lub kliknij Synchronizuj ze Steam.",
+    "unlocked": "Odblokowane",
+    "locked": "Zablokowane",
+    "warningTitle": "Wyłącz Steam Overlay i Steam Input",
+    "warningBody": "Przed uruchomieniem wyłącz Steam Overlay oraz Steam Input w ustawieniach Steam, aby nie zakłócały działania Nucleus Co-op.",
+    "warningConfirm": "Rozumiem"
   }
 }

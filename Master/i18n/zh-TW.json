@@ -145,7 +145,8 @@
       "logs": "紀錄",
       "settings": "設定",
       "inProgress_other": "{label}、{count} 正在進行中",
-      "inputMapping": "按鍵映射"
+      "inputMapping": "按鍵映射",
+      "steamBridge": "Steam Bridge"
     },
     "palette": {
       "label": "搜尋",
@@ -2494,6 +2495,17 @@
           "title": "按 {key} 鎖定輸入",
           "detail": "一些處理程序需要將鍵盤和滑鼠鎖定到遊戲視窗。播放完畢後再按 {key}。",
           "action": "不再顯示"
+        },
+        "steamBridge": {
+          "compatible": "相容 Steam Bridge",
+          "compatibleOwnedDetail": "Steam AppID {appId} (已在你的 Steam 收藏庫中偵測到)。可在 Steam Bridge 分頁中啟用。",
+          "compatibleNotOwnedDetail": "Steam AppID {appId} (未在本機 Steam 收藏庫中找到)。",
+          "steamClosed": "Steam Bridge 已啟用，但 Steam 未執行",
+          "steamClosedDetail": "請在啟動前開啟 Steam，以記錄遊戲時間並同步成就。",
+          "notOwned": "Steam Bridge: 未在你的 Steam 收藏庫中找到此遊戲",
+          "notOwnedDetail": "AppID {appId} 未在 Steam 中安裝。為避免 Steam 授權錯誤，將略過 Steam Bridge。",
+          "active": "Steam Bridge 已啟用",
+          "activeDetail": "遊戲時間與玩家 1 的成就將同步至 Steam (AppID {appId})。"
         }
       },
       "hints": {
@@ -2563,7 +2575,9 @@
         "cannotVibrate": "該設備無法振動。",
         "deviceNotFound": "未找到設備。",
         "playerNotFound": "未找到播放器。",
-        "optionNotFound": "未找到選項。"
+        "optionNotFound": "未找到選項。",
+        "steamNotRunning": "必須先開啟 Steam 才能啟用 Steam Bridge。",
+        "steamBridgeUnavailable": "此處理器沒有可用於 Steam Bridge 的有效 Steam AppID。"
       }
     },
     "profiles": {
@@ -2983,5 +2997,28 @@
       "avgIncrease": "每个实例平均增加：CPU {cpu} · RAM {ram} · GPU {gpu}",
       "stopAndClose": "停止并关闭测试实例"
     }
+  },
+  "steamBridge": {
+    "title": "Steam Bridge",
+    "subtitle": "為相容的處理器記錄 Steam 遊戲時間並同步玩家 1 的成就。",
+    "steamOpen": "Steam 已開啟",
+    "steamClosed": "Steam 未開啟",
+    "refresh": "重新整理",
+    "toggleLabel": "全域啟用 Steam Bridge",
+    "toggleDescription": "啟動你擁有的相容 Steam 遊戲時自動套用。",
+    "toggleSteamRequired": "請先開啟 Steam 再啟用 Steam Bridge。",
+    "eligibleGames": "適用遊戲",
+    "noEligibleGames": "你的收藏庫中沒有包含有效 Steam AppID 的處理器。",
+    "selectGamePrompt": "選擇一款適用遊戲以檢視其成就。",
+    "owned": "在 Steam 收藏庫中",
+    "notOwned": "不在 Steam 中",
+    "notOwnedWarning": "未在你的本機 Steam 收藏庫中找到此遊戲。Steam Bridge 將自動略過以避免授權錯誤。",
+    "syncFromSteam": "從 Steam 同步",
+    "noAchievementsYet": "尚未載入成就。啟用 Steam Bridge 執行一次遊戲，或點擊從 Steam 同步。",
+    "unlocked": "已解鎖",
+    "locked": "未解鎖",
+    "warningTitle": "請停用 Steam 內嵌介面與 Steam 輸入",
+    "warningBody": "啟動前請在 Steam 設定中停用 Steam 內嵌介面 (Overlay) 與 Steam 輸入 (Steam Input)，以免干擾 Nucleus Co-op 運作。",
+    "warningConfirm": "知道了"
   }
 }

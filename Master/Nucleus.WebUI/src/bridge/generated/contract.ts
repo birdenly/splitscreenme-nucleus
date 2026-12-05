@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = '42dd249752302c63';
+export const contractHash = '9bc3ef0284c355cf';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -872,7 +872,7 @@ export interface GameInputMappingDto {
   sensitivity: number;
   /** Mouse/aim acceleration (1-50). */
   acceleration: number;
-  /** Stick deadzone (0-10). */
+  /** Stick deadzone (0-10, each step = 5% radial deadzone). */
   deadzone: number;
   /** Win32 virtual-key code for A button. */
   buttonA: number;
@@ -2408,6 +2408,58 @@ export interface StartSplitTestRequest {
   deviceIds: string[];
 }
 
+/** A single Steam achievement entry. */
+export interface SteamBridgeAchievement {
+  /** Steam API identifier of the achievement. */
+  id: string;
+  /** Display name of the achievement. */
+  name: string;
+  /** True when unlocked on Steam or locally in Goldberg/SteamBridge saves. */
+  unlocked: boolean;
+}
+
+/** Achievements list for a single eligible game. */
+export interface SteamBridgeAchievementsResult {
+  /** Library game GUID. */
+  gameId: string;
+  /** Display name of the game. */
+  gameName: string;
+  /** Numeric Steam AppID. */
+  steamAppId: string;
+  /** True when the AppID was found in a local Steam library. */
+  ownedInSteam: boolean;
+  /** True when an achievement schema has been fetched from Steam. */
+  hasSchema: boolean;
+  /** Achievements with display name and unlocked/locked state. */
+  achievements: SteamBridgeAchievement[];
+}
+
+/** A library game eligible to run with Steam Bridge. */
+export interface SteamBridgeGame {
+  /** Library game GUID. */
+  gameId: string;
+  /** Display name of the game. */
+  gameName: string;
+  /** Numeric Steam AppID declared by the handler. */
+  steamAppId: string;
+  /** True when the AppID was found in a local Steam library (libraryfolders.vdf / appmanifest). */
+  ownedInSteam: boolean;
+  /** Total known achievements from cached schema or local saves. */
+  achievementCount: number;
+  /** Number of unlocked achievements. */
+  unlockedCount: number;
+}
+
+/** Global Steam Bridge status and list of eligible library games. */
+export interface SteamBridgeState {
+  /** Whether Steam Bridge is enabled globally in settings. */
+  enabled: boolean;
+  /** Whether the Steam client is currently running on this PC. */
+  steamRunning: boolean;
+  /** Library games whose handler defines a valid numeric Steam AppID. */
+  games: SteamBridgeGame[];
+}
+
 /** Answer to `supporters.get`. */
 export interface SupportersList {
   /** Names, plain text, in the order of the published list. Never translated: they are data. */
@@ -2734,6 +2786,14 @@ export interface BridgeMethods {
   'setup.toggleExpand': { params: PlayerRequest; result: SetupSnapshot };
   /** Removes a device from its player and sends it back to the tray. */
   'setup.unassign': { params: DeviceRequest; result: SetupSnapshot };
+  /** Returns the current global Steam Bridge state, live Steam status, and eligible games from the library. */
+  'steamBridge.get': { params: void; result: SteamBridgeState };
+  /** Returns cached and locally earned achievements for an eligible game. */
+  'steamBridge.getAchievements': { params: GameRequest; result: SteamBridgeAchievementsResult };
+  /** Enables or disables Steam Bridge globally. Refuses when enabling while Steam is not running. */
+  'steamBridge.setEnabled': { params: SetEnabledRequest; result: SteamBridgeState };
+  /** Briefly connects to Steam to fetch the latest achievement names and unlock status for an eligible game. */
+  'steamBridge.syncAchievements': { params: GameRequest; result: SteamBridgeAchievementsResult };
   /**
    * The supporters' names: downloaded (and saved for later), else the last saved copy. `unavailable` when the list can't be downloaded and no copy was saved yet.
    */
@@ -3072,6 +3132,19 @@ export interface BridgeHandlers {
     unassign: (params: DeviceRequest) => Awaitable<SetupSnapshot>;
   };
   /**
+   * Global Steam Bridge configuration, eligible library games with local Steam ownership detection, and achievement viewing/syncing.
+   */
+  steamBridge: {
+    /** Returns the current global Steam Bridge state, live Steam status, and eligible games from the library. */
+    get: () => Awaitable<SteamBridgeState>;
+    /** Returns cached and locally earned achievements for an eligible game. */
+    getAchievements: (params: GameRequest) => Awaitable<SteamBridgeAchievementsResult>;
+    /** Enables or disables Steam Bridge globally. Refuses when enabling while Steam is not running. */
+    setEnabled: (params: SetEnabledRequest) => Awaitable<SteamBridgeState>;
+    /** Briefly connects to Steam to fetch the latest achievement names and unlock status for an eligible game. */
+    syncAchievements: (params: GameRequest) => Awaitable<SteamBridgeAchievementsResult>;
+  };
+  /**
    * The Patreon supporters credits (Settings > About > Supporters). The host downloads the list, because the UI's Content-Security-Policy only lets it reach the hub, and keeps a copy for offline starts.
    */
   supporters: {
@@ -3230,6 +3303,12 @@ export const bridgeServices = {
     setUseApiIndex: { params: true },
     toggleExpand: { params: true },
     unassign: { params: true },
+  },
+  steamBridge: {
+    get: { params: false },
+    getAchievements: { params: true },
+    setEnabled: { params: true },
+    syncAchievements: { params: true },
   },
   supporters: {
     get: { params: false },

@@ -18,6 +18,7 @@ const TOP: RailItem[] = [
   { to: '/games', label: 'shell.rail.games', icon: 'compass' },
   { to: '/downloads', label: 'shell.rail.downloads', icon: 'download' },
   { to: '/lan-session', label: 'shell.rail.lanSession', icon: 'network' },
+  { to: '/steam-bridge', label: 'shell.rail.steamBridge', icon: 'bridge' },
 ];
 const BOTTOM: RailItem[] = [{ to: '/settings', label: 'shell.rail.settings', icon: 'sliders' }];
 
@@ -80,7 +81,7 @@ function RailLink({ item, badge = 0 }: { item: RailItem; badge?: number }) {
         current ? 'bg-ink text-on-light' : 'text-ink-3 hover:bg-pane-2 hover:text-ink',
       )}
     >
-      <Icon name={item.icon} className="size-[22px]" />
+      <Icon name={item.icon} className={item.icon === 'bridge' ? 'size-[26px]' : 'size-[22px]'} />
       {label}
       {badge > 0 && (
         <span className="absolute top-1.5 left-1/2 ml-1.5 grid h-4 min-w-4 place-items-center rounded-lg bg-ink px-1 text-10 font-[800] text-on-light shadow-[0_0_0_2px_var(--color-pane)]">

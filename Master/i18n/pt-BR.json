@@ -148,7 +148,8 @@
       "inProgress_one": "{label}, {count} em andamento",
       "inProgress_other": "{label}, {count} em andamento",
       "inProgress_many": "{label}, {count} em andamento",
-      "inputMapping": "Mapeamento"
+      "inputMapping": "Mapeamento",
+      "steamBridge": "Steam Bridge"
     },
     "palette": {
       "label": "Pesquisar",
@@ -2646,6 +2647,17 @@
           "title": "Pressione {key} para bloquear as entradas",
           "detail": "Alguns handlers precisam que o teclado e o mouse fiquem bloqueados nas janelas do jogo. Pressione {key} novamente quando terminar de jogar.",
           "action": "Não mostrar novamente"
+        },
+        "steamBridge": {
+          "compatible": "Compatível com Steam Bridge",
+          "compatibleOwnedDetail": "Steam AppID {appId} (detectado na sua biblioteca Steam). Ative na aba Steam Bridge.",
+          "compatibleNotOwnedDetail": "Steam AppID {appId} (não encontrado na sua biblioteca local da Steam).",
+          "steamClosed": "Steam Bridge ativado, mas a Steam está fechada",
+          "steamClosedDetail": "Abra a Steam antes de iniciar para registrar o tempo de jogo e sincronizar conquistas.",
+          "notOwned": "Steam Bridge: jogo não encontrado na sua biblioteca Steam",
+          "notOwnedDetail": "AppID {appId} não está instalado na Steam. O Steam Bridge será ignorado para evitar erros de licença da Steam.",
+          "active": "Steam Bridge ativo",
+          "activeDetail": "Tempo de jogo e conquistas do Jogador 1 serão sincronizados com a Steam (AppID {appId})."
         }
       },
       "hints": {
@@ -2717,7 +2729,9 @@
         "deviceNotFound": "Dispositivo não encontrado.",
         "playerNotFound": "Jogador não encontrado.",
         "optionNotFound": "Opção não encontrada.",
-        "noAudioSlot_many": "O áudio por jogador está disponível para os {count} primeiros jogadores."
+        "noAudioSlot_many": "O áudio por jogador está disponível para os {count} primeiros jogadores.",
+        "steamNotRunning": "A Steam precisa estar aberta para ativar o Steam Bridge.",
+        "steamBridgeUnavailable": "Este handler não possui um Steam AppID válido para o Steam Bridge."
       }
     },
     "profiles": {
@@ -3143,5 +3157,28 @@
       "avgIncrease": "Aumento médio por instância: CPU {cpu} · RAM {ram} · GPU {gpu}",
       "stopAndClose": "Encerrar e fechar instâncias de teste"
     }
+  },
+  "steamBridge": {
+    "title": "Steam Bridge",
+    "subtitle": "Registre o tempo de jogo na Steam e sincronize conquistas do Jogador 1 em handlers compatíveis.",
+    "steamOpen": "Steam aberta",
+    "steamClosed": "Steam fechada",
+    "refresh": "Atualizar",
+    "toggleLabel": "Ativar Steam Bridge globalmente",
+    "toggleDescription": "Aplicado automaticamente aos jogos compatíveis que você possui na Steam ao iniciar.",
+    "toggleSteamRequired": "Abra a Steam primeiro para ativar o Steam Bridge.",
+    "eligibleGames": "Jogos elegíveis",
+    "noEligibleGames": "Nenhum jogo na sua biblioteca possui um handler com Steam AppID válido.",
+    "selectGamePrompt": "Selecione um jogo elegível para ver suas conquistas.",
+    "owned": "Na biblioteca Steam",
+    "notOwned": "Fora da Steam",
+    "notOwnedWarning": "Este jogo não foi encontrado na sua biblioteca local da Steam. O Steam Bridge irá ignorá-lo automaticamente para evitar erros de licença.",
+    "syncFromSteam": "Sincronizar da Steam",
+    "noAchievementsYet": "Nenhuma conquista carregada ainda. Inicie o jogo uma vez com o Steam Bridge ativado ou clique em Sincronizar da Steam.",
+    "unlocked": "Desbloqueada",
+    "locked": "Bloqueada",
+    "warningTitle": "Desative o Steam Overlay e o Steam Input",
+    "warningBody": "Antes de iniciar, desative o Steam Overlay e o Steam Input nas configurações da Steam para que não interfiram com o Nucleus Co-op.",
+    "warningConfirm": "Entendi"
   }
 }

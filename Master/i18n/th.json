@@ -145,7 +145,8 @@
       "logs": "บันทึก",
       "settings": "การตั้งค่า",
       "inProgress_other": "{label}, {count} กำลังดำเนินการ",
-      "inputMapping": "การแมปปุ่ม"
+      "inputMapping": "การแมปปุ่ม",
+      "steamBridge": "Steam Bridge"
     },
     "palette": {
       "label": "ค้นหา",
@@ -2494,6 +2495,17 @@
           "title": "กด {key} เพื่อล็อคอินพุต",
           "detail": "ผู้จัดการบางคนจำเป็นต้องล็อกแป้นพิมพ์และเมาส์ไว้ที่หน้าต่างเกม กด {key} อีกครั้งเมื่อคุณเล่นเสร็จแล้ว",
           "action": "อย่าแสดงอีก"
+        },
+        "steamBridge": {
+          "compatible": "รองรับ Steam Bridge",
+          "compatibleOwnedDetail": "Steam AppID {appId} (พบในคลัง Steam ของคุณ) เปิดใช้งานได้ในแท็บ Steam Bridge",
+          "compatibleNotOwnedDetail": "Steam AppID {appId} (ไม่พบในคลัง Steam ในเครื่องของคุณ)",
+          "steamClosed": "เปิดใช้งาน Steam Bridge แล้ว แต่ Steam ปิดอยู่",
+          "steamClosedDetail": "เปิด Steam ก่อนเริ่มเกมเพื่อบันทึกเวลาเล่นและซิงค์ความสำเร็จ",
+          "notOwned": "Steam Bridge: ไม่พบเกมในคลัง Steam ของคุณ",
+          "notOwnedDetail": "AppID {appId} ไม่ได้ติดตั้งใน Steam ระบบจะข้าม Steam Bridge เพื่อป้องกันข้อผิดพลาดด้านลิขสิทธิ์",
+          "active": "Steam Bridge ทำงานอยู่",
+          "activeDetail": "เวลาเล่นและความสำเร็จของผู้เล่นที่ 1 จะซิงค์กับ Steam (AppID {appId})"
         }
       },
       "hints": {
@@ -2563,7 +2575,9 @@
         "cannotVibrate": "อุปกรณ์นี้สั่นไม่ได้",
         "deviceNotFound": "ไม่พบอุปกรณ์",
         "playerNotFound": "ไม่พบผู้เล่น",
-        "optionNotFound": "ไม่พบตัวเลือก"
+        "optionNotFound": "ไม่พบตัวเลือก",
+        "steamNotRunning": "ต้องเปิด Steam ก่อนจึงจะเปิดใช้งาน Steam Bridge ได้",
+        "steamBridgeUnavailable": "แฮนด์เลอร์นี้ไม่มี Steam AppID ที่ถูกต้องสำหรับ Steam Bridge"
       }
     },
     "profiles": {
@@ -2983,5 +2997,28 @@
       "avgIncrease": "การเพิ่มขึ้นโดยเฉลี่ยต่ออินสแตนซ์: CPU {cpu} · RAM {ram} · GPU {gpu}",
       "stopAndClose": "หยุดและปิดอินสแตนซ์การทดสอบ"
     }
+  },
+  "steamBridge": {
+    "title": "Steam Bridge",
+    "subtitle": "บันทึกเวลาเล่นบน Steam และซิงค์ความสำเร็จของผู้เล่นที่ 1 สำหรับแฮนด์เลอร์ที่รองรับ",
+    "steamOpen": "Steam เปิดอยู่",
+    "steamClosed": "Steam ปิดอยู่",
+    "refresh": "รีเฟรช",
+    "toggleLabel": "เปิดใช้งาน Steam Bridge ทั้งหมด",
+    "toggleDescription": "ใช้งานอัตโนมัติกับเกม Steam ที่รองรับและคุณเป็นเจ้าของเมื่อเริ่มเกม",
+    "toggleSteamRequired": "เปิด Steam ก่อนเพื่อเปิดใช้งาน Steam Bridge",
+    "eligibleGames": "เกมที่รองรับ",
+    "noEligibleGames": "ไม่มีเกมในคลังของคุณที่มีแฮนด์เลอร์พร้อม Steam AppID ที่ถูกต้อง",
+    "selectGamePrompt": "เลือกเกมที่รองรับเพื่อดูความสำเร็จ",
+    "owned": "อยู่ในคลัง Steam",
+    "notOwned": "ไม่อยู่ใน Steam",
+    "notOwnedWarning": "ไม่พบเกมนี้ในคลัง Steam ในเครื่องของคุณ Steam Bridge จะข้ามโดยอัตโนมัติเพื่อป้องกันข้อผิดพลาดด้านลิขสิทธิ์",
+    "syncFromSteam": "ซิงค์จาก Steam",
+    "noAchievementsYet": "ยังไม่มีความสำเร็จที่โหลดไว้ เริ่มเกมหนึ่งครั้งโดยเปิด Steam Bridge หรือคลิก ซิงค์จาก Steam",
+    "unlocked": "ปลดล็อกแล้ว",
+    "locked": "ล็อกอยู่",
+    "warningTitle": "ปิดใช้งาน Steam Overlay และ Steam Input",
+    "warningBody": "ก่อนเริ่มเกม โปรดปิดใช้งาน Steam Overlay และ Steam Input ในการตั้งค่า Steam เพื่อไม่ให้รบกวนการทำงานของ Nucleus Co-op",
+    "warningConfirm": "เข้าใจแล้ว"
   }
 }

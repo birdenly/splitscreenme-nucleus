@@ -145,7 +145,8 @@
       "logs": "Nhật ký",
       "settings": "Cài đặt",
       "inProgress_other": "{label}, {count} đang tiến hành",
-      "inputMapping": "Ánh xạ nút"
+      "inputMapping": "Ánh xạ nút",
+      "steamBridge": "Steam Bridge"
     },
     "palette": {
       "label": "Tìm kiếm",
@@ -2494,6 +2495,17 @@
           "title": "Nhấn {key} để khóa đầu vào",
           "detail": "Một số trình xử lý cần khóa bàn phím và chuột vào cửa sổ trò chơi. Nhấn {key} lần nữa khi bạn chơi xong.",
           "action": "Không hiển thị lại"
+        },
+        "steamBridge": {
+          "compatible": "Tương thích Steam Bridge",
+          "compatibleOwnedDetail": "Steam AppID {appId} (đã phát hiện trong thư viện Steam của bạn). Bật trong tab Steam Bridge.",
+          "compatibleNotOwnedDetail": "Steam AppID {appId} (không tìm thấy trong thư viện Steam cục bộ).",
+          "steamClosed": "Đã bật Steam Bridge nhưng Steam đang đóng",
+          "steamClosedDetail": "Mở Steam trước khi khởi chạy để theo dõi thời gian chơi và đồng bộ thành tựu.",
+          "notOwned": "Steam Bridge: không tìm thấy trò chơi trong thư viện Steam",
+          "notOwnedDetail": "AppID {appId} chưa được cài đặt trong Steam. Steam Bridge sẽ tự bỏ qua để tránh lỗi bản quyền.",
+          "active": "Steam Bridge đang hoạt động",
+          "activeDetail": "Thời gian chơi và thành tựu của Người chơi 1 sẽ đồng bộ với Steam (AppID {appId})."
         }
       },
       "hints": {
@@ -2563,7 +2575,9 @@
         "cannotVibrate": "Thiết bị này không thể rung.",
         "deviceNotFound": "Không tìm thấy thiết bị.",
         "playerNotFound": "Không tìm thấy người chơi.",
-        "optionNotFound": "Tùy chọn không tìm thấy."
+        "optionNotFound": "Tùy chọn không tìm thấy.",
+        "steamNotRunning": "Cần mở Steam trước khi bật Steam Bridge.",
+        "steamBridgeUnavailable": "Handler này không có Steam AppID hợp lệ cho Steam Bridge."
       }
     },
     "profiles": {
@@ -2983,5 +2997,28 @@
       "avgIncrease": "Mức tăng trung bình trên mỗi phiên bản: CPU {cpu} · RAM {ram} · GPU {gpu}",
       "stopAndClose": "Dừng và đóng các phiên bản thử nghiệm"
     }
+  },
+  "steamBridge": {
+    "title": "Steam Bridge",
+    "subtitle": "Ghi nhận thời gian chơi trên Steam và đồng bộ thành tựu của Người chơi 1 cho các handler tương thích.",
+    "steamOpen": "Steam đang mở",
+    "steamClosed": "Steam đã đóng",
+    "refresh": "Làm mới",
+    "toggleLabel": "Bật Steam Bridge toàn cục",
+    "toggleDescription": "Tự động áp dụng khi khởi chạy các trò chơi Steam tương thích mà bạn sở hữu.",
+    "toggleSteamRequired": "Mở Steam trước để bật Steam Bridge.",
+    "eligibleGames": "Trò chơi tương thích",
+    "noEligibleGames": "Không có trò chơi nào trong thư viện có handler chứa Steam AppID hợp lệ.",
+    "selectGamePrompt": "Chọn một trò chơi tương thích để xem thành tựu.",
+    "owned": "Trong thư viện Steam",
+    "notOwned": "Không có trên Steam",
+    "notOwnedWarning": "Không tìm thấy trò chơi này trong thư viện Steam cục bộ. Steam Bridge sẽ tự động bỏ qua để tránh lỗi bản quyền.",
+    "syncFromSteam": "Đồng bộ từ Steam",
+    "noAchievementsYet": "Chưa tải thành tựu nào. Khởi chạy trò chơi một lần với Steam Bridge hoặc nhấn Đồng bộ từ Steam.",
+    "unlocked": "Đã mở khóa",
+    "locked": "Chưa mở khóa",
+    "warningTitle": "Tắt Steam Overlay và Steam Input",
+    "warningBody": "Trước khi khởi chạy, vui lòng tắt Steam Overlay và Steam Input trong cài đặt Steam để tránh xung đột với Nucleus Co-op.",
+    "warningConfirm": "Đã hiểu"
   }
 }
