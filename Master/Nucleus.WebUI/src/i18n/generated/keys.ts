@@ -1328,6 +1328,8 @@ export interface MessageParamsMap {
   'host.session.errors.startFailed': { error: ParamValue };
   /** The session couldn't stop: inputs are locked. */
   'host.session.errors.stopLocked': undefined;
+  /** Player {player} is not running in this session. */
+  'host.session.errors.unknownPlayer': { player: ParamValue };
   /** Another copy is being restarted. Wait for it to finish, then try again. */
   'host.session.restart.busy': undefined;
   /** The copy couldn't be restarted. */
@@ -3080,6 +3082,22 @@ export interface MessageParamsMap {
   'profiles.toasts.loadedUnnamed': undefined;
   /** Profile unloaded. Place players freely. */
   'profiles.toasts.unloaded': undefined;
+  /** Mute instance */
+  'session.audio.muteLabel': undefined;
+  /** Muted */
+  'session.audio.muted': undefined;
+  /** Audio controls for this instance */
+  'session.audio.openHint': undefined;
+  /** Audio output device */
+  'session.audio.outputLabel': undefined;
+  /** The game hasn't opened an audio stream yet. Your changes will be applied automatically as soon as it does. */
+  'session.audio.pendingHint': undefined;
+  /** Reset */
+  'session.audio.reset': undefined;
+  /** Instance audio */
+  'session.audio.title': undefined;
+  /** Volume */
+  'session.audio.volumeLabel': undefined;
   /** Free physical RAM before launch: {free} / {total}. */
   'session.capacity.idleRam': { free: ParamValue; total: ParamValue };
   /** Safe cap: {count} */
@@ -3110,6 +3128,8 @@ export interface MessageParamsMap {
   'session.controls.lockKey': undefined;
   /** Stop the session */
   'session.controls.stopKey': undefined;
+  /** May not work properly in all games */
+  'session.controls.switchLayoutWarning': undefined;
   /** Controls */
   'session.controls.title': undefined;
   /** The session has ended. */

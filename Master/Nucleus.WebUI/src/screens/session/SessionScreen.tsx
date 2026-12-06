@@ -8,6 +8,7 @@ import { useScreenChrome, type Hint } from '@/shell/chrome';
 import { useSuspendCouchNav } from '@/shell/couch-nav';
 import { Button, ButtonLink, cn, Icon, Pane, Spinner, useToast } from '@/ui';
 import { EventLog } from './EventLog';
+import { InstanceAudioDialog } from './InstanceAudioDialog';
 import type { SessionView } from './model';
 import { ScreenPreview } from './ScreenPreview';
 import { ErrorDetails, SessionSummaryCard } from './SessionSummary';
@@ -75,6 +76,10 @@ function SessionView({ view, log }: { view: SessionView; log: ReturnType<typeof 
   const { data: setup } = useSetupSnapshot();
   const { data: library = [] } = useLibrary();
   const game = library.find((g) => g.id === s.gameId);
+  const [audioPlayerNumber, setAudioPlayerNumber] = useState<number | null>(null);
+  const audioInstance = !view.ended && audioPlayerNumber !== null
+    ? (s.instances.find((i) => i.playerNumber === audioPlayerNumber) ?? null)
+    : null;
   const backToLibrary = () => navigate('/library');
 
   const keyHints: Hint[] = view.ended
@@ -108,6 +113,7 @@ function SessionView({ view, log }: { view: SessionView; log: ReturnType<typeof 
             setup={setup}
             art={game ? heroOf(game) : undefined}
             onRestart={view.ended ? undefined : (playerNumber) => void commands.restartInstance(playerNumber)}
+            onOpenAudio={view.ended ? undefined : (inst) => setAudioPlayerNumber(inst.playerNumber)}
           />
           {view.ended && <EndedOverlay view={view} />}
         </div>
@@ -118,6 +124,7 @@ function SessionView({ view, log }: { view: SessionView; log: ReturnType<typeof 
         <ActionsPane view={view} commands={commands} />
       </div>
       <SplitTestLiveDialog splitTest={view.ended ? undefined : s.splitTest} onStopSession={() => void commands.stop()} />
+      <InstanceAudioDialog instance={audioInstance} onClose={() => setAudioPlayerNumber(null)} />
     </div>
   );
 }

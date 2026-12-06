@@ -1784,7 +1784,8 @@
         "notApplicable": "Gilt nicht für diese Sitzung.",
         "locked": "Die Eingaben sind gesperrt: Drück zuerst {key}.",
         "lockedNoKey": "Die Eingaben sind gesperrt: Drück zuerst die Sperrtaste."
-      }
+      },
+      "switchLayoutWarning": "Funktioniert möglicherweise nicht in allen Spielen korrekt"
     },
     "capacity": {
       "title": "SplitCalculator",
@@ -1796,6 +1797,16 @@
     "commands": {
       "locked": "Die Eingaben sind an die Spielfenster gebunden. Drück zuerst {key}, um sie zu entsperren.",
       "lockedNoKey": "Die Eingaben sind an die Spielfenster gebunden. Drück zuerst die Sperrtaste, um sie zu entsperren."
+    },
+    "audio": {
+      "title": "Instanz-Audio",
+      "openHint": "Audiosteuerung für diese Instanz",
+      "muted": "Stumm",
+      "muteLabel": "Instanz stummschalten",
+      "volumeLabel": "Lautstärke",
+      "outputLabel": "Audioausgabegerät",
+      "pendingHint": "Das Spiel hat noch keinen Audiostream geöffnet. Deine Änderungen werden automatisch angewendet, sobald dies geschieht.",
+      "reset": "Zurücksetzen"
     }
   },
   "settings": {
@@ -2689,7 +2700,8 @@
         "inputsLocked": "Entsperre zuerst die Eingaben (drück {key}).",
         "stopLocked": "Die Sitzung konnte nicht beendet werden: Die Eingaben sind gesperrt.",
         "launchFailed": "Der Start ist fehlgeschlagen.",
-        "actionUnavailable": "{action} ist gerade nicht verfügbar."
+        "actionUnavailable": "{action} ist gerade nicht verfügbar.",
+        "unknownPlayer": "Spieler {player} läuft in dieser Sitzung nicht."
       },
       "restart": {
         "noSession": "Es läuft keine Sitzung: Es gibt keine Kopie zum Neustarten.",

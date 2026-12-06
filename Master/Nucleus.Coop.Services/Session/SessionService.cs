@@ -60,6 +60,7 @@ namespace Nucleus.Coop.Services.Session
         private SessionSummary? lastSession;
         private readonly SplitCalculatorCoordinator splitTest = new SplitCalculatorCoordinator();
         private readonly SessionMetricsTracker sessionMetrics = new SessionMetricsTracker();
+        private readonly PerInstanceAudio instanceAudio = new PerInstanceAudio();
         private bool wasSplitTest;
         private bool stopRequestedByUser;
         private DateTime lastSplitTopMostUtc = DateTime.MinValue;
@@ -134,6 +135,7 @@ namespace Nucleus.Coop.Services.Session
                 log.Clear();
                 log.Start();
                 sessionMetrics.Start();
+                instanceAudio.Clear();
                 setup.SessionActive = true;
                 active = SessionState.Launching;
                 startedAt = DateTime.UtcNow;
@@ -157,7 +159,6 @@ namespace Nucleus.Coop.Services.Session
                     throw new BridgeException(BridgeErrorKind.Unavailable, I18n.T("host.session.errors.startFailed", new { error = e.Message }), new { reason = "launchFailed" });
                 }
 
-                shell.MinimizeWindow();
                 lanSession?.OnSessionStarted(snapshot);
                 pollTimer.Change(500, 500);
                 EmitIfChanged(force: true);
@@ -309,6 +310,7 @@ namespace Nucleus.Coop.Services.Session
                 log.Clear();
                 log.Start();
                 sessionMetrics.Start();
+                instanceAudio.Clear();
                 setup.SessionActive = true;
                 active = SessionState.Launching;
                 startedAt = DateTime.UtcNow;
@@ -654,6 +656,7 @@ namespace Nucleus.Coop.Services.Session
         private void Finish()
         {
             pollTimer.Change(Timeout.Infinite, Timeout.Infinite);
+            instanceAudio.Clear();
             Nucleus.Gaming.Tools.Steam.SteamBridgeManager.StopSession(null);
             Nucleus.Gaming.Tools.Steam.SteamBridgeManager.CliForceEnabled = false;
 
@@ -738,6 +741,7 @@ namespace Nucleus.Coop.Services.Session
                     }
 
                     try { sessionMetrics.Tick(); } catch { }
+                    try { instanceAudio.SyncPending(); } catch { }
 
                     //All windows set up (SaveGameProfile ran at the end of Play): the session runs.
                     if (active == SessionState.Launching && (GameProfile.Saved || splitTest.IsFinished))
@@ -808,6 +812,64 @@ namespace Nucleus.Coop.Services.Session
             thread.Start();
 
             return Build();
+        }
+
+        // ---------------------------------------------------------------- per-instance audio (Mute / Volume / Output per PID)
+
+        public InstanceAudioState GetInstanceAudio(InstanceAudioRequest request)
+        {
+            (PlayerInfo player, int pid, string? initialOutput) = RequireRunningInstance(request?.PlayerNumber ?? 0);
+            return instanceAudio.Read(request!.PlayerNumber, pid, setup.Audio, initialOutput);
+        }
+
+        public InstanceAudioState SetInstanceAudio(SetInstanceAudioRequest request)
+        {
+            if (request == null)
+            {
+                throw new BridgeException(BridgeErrorKind.InvalidParams, "request is required.");
+            }
+
+            (PlayerInfo player, int pid, string? initialOutput) = RequireRunningInstance(request.PlayerNumber);
+            InstanceAudioState state = instanceAudio.Apply(
+                request.PlayerNumber,
+                pid,
+                setup.Audio,
+                request.Muted,
+                request.Volume,
+                request.OutputDeviceId,
+                initialOutput);
+            EmitIfChanged(force: true);
+            return state;
+        }
+
+        private (PlayerInfo player, int pid, string? initialOutput) RequireRunningInstance(int playerNumber)
+        {
+            if (active == null || active == SessionState.Ending || !(handler is GenericGameHandler generic) || generic.HasEnded)
+            {
+                throw SetupSession.Conflict("noSession", I18n.T("host.session.errors.notRunning"));
+            }
+
+            List<PlayerInfo>? players = generic.profile?.DevicesList;
+            int index = playerNumber - 1;
+            if (players == null || index < 0 || index >= players.Count)
+            {
+                throw new BridgeException(BridgeErrorKind.NotFound, I18n.T("host.session.errors.unknownPlayer"), new { reason = "unknownPlayer" });
+            }
+
+            PlayerInfo player = players[index];
+            InstanceStage stage = StageOf(player, out int? pid, out _);
+            if (!pid.HasValue || pid.Value <= 0 || stage == InstanceStage.Exited)
+            {
+                throw SetupSession.Conflict("notReady", I18n.T("host.session.errors.notRunning"));
+            }
+
+            string? initialOutput = null;
+            if (GameProfile.AudioInstances != null && GameProfile.AudioInstances.TryGetValue($"AudioInstance{playerNumber}", out string? configured) && !string.IsNullOrWhiteSpace(configured))
+            {
+                initialOutput = configured;
+            }
+
+            return (player, pid.Value, initialOutput);
         }
 
         // ---------------------------------------------------------------- instance restart (Nucleus 2.5)
@@ -970,7 +1032,7 @@ namespace Nucleus.Coop.Services.Session
         /// ended (Crashed when with an error), Restarting while Nucleus starts it again. Approximate: the launch doesn't
         /// report its progress per instance.
         /// </summary>
-        private static List<SessionInstance> Instances(GenericGameHandler generic)
+        private List<SessionInstance> Instances(GenericGameHandler generic)
         {
             List<SessionInstance> instances = new List<SessionInstance>();
             List<PlayerInfo>? players = generic.profile?.DevicesList;
@@ -992,6 +1054,17 @@ namespace Nucleus.Coop.Services.Session
                 bool restarting = restartingId >= 0 && player.PlayerID == restartingId;
                 InstanceStage stage = InstanceRestart.Stage(StageOf(player, out int? processId, out bool exitedWithError), restarting);
 
+                PerInstanceAudio.TrackedAudio? audio = null;
+                if (processId.HasValue && processId.Value > 0)
+                {
+                    string? initialOutput = null;
+                    if (GameProfile.AudioInstances != null && GameProfile.AudioInstances.TryGetValue($"AudioInstance{i + 1}", out string? configured) && !string.IsNullOrWhiteSpace(configured))
+                    {
+                        initialOutput = configured;
+                    }
+                    audio = instanceAudio.GetCached(processId.Value, initialOutput);
+                }
+
                 SessionInstance instance = new SessionInstance
                 {
                     PlayerNumber = i + 1,
@@ -1002,6 +1075,9 @@ namespace Nucleus.Coop.Services.Session
                     ProcessId = processId,
                     Crashed = InstanceRestart.Crashed(stage, exitedWithError),
                     RestartFailed = !restarting && player.PlayerID >= 0 && GlobalWindowMethods.RestartGaveUp(player.PlayerID),
+                    AudioMuted = audio?.Muted ?? false,
+                    AudioVolume = audio?.Volume ?? 100,
+                    AudioOutputId = audio?.OutputDeviceId ?? AudioOutputs.Default,
                 };
 
                 instance.Devices.Add(DeviceIds.KindOf(player.InputType));//KBM after CleanClone: KeyboardMouse

@@ -35,12 +35,15 @@ export function ScreenPreview({
   setup,
   art,
   onRestart,
+  onOpenAudio,
 }: {
   view: SessionView;
   setup: SetupSnapshot | null | undefined;
   art?: string;
   /** A closed copy's Restart was pressed (`session.restartInstance`). */
   onRestart?: (playerNumber: number) => void;
+  /** A running copy's audio pill was clicked to open per-instance audio controls. */
+  onOpenAudio?: (inst: SessionInstance) => void;
 }) {
   const [wrapRef, size] = useElementSize<HTMLDivElement>();
   const t = useT();
@@ -120,6 +123,7 @@ export function ScreenPreview({
               restart={onRestart ? restartOffer(instanceStatus(inst, ended), s, ended) : 'none'}
               note={restartNote(instanceStatus(inst, ended), s, ended)}
               onRestart={() => onRestart?.(inst.playerNumber)}
+              onOpenAudio={onOpenAudio ? () => onOpenAudio(inst) : undefined}
             />
           ))}
         {size.width > 0 && s.instances.length === 0 && (
@@ -160,9 +164,10 @@ interface InstancePaneProps {
   /** Why it can't be restarted now, under its status. */
   note?: string;
   onRestart: () => void;
+  onOpenAudio?: () => void;
 }
 
-function InstancePane({ inst, ended, art, style, restart, note, onRestart }: InstancePaneProps) {
+function InstancePane({ inst, ended, art, style, restart, note, onRestart, onOpenAudio }: InstancePaneProps) {
   const t = useT();
   const status = instanceStatus(inst, ended);
   const step = ended ? -1 : stepOf(inst.stage);
@@ -202,11 +207,28 @@ function InstancePane({ inst, ended, art, style, restart, note, onRestart }: Ins
       <div className="relative flex items-center gap-2">
         <PlayerTag n={inst.playerNumber} />
         <b className="truncate text-15 font-bold @max-[150px]:hidden">{name}</b>
-        {inst.processId !== undefined && !prominent && (
-          <span className="data ml-auto shrink-0 text-12 text-ink-3 @max-[220px]:hidden">
-            {t('session.instance.pid', { pid: String(inst.processId) })}
-          </span>
-        )}
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          {!ended && !closed && inst.processId !== undefined && onOpenAudio && (
+            <button
+              type="button"
+              onClick={onOpenAudio}
+              title={t('session.audio.openHint')}
+              data-nav
+              className={cn(
+                'inline-flex cursor-pointer items-center gap-1 rounded-ctl border border-white/15 bg-black/45 px-2 py-0.5 text-12 font-semibold transition-colors hover:border-white/35 hover:bg-black/70',
+                inst.audioMuted ? 'text-warn' : 'text-ink',
+              )}
+            >
+              <Icon name={inst.audioMuted ? 'mute' : 'speaker'} className={cn('size-3.5', inst.audioMuted ? 'text-warn' : 'text-pc')} />
+              <span className="@max-[180px]:hidden">{inst.audioMuted ? t('session.audio.muted') : `${inst.audioVolume}%`}</span>
+            </button>
+          )}
+          {inst.processId !== undefined && !prominent && (
+            <span className="data shrink-0 text-12 text-ink-3 @max-[220px]:hidden">
+              {t('session.instance.pid', { pid: String(inst.processId) })}
+            </span>
+          )}
+        </div>
       </div>
 
       {/* A closed or restarting copy keeps its status (and Restart) down to small cards. */}
@@ -242,7 +264,7 @@ function InstancePane({ inst, ended, art, style, restart, note, onRestart }: Ins
       </div>
 
       <div className="relative grid gap-2">
-        <div className="flex flex-wrap gap-x-3.5 gap-y-1 text-13 text-ink-2 [@container_(max-height:96px)]:hidden">
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-13 text-ink-2 [@container_(max-height:96px)]:hidden">
           <span className="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap">
             <Icon name={devicesIcon(inst.devices)} className="size-[15px] text-pc" />
             <span className="truncate">{devices.length ? [...new Set(devices)].join(' + ') : t('session.instance.noDevice')}</span>

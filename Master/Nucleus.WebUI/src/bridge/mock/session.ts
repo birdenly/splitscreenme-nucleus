@@ -1,6 +1,7 @@
 import {
   sessionActionValues,
   type BridgeHandlers,
+  type InstanceAudioState,
   type Rect,
   type SessionAction,
   type SessionActionInfo,
@@ -8,11 +9,12 @@ import {
   type SessionLogLevel,
   type SessionSnapshot,
   type SessionSummaryPlayer,
+  type SetInstanceAudioRequest,
 } from '../generated/contract.ts';
 import { BridgeError } from '../errors.ts';
 import type { MockContext } from '../transports/mock.ts';
 import { conflict, invalidParams } from './failures.ts';
-import { MONITORS, setupFixtureFor } from './fixtures-setup.ts';
+import { AUDIO_OUTPUTS, MONITORS, setupFixtureFor } from './fixtures-setup.ts';
 import { findHandler } from './library-model.ts';
 import { launchProfileSettings } from './profile-model.ts';
 import { findDevice, profileFromSetup, requireSetup } from './setup-model.ts';
@@ -161,6 +163,9 @@ function instancesOf(state: MockState, setup: MockSetup): { instance: SessionIns
         stage: 'waiting',
         crashed: false,
         restartFailed: false,
+        audioMuted: false,
+        audioVolume: 100,
+        audioOutputId: 'Default',
       },
       binding: devices.map((device) => device.name).join(' + '),
     };
@@ -459,6 +464,30 @@ function endSession(context: MockContext, state: MockState): void {
   if (state.setup) publishSetup(context, state, state.setup);
 }
 
+function getInstanceAudio(state: MockState, playerNumber: number): InstanceAudioState {
+  const instance = state.session.instances.find((candidate) => candidate.playerNumber === playerNumber);
+  if (!instance) invalidParams(`Player ${playerNumber} is not in this session.`);
+  return {
+    playerNumber: instance.playerNumber,
+    processId: instance.processId ?? 0,
+    muted: instance.audioMuted,
+    volume: instance.audioVolume,
+    outputDeviceId: instance.audioOutputId,
+    hasAudioSession: instance.processId != null,
+    outputs: [...AUDIO_OUTPUTS],
+  };
+}
+
+function setInstanceAudio(context: MockContext, state: MockState, request: SetInstanceAudioRequest): InstanceAudioState {
+  const instance = state.session.instances.find((candidate) => candidate.playerNumber === request.playerNumber);
+  if (!instance) invalidParams(`Player ${request.playerNumber} is not in this session.`);
+  if (request.muted !== undefined) instance.audioMuted = request.muted;
+  if (request.volume !== undefined) instance.audioVolume = Math.max(0, Math.min(100, Math.round(request.volume)));
+  if (request.outputDeviceId !== undefined) instance.audioOutputId = request.outputDeviceId || 'Default';
+  publishSession(context, state);
+  return getInstanceAudio(state, request.playerNumber);
+}
+
 /** Mock of the `session` service: launches instances on timers from the open setup, runs actions, keeps a log. */
 export function createSessionMock(context: MockContext, state: MockState): BridgeHandlers['session'] {
   return {
@@ -468,6 +497,8 @@ export function createSessionMock(context: MockContext, state: MockState): Bridg
     runAction: ({ action }) => runAction(context, state, action),
     getLog: () => state.session.log,
     restartInstance: ({ playerNumber }) => restartInstance(context, state, playerNumber),
+    getInstanceAudio: ({ playerNumber }) => getInstanceAudio(state, playerNumber),
+    setInstanceAudio: (request) => setInstanceAudio(context, state, request),
     startSplitTest: () => sessionSnapshot(state),
     continueSplitTest: () => sessionSnapshot(state),
     finishSplitTest: () => sessionSnapshot(state),

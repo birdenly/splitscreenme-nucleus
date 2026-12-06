@@ -1713,7 +1713,8 @@
         "notApplicable": "このセッションには適用されません。",
         "locked": "入力はロックされています。最初に {key} を押してください。",
         "lockedNoKey": "入力はロックされています。最初にロック キーを押してください。"
-      }
+      },
+      "switchLayoutWarning": "すべてのゲームで正常に動作しない場合があります"
     },
     "capacity": {
       "title": "分割電卓",
@@ -1725,6 +1726,16 @@
     "commands": {
       "locked": "入力はゲーム ウィンドウにロックされます。まず {key} を押してロックを解除してください。",
       "lockedNoKey": "入力はゲーム ウィンドウにロックされます。最初にロック キーを押してロックを解除します。"
+    },
+    "audio": {
+      "title": "インスタンスのオーディオ",
+      "openHint": "このインスタンスのオーディオ設定",
+      "muted": "ミュート",
+      "muteLabel": "インスタンスをミュート",
+      "volumeLabel": "音量",
+      "outputLabel": "オーディオ出力デバイス",
+      "pendingHint": "ゲームはまだオーディオストリームを開いていません。開かれ次第、変更が自動的に適用されます。",
+      "reset": "リセット"
     }
   },
   "settings": {
@@ -2607,7 +2618,8 @@
         "inputsLocked": "最初に入力のロックを解除します ({key} を押します)。",
         "stopLocked": "セッションを停止できませんでした。入力がロックされています。",
         "launchFailed": "打ち上げは失敗した。",
-        "actionUnavailable": "{action} は現在利用できません。"
+        "actionUnavailable": "{action} は現在利用できません。",
+        "unknownPlayer": "プレイヤー {player} はこのセッションで実行されていません。"
       },
       "restart": {
         "noSession": "セッションが実行されていません。再起動するコピーがありません。",

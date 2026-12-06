@@ -1713,7 +1713,8 @@
         "notApplicable": "不适用于本次会议。",
         "locked": "输入被锁定：先按 {key}。",
         "lockedNoKey": "输入被锁定：先按锁定键。"
-      }
+      },
+      "switchLayoutWarning": "可能无法在所有游戏中正常工作"
     },
     "capacity": {
       "title": "分割计算器",
@@ -1725,6 +1726,16 @@
     "commands": {
       "locked": "输入被锁定到游戏窗口。首先按 {key} 解锁它们。",
       "lockedNoKey": "输入被锁定到游戏窗口。首先按锁定键将其解锁。"
+    },
+    "audio": {
+      "title": "实例音频",
+      "openHint": "此实例的音频控制",
+      "muted": "已静音",
+      "muteLabel": "静音此实例",
+      "volumeLabel": "音量",
+      "outputLabel": "音频输出设备",
+      "pendingHint": "游戏尚未打开音频流。一旦打开，您的更改将自动应用。",
+      "reset": "重置"
     }
   },
   "settings": {
@@ -2607,7 +2618,8 @@
         "inputsLocked": "首先解锁输入（按 {key}）。",
         "stopLocked": "会话无法停止：输入被锁定。",
         "launchFailed": "发射失败。",
-        "actionUnavailable": "{action} 现在不可用。"
+        "actionUnavailable": "{action} 现在不可用。",
+        "unknownPlayer": "玩家 {player} 未在此会话中运行。"
       },
       "restart": {
         "noSession": "没有会话正在运行：没有要重新启动的副本。",

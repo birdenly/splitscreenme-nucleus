@@ -1782,7 +1782,8 @@
         "notApplicable": "Does not apply to this session.",
         "locked": "Inputs are locked: press {key} first.",
         "lockedNoKey": "Inputs are locked: press the lock key first."
-      }
+      },
+      "switchLayoutWarning": "May not work properly in all games"
     },
     "capacity": {
       "title": "SplitCalculator",
@@ -1794,6 +1795,16 @@
     "commands": {
       "locked": "Inputs are locked to the game windows. Press {key} to unlock them first.",
       "lockedNoKey": "Inputs are locked to the game windows. Press the lock key to unlock them first."
+    },
+    "audio": {
+      "title": "Instance audio",
+      "openHint": "Audio controls for this instance",
+      "muted": "Muted",
+      "muteLabel": "Mute instance",
+      "volumeLabel": "Volume",
+      "outputLabel": "Audio output device",
+      "pendingHint": "The game hasn't opened an audio stream yet. Your changes will be applied automatically as soon as it does.",
+      "reset": "Reset"
     }
   },
   "settings": {
@@ -2687,7 +2698,8 @@
         "inputsLocked": "Unlock the inputs first (press {key}).",
         "stopLocked": "The session couldn't stop: inputs are locked.",
         "launchFailed": "The launch failed.",
-        "actionUnavailable": "{action} isn't available now."
+        "actionUnavailable": "{action} isn't available now.",
+        "unknownPlayer": "Player {player} is not running in this session."
       },
       "restart": {
         "noSession": "No session is running: there is no copy to restart.",

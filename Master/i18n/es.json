@@ -1855,7 +1855,8 @@
         "notApplicable": "No se aplica a esta sesión.",
         "locked": "Las entradas están bloqueadas: primero presiona {key}.",
         "lockedNoKey": "Las entradas están bloqueadas: primero presiona la tecla de bloqueo."
-      }
+      },
+      "switchLayoutWarning": "Puede que no funcione correctamente en todos los juegos"
     },
     "capacity": {
       "title": "Calculadora dividida",
@@ -1867,6 +1868,16 @@
     "commands": {
       "locked": "Las entradas están bloqueadas en las ventanas del juego. Primero presiona {key} para desbloquearlas.",
       "lockedNoKey": "Las entradas están bloqueadas en las ventanas del juego. Primero presiona la tecla de bloqueo para desbloquearlas."
+    },
+    "audio": {
+      "title": "Audio de la instancia",
+      "openHint": "Controles de audio de esta instancia",
+      "muted": "Silenciado",
+      "muteLabel": "Silenciar instancia",
+      "volumeLabel": "Volumen",
+      "outputLabel": "Dispositivo de salida de audio",
+      "pendingHint": "El juego aún no ha abierto un flujo de audio. Tus cambios se aplicarán automáticamente en cuanto lo haga.",
+      "reset": "Restablecer"
     }
   },
   "settings": {
@@ -2771,7 +2782,8 @@
         "inputsLocked": "Primero desbloquea las entradas (presiona {key}).",
         "stopLocked": "No se pudo detener la sesión: las entradas están bloqueadas.",
         "launchFailed": "El inicio falló.",
-        "actionUnavailable": "{action} no está disponible ahora."
+        "actionUnavailable": "{action} no está disponible ahora.",
+        "unknownPlayer": "El jugador {player} no está en ejecución en esta sesión."
       },
       "restart": {
         "noSession": "No hay ninguna sesión en curso: no hay ninguna copia que reiniciar.",

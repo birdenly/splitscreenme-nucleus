@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = '9bc3ef0284c355cf';
+export const contractHash = '540968a29968535f';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -1224,6 +1224,30 @@ export interface InstalledHandler {
   inputs: GameInputs;
 }
 
+/** Parameters of `session.getInstanceAudio`. */
+export interface InstanceAudioRequest {
+  /** Player number of the copy, 1-based. */
+  playerNumber: number;
+}
+
+/** Live audio state and available output devices for a running instance. */
+export interface InstanceAudioState {
+  /** Player number of the copy, 1-based. */
+  playerNumber: number;
+  /** Process id of the running instance. */
+  processId: number;
+  /** Whether the instance is currently muted. */
+  muted: boolean;
+  /** Current volume percentage (0 to 100). */
+  volume: number;
+  /** Selected audio output device id ("Default" or endpoint id). */
+  outputDeviceId: string;
+  /** True when at least one active Windows audio session was found for this process. */
+  hasAudioSession: boolean;
+  /** Available active audio output devices ("Default" followed by Windows render endpoints). */
+  outputs: SettingChoice[];
+}
+
 /** Parameters of `library.killLockingProcess`. */
 export interface KillLockingProcessRequest {
   /** Process ID to terminate. */
@@ -1810,6 +1834,12 @@ export interface SessionInstance {
    * Nucleus tried to start this copy again and failed (or gave up after 3 automatic restarts within 2 minutes): it stays closed until a restart is asked for (`session.restartInstance`).
    */
   restartFailed: boolean;
+  /** Whether this instance is currently muted via per-instance audio control. */
+  audioMuted: boolean;
+  /** Current volume percentage (0 to 100) for this instance. */
+  audioVolume: number;
+  /** Selected audio output device id ("Default" or Windows endpoint id) for this instance. */
+  audioOutputId: string;
 }
 
 /** New session log lines. */
@@ -1940,6 +1970,18 @@ export interface SetFavoriteRequest {
   gameId: string;
   /** New value. */
   favorite: boolean;
+}
+
+/** Parameters of `session.setInstanceAudio`. */
+export interface SetInstanceAudioRequest {
+  /** Player number of the copy, 1-based. */
+  playerNumber: number;
+  /** Optional mute state override. */
+  muted?: boolean;
+  /** Optional volume override (0 to 100). */
+  volume?: number;
+  /** Optional audio output device id ("Default" or an active Windows render endpoint id). */
+  outputDeviceId?: string;
 }
 
 /** Parameters of `i18n.setLanguage`. */
@@ -2654,6 +2696,8 @@ export interface BridgeMethods {
   'session.finishSplitTest': { params: void; result: SessionSnapshot };
   /** Current session state. */
   'session.get': { params: void; result: SessionSnapshot };
+  /** Returns the current audio state (mute, volume, output device, and available outputs) for a running instance. */
+  'session.getInstanceAudio': { params: InstanceAudioRequest; result: InstanceAudioState };
   /** Log lines of the current or last session. */
   'session.getLog': { params: void; result: SessionLogEntry[] };
   /**
@@ -2668,6 +2712,8 @@ export interface BridgeMethods {
    * Runs a session action, the same as its hotkey. Throws `conflict` when no session is running or the action doesn't apply (see `SessionSnapshot.actions`).
    */
   'session.runAction': { params: SessionActionRequest; result: SessionSnapshot };
+  /** Updates mute, volume (0-100), and/or output device for a running instance by its PID. */
+  'session.setInstanceAudio': { params: SetInstanceAudioRequest; result: InstanceAudioState };
   /** Starts a SplitCalculator capacity simulation on the given game and grid layout. */
   'session.startSplitTest': { params: StartSplitTestRequest; result: SessionSnapshot };
   /**
@@ -2988,6 +3034,8 @@ export interface BridgeHandlers {
     finishSplitTest: () => Awaitable<SessionSnapshot>;
     /** Current session state. */
     get: () => Awaitable<SessionSnapshot>;
+    /** Returns the current audio state (mute, volume, output device, and available outputs) for a running instance. */
+    getInstanceAudio: (params: InstanceAudioRequest) => Awaitable<InstanceAudioState>;
     /** Log lines of the current or last session. */
     getLog: () => Awaitable<SessionLogEntry[]>;
     /**
@@ -3002,6 +3050,8 @@ export interface BridgeHandlers {
      * Runs a session action, the same as its hotkey. Throws `conflict` when no session is running or the action doesn't apply (see `SessionSnapshot.actions`).
      */
     runAction: (params: SessionActionRequest) => Awaitable<SessionSnapshot>;
+    /** Updates mute, volume (0-100), and/or output device for a running instance by its PID. */
+    setInstanceAudio: (params: SetInstanceAudioRequest) => Awaitable<InstanceAudioState>;
     /** Starts a SplitCalculator capacity simulation on the given game and grid layout. */
     startSplitTest: (params: StartSplitTestRequest) => Awaitable<SessionSnapshot>;
     /**
@@ -3248,10 +3298,12 @@ export const bridgeServices = {
     continueSplitTest: { params: false },
     finishSplitTest: { params: false },
     get: { params: false },
+    getInstanceAudio: { params: true },
     getLog: { params: false },
     play: { params: false },
     restartInstance: { params: true },
     runAction: { params: true },
+    setInstanceAudio: { params: true },
     startSplitTest: { params: true },
     stop: { params: false },
   },

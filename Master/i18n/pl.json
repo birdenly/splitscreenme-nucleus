@@ -1926,7 +1926,8 @@
         "notApplicable": "Nie dotyczy tej sesji.",
         "locked": "Wejścia są zablokowane: najpierw naciśnij {key}.",
         "lockedNoKey": "Wejścia są zablokowane: najpierw naciśnij klawisz blokady."
-      }
+      },
+      "switchLayoutWarning": "Może nie działać poprawnie we wszystkich grach"
     },
     "capacity": {
       "title": "SplitKalkulator",
@@ -1938,6 +1939,16 @@
     "commands": {
       "locked": "Dane wejściowe są zablokowane w oknach gry. Naciśnij {key}, aby je najpierw odblokować.",
       "lockedNoKey": "Dane wejściowe są zablokowane w oknach gry. Naciśnij klawisz blokady, aby najpierw je odblokować."
+    },
+    "audio": {
+      "title": "Dźwięk instancji",
+      "openHint": "Sterowanie dźwiękiem dla tej instancji",
+      "muted": "Wyciszono",
+      "muteLabel": "Wycisz instancję",
+      "volumeLabel": "Głośność",
+      "outputLabel": "Urządzenie wyjściowe audio",
+      "pendingHint": "Gra nie otworzyła jeszcze strumienia audio. Twoje zmiany zostaną zastosowane automatycznie, gdy tylko to nastąpi.",
+      "reset": "Resetuj"
     }
   },
   "settings": {
@@ -2853,7 +2864,8 @@
         "inputsLocked": "Najpierw odblokuj wejścia (naciśnij {key}).",
         "stopLocked": "Sesja nie mogła zostać zatrzymana: wejścia są zablokowane.",
         "launchFailed": "Uruchomienie nie powiodło się.",
-        "actionUnavailable": "{action} nie jest teraz dostępny."
+        "actionUnavailable": "{action} nie jest teraz dostępny.",
+        "unknownPlayer": "Gracz {player} nie jest uruchomiony w tej sesji."
       },
       "restart": {
         "noSession": "Żadna sesja nie jest uruchomiona: nie ma kopii do ponownego uruchomienia.",
