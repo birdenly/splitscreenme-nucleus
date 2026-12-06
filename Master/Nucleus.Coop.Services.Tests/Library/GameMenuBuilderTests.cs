@@ -182,19 +182,14 @@ public class GameMenuBuilderTests
         context.BackupNicknames.Add("Player 2");
         GameMenu menu = GameMenuBuilder.Build(context);
 
-        GameMenuItem open = Item(menu, "openUserConfig")!;
-        Assert.Equal(GameMenuItemKind.Submenu, open.Kind);
-        Assert.Equal(@"openUserConfig:C:\Users\me\NucleusCoop\Bob\AppData\Game", open.Children.Single().Id);
-        Assert.Equal("Nucleus: Bob", open.Children.Single().Label);
-
-        GameMenuItem deleteSave = Item(menu, @"deleteDocumentsSave:C:\Users\me\Documents\My Games\Game")!;
-        Assert.True(deleteSave.Danger);
-        Assert.NotNull(deleteSave.Confirm);
+        // Save/config folders are managed in the dedicated Saves screen, not duplicated in the game options menu.
+        Assert.Null(Item(menu, "openUserConfig"));
+        Assert.Null(Item(menu, @"deleteDocumentsSave:C:\Users\me\Documents\My Games\Game"));
+        Assert.Null(Item(menu, "openUserSave"));
+        Assert.Null(Item(menu, "openDocumentsConfig"));
 
         Assert.NotNull(Item(menu, "openBackup:Player 2"));
         Assert.NotNull(Item(menu, "deleteBackup:Player 2")!.Confirm);
-        Assert.Null(Item(menu, "openUserSave"));
-        Assert.Null(Item(menu, "openDocumentsConfig"));
     }
 
     [Fact]

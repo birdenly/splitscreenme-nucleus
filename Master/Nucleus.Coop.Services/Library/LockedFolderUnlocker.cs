@@ -68,7 +68,7 @@ internal static class LockedFolderUnlocker
         }
 
         uint handle;
-        string sessionKey = Guid.NewGuid().ToString();
+        var sessionKey = new StringBuilder(Guid.NewGuid().ToString("N"), 64);
         if (RmStartSession(out handle, 0, sessionKey) != 0)
         {
             return;
@@ -161,6 +161,11 @@ internal static class LockedFolderUnlocker
             long handleCount = Marshal.ReadIntPtr(buffer).ToInt64();
             int entryOffset = IntPtr.Size * 2; // NumberOfHandles + Reserved
             int entrySize = Marshal.SizeOf(typeof(SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX));
+            long maxEntries = (bufferSize - entryOffset) / entrySize;
+            if (handleCount < 0 || handleCount > maxEntries)
+            {
+                handleCount = Math.Max(0, maxEntries);
+            }
             IntPtr basePtr = IntPtr.Add(buffer, entryOffset);
 
             // Pass 1: locate our probe handle to get the File ObjectTypeIndex on this Windows version.
@@ -168,7 +173,7 @@ internal static class LockedFolderUnlocker
             bool foundType = false;
             for (long i = 0; i < handleCount; i++)
             {
-                IntPtr ptr = IntPtr.Add(basePtr, (int)(i * entrySize));
+                IntPtr ptr = new IntPtr(basePtr.ToInt64() + i * entrySize);
                 SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX entry = Marshal.PtrToStructure<SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX>(ptr);
                 if ((int)entry.UniqueProcessId.ToInt64() == selfPid && entry.HandleValue == probeHandle)
                 {
@@ -187,7 +192,7 @@ internal static class LockedFolderUnlocker
             var handlesByPid = new Dictionary<int, List<IntPtr>>();
             for (long i = 0; i < handleCount; i++)
             {
-                IntPtr ptr = IntPtr.Add(basePtr, (int)(i * entrySize));
+                IntPtr ptr = new IntPtr(basePtr.ToInt64() + i * entrySize);
                 SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX entry = Marshal.PtrToStructure<SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX>(ptr);
                 if (entry.ObjectTypeIndex != fileTypeIndex)
                 {
@@ -711,7 +716,7 @@ internal static class LockedFolderUnlocker
     private static extern bool CloseHandle(IntPtr hObject);
 
     [DllImport("rstrtmgr.dll", CharSet = CharSet.Unicode)]
-    private static extern int RmStartSession(out uint pSessionHandle, int dwSessionFlags, string strSessionKey);
+    private static extern int RmStartSession(out uint pSessionHandle, int dwSessionFlags, StringBuilder strSessionKey);
 
     [DllImport("rstrtmgr.dll")]
     private static extern int RmEndSession(uint pSessionHandle);

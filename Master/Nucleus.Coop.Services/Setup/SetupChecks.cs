@@ -96,7 +96,7 @@ namespace Nucleus.Coop.Services.Setup
             }
 
             bool documents = StartsWithDocuments(gen.UserProfileSavePath) || StartsWithDocuments(gen.UserProfileConfigPath) ||
-                             StartsWithDocuments(gen.DocumentsSavePath) || StartsWithDocuments(gen.DocumentsConfigPath);
+                             !string.IsNullOrWhiteSpace(gen.DocumentsSavePath) || !string.IsNullOrWhiteSpace(gen.DocumentsConfigPath);
 
             if (Globals.IsOneDriveEnabled && gen.UseNucleusEnvironment && documents)
             {
@@ -161,7 +161,7 @@ namespace Nucleus.Coop.Services.Setup
                 checks.Add(InputLockReminder());
             }
 
-            List<string> overlays = EnvironmentChecker.DetectRunningOverlays();
+            List<string> overlays = GetCachedOverlays();
             checks.Add(overlays.Count == 0
                 ? Check(Overlays, CheckState.Ok, I18n.T("host.app.envChecks.overlays.title"), I18n.T("host.app.envChecks.overlays.ok"))
                 : Check(Overlays, CheckState.Warning, I18n.T("host.app.envChecks.overlays.title"),
@@ -171,9 +171,9 @@ namespace Nucleus.Coop.Services.Setup
             if (Nucleus.Gaming.Tools.Steam.SteamBridgeManager.HasValidSteamAppId(gen))
             {
                 string appId = gen.SteamID.Trim();
-                bool owned = Nucleus.Gaming.Tools.Steam.SteamBridgeManager.IsAppOwnedInLocalSteam(appId);
+                bool owned = GetCachedSteamOwned(appId);
                 bool enabled = Nucleus.Gaming.Tools.Steam.SteamBridgeManager.EnabledForSession;
-                bool steamRunning = Nucleus.Gaming.Tools.Steam.SteamBridgeManager.IsSteamRunning();
+                bool steamRunning = GetCachedSteamRunning();
 
                 if (!enabled)
                 {
@@ -236,7 +236,79 @@ namespace Nucleus.Coop.Services.Setup
             }
         }
 
-        private static bool StartsWithDocuments(string? path) => path != null && path.StartsWith("Documents", StringComparison.Ordinal);
+        private static bool StartsWithDocuments(string? path) =>
+            !string.IsNullOrWhiteSpace(path) && path.TrimStart('\\', '/').StartsWith("Documents", StringComparison.OrdinalIgnoreCase);
+
+        private static readonly object CacheLock = new object();
+        private static readonly TimeSpan CacheTtl = TimeSpan.FromSeconds(5);
+        private static DateTime overlaysCachedUntilUtc = DateTime.MinValue;
+        private static List<string> cachedOverlays = new List<string>();
+        private static DateTime steamRunningCachedUntilUtc = DateTime.MinValue;
+        private static bool cachedSteamRunning;
+        private static string? cachedSteamOwnedAppId;
+        private static DateTime steamOwnedCachedUntilUtc = DateTime.MinValue;
+        private static bool cachedSteamOwned;
+
+        private static List<string> GetCachedOverlays()
+        {
+            DateTime now = DateTime.UtcNow;
+            lock (CacheLock)
+            {
+                if (now < overlaysCachedUntilUtc)
+                {
+                    return cachedOverlays;
+                }
+            }
+
+            List<string> fresh = EnvironmentChecker.DetectRunningOverlays();
+            lock (CacheLock)
+            {
+                cachedOverlays = fresh;
+                overlaysCachedUntilUtc = now.Add(CacheTtl);
+            }
+            return fresh;
+        }
+
+        private static bool GetCachedSteamRunning()
+        {
+            DateTime now = DateTime.UtcNow;
+            lock (CacheLock)
+            {
+                if (now < steamRunningCachedUntilUtc)
+                {
+                    return cachedSteamRunning;
+                }
+            }
+
+            bool fresh = Nucleus.Gaming.Tools.Steam.SteamBridgeManager.IsSteamRunning();
+            lock (CacheLock)
+            {
+                cachedSteamRunning = fresh;
+                steamRunningCachedUntilUtc = now.Add(CacheTtl);
+            }
+            return fresh;
+        }
+
+        private static bool GetCachedSteamOwned(string appId)
+        {
+            DateTime now = DateTime.UtcNow;
+            lock (CacheLock)
+            {
+                if (now < steamOwnedCachedUntilUtc && string.Equals(cachedSteamOwnedAppId, appId, StringComparison.Ordinal))
+                {
+                    return cachedSteamOwned;
+                }
+            }
+
+            bool fresh = Nucleus.Gaming.Tools.Steam.SteamBridgeManager.IsAppOwnedInLocalSteam(appId);
+            lock (CacheLock)
+            {
+                cachedSteamOwnedAppId = appId;
+                cachedSteamOwned = fresh;
+                steamOwnedCachedUntilUtc = now.Add(CacheTtl);
+            }
+            return fresh;
+        }
 
         private static SetupCheck Check(string id, CheckState state, string title, string? detail = null, string? action = null)
         {

@@ -70,10 +70,6 @@ public sealed class Merge25LibraryTests
         Assert.Contains("Recycle Bin", content);
         Assert.DoesNotContain("for good", content);
 
-        string save = Find(menu.Items, GameMenuBuilder.Ids.DeleteUserSave + @":C:\Users\me\NucleusCoop\Bob\Saves")!.Confirm!;
-        Assert.Contains(@"C:\Users\me\NucleusCoop\Bob\Saves", save);
-        Assert.Contains("goes to the Recycle Bin", save);
-
         string backup = Find(menu.Items, GameMenuBuilder.Ids.DeleteBackup + ":Player 2")!.Confirm!;
         Assert.Contains("Player 2", backup);
         Assert.Contains("goes to the Recycle Bin", backup);
@@ -84,7 +80,7 @@ public sealed class Merge25LibraryTests
     {
         GameMenu menu = GameMenuBuilder.Build(DeletableGame(recycleBin: false));
 
-        foreach (string id in new[] { GameMenuBuilder.Ids.DeleteContentFolder, GameMenuBuilder.Ids.DeleteUserSave + @":C:\Users\me\NucleusCoop\Bob\Saves", GameMenuBuilder.Ids.DeleteBackup + ":Player 2" })
+        foreach (string id in new[] { GameMenuBuilder.Ids.DeleteContentFolder, GameMenuBuilder.Ids.DeleteBackup + ":Player 2" })
         {
             string confirm = Find(menu.Items, id)!.Confirm!;
             Assert.Contains("for good", confirm);

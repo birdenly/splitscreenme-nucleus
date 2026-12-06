@@ -24,6 +24,7 @@ public static class DInputManager
     //Each Init starts one watcher thread for the current generation; a refresh bumps it, so the previous watcher exits
     //(it used to keep looping: one more thread per "Refresh devices", all changing the lists).
     private static int generation;
+    private static CancellationTokenSource watcherCts;
 
     private static int activeWatchers;
 
@@ -46,6 +47,7 @@ public static class DInputManager
     {
         DirectInput di;
         int gen;
+        CancellationTokenSource cts;
 
         lock (sync)
         {
@@ -56,10 +58,11 @@ public static class DInputManager
 
             di = dinput = new DirectInput();
             gen = ++generation;
+            watcherCts = cts = new CancellationTokenSource();
             INITIALIZED = true;
         }
 
-        Thread di_Loop = new Thread(() => WatchDevicesList(syncContext, di, gen))
+        Thread di_Loop = new Thread(() => WatchDevicesList(syncContext, di, gen, cts))
         {
             IsBackground = true,
             Name = "Nucleus DirectInput watcher",
@@ -81,7 +84,10 @@ public static class DInputManager
             devicesList.Clear();
 
             generation++;//stops the current watcher
+            CancellationTokenSource oldCts = watcherCts;
+            watcherCts = null;
             INITIALIZED = false;
+            try { oldCts?.Cancel(); } catch { }
         }
 
         Init(syncContext);
@@ -105,18 +111,24 @@ public static class DInputManager
         }
     }
 
-    private static void WatchDevicesList(SynchronizationContext syncContext, DirectInput di, int gen)
+    private static void WatchDevicesList(SynchronizationContext syncContext, DirectInput di, int gen, CancellationTokenSource cts)
     {
         //Devices that can't be opened: not reported as "new" on every pass (that would refresh everything twice a second).
         HashSet<Guid> failed = new HashSet<Guid>();
+        CancellationToken token = cts.Token;
 
         Interlocked.Increment(ref activeWatchers);
 
         try
         {
+            if (!IsCurrent(gen) || token.IsCancellationRequested)
+            {
+                return;
+            }
+
             InitJoystickList(di, gen, failed);
 
-            while (IsCurrent(gen))
+            while (IsCurrent(gen) && !token.IsCancellationRequested)
             {
                 IList<DeviceInstance> watchList = di.GetDevices(DeviceClass.GameControl, DeviceEnumerationFlags.AttachedOnly);
                 bool refresh = false;
@@ -183,7 +195,10 @@ public static class DInputManager
                 }
 
                 //One pass a second is enough to see a pad plugged or unplugged (Nucleus 2.5: fewer wake-ups).
-                Thread.Sleep(1000);
+                if (token.WaitHandle.WaitOne(1000))
+                {
+                    break;
+                }
             }
         }
         catch (Exception e)
@@ -199,6 +214,7 @@ public static class DInputManager
         }
         finally
         {
+            try { cts.Dispose(); } catch { }
             Interlocked.Decrement(ref activeWatchers);
         }
     }

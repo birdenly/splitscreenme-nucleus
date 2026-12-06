@@ -90,6 +90,7 @@ namespace Nucleus.Coop.Services
                 SuppressAutoPlay = suppressAutoPlay,
             };
             var lanSession = new Lan.LanSessionService(bridge.Events, setupSession);
+            AppDomain.CurrentDomain.ProcessExit += (_, _) => lanSession.Dispose();
 
             return new NucleusServiceSet
             {

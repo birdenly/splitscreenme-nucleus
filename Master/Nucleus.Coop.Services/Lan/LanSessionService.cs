@@ -87,8 +87,12 @@ namespace Nucleus.Coop.Services.Lan
                 broadcastCancellation = cancellation;
             }
 
-            _ = Task.Run(() => BroadcastLoop(session, cancellation.Token), cancellation.Token);
-            _ = Task.Run(() => HostListenLoop(session.SessionId, cancellation.Token), cancellation.Token);
+            Task broadcastTask = Task.Run(() => BroadcastLoop(session, cancellation.Token), cancellation.Token);
+            Task listenTask = Task.Run(() => HostListenLoop(session.SessionId, cancellation.Token), cancellation.Token);
+            _ = Task.WhenAll(broadcastTask, listenTask).ContinueWith(_ =>
+            {
+                try { cancellation.Dispose(); } catch { }
+            }, TaskScheduler.Default);
             events.Emit(new LanSessionChanged { Snapshot = Snapshot() });
             return BroadcastState();
         }
@@ -111,8 +115,7 @@ namespace Nucleus.Coop.Services.Lan
 
             if (cancellation != null)
             {
-                cancellation.Cancel();
-                cancellation.Dispose();
+                try { cancellation.Cancel(); } catch (ObjectDisposedException) { }
             }
 
             if (hadBroadcast)
@@ -301,14 +304,15 @@ namespace Nucleus.Coop.Services.Lan
 
             if (oldHeartbeat != null)
             {
-                oldHeartbeat.Cancel();
-                oldHeartbeat.Dispose();
+                try { oldHeartbeat.Cancel(); } catch (ObjectDisposedException) { }
             }
 
             if (targetHost != null && peerId != null && newHeartbeat != null)
             {
-                CancellationToken token = newHeartbeat.Token;
-                _ = Task.Run(() => JoinHeartbeatLoop(targetHost, peerId, keys, nicknames, token), token);
+                CancellationTokenSource hbCts = newHeartbeat;
+                CancellationToken token = hbCts.Token;
+                _ = Task.Run(() => JoinHeartbeatLoop(targetHost, peerId, keys, nicknames, token), token)
+                    .ContinueWith(_ => { try { hbCts.Dispose(); } catch { } }, TaskScheduler.Default);
             }
         }
 
@@ -332,8 +336,7 @@ namespace Nucleus.Coop.Services.Lan
 
             if (heartbeat != null)
             {
-                heartbeat.Cancel();
-                heartbeat.Dispose();
+                try { heartbeat.Cancel(); } catch (ObjectDisposedException) { }
             }
 
             if (targetHost != null && peerId != null)
@@ -832,16 +835,18 @@ namespace Nucleus.Coop.Services.Lan
         {
             LanBroadcastState broadcast = BroadcastState();
             LanSessionInfo? joining;
+            List<LanSessionInfo> sessionsCopy;
             lock (gate)
             {
                 joining = pendingJoinSession;
+                sessionsCopy = discovered.ToList();
             }
 
             return new LanDiscoverySnapshot
             {
                 Broadcast = broadcast,
                 JoiningSession = joining,
-                Sessions = discovered.ToList(),
+                Sessions = sessionsCopy,
             };
         }
 

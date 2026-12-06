@@ -198,12 +198,6 @@ namespace Nucleus.Coop.Services.Saves
                 throw new BridgeException(BridgeErrorKind.InvalidParams, "GameId, SourcePath, and TargetPlayer are required.");
             }
 
-            string sourcePath = RequireKnownSavePath(request.SourcePath);
-            if (!Directory.Exists(sourcePath))
-            {
-                throw new BridgeException(BridgeErrorKind.NotFound, I18n.T("host.library.errors.folderGone"), new { path = sourcePath });
-            }
-
             UserGameInfo? entry = GameManager.Instance?.User?.Games?.FirstOrDefault(g =>
                 string.Equals(g?.Game?.GUID, request.GameId, StringComparison.OrdinalIgnoreCase));
             if (entry?.Game == null)
@@ -211,11 +205,19 @@ namespace Nucleus.Coop.Services.Saves
                 throw new BridgeException(BridgeErrorKind.NotFound, I18n.T("host.library.errors.handlerNotFound"), new { gameId = request.GameId });
             }
 
+            string sourcePath = RequireKnownSavePath(request.SourcePath, entry.Game);
+            if (!Directory.Exists(sourcePath))
+            {
+                throw new BridgeException(BridgeErrorKind.NotFound, I18n.T("host.library.errors.folderGone"), new { path = sourcePath });
+            }
+
             string targetPath = ResolveTargetPath(entry.Game, request.Kind, request.TargetPlayer.Trim());
             string fullSource = Path.GetFullPath(sourcePath).TrimEnd('\\', '/');
             string fullTarget = Path.GetFullPath(targetPath).TrimEnd('\\', '/');
 
-            if (string.Equals(fullSource, fullTarget, StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(fullSource, fullTarget, StringComparison.OrdinalIgnoreCase) ||
+                fullTarget.StartsWith(fullSource + "\\", StringComparison.OrdinalIgnoreCase) ||
+                fullSource.StartsWith(fullTarget + "\\", StringComparison.OrdinalIgnoreCase))
             {
                 throw new BridgeException(BridgeErrorKind.Conflict, I18n.T("saves.errors.sameFolder"), new { reason = "sameFolder" });
             }
@@ -233,7 +235,16 @@ namespace Nucleus.Coop.Services.Saves
                     CopyDirectory(fullTarget, backupDir);
                 }
 
-                Directory.CreateDirectory(fullTarget);
+                // Clear destination before copying so stale multi-file saves from another player are not merged.
+                if (Directory.Exists(fullTarget))
+                {
+                    ClearDirectoryContents(fullTarget);
+                }
+                else
+                {
+                    Directory.CreateDirectory(fullTarget);
+                }
+
                 CopyDirectory(fullSource, fullTarget);
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
@@ -244,7 +255,30 @@ namespace Nucleus.Coop.Services.Saves
             return List();
         }
 
-        private string RequireKnownSavePath(string? rawPath)
+        private static void ClearDirectoryContents(string directory)
+        {
+            foreach (string file in Directory.GetFiles(directory))
+            {
+                File.SetAttributes(file, FileAttributes.Normal);
+                File.Delete(file);
+            }
+
+            foreach (string subDir in Directory.GetDirectories(directory))
+            {
+                FileAttributes attrs = File.GetAttributes(subDir);
+                if ((attrs & FileAttributes.ReparsePoint) != 0)
+                {
+                    Directory.Delete(subDir, false);
+                }
+                else
+                {
+                    ClearDirectoryContents(subDir);
+                    Directory.Delete(subDir, false);
+                }
+            }
+        }
+
+        private string RequireKnownSavePath(string? rawPath, GenericGameInfo? scopedGame = null)
         {
             if (string.IsNullOrWhiteSpace(rawPath))
             {
@@ -252,9 +286,13 @@ namespace Nucleus.Coop.Services.Saves
             }
 
             string normalized = Path.GetFullPath(rawPath).TrimEnd('\\', '/');
-            SavesSnapshot snapshot = List();
-            bool valid = snapshot.Games.Any(g => g.Slots.Any(s =>
-                string.Equals(Path.GetFullPath(s.Path).TrimEnd('\\', '/'), normalized, StringComparison.OrdinalIgnoreCase)));
+            IEnumerable<GenericGameInfo> games = scopedGame != null
+                ? new[] { scopedGame }
+                : (GameManager.Instance?.User?.Games ?? new List<UserGameInfo>())
+                    .Where(g => g?.Game != null)
+                    .Select(g => g.Game);
+
+            bool valid = games.Any(game => MatchesDeclaredGamePath(game, normalized));
 
             if (!valid)
             {
@@ -262,6 +300,45 @@ namespace Nucleus.Coop.Services.Saves
             }
 
             return normalized;
+        }
+
+        private static bool MatchesDeclaredGamePath(GenericGameInfo game, string normalizedTarget)
+        {
+            GameMenuActions.SavePaths paths = GameMenuActions.ResolveSavePaths(
+                game.UserProfileConfigPath,
+                game.UserProfileSavePath,
+                game.DocumentsConfigPath,
+                game.DocumentsSavePath);
+
+            var candidates = new List<string>();
+            if (!string.IsNullOrWhiteSpace(paths.UserSave))
+            {
+                candidates.AddRange(GameMenuActions.CollectFolders(paths.UserSave, userProfile: true).Select(f => f.Path));
+            }
+            if (!string.IsNullOrWhiteSpace(paths.UserConfig))
+            {
+                candidates.AddRange(GameMenuActions.CollectFolders(paths.UserConfig, userProfile: true).Select(f => f.Path));
+            }
+            if (!string.IsNullOrWhiteSpace(paths.DocumentsSave))
+            {
+                candidates.AddRange(GameMenuActions.CollectFolders(paths.DocumentsSave, userProfile: false).Select(f => f.Path));
+            }
+            if (!string.IsNullOrWhiteSpace(paths.DocumentsConfig))
+            {
+                candidates.AddRange(GameMenuActions.CollectFolders(paths.DocumentsConfig, userProfile: false).Select(f => f.Path));
+            }
+
+            return candidates.Any(p =>
+            {
+                try
+                {
+                    return string.Equals(Path.GetFullPath(p).TrimEnd('\\', '/'), normalizedTarget, StringComparison.OrdinalIgnoreCase);
+                }
+                catch
+                {
+                    return false;
+                }
+            });
         }
 
         private static string ResolveTargetPath(GenericGameInfo game, string kind, string targetPlayer)
