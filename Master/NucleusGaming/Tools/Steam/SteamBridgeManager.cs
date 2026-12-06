@@ -1095,13 +1095,34 @@ namespace Nucleus.Gaming.Tools.Steam
             List<string> found = new List<string>();
             try
             {
-                // Priority 1: direct steam_settings / local_save / appId paths next to steam_api(64).dll (zero directory walking).
+                // Priority 1: if local_save.txt exists beside steam_api(64).dll, check the exact directory it points to
+                // (an empty local_save.txt saves directly under <dllFolder>/<appId>/achievements.json).
+                string localSaveTxt = Path.Combine(rootDir, "local_save.txt");
+                if (File.Exists(localSaveTxt))
+                {
+                    try
+                    {
+                        string customDir = File.ReadAllText(localSaveTxt, Encoding.UTF8).Trim().Trim('\\', '/');
+                        if (!string.IsNullOrEmpty(customDir))
+                        {
+                            string customCandidate = Path.Combine(rootDir, customDir, appId, "achievements.json");
+                            if (File.Exists(customCandidate))
+                            {
+                                found.Add(customCandidate);
+                                return found;
+                            }
+                        }
+                    }
+                    catch
+                    {
+                    }
+                }
+
+                // Direct paths when local_save.txt is empty or uses the default local_save folder.
                 string[] directCandidates =
                 {
-                    Path.Combine(rootDir, "steam_settings", appId, "achievements.json"),
-                    Path.Combine(rootDir, "steam_settings", "achievements.json"),
-                    Path.Combine(rootDir, "local_save", appId, "achievements.json"),
                     Path.Combine(rootDir, appId, "achievements.json"),
+                    Path.Combine(rootDir, "local_save", appId, "achievements.json"),
                 };
                 foreach (string direct in directCandidates)
                 {
