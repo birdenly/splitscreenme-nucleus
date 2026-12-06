@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { bridge, type LanCheckResult, type LanSessionInfo } from '@/bridge';
 import { useAddGame } from '@/features/add-game';
@@ -15,6 +15,7 @@ export default function LanSessionScreen() {
   const { pickExecutable, addGameAt } = useAddGame();
   const [sessions, setSessions] = useState<LanSessionInfo[]>([]);
   const [selected, setSelected] = useState<LanSessionInfo | null>(null);
+  const selectedIdRef = useRef<string | null>(null);
   const [check, setCheck] = useState<LanCheckResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [checking, setChecking] = useState(false);
@@ -40,11 +41,10 @@ export default function LanSessionScreen() {
     try {
       const snapshot = await bridge.lanSession.discover();
       setSessions(snapshot.sessions);
-      let nextSelected: LanSessionInfo | null = null;
-      setSelected((current) => {
-        nextSelected = snapshot.sessions.find((item) => item.sessionId === current?.sessionId) ?? snapshot.sessions[0] ?? null;
-        return nextSelected;
-      });
+      const nextSelected =
+        snapshot.sessions.find((item) => item.sessionId === selectedIdRef.current) ?? snapshot.sessions[0] ?? null;
+      selectedIdRef.current = nextSelected?.sessionId ?? null;
+      setSelected(nextSelected);
       if (nextSelected) {
         void runCheck(nextSelected);
       }
@@ -68,6 +68,7 @@ export default function LanSessionScreen() {
   });
 
   const select = async (session: LanSessionInfo) => {
+    selectedIdRef.current = session.sessionId;
     setSelected(session);
     await runCheck(session);
   };

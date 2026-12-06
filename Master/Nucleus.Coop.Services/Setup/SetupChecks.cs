@@ -249,6 +249,16 @@ namespace Nucleus.Coop.Services.Setup
         private static DateTime steamOwnedCachedUntilUtc = DateTime.MinValue;
         private static bool cachedSteamOwned;
 
+        internal static void InvalidateCache()
+        {
+            lock (CacheLock)
+            {
+                overlaysCachedUntilUtc = DateTime.MinValue;
+                steamRunningCachedUntilUtc = DateTime.MinValue;
+                steamOwnedCachedUntilUtc = DateTime.MinValue;
+            }
+        }
+
         private static List<string> GetCachedOverlays()
         {
             DateTime now = DateTime.UtcNow;

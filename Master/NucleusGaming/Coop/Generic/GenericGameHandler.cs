@@ -1885,11 +1885,6 @@ namespace Nucleus.Gaming
                                 KillDefaultMutexesIfEnabled(before.ProcessData, waitForDelay: true);
                                 break;
                             }
-
-                            if (processingExit)
-                            {
-                                return string.Empty;
-                            }
                         }
                     }
                 }

@@ -436,6 +436,7 @@ namespace Nucleus.Coop.Services.Setup
 
                 case SetupChecks.Overlays:
                 case SetupChecks.SteamBridge:
+                    SetupChecks.InvalidateCache();
                     return session.CommitCommand();
 
                 default:

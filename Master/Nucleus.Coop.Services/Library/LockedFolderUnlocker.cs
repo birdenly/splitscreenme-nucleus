@@ -398,13 +398,18 @@ internal static class LockedFolderUnlocker
             long handleCount = Marshal.ReadIntPtr(buffer).ToInt64();
             int entryOffset = IntPtr.Size * 2;
             int entrySize = Marshal.SizeOf(typeof(SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX));
+            long maxEntries = (size - entryOffset) / entrySize;
+            if (handleCount < 0 || handleCount > maxEntries)
+            {
+                handleCount = Math.Max(0, maxEntries);
+            }
             IntPtr basePtr = IntPtr.Add(buffer, entryOffset);
 
             ushort fileTypeIndex = 0;
             bool foundType = false;
             for (long i = 0; i < handleCount; i++)
             {
-                IntPtr ptr = IntPtr.Add(basePtr, (int)(i * entrySize));
+                IntPtr ptr = new IntPtr(basePtr.ToInt64() + i * entrySize);
                 SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX entry = Marshal.PtrToStructure<SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX>(ptr);
                 if ((int)entry.UniqueProcessId.ToInt64() == selfPid && entry.HandleValue == probeHandle)
                 {
@@ -422,7 +427,7 @@ internal static class LockedFolderUnlocker
             var handlesByPid = new Dictionary<int, List<IntPtr>>();
             for (long i = 0; i < handleCount; i++)
             {
-                IntPtr ptr = IntPtr.Add(basePtr, (int)(i * entrySize));
+                IntPtr ptr = new IntPtr(basePtr.ToInt64() + i * entrySize);
                 SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX entry = Marshal.PtrToStructure<SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX>(ptr);
                 if (entry.ObjectTypeIndex != fileTypeIndex)
                 {

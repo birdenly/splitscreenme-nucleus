@@ -588,7 +588,10 @@ namespace Nucleus.Gaming.Tools.Steam
                     };
                     proc.Exited += (s, e) =>
                     {
-                        readyEvent?.Set();
+                        lock (ReadyEventLock)
+                        {
+                            try { readyEvent?.Set(); } catch (ObjectDisposedException) { }
+                        }
                     };
 
                     if (!proc.Start())
