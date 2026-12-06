@@ -29,6 +29,12 @@ namespace Nucleus.Bridge.Contracts
         /// <summary>Schedules a locked folder and its contents for deletion on the next Windows reboot.</summary>
         int ScheduleDeleteOnReboot(ScheduleDeleteRequest request);
 
+        /// <summary>Closes open file/directory handles locking a folder in other processes without terminating them. Returns the number of handles closed.</summary>
+        int UnlockFolder(UnlockFolderRequest request);
+
+        /// <summary>Retries cleaning a game's locked content folder. Returns null if deleted, or refreshed lock info if still locked.</summary>
+        Task<LockedFolderDetected?> RetryCleanContentFolderAsync(GameRequest request);
+
         /// <summary>
         /// Adds a game from its executable. When several handlers match, returns them and adds nothing: call again with <see cref="AddGameRequest.HandlerGameId"/>.
         /// Throws <c>notFound</c> with reason <c>noHandler</c> when no installed handler expects that file name, and with reason
@@ -321,6 +327,27 @@ namespace Nucleus.Bridge.Contracts
     {
         /// <summary>Folder path to schedule for deletion on reboot.</summary>
         public string Path { get; set; } = "";
+    }
+
+    /// <summary>Parameters of <see cref="ILibraryService.UnlockFolder"/>.</summary>
+    public sealed class UnlockFolderRequest
+    {
+        /// <summary>Folder path whose locking handles should be closed.</summary>
+        public string Path { get; set; } = "";
+    }
+
+    /// <summary>Raised when automatic content cleanup (e.g. opening the Lobby) finds locked files in a game's content folder.</summary>
+    [BridgeEvent("library.lockedFolder")]
+    public sealed class LockedFolderDetected
+    {
+        /// <summary>Library game GUID whose content folder is locked.</summary>
+        public string GameId { get; set; } = "";
+
+        /// <summary>Full path of the locked folder.</summary>
+        public string Path { get; set; } = "";
+
+        /// <summary>Processes currently holding open file handles inside <see cref="Path"/>.</summary>
+        public List<LockingProcess> Processes { get; set; } = new List<LockingProcess>();
     }
 
     /// <summary>Parameters of <see cref="ILibraryService.AddGame"/>.</summary>

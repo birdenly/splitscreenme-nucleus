@@ -511,7 +511,10 @@
       "killed": "Processo {pid} encerrado.",
       "retryDelete": "Tentar apagar novamente",
       "deleteOnReboot": "Apagar ao reiniciar",
-      "scheduledReboot": "{count} item(ns) agendado(s) para exclusão na próxima reinicialização do Windows."
+      "scheduledReboot": "{count} item(ns) agendado(s) para exclusão na próxima reinicialização do Windows.",
+      "unlock": "Desbloquear",
+      "unlocked": "{count} bloqueio(s) liberado(s).",
+      "unlockNone": "Não foi possível desbloquear os arquivos. Tente encerrar o processo ou executar como administrador."
     },
     "createHandler": {
       "button": "Criar handler",

@@ -59,6 +59,38 @@ public sealed class LibraryService : ILibraryService
     public GameMenu GetMenu(GameRequest request) => GameMenuBuilder.Build(GameMenuActions.CreateContext(Find(request?.GameId)));
 
     /// <inheritdoc />
+    public int UnlockFolder(UnlockFolderRequest request)
+    {
+        if (string.IsNullOrWhiteSpace(request?.Path))
+        {
+            throw new BridgeException(BridgeErrorKind.InvalidParams, "path is required.");
+        }
+
+        return LockedFolderUnlocker.UnlockFolder(request!.Path);
+    }
+
+    /// <inheritdoc />
+    public async Task<LockedFolderDetected?> RetryCleanContentFolderAsync(GameRequest request)
+    {
+        UserGameInfo entry = Find(request?.GameId);
+        GenericGameInfo game = entry.Game;
+        string path = game.Content_Folder;
+        bool deleted = await CleanGameContent.CleanContentFolderAsync(game, reportLockedFiles: false, sendToRecycleBin: false).ConfigureAwait(false);
+        core.Notifier.GamesChanged(game.GUID);
+        if (deleted || !Directory.Exists(path))
+        {
+            return null;
+        }
+
+        return new LockedFolderDetected
+        {
+            GameId = game.GUID,
+            Path = path,
+            Processes = LockedFolderUnlocker.FindLockingProcesses(path),
+        };
+    }
+
+    /// <inheritdoc />
     public Task RunMenuAction(RunMenuActionRequest request)
     {
         if (string.IsNullOrEmpty(request?.ItemId))

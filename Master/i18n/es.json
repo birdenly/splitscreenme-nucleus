@@ -519,7 +519,10 @@
       "killed": "El proceso {pid} finalizó.",
       "retryDelete": "Reintentar eliminar",
       "deleteOnReboot": "Eliminar al reiniciar",
-      "scheduledReboot": "{count} elementos programados para su eliminación en el próximo reinicio de Windows."
+      "scheduledReboot": "{count} elementos programados para su eliminación en el próximo reinicio de Windows.",
+      "unlock": "Desbloquear",
+      "unlocked": "Se liberaron {count} bloqueo(s).",
+      "unlockNone": "No se pudieron liberar los bloqueos. Intenta cerrar el proceso o ejecutar como administrador."
     },
     "createHandler": {
       "button": "Crear controlador",

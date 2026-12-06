@@ -35,6 +35,16 @@ namespace Nucleus.Coop.Services
             // Out-of-game engine messages (handler errors at startup included) go to the web UI from now on.
             var notices = new Notices.NoticeBoard(bridge.Events);
             Nucleus.Gaming.Forms.UserPrompts.Handler = new Notices.WebUserPrompts(notices, () => shell.PageState, Nucleus.Gaming.Forms.UserPrompts.Native);
+            Nucleus.Gaming.CleanGameContent.LockedFolderHandler = (gameId, path) =>
+            {
+                var processes = Library.LockedFolderUnlocker.FindLockingProcesses(path);
+                bridge.Events.Emit(new Bridge.Contracts.LockedFolderDetected
+                {
+                    GameId = gameId,
+                    Path = path,
+                    Processes = processes,
+                });
+            };
             bridge.Register<Bridge.Contracts.INoticesService>(notices);
 
             // The supporters credits need neither the library nor the handlers.

@@ -502,7 +502,10 @@
       "killed": "Prozess {pid} beendet.",
       "retryDelete": "Versuchen Sie den Löschvorgang erneut",
       "deleteOnReboot": "Beim Neustart löschen",
-      "scheduledReboot": "Geplante {count} Elemente zum Löschen beim nächsten Windows-Neustart."
+      "scheduledReboot": "Geplante {count} Elemente zum Löschen beim nächsten Windows-Neustart.",
+      "unlock": "Entsperren",
+      "unlocked": "{count} Sperre(n) aufgehoben.",
+      "unlockNone": "Es konnten keine Sperren aufgehoben werden. Beende den Prozess oder starte als Administrator."
     },
     "createHandler": {
       "button": "Handler erstellen",

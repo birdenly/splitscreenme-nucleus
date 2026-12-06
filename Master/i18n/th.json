@@ -485,7 +485,10 @@
       "killed": "กระบวนการ {pid} สิ้นสุดลง",
       "retryDelete": "ลองลบอีกครั้ง",
       "deleteOnReboot": "ลบเมื่อรีบูต",
-      "scheduledReboot": "กำหนดเวลารายการ {count} สำหรับการลบในการรีบูต Windows ครั้งถัดไป"
+      "scheduledReboot": "กำหนดเวลารายการ {count} สำหรับการลบในการรีบูต Windows ครั้งถัดไป",
+      "unlock": "ปลดล็อก",
+      "unlocked": "ปลดล็อกแล้ว {count} รายการ",
+      "unlockNone": "ไม่สามารถปลดล็อกได้ ลองปิดโปรเซสหรือรันในฐานะผู้ดูแลระบบ"
     },
     "createHandler": {
       "button": "สร้างตัวจัดการ",

@@ -69,5 +69,7 @@ export function createLibraryMock(context: MockContext, state: MockState): Bridg
     },
     killLockingProcess: () => {},
     scheduleDeleteOnReboot: () => 1,
+    unlockFolder: () => 1,
+    retryCleanContentFolderAsync: () => null,
   };
 }

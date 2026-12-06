@@ -570,7 +570,10 @@
       "killed": "تم إنهاء العملية {pid}.",
       "retryDelete": "أعد محاولة الحذف",
       "deleteOnReboot": "حذف عند إعادة التشغيل",
-      "scheduledReboot": "العناصر المجدولة {count} للحذف عند إعادة تشغيل Windows التالية."
+      "scheduledReboot": "العناصر المجدولة {count} للحذف عند إعادة تشغيل Windows التالية.",
+      "unlock": "إلغاء القفل",
+      "unlocked": "تم تحرير {count} مقبض.",
+      "unlockNone": "تعذر إلغاء القفل. حاول إنهاء العملية أو التشغيل كمسؤول."
     },
     "createHandler": {
       "button": "إنشاء معالج",

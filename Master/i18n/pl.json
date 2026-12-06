@@ -536,7 +536,10 @@
       "killed": "Proces {pid} został zakończony.",
       "retryDelete": "Spróbuj ponownie usunąć",
       "deleteOnReboot": "Usuń przy ponownym uruchomieniu",
-      "scheduledReboot": "Zaplanowane elementy {count} do usunięcia przy następnym ponownym uruchomieniu systemu Windows."
+      "scheduledReboot": "Zaplanowane elementy {count} do usunięcia przy następnym ponownym uruchomieniu systemu Windows.",
+      "unlock": "Odblokuj",
+      "unlocked": "Zwolniono blokady ({count}).",
+      "unlockNone": "Nie udało się zwolnić blokad. Spróbuj zakończyć proces lub uruchomić jako administrator."
     },
     "createHandler": {
       "button": "Utwórz procedurę obsługi",

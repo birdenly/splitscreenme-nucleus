@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = '71d203bf6e501fd7';
+export const contractHash = '6c3a7bc2c22a082e';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -1427,6 +1427,26 @@ export interface LibraryPreferences {
   filterMultipleKeyboards: boolean;
 }
 
+/** Raised when automatic content cleanup (e.g. opening the Lobby) finds locked files in a game's content folder. */
+export interface LockedFolderDetected {
+  /** Library game GUID whose content folder is locked. */
+  gameId: string;
+  /** Full path of the locked folder. */
+  path: string;
+  /** Processes currently holding open file handles inside `LockedFolderDetected.path`. */
+  processes: LockingProcess[];
+}
+
+/** A process holding open file handles in a locked folder. */
+export interface LockingProcess {
+  /** Process ID. */
+  pid: number;
+  /** Process name. */
+  processName: string;
+  /** Friendly application name reported by Restart Manager. */
+  appName: string;
+}
+
 /** Parameters of `app.log`. */
 export interface LogRequest {
   /** Severity. */
@@ -2601,6 +2621,12 @@ export interface TransferSaveRequest {
   backupDestination: boolean;
 }
 
+/** Parameters of `library.unlockFolder`. */
+export interface UnlockFolderRequest {
+  /** Folder path whose locking handles should be closed. */
+  path: string;
+}
+
 /** One invalid field returned by a save operation. */
 export interface ValidationError {
   /**
@@ -2733,6 +2759,10 @@ export interface BridgeMethods {
   'library.reload': { params: void; result: void };
   /** Removes a game from the library (the handler stays installed). */
   'library.remove': { params: GameRequest; result: void };
+  /**
+   * Retries cleaning a game's locked content folder. Returns null if deleted, or refreshed lock info if still locked.
+   */
+  'library.retryCleanContentFolderAsync': { params: GameRequest; result: LockedFolderDetected | null };
   /** Runs a menu item. Items with `GameMenuItem.confirm` must be confirmed by the user first. */
   'library.runMenuAction': { params: RunMenuActionRequest; result: void };
   /**
@@ -2757,6 +2787,10 @@ export interface BridgeMethods {
   'library.setFavorite': { params: SetFavoriteRequest; result: void };
   /** Saves sorting and filtering of the game list. */
   'library.setPreferences': { params: LibraryPreferences; result: void };
+  /**
+   * Closes open file/directory handles locking a folder in other processes without terminating them. Returns the number of handles closed.
+   */
+  'library.unlockFolder': { params: UnlockFolderRequest; result: number };
   /** Removes a notice once the user has read it. Unknown ids are ignored. */
   'notices.dismiss': { params: DismissNoticeRequest; result: void };
   /** Notices waiting to be read, oldest first. */
@@ -3074,6 +3108,10 @@ export interface BridgeHandlers {
     reload: () => Awaitable<void>;
     /** Removes a game from the library (the handler stays installed). */
     remove: (params: GameRequest) => Awaitable<void>;
+    /**
+     * Retries cleaning a game's locked content folder. Returns null if deleted, or refreshed lock info if still locked.
+     */
+    retryCleanContentFolderAsync: (params: GameRequest) => Awaitable<LockedFolderDetected | null>;
     /** Runs a menu item. Items with `GameMenuItem.confirm` must be confirmed by the user first. */
     runMenuAction: (params: RunMenuActionRequest) => Awaitable<void>;
     /**
@@ -3098,6 +3136,10 @@ export interface BridgeHandlers {
     setFavorite: (params: SetFavoriteRequest) => Awaitable<void>;
     /** Saves sorting and filtering of the game list. */
     setPreferences: (params: LibraryPreferences) => Awaitable<void>;
+    /**
+     * Closes open file/directory handles locking a folder in other processes without terminating them. Returns the number of handles closed.
+     */
+    unlockFolder: (params: UnlockFolderRequest) => Awaitable<number>;
   };
   /**
    * Messages Nucleus has for the user outside a game session: handler errors (at startup, after an install or a reload), setup and profile errors, locked game files. They wait until the user dismisses them, so a page that loads later (startup, reload) still shows them. In-game prompts stay native windows over the game.
@@ -3390,6 +3432,7 @@ export const bridgeServices = {
     list: { params: false },
     reload: { params: false },
     remove: { params: true },
+    retryCleanContentFolderAsync: { params: true },
     runMenuAction: { params: true },
     scanFolderExecutables: { params: true },
     scanInstalledGames: { params: false },
@@ -3398,6 +3441,7 @@ export const bridgeServices = {
     setExecutable: { params: true },
     setFavorite: { params: true },
     setPreferences: { params: true },
+    unlockFolder: { params: true },
   },
   notices: {
     dismiss: { params: true },
@@ -3520,6 +3564,8 @@ export interface BridgeEvents {
   'library.artworkProgress': ArtworkProgress;
   /** Games were added, removed, reloaded or changed (favourite, update found, play time, artwork). */
   'library.changed': LibraryChanged;
+  /** Raised when automatic content cleanup (e.g. opening the Lobby) finds locked files in a game's content folder. */
+  'library.lockedFolder': LockedFolderDetected;
   /** Progress of `library.searchGames`, sent a few times per second at most and once at the end. */
   'library.searchProgress': FolderSearchProgress;
   /** A notice was added or dismissed. */
@@ -3561,6 +3607,7 @@ export const eventInvalidations: { readonly [E in keyof BridgeEvents]: readonly 
   'lanSession.changed': ['lanSession.get'],
   'library.artworkProgress': [],
   'library.changed': ['library.list', 'library.get', 'library.getMenu', 'handlers.listInstalled'],
+  'library.lockedFolder': [],
   'library.searchProgress': [],
   'notices.changed': ['notices.list'],
   'profiles.changed': ['profiles.list', 'profiles.getSettings', 'library.get'],

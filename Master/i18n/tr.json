@@ -502,7 +502,10 @@
       "killed": "{pid} işlemi sonlandırıldı.",
       "retryDelete": "Silmeyi yeniden dene",
       "deleteOnReboot": "Yeniden başlatıldığında sil",
-      "scheduledReboot": "Bir sonraki Windows yeniden başlatmasında silinmek üzere {count} öğe(ler)i planlandı."
+      "scheduledReboot": "Bir sonraki Windows yeniden başlatmasında silinmek üzere {count} öğe(ler)i planlandı.",
+      "unlock": "Kilidi aç",
+      "unlocked": "{count} kilit açıldı.",
+      "unlockNone": "Hiçbir kilit açılamadı. İşlemi sonlandırmayı veya yönetici olarak çalıştırmayı deneyin."
     },
     "createHandler": {
       "button": "İşleyici oluştur",

@@ -2378,6 +2378,12 @@ export interface MessageParamsMap {
   'library.lockedFolder.terminated': undefined;
   /** Folder is locked by running processes */
   'library.lockedFolder.title': undefined;
+  /** Unlock it */
+  'library.lockedFolder.unlock': undefined;
+  /** Could not unlock any handles. Try terminating the process or running as administrator. */
+  'library.lockedFolder.unlockNone': undefined;
+  /** Unlocked {count} handle(s). */
+  'library.lockedFolder.unlocked': { count: ParamValue };
   /** Handler notes */
   'library.notes.defaultTitle': undefined;
   /** {file}, by {maintainer} */

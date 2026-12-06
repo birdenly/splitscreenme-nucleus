@@ -60,6 +60,22 @@ export function LockedFolderDialog({
     }
   };
 
+  const unlock = async () => {
+    setBusy(true);
+    try {
+      const closed = await run(() => bridge.library.unlockFolder({ path: state.path }));
+      if (closed === undefined) return;
+      if (closed > 0) {
+        toast(t('library.lockedFolder.unlocked', { count: closed }));
+        await onRetry();
+      } else {
+        toast(t('library.lockedFolder.unlockNone'), { icon: 'warning' });
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const retry = async () => {
     setBusy(true);
     try {
@@ -102,6 +118,10 @@ export function LockedFolderDialog({
         <Button variant="ghost" onClick={() => void scheduleReboot()} disabled={busy} data-nav>
           <Icon name="clock" />
           {t('library.lockedFolder.deleteOnReboot')}
+        </Button>
+        <Button variant="default" onClick={() => void unlock()} disabled={busy} data-nav>
+          <Icon name="unlock" />
+          {t('library.lockedFolder.unlock')}
         </Button>
         <Button variant="primary" onClick={() => void retry()} disabled={busy} data-nav>
           <Icon name="refresh" />

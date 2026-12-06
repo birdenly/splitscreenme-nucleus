@@ -485,7 +485,10 @@
       "killed": "{pid} 프로세스가 종료되었습니다.",
       "retryDelete": "삭제 재시도",
       "deleteOnReboot": "재부팅 시 삭제",
-      "scheduledReboot": "다음 Windows 재부팅 시 삭제되도록 예약된 {count} 항목입니다."
+      "scheduledReboot": "다음 Windows 재부팅 시 삭제되도록 예약된 {count} 항목입니다.",
+      "unlock": "잠금 해제",
+      "unlocked": "{count}개의 핸들을 해제했습니다.",
+      "unlockNone": "잠금을 해제할 수 없습니다. 프로세스를 종료하거나 관리자 권한으로 실행해 보세요."
     },
     "createHandler": {
       "button": "핸들러 생성",

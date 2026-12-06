@@ -501,7 +501,10 @@
       "killed": "Process {pid} terminated.",
       "retryDelete": "Retry delete",
       "deleteOnReboot": "Delete on reboot",
-      "scheduledReboot": "Scheduled {count} item(s) for deletion on next Windows reboot."
+      "scheduledReboot": "Scheduled {count} item(s) for deletion on next Windows reboot.",
+      "unlock": "Unlock it",
+      "unlocked": "Unlocked {count} handle(s).",
+      "unlockNone": "Could not unlock any handles. Try terminating the process or running as administrator."
     },
     "createHandler": {
       "button": "Create handler",

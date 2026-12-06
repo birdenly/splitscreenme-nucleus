@@ -519,7 +519,10 @@
       "killed": "Processus {pid} terminé.",
       "retryDelete": "Réessayez de supprimer",
       "deleteOnReboot": "Supprimer au redémarrage",
-      "scheduledReboot": "Élément(s) {count} planifié(s) pour suppression au prochain redémarrage de Windows."
+      "scheduledReboot": "Élément(s) {count} planifié(s) pour suppression au prochain redémarrage de Windows.",
+      "unlock": "Déverrouiller",
+      "unlocked": "{count} verrou(s) libéré(s).",
+      "unlockNone": "Impossible de libérer les verrous. Essayez de fermer le processus ou d'exécuter en administrateur."
     },
     "createHandler": {
       "button": "Créer un gestionnaire",

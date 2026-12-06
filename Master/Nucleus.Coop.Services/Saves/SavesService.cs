@@ -179,7 +179,11 @@ namespace Nucleus.Coop.Services.Saves
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
-                throw new BridgeException(BridgeErrorKind.Conflict, I18n.T("host.library.errors.deleteFailed", new { folder = path, error = e.Message }), new { reason = "deleteFailed", path });
+                List<LockingProcess> lockingProcesses = LockedFolderUnlocker.FindLockingProcesses(path);
+                throw new BridgeException(
+                    BridgeErrorKind.Conflict,
+                    I18n.T("host.library.errors.deleteFailed", new { folder = path, error = e.Message }),
+                    new { reason = "filesLocked", path, lockingProcesses });
             }
 
             return List();

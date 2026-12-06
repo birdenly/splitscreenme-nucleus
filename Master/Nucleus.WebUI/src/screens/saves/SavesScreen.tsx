@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { bridge, type GameSavesInfo, type SaveSlotInfo, type SavesSnapshot } from '@/bridge';
+import { bridge, BridgeError, type GameSavesInfo, type SaveSlotInfo, type SavesSnapshot } from '@/bridge';
 import { useI18n } from '@/i18n';
 import { useRun } from '@/lib/bridge-ui';
 import { useLibrary } from '@/lib/library';
 import { useScreenChrome } from '@/shell/chrome';
+import { LockedFolderDialog, type LockedFolderState, type LockingProcess } from '@/screens/library/LockedFolderDialog';
 import { Button, Dialog, Icon, MiniSelect, Pane, Spinner, Switch, cn, useConfirm, useToast } from '@/ui';
 
 const SYSTEM_PROFILE_TOKEN = '__system__';
@@ -30,6 +31,7 @@ export default function SavesScreen() {
   const [query, setQuery] = useState('');
   const [busyPath, setBusyPath] = useState<string | null>(null);
   const [transferSlot, setTransferSlot] = useState<{ game: GameSavesInfo; slot: SaveSlotInfo } | null>(null);
+  const [lockedState, setLockedState] = useState<(LockedFolderState & { owner: string }) | null>(null);
   const [openSaves, setOpenSaves] = useState(true);
   const [openConfigs, setOpenConfigs] = useState(true);
 
@@ -119,10 +121,22 @@ export default function SavesScreen() {
 
     setBusyPath(slot.path);
     try {
-      const updated = await run(() => bridge.saves.deleteFolderAsync({ path: slot.path }));
-      if (updated) {
-        setSnapshot(updated);
-        toast(t('saves.deletedToast', { player: owner }));
+      const updated = await bridge.saves.deleteFolderAsync({ path: slot.path });
+      setSnapshot(updated);
+      setLockedState(null);
+      toast(t('saves.deletedToast', { player: owner }));
+    } catch (err) {
+      const data = err instanceof BridgeError ? (err.data as { reason?: string; path?: string; lockingProcesses?: LockingProcess[] } | undefined) : undefined;
+      if (data?.reason === 'filesLocked' && data.path) {
+        setLockedState({
+          path: data.path,
+          processes: data.lockingProcesses ?? [],
+          itemId: slot.path,
+          actionLabel: t('saves.delete'),
+          owner,
+        });
+      } else {
+        await run(() => Promise.reject(err));
       }
     } finally {
       setBusyPath(null);
@@ -286,6 +300,28 @@ export default function SavesScreen() {
           }}
         />
       )}
+
+      <LockedFolderDialog
+        state={lockedState}
+        onClose={() => setLockedState(null)}
+        onRetry={async () => {
+          if (!lockedState) return;
+          try {
+            const updated = await bridge.saves.deleteFolderAsync({ path: lockedState.path });
+            setSnapshot(updated);
+            const owner = lockedState.owner;
+            setLockedState(null);
+            toast(t('saves.deletedToast', { player: owner }));
+          } catch (err) {
+            const data = err instanceof BridgeError ? (err.data as { reason?: string; path?: string; lockingProcesses?: LockingProcess[] } | undefined) : undefined;
+            if (data?.reason === 'filesLocked' && data.path) {
+              setLockedState({ ...lockedState, processes: data.lockingProcesses ?? [] });
+            } else {
+              await run(() => Promise.reject(err));
+            }
+          }
+        }}
+      />
     </div>
   );
 }

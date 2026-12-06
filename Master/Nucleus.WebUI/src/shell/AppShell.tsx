@@ -4,6 +4,7 @@ import { FileDrop } from '@/features/file-drop';
 import { FirstRunLanguageDialog } from '@/features/language';
 import { FirstRunSetupChecksDialog } from '@/features/initial-checks';
 import { NoticeDialog } from '@/features/notices';
+import { GlobalLockedFolderDialog } from '@/features/locked-folder';
 import { useT } from '@/i18n';
 import { offlineBannerState, useHubRetry, useHubStatusSync, type HubKnown } from '@/lib/hub-status';
 import { setupPath } from '@/lib/library';
@@ -77,6 +78,7 @@ function ShellBody() {
         <CommandPalette open={palette} onClose={() => setPalette(false)} />
         <FileDrop />
         <NoticeDialog />
+        <GlobalLockedFolderDialog />
         <FirstRunLanguageDialog />
         <FirstRunSetupChecksDialog />
       </CouchNavProvider>

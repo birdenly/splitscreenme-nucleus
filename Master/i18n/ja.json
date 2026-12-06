@@ -485,7 +485,10 @@
       "killed": "プロセス {pid} が終了しました。",
       "retryDelete": "削除を再試行します",
       "deleteOnReboot": "再起動時に削除",
-      "scheduledReboot": "次回の Windows 再起動時に {count} 項目を削除するようスケジュール設定しました。"
+      "scheduledReboot": "次回の Windows 再起動時に {count} 項目を削除するようスケジュール設定しました。",
+      "unlock": "ロック解除",
+      "unlocked": "{count} 件のハンドルを解放しました。",
+      "unlockNone": "ロックを解除できませんでした。プロセスを終了するか、管理者として実行してください。"
     },
     "createHandler": {
       "button": "ハンドラーの作成",

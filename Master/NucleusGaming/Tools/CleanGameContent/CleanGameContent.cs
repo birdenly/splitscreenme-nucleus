@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System;
 using System.IO;
@@ -13,6 +13,11 @@ namespace Nucleus.Gaming
 {
     public static class CleanGameContent
     {
+        /// <summary>
+        /// Optional host callback invoked when automatic content cleanup fails because files are locked
+        /// (receives game GUID and locked folder path). When set, replaces the legacy "Risk of crash!" notice.
+        /// </summary>
+        public static Action<string, string> LockedFolderHandler;
 
         /// <summary>
         /// Kills the game's leftover processes, then deletes its content folder in the background. The task's result says
@@ -107,9 +112,17 @@ namespace Nucleus.Gaming
 
                         if (reportLockedFiles)
                         {
-                            string title = T("engine.gameContent.lockedFiles.title");
-                            string message = LockedFilesMessage(path);
-                            Task.Run(() => UserPrompts.Notice(title, message, false, PromptOrigin.Setup, PromptIcon.Warning));
+                            Action<string, string> handler = LockedFolderHandler;
+                            if (handler != null)
+                            {
+                                Task.Run(() => handler(currentGameInfo.GUID, path));
+                            }
+                            else
+                            {
+                                string title = T("engine.gameContent.lockedFiles.title");
+                                string message = LockedFilesMessage(path);
+                                Task.Run(() => UserPrompts.Notice(title, message, false, PromptOrigin.Setup, PromptIcon.Warning));
+                            }
                         }
 
                         return false;

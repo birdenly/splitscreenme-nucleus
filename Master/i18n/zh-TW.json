@@ -485,7 +485,10 @@
       "killed": "進程 {pid} 終止。",
       "retryDelete": "重試刪除",
       "deleteOnReboot": "重新啟動時刪除",
-      "scheduledReboot": "計劃在下次 Windows 重新啟動時刪除 {count} 項目。"
+      "scheduledReboot": "計劃在下次 Windows 重新啟動時刪除 {count} 項目。",
+      "unlock": "解鎖",
+      "unlocked": "已釋放 {count} 個佔用控制代碼。",
+      "unlockNone": "無法釋放佔用控制代碼。請嘗試結束處理程序或以系統管理員身分執行。"
     },
     "createHandler": {
       "button": "建立處理程序",

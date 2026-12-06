@@ -485,7 +485,10 @@
       "killed": "Quá trình {pid} đã chấm dứt.",
       "retryDelete": "Thử xóa lại",
       "deleteOnReboot": "Xóa khi khởi động lại",
-      "scheduledReboot": "Đã lên lịch {count} mục để xóa trong lần khởi động lại Windows tiếp theo."
+      "scheduledReboot": "Đã lên lịch {count} mục để xóa trong lần khởi động lại Windows tiếp theo.",
+      "unlock": "Mở khóa",
+      "unlocked": "Đã mở khóa {count} khóa tệp.",
+      "unlockNone": "Không thể mở khóa. Hãy thử kết thúc tiến trình hoặc chạy với quyền quản trị viên."
     },
     "createHandler": {
       "button": "Tạo trình xử lý",

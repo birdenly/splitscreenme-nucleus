@@ -485,7 +485,10 @@
       "killed": "进程 {pid} 终止。",
       "retryDelete": "重试删除",
       "deleteOnReboot": "重启时删除",
-      "scheduledReboot": "计划在下次 Windows 重新启动时删除 {count} 项目。"
+      "scheduledReboot": "计划在下次 Windows 重新启动时删除 {count} 项目。",
+      "unlock": "解锁",
+      "unlocked": "已释放 {count} 个占用句柄。",
+      "unlockNone": "无法释放占用句柄。请尝试结束进程或以管理员身份运行。"
     },
     "createHandler": {
       "button": "创建处理程序",
