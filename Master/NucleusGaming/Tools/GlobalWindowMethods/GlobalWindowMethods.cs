@@ -1932,30 +1932,60 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
             SetWindowText(proc.NucleusGetMainWindowHandle(), windowTitle);
         }
 
+        private static readonly object showHideLock = new object();
+
         public static void ShowHideWindows()
         {
+            ShowHideWindowsInternal(forceHide: null, bypassInputLock: false);
+        }
+
+        /// <summary>Idempotently minimizes/drops game windows out of topmost. Returns true if windows were hidden.</summary>
+        public static bool HideGameWindows(bool bypassInputLock = false)
+        {
+            return ShowHideWindowsInternal(forceHide: true, bypassInputLock: bypassInputLock);
+        }
+
+        /// <summary>Idempotently restores minimized game windows. Returns true if windows were restored.</summary>
+        public static bool ShowGameWindows(bool bypassInputLock = false)
+        {
+            return ShowHideWindowsInternal(forceHide: false, bypassInputLock: bypassInputLock);
+        }
+
+        private static bool ShowHideWindowsInternal(bool? forceHide, bool bypassInputLock)
+        {
+            lock (showHideLock)
+            {
             var handlerInstance = GenericGameHandler.Instance;
 
             if (handlerInstance == null)
             {
-                return;
+                return false;
             }
 
-            if (LockInputRuntime.IsLocked)
+            if (!bypassInputLock && LockInputRuntime.IsLocked)
             {
                 Globals.MainOSD.Show(1600, T("engine.osd.unlockInputsFirstKey", new { key = App_Hotkeys.LockInputs }));
-                return;
+                return false;
             }
 
             if (handlerInstance.profile.DevicesList.All(pl => pl.ProcessData == null))
             {
-                Globals.MainOSD.Show(1600, T("engine.osd.cantBeUsedNow"));
-                return;//return until atleast 1 player processdata is set 
+                if (!bypassInputLock)
+                {
+                    Globals.MainOSD.Show(1600, T("engine.osd.cantBeUsedNow"));
+                }
+                return false;//return until atleast 1 player processdata is set 
+            }
+
+            bool wantHide = forceHide ?? TopMostToggle;
+            if (forceHide.HasValue && forceHide.Value != TopMostToggle)
+            {
+                return false;
             }
 
             int windowsFound = 0;
 
-            if (TopMostToggle)
+            if (wantHide)
             {
                 try
                 {                  
@@ -2006,11 +2036,11 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                     TopMostToggle = false;
                 }
             }
-            else if (!TopMostToggle)
+            else
             {
                 if(!handlerInstance.profile.DevicesList.Any(p => p.IsMinimized))
                 {
-                    return;
+                    return false;
                 }
 
                 TaskbarState.Hide.Invoke();
@@ -2058,6 +2088,9 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                     Globals.MainOSD.Show(1600, T("engine.osd.windowsRestored"));
                     TopMostToggle = true;
                 }
+            }
+
+            return windowsFound > 0;
             }
         }
 

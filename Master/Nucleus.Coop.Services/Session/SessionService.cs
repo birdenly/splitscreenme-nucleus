@@ -798,17 +798,21 @@ namespace Nucleus.Coop.Services.Session
                 // Maximize Nucleus behind the games first so when the game windows drop, Nucleus is already in place.
                 shell.SetMaximized(true);
 
-                // Drop game windows out of topmost (same as Ctrl+T) so they do not fight Nucleus for focus.
-                hidWindowsForQuickMenu = true;
+                // Drop game windows out of topmost idempotently so they do not fight Nucleus for focus.
+                hidWindowsForQuickMenu = false;
                 Thread dropThread = new Thread(() =>
                 {
                     try
                     {
-                        GlobalWindowMethods.ShowHideWindows();
+                        bool didHide = GlobalWindowMethods.HideGameWindows(bypassInputLock: true);
+                        if (didHide)
+                        {
+                            hidWindowsForQuickMenu = true;
+                        }
                     }
                     catch (Exception e)
                     {
-                        ServiceLog.Warn("session: ShowHideWindows failed while opening Quick Menu", e);
+                        ServiceLog.Warn("session: HideGameWindows failed while opening Quick Menu", e);
                     }
 
                     setup.Post(() =>
@@ -842,7 +846,7 @@ namespace Nucleus.Coop.Services.Session
                     {
                         try
                         {
-                            GlobalWindowMethods.ShowHideWindows();
+                            GlobalWindowMethods.ShowGameWindows(bypassInputLock: true);
                             GlobalWindowMethods.ChangeForegroundWindow();
                         }
                         catch (Exception e)
