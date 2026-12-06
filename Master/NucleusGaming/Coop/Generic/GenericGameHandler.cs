@@ -4332,6 +4332,15 @@ namespace Nucleus.Gaming
                 return;
             }
 
+            // Give the game a short moment to settle its initial display mode before inspecting window bounds/style.
+            Thread.Sleep(300);
+
+            if (!IsWindowFullscreen(hwnd, out string modeInfo))
+            {
+                Log($"AltEnterBetweenInstances: skipped for player {player.PlayerID + 1} (PID {instanceProc.Id}, HWND 0x{hwnd.ToInt64():X}) -> already windowed ({modeInfo}).");
+                return;
+            }
+
             const uint WM_SYSKEYDOWN = 0x0104;
             const uint WM_SYSKEYUP = 0x0105;
             const uint WM_SYSCHAR = 0x0106;
@@ -4343,8 +4352,48 @@ namespace Nucleus.Gaming
             PostMessage(hwnd, WM_SYSCHAR, new IntPtr(VK_RETURN), lParamDown);
             bool sentUp = PostMessage(hwnd, WM_SYSKEYUP, new IntPtr(VK_RETURN), lParamUp);
 
-            Log($"AltEnterBetweenInstances: player {player.PlayerID + 1} (PID {instanceProc.Id}, HWND 0x{hwnd.ToInt64():X}) -> down={sentDown}, up={sentUp}");
+            Log($"AltEnterBetweenInstances: player {player.PlayerID + 1} (PID {instanceProc.Id}, HWND 0x{hwnd.ToInt64():X}, {modeInfo}) -> down={sentDown}, up={sentUp}");
         }
+
+        private static bool IsWindowFullscreen(IntPtr hwnd, out string info)
+        {
+            info = "unknown";
+            if (!GetWindowRect(hwnd, out AltEnterRect rect))
+            {
+                return true;
+            }
+
+            int width = rect.Right - rect.Left;
+            int height = rect.Bottom - rect.Top;
+            Rectangle monitor = System.Windows.Forms.Screen.FromHandle(hwnd).Bounds;
+            uint style = User32Interop.GetWindowLong(hwnd, -16); // GWL_STYLE
+            const uint WS_CAPTION = 0x00C00000;
+            bool hasCaption = (style & WS_CAPTION) == WS_CAPTION;
+
+            info = $"{width}x{height} on {monitor.Width}x{monitor.Height}, caption={hasCaption}";
+
+            bool coversMonitor =
+                rect.Left <= monitor.Left &&
+                rect.Top <= monitor.Top &&
+                rect.Right >= monitor.Right &&
+                rect.Bottom >= monitor.Bottom;
+
+            bool matchesMonitorSize = width >= monitor.Width && height >= monitor.Height;
+
+            return coversMonitor || (matchesMonitorSize && !hasCaption);
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct AltEnterRect
+        {
+            public int Left;
+            public int Top;
+            public int Right;
+            public int Bottom;
+        }
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern bool GetWindowRect(IntPtr hWnd, out AltEnterRect lpRect);
 
         [DllImport("user32.dll", SetLastError = true)]
         private static extern bool PostMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
