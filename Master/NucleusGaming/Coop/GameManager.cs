@@ -182,6 +182,8 @@ namespace Nucleus.Gaming
             AsyncSaveUser(userProfile);
         }
 
+        public void ReloadUserProfile() => LoadUser();
+
         private void LoadUser()
         {
             string userProfile = GetUserProfilePath();

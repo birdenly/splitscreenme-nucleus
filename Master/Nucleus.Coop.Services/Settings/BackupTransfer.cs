@@ -7,10 +7,12 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Nucleus.Bridge;
 using Nucleus.Bridge.Contracts;
 using Nucleus.Coop.Services.Startup;
 using Nucleus.Gaming;
 using Nucleus.Gaming.Coop;
+using Nucleus.Gaming.Localization;
 
 namespace Nucleus.Coop.Services.Settings;
 
@@ -148,6 +150,11 @@ internal static class BackupTransfer
 
     public static async Task<BackupResult> ImportAsync(NucleusCore core, CancellationToken cancellationToken)
     {
+        if (NucleusCore.SessionRunning)
+        {
+            throw new BridgeException(BridgeErrorKind.Conflict, I18n.T("host.library.errors.sessionRunning"), new { reason = "sessionRunning" });
+        }
+
         using OpenFileDialog dialog = new OpenFileDialog
         {
             Title = "Import Nucleus Co-op Backup",
@@ -184,7 +191,14 @@ internal static class BackupTransfer
                     continue;
                 }
 
-                string normalizedEntry = entry.FullName.Replace('/', Path.DirectorySeparatorChar);
+                string normalizedEntry = entry.FullName.Replace('/', Path.DirectorySeparatorChar).TrimStart(Path.DirectorySeparatorChar);
+                if (!IsAllowedBackupEntry(normalizedEntry))
+                {
+                    ServiceLog.Warn($"backup import rejected disallowed path '{entry.FullName}'");
+                    done++;
+                    continue;
+                }
+
                 string target;
                 string allowedPrefix;
                 if (normalizedEntry.StartsWith("user-saves" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
@@ -229,6 +243,15 @@ internal static class BackupTransfer
             return extracted;
         }, cancellationToken);
 
+        try
+        {
+            GameManager.Instance?.ReloadUserProfile();
+        }
+        catch (Exception ex)
+        {
+            ServiceLog.Warn("backup import: failed to reload userprofile.json after extraction", ex);
+        }
+
         core.Notifier.Everything();
 
         List<string> missing = new List<string>();
@@ -251,6 +274,39 @@ internal static class BackupTransfer
             FileCount = count,
             MissingGameExecutables = missing.Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
         };
+    }
+
+    private static bool IsAllowedBackupEntry(string normalizedEntry)
+    {
+        if (string.IsNullOrWhiteSpace(normalizedEntry))
+        {
+            return false;
+        }
+
+        if (normalizedEntry.StartsWith("user-saves" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        foreach (string allowedFile in RootFiles)
+        {
+            string normFile = allowedFile.Replace('/', Path.DirectorySeparatorChar);
+            if (string.Equals(normalizedEntry, normFile, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        foreach (string allowedFolder in RootFolders)
+        {
+            string normPrefix = allowedFolder.Replace('/', Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            if (normalizedEntry.StartsWith(normPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static void CleanupTemp(string tempZip)
