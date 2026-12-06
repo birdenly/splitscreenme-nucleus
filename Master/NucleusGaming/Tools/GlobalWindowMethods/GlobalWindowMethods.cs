@@ -685,13 +685,15 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                 return;
             }
 
+            var updatedOwnerTypes = new Dictionary<UserScreen, UserScreenType>();
+
             for (int i = 0; i < players.Count; i++)
             {
                 PlayerInfo p = players[i];
 
                 ProcessData data = p.ProcessData;
 
-                if (data == null)
+                if (data == null || data.HWnd == null || p.Owner == null)
                 {
                     continue;
                 }
@@ -753,7 +755,7 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                                 // break;
                             }
 
-                            p.Owner.Type = UserScreenType.DualVertical;
+                            updatedOwnerTypes[p.Owner] = UserScreenType.DualVertical;
                         }
                     }                
                 }
@@ -797,11 +799,16 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                                 p.MonitorBounds = Win;
                             }
 
-                            p.Owner.Type = UserScreenType.DualHorizontal;                       
+                            updatedOwnerTypes[p.Owner] = UserScreenType.DualHorizontal;                       
                         }
                     }
              
                 }
+            }
+
+            foreach (var kv in updatedOwnerTypes)
+            {
+                kv.Key.Type = kv.Value;
             }
         }
 
