@@ -21,10 +21,11 @@ public static class DInputManager
     private static List<DeviceInstance> devicesList = new List<DeviceInstance>();
     private static bool INITIALIZED;
 
-    //Each Init starts one watcher thread for the current generation; a refresh bumps it, so the previous watcher exits
-    //(it used to keep looping: one more thread per "Refresh devices", all changing the lists).
+    //Each Refresh bumps generation so the single watcher thread immediately re-initializes the device list.
     private static int generation;
-    private static CancellationTokenSource watcherCts;
+    private static SynchronizationContext currentSyncContext;
+    private static bool watcherRunning;
+    private static readonly AutoResetEvent refreshSignal = new AutoResetEvent(false);
 
     private static int activeWatchers;
 
@@ -45,10 +46,6 @@ public static class DInputManager
 
     public static void Init(SynchronizationContext syncContext)
     {
-        DirectInput di;
-        int gen;
-        CancellationTokenSource cts;
-
         lock (sync)
         {
             if (INITIALIZED)
@@ -56,19 +53,28 @@ public static class DInputManager
                 return;
             }
 
-            di = dinput = new DirectInput();
-            gen = ++generation;
-            watcherCts = cts = new CancellationTokenSource();
+            currentSyncContext = syncContext;
+            if (dinput == null)
+            {
+                dinput = new DirectInput();
+            }
+
+            generation++;
             INITIALIZED = true;
+
+            if (!watcherRunning)
+            {
+                watcherRunning = true;
+                Thread di_Loop = new Thread(WatchDevicesLoop)
+                {
+                    IsBackground = true,
+                    Name = "Nucleus DirectInput watcher",
+                };
+                di_Loop.Start();
+            }
+
+            refreshSignal.Set();
         }
-
-        Thread di_Loop = new Thread(() => WatchDevicesList(syncContext, di, gen, cts))
-        {
-            IsBackground = true,
-            Name = "Nucleus DirectInput watcher",
-        };
-
-        di_Loop.Start();
     }
 
     public static void Refresh(SynchronizationContext syncContext)
@@ -83,11 +89,8 @@ public static class DInputManager
             d_joysticksList.Clear();
             devicesList.Clear();
 
-            generation++;//stops the current watcher
-            CancellationTokenSource oldCts = watcherCts;
-            watcherCts = null;
+            generation++;//forces the single watcher thread to re-initialize
             INITIALIZED = false;
-            try { oldCts?.Cancel(); } catch { }
         }
 
         Init(syncContext);
@@ -96,40 +99,51 @@ public static class DInputManager
     private static void Refresh_DInput_CallBack(SynchronizationContext syncContext)
     {
         // Post the method callback to DevicesFunctions thread(main thread)
-        syncContext.Post(_ =>
+        syncContext?.Post(_ =>
         {
             DevicesFunctions.RefreshDInput(syncContext);
 
         }, null);
     }
 
-    private static bool IsCurrent(int gen)
-    {
-        lock (sync)
-        {
-            return gen == generation && INITIALIZED;
-        }
-    }
-
-    private static void WatchDevicesList(SynchronizationContext syncContext, DirectInput di, int gen, CancellationTokenSource cts)
+    private static void WatchDevicesLoop()
     {
         //Devices that can't be opened: not reported as "new" on every pass (that would refresh everything twice a second).
         HashSet<Guid> failed = new HashSet<Guid>();
-        CancellationToken token = cts.Token;
+        int lastInitGen = -1;
 
         Interlocked.Increment(ref activeWatchers);
 
         try
         {
-            if (!IsCurrent(gen) || token.IsCancellationRequested)
+            while (true)
             {
-                return;
-            }
+                DirectInput di;
+                SynchronizationContext syncContext;
+                int gen;
+                bool initialized;
 
-            InitJoystickList(di, gen, failed);
+                lock (sync)
+                {
+                    di = dinput;
+                    syncContext = currentSyncContext;
+                    gen = generation;
+                    initialized = INITIALIZED;
+                }
 
-            while (IsCurrent(gen) && !token.IsCancellationRequested)
-            {
+                if (!initialized || di == null)
+                {
+                    refreshSignal.WaitOne(1000);
+                    continue;
+                }
+
+                if (gen != lastInitGen)
+                {
+                    failed.Clear();
+                    InitJoystickList(di, gen, failed);
+                    lastInitGen = gen;
+                }
+
                 IList<DeviceInstance> watchList = di.GetDevices(DeviceClass.GameControl, DeviceEnumerationFlags.AttachedOnly);
                 bool refresh = false;
 
@@ -137,7 +151,7 @@ public static class DInputManager
                 {
                     if (gen != generation)
                     {
-                        return;
+                        continue;
                     }
 
                     // Check for newly connected devices
@@ -191,14 +205,10 @@ public static class DInputManager
                 if (refresh)
                 {
                     Refresh_DInput_CallBack(syncContext);
-                    return;
                 }
 
                 //One pass a second is enough to see a pad plugged or unplugged (Nucleus 2.5: fewer wake-ups).
-                if (token.WaitHandle.WaitOne(1000))
-                {
-                    break;
-                }
+                refreshSignal.WaitOne(1000);
             }
         }
         catch (Exception e)
@@ -214,7 +224,10 @@ public static class DInputManager
         }
         finally
         {
-            try { cts.Dispose(); } catch { }
+            lock (sync)
+            {
+                watcherRunning = false;
+            }
             Interlocked.Decrement(ref activeWatchers);
         }
     }
