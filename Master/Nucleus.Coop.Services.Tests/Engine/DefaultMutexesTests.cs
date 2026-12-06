@@ -14,7 +14,8 @@ namespace Nucleus.Coop.Services.Tests.Engine
             Assert.Contains("unity", patterns);
             Assert.Contains("singleinstance", patterns);
             Assert.Contains("alreadyrunning", patterns);
-            Assert.Contains("mutex", patterns);
+            Assert.DoesNotContain("mutex", patterns);
+            Assert.DoesNotContain("instance", patterns);
             Assert.Contains("MyGame", patterns);
             Assert.Contains("My Game!", patterns);
             Assert.Equal(patterns.Length, new System.Collections.Generic.HashSet<string>(patterns, System.StringComparer.OrdinalIgnoreCase).Count);
@@ -37,7 +38,7 @@ namespace Nucleus.Coop.Services.Tests.Engine
         [InlineData(@"\Sessions\1\BaseNamedObjects\ValvePlatformWaitMutex", true)]
         [InlineData(@"\Sessions\1\BaseNamedObjects\RainbowSixVegasIsRunning", true)]
         [InlineData(@"\Sessions\1\BaseNamedObjects\SomeGameSingleInstance", true)]
-        [InlineData(@"\Sessions\1\BaseNamedObjects\AppInstanceCheck", true)]
+        [InlineData(@"\Sessions\1\BaseNamedObjects\NVIDIA_D3D_Mutex", false)]
         [InlineData(@"\Sessions\1\BaseNamedObjects\CoolGame_Running", true)]
         [InlineData(@"\Sessions\1\BaseNamedObjects\COOLGAME_LOCK", true)]
         [InlineData(@"\Sessions\1\BaseNamedObjects\UnrelatedHandle", false)]
