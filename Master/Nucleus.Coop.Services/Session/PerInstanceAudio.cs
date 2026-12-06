@@ -144,26 +144,32 @@ namespace Nucleus.Coop.Services.Session
             muted = false;
             volume = 100;
             uint targetPid = (uint)pid;
+            bool found = false;
 
             try
             {
                 using (MMDeviceEnumerator enumerator = new MMDeviceEnumerator())
                 {
-                    foreach (MMDevice device in enumerator.EnumerateAudioEndPoints(DataFlow.Render, DeviceState.Active))
+                    MMDeviceCollection devices = enumerator.EnumerateAudioEndPoints(DataFlow.Render, DeviceState.Active);
+                    for (int d = 0; d < devices.Count; d++)
                     {
-                        using (device)
+                        using (MMDevice device = devices[d])
                         {
+                            if (found) continue;
+
                             SessionCollection? sessions = device.AudioSessionManager?.Sessions;
                             if (sessions == null) continue;
 
                             for (int i = 0; i < sessions.Count; i++)
                             {
-                                AudioSessionControl session = sessions[i];
-                                if (session.GetProcessID == targetPid)
+                                using (AudioSessionControl session = sessions[i])
                                 {
-                                    muted = session.SimpleAudioVolume.Mute;
-                                    volume = (int)Math.Round(session.SimpleAudioVolume.Volume * 100f);
-                                    return true;
+                                    if (!found && session.GetProcessID == targetPid)
+                                    {
+                                        muted = session.SimpleAudioVolume.Mute;
+                                        volume = (int)Math.Round(session.SimpleAudioVolume.Volume * 100f);
+                                        found = true;
+                                    }
                                 }
                             }
                         }
@@ -175,7 +181,7 @@ namespace Nucleus.Coop.Services.Session
                 ServiceLog.Warn($"session audio: failed to read CoreAudio for PID {pid}", ex);
             }
 
-            return false;
+            return found;
         }
 
         private static bool TryWriteCoreAudio(int pid, bool muted, int volume)
@@ -188,21 +194,24 @@ namespace Nucleus.Coop.Services.Session
             {
                 using (MMDeviceEnumerator enumerator = new MMDeviceEnumerator())
                 {
-                    foreach (MMDevice device in enumerator.EnumerateAudioEndPoints(DataFlow.Render, DeviceState.Active))
+                    MMDeviceCollection devices = enumerator.EnumerateAudioEndPoints(DataFlow.Render, DeviceState.Active);
+                    for (int d = 0; d < devices.Count; d++)
                     {
-                        using (device)
+                        using (MMDevice device = devices[d])
                         {
                             SessionCollection? sessions = device.AudioSessionManager?.Sessions;
                             if (sessions == null) continue;
 
                             for (int i = 0; i < sessions.Count; i++)
                             {
-                                AudioSessionControl session = sessions[i];
-                                if (session.GetProcessID == targetPid)
+                                using (AudioSessionControl session = sessions[i])
                                 {
-                                    session.SimpleAudioVolume.Mute = muted;
-                                    session.SimpleAudioVolume.Volume = scalar;
-                                    foundAny = true;
+                                    if (session.GetProcessID == targetPid)
+                                    {
+                                        session.SimpleAudioVolume.Mute = muted;
+                                        session.SimpleAudioVolume.Volume = scalar;
+                                        foundAny = true;
+                                    }
                                 }
                             }
                         }
