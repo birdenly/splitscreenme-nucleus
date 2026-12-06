@@ -1095,15 +1095,27 @@ namespace Nucleus.Gaming.Tools.Steam
             List<string> found = new List<string>();
             try
             {
-                // 1. Check direct <root>/<appId>/achievements.json first
-                string direct = Path.Combine(rootDir, appId, "achievements.json");
-                if (File.Exists(direct))
+                // Priority 1: direct steam_settings / local_save / appId paths next to steam_api(64).dll (zero directory walking).
+                string[] directCandidates =
                 {
-                    found.Add(direct);
+                    Path.Combine(rootDir, "steam_settings", appId, "achievements.json"),
+                    Path.Combine(rootDir, "steam_settings", "achievements.json"),
+                    Path.Combine(rootDir, "local_save", appId, "achievements.json"),
+                    Path.Combine(rootDir, appId, "achievements.json"),
+                };
+                foreach (string direct in directCandidates)
+                {
+                    if (File.Exists(direct) && !found.Contains(direct))
+                    {
+                        found.Add(direct);
+                    }
+                }
+                if (found.Count > 0)
+                {
                     return found;
                 }
 
-                // 2. Only walk subdirectories whose name matches Steam/emulator/save keywords (max depth 3)
+                // Priority 2: shallow walk (max depth 2) limited to Steam/emulator/save subdirectories next to steam_api(64).dll.
                 Queue<Tuple<string, int>> queue = new Queue<Tuple<string, int>>();
                 foreach (string sub in Directory.EnumerateDirectories(rootDir))
                 {
@@ -1150,7 +1162,7 @@ namespace Nucleus.Gaming.Tools.Steam
                         found.Add(nested);
                     }
 
-                    if (depth < 3)
+                    if (depth < 2)
                     {
                         try
                         {
