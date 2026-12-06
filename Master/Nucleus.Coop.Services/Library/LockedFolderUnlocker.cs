@@ -161,7 +161,7 @@ internal static class LockedFolderUnlocker
             long handleCount = Marshal.ReadIntPtr(buffer).ToInt64();
             int entryOffset = IntPtr.Size * 2; // NumberOfHandles + Reserved
             int entrySize = Marshal.SizeOf(typeof(SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX));
-            long maxEntries = (bufferSize - entryOffset) / entrySize;
+            long maxEntries = (size - entryOffset) / entrySize;
             if (handleCount < 0 || handleCount > maxEntries)
             {
                 handleCount = Math.Max(0, maxEntries);

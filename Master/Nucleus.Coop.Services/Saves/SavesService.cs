@@ -310,35 +310,63 @@ namespace Nucleus.Coop.Services.Saves
                 game.DocumentsConfigPath,
                 game.DocumentsSavePath);
 
-            var candidates = new List<string>();
-            if (!string.IsNullOrWhiteSpace(paths.UserSave))
-            {
-                candidates.AddRange(GameMenuActions.CollectFolders(paths.UserSave, userProfile: true).Select(f => f.Path));
-            }
-            if (!string.IsNullOrWhiteSpace(paths.UserConfig))
-            {
-                candidates.AddRange(GameMenuActions.CollectFolders(paths.UserConfig, userProfile: true).Select(f => f.Path));
-            }
-            if (!string.IsNullOrWhiteSpace(paths.DocumentsSave))
-            {
-                candidates.AddRange(GameMenuActions.CollectFolders(paths.DocumentsSave, userProfile: false).Select(f => f.Path));
-            }
-            if (!string.IsNullOrWhiteSpace(paths.DocumentsConfig))
-            {
-                candidates.AddRange(GameMenuActions.CollectFolders(paths.DocumentsConfig, userProfile: false).Select(f => f.Path));
-            }
+            string? userSave = string.IsNullOrWhiteSpace(paths.UserSave) ? null : paths.UserSave.TrimStart('\\', '/');
+            string? documentsSave = string.IsNullOrWhiteSpace(paths.DocumentsSave) ? null : paths.DocumentsSave.TrimStart('\\', '/');
+            string? userConfig = string.IsNullOrWhiteSpace(paths.UserConfig) ? null : paths.UserConfig.TrimStart('\\', '/');
+            string? documentsConfig = string.IsNullOrWhiteSpace(paths.DocumentsConfig) ? null : paths.DocumentsConfig.TrimStart('\\', '/');
+            string? steamAppId = string.IsNullOrWhiteSpace(game.SteamID) ? null : game.SteamID.Trim();
 
-            return candidates.Any(p =>
+            string userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            string myDocuments = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            string savesRoot = Globals.NucleusSavesRoot;
+
+            bool Matches(string baseDir, string? rel)
             {
+                if (string.IsNullOrWhiteSpace(baseDir) || string.IsNullOrWhiteSpace(rel))
+                {
+                    return false;
+                }
                 try
                 {
-                    return string.Equals(Path.GetFullPath(p).TrimEnd('\\', '/'), normalizedTarget, StringComparison.OrdinalIgnoreCase);
+                    string full = Path.GetFullPath(Path.Combine(baseDir, rel)).TrimEnd('\\', '/');
+                    return string.Equals(full, normalizedTarget, StringComparison.OrdinalIgnoreCase);
                 }
                 catch
                 {
                     return false;
                 }
-            });
+            }
+
+            if (Matches(userProfile, userSave) || Matches(myDocuments, documentsSave) ||
+                Matches(userProfile, userConfig) || Matches(myDocuments, documentsConfig))
+            {
+                return true;
+            }
+
+            if (Directory.Exists(savesRoot))
+            {
+                foreach (string playerDir in Directory.EnumerateDirectories(savesRoot))
+                {
+                    if (Matches(playerDir, userSave) ||
+                        (documentsSave != null && Matches(Path.Combine(playerDir, "Documents"), documentsSave)) ||
+                        Matches(playerDir, userConfig) ||
+                        (documentsConfig != null && Matches(Path.Combine(playerDir, "Documents"), documentsConfig)))
+                    {
+                        return true;
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(steamAppId))
+                    {
+                        if (Matches(Path.Combine(playerDir, "AppData", "Roaming", "Goldberg SteamEmu Saves"), steamAppId) ||
+                            Matches(Path.Combine(playerDir, "AppData", "Roaming", "GSE Saves"), steamAppId))
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+
+            return false;
         }
 
         private static string ResolveTargetPath(GenericGameInfo game, string kind, string targetPlayer)
