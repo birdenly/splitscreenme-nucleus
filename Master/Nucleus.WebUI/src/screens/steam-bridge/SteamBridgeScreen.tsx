@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { bridge, bridgeQueryKey, useBridgeQuery, type SteamBridgeGame } from '@/bridge';
 import { useT } from '@/i18n';
 import { useRun } from '@/lib/bridge-ui';
+import { useScreenChrome } from '@/shell/chrome';
 import { Button, Dialog, Icon, Pane, Spinner, Switch, cn } from '@/ui';
 
 export default function SteamBridgeScreen() {
@@ -60,6 +61,13 @@ export default function SteamBridgeScreen() {
       await achievementsQuery.refetch();
     }
   };
+
+  useScreenChrome([{ label: t('shell.rail.steamBridge') }], {
+    base: [
+      { button: 'A', label: t('common.select') },
+      { button: 'Y', label: t('steamBridge.refresh'), action: () => void refreshAll() },
+    ],
+  });
 
   const steamRunning = data?.steamRunning ?? false;
   const enabled = data?.enabled ?? false;
@@ -168,7 +176,7 @@ export default function SteamBridgeScreen() {
       >
         <p className="m-0 text-14 leading-[1.5] text-ink-2">{t('steamBridge.warningBody')}</p>
         <div className="mt-4 flex justify-end">
-          <Button variant="primary" data-nav onClick={() => setWarningOpen(false)}>
+          <Button variant="primary" data-nav data-autofocus onClick={() => setWarningOpen(false)}>
             {t('steamBridge.warningConfirm')}
           </Button>
         </div>
@@ -289,7 +297,7 @@ function AchievementsDetail({
       ) : (
         <ul className="m-0 flex-1 list-none divide-y divide-line overflow-y-auto px-5 py-2">
           {data.achievements.map((ach) => (
-            <li key={ach.id} className="flex items-center justify-between gap-4 py-2.5">
+            <li key={ach.id} tabIndex={0} data-nav className="flex items-center justify-between gap-4 rounded-ctl px-2 py-2.5">
               <span className="min-w-0 truncate text-14 font-medium text-ink">{ach.name}</span>
               <span
                 className={cn(

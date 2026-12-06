@@ -18,34 +18,10 @@ export default function LanSessionScreen() {
   const [check, setCheck] = useState<LanCheckResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [checking, setChecking] = useState(false);
+  const [joining, setJoining] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const discover = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    setCheck(null);
-    try {
-      const snapshot = await bridge.lanSession.discover();
-      setSessions(snapshot.sessions);
-      setSelected((current) => snapshot.sessions.find((item) => item.sessionId === current?.sessionId) ?? snapshot.sessions[0] ?? null);
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : t('lanSession.errors.discovery'));
-    } finally {
-      setLoading(false);
-    }
-  }, [t]);
-
-  useEffect(() => {
-    void bridge.lanSession.stopJoin();
-    void discover();
-  }, [discover]);
-
-  useScreenChrome([{ label: t('shell.rail.lanSession') }], {
-    base: [{ button: 'A', label: t('common.select') }, { button: 'Y', label: t('lanSession.refresh') }],
-  });
-
-  const select = async (session: LanSessionInfo) => {
-    setSelected(session);
+  const runCheck = useCallback(async (session: LanSessionInfo) => {
     setChecking(true);
     setCheck(null);
     try {
@@ -55,6 +31,45 @@ export default function LanSessionScreen() {
     } finally {
       setChecking(false);
     }
+  }, [t, toast]);
+
+  const discover = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    setCheck(null);
+    try {
+      const snapshot = await bridge.lanSession.discover();
+      setSessions(snapshot.sessions);
+      let nextSelected: LanSessionInfo | null = null;
+      setSelected((current) => {
+        nextSelected = snapshot.sessions.find((item) => item.sessionId === current?.sessionId) ?? snapshot.sessions[0] ?? null;
+        return nextSelected;
+      });
+      if (nextSelected) {
+        void runCheck(nextSelected);
+      }
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : t('lanSession.errors.discovery'));
+    } finally {
+      setLoading(false);
+    }
+  }, [runCheck, t]);
+
+  useEffect(() => {
+    void bridge.lanSession.stopJoin();
+    void discover();
+  }, [discover]);
+
+  useScreenChrome([{ label: t('shell.rail.lanSession') }], {
+    base: [
+      { button: 'A', label: t('common.select') },
+      { button: 'Y', label: t('lanSession.refresh'), action: () => void discover() },
+    ],
+  });
+
+  const select = async (session: LanSessionInfo) => {
+    setSelected(session);
+    await runCheck(session);
   };
 
   const selectedInLibrary = Boolean(
@@ -62,15 +77,22 @@ export default function LanSessionScreen() {
   );
 
   const handleContinue = async () => {
-    if (!selected) return;
-    if (!selectedInLibrary) {
-      const exePath = await pickExecutable({ gameName: selected.gameName });
-      if (!exePath) return;
-      const added = await addGameAt(exePath, { handlerGameId: selected.gameId });
-      if (!added) return;
+    if (!selected || joining) return;
+    setJoining(true);
+    try {
+      if (!selectedInLibrary) {
+        const exePath = await pickExecutable({ gameName: selected.gameName });
+        if (!exePath) return;
+        const added = await addGameAt(exePath, { handlerGameId: selected.gameId });
+        if (!added) return;
+      }
+      await bridge.lanSession.startJoin({ session: selected });
+      navigate(`/library/${encodeURIComponent(selected.gameId)}/setup`);
+    } catch (reason) {
+      toast(reason instanceof Error ? reason.message : t('lanSession.errors.check'), { icon: 'warning' });
+    } finally {
+      setJoining(false);
     }
-    await bridge.lanSession.startJoin({ session: selected });
-    navigate(`/library/${encodeURIComponent(selected.gameId)}/setup`);
   };
 
   return (
@@ -106,6 +128,7 @@ export default function LanSessionScreen() {
           result={check}
           inLibrary={selectedInLibrary}
           checking={checking}
+          joining={joining}
           onContinue={() => void handleContinue()}
         />
       </div>
@@ -118,17 +141,19 @@ function CheckPanel({
   result,
   inLibrary,
   checking,
+  joining,
   onContinue,
 }: {
   session: LanSessionInfo | null;
   result: LanCheckResult | null;
   inLibrary: boolean;
   checking: boolean;
+  joining: boolean;
   onContinue: () => void;
 }) {
   const { t } = useI18n();
   const playerCount = session?.playerNicknames?.length ?? 0;
-  return <Pane as="section" aria-labelledby="lan-check-title" className="px-6 pt-6 pb-5"><h2 id="lan-check-title" className="type-h3">{t('lanSession.check.title')}</h2>{!session ? <p className="mt-3 text-ink-2">{t('lanSession.check.select')}</p> : <div className="mt-4 grid gap-3"><div className="rounded-ctl bg-pane-2 px-4 py-3 text-13 text-ink-2"><div className="font-semibold text-ink">{session.gameName}</div><div>{t('lanSession.check.playersCount', { count: playerCount })}</div></div>{checking && <div className="flex items-center gap-2 text-ink-2"><Spinner /> {t('lanSession.check.running')}</div>}{result && <CheckResult result={result} inLibrary={inLibrary} />}{result?.canContinue && <Button variant="primary" onClick={onContinue} data-nav>{t('lanSession.check.continue')}</Button>}</div>}</Pane>;
+  return <Pane as="section" aria-labelledby="lan-check-title" className="px-6 pt-6 pb-5"><h2 id="lan-check-title" className="type-h3">{t('lanSession.check.title')}</h2>{!session ? <p className="mt-3 text-ink-2">{t('lanSession.check.select')}</p> : <div className="mt-4 grid gap-3"><div className="rounded-ctl bg-pane-2 px-4 py-3 text-13 text-ink-2"><div className="font-semibold text-ink">{session.gameName}</div><div>{t('lanSession.check.playersCount', { count: playerCount })}</div></div>{checking && <div className="flex items-center gap-2 text-ink-2"><Spinner /> {t('lanSession.check.running')}</div>}{result && <CheckResult result={result} inLibrary={inLibrary} />}{result?.canContinue && <Button variant="primary" onClick={onContinue} disabled={joining} data-nav>{joining && <Spinner />}{t('lanSession.check.continue')}</Button>}</div>}</Pane>;
 }
 
 function CheckResult({ result, inLibrary }: { result: LanCheckResult; inLibrary: boolean }) {

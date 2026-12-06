@@ -111,7 +111,13 @@ export default function LibraryScreen() {
     byFocus: {
       options: plain,
       game: [select, options, favourite, search],
-      update: [select, { button: 'X', label: t('library.hints.updateHandler'), action: () => void runUpdate(byId(focusedId())) }, favourite, search],
+      update: [
+        select,
+        { button: 'X', label: t('library.hints.updateHandler'), action: () => void runUpdate(byId(focusedId())) },
+        { button: 'Menu', label: t('library.hints.gameOptions'), action: openOptions },
+        favourite,
+        search,
+      ],
       missing: [select, options, favourite, search],
       add: plain,
       found: plain,

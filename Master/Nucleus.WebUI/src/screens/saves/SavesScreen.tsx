@@ -57,7 +57,7 @@ export default function SavesScreen() {
   useScreenChrome([{ label: t('shell.rail.saves') }], {
     base: [
       { button: 'A', label: t('common.select') },
-      { button: 'Y', label: t('saves.refresh') },
+      { button: 'Y', label: t('saves.refresh'), action: () => void load() },
     ],
   });
 

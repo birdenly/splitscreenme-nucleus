@@ -176,27 +176,25 @@ export function SplitTestSetupDialog({
         <div className="grid gap-2">
           <div className="grid grid-cols-3 gap-2">
             <div
-              role="button"
-              tabIndex={starting ? -1 : 0}
-              onClick={() => !starting && setSelected(dualOrientation)}
-              onKeyDown={(e) => {
-                if (!starting && (e.key === 'Enter' || e.key === ' ')) {
-                  e.preventDefault();
-                  setSelected(dualOrientation);
-                }
-              }}
               className={cn(
-                'grid cursor-pointer gap-1 rounded-ctl border px-3 py-2 text-left transition',
+                'grid gap-1 rounded-ctl border px-3 py-2 text-left transition',
                 selected === 'dualVertical' || selected === 'dualHorizontal'
                   ? 'border-ink bg-pane-3 text-ink'
                   : 'border-line bg-pane-2 text-ink-2 hover:border-line-strong hover:text-ink',
                 starting && 'pointer-events-none opacity-60',
               )}
             >
-              <div className="flex items-baseline justify-between gap-1">
+              <button
+                type="button"
+                data-nav
+                data-autofocus
+                disabled={starting}
+                onClick={() => setSelected(dualOrientation)}
+                className="flex items-baseline justify-between gap-1 border-0 bg-transparent p-0 text-left text-inherit"
+              >
                 <span className="text-14 font-bold">2 × 1</span>
                 <span className="text-11 text-ink-3">{t('splitCalculator.setup.slots', { count: 2 })}</span>
-              </div>
+              </button>
               <div className="flex gap-1">
                 {(['dualHorizontal', 'dualVertical'] as const).map((orient) => {
                   const activeOrient = dualOrientation === orient;
@@ -204,9 +202,9 @@ export function SplitTestSetupDialog({
                     <button
                       key={orient}
                       type="button"
+                      data-nav
                       disabled={starting}
-                      onClick={(e) => {
-                        e.stopPropagation();
+                      onClick={() => {
                         setDualOrientation(orient);
                         setSelected(orient);
                       }}
@@ -229,6 +227,7 @@ export function SplitTestSetupDialog({
               <button
                 key={opt.layout}
                 type="button"
+                data-nav
                 disabled={starting}
                 onClick={() => setSelected(opt.layout)}
                 className={cn(
@@ -246,6 +245,7 @@ export function SplitTestSetupDialog({
             ))}
             <button
               type="button"
+              data-nav
               disabled={starting}
               onClick={() => setSelected('custom')}
               className={cn(
@@ -264,18 +264,34 @@ export function SplitTestSetupDialog({
 
           {selected === 'custom' && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-ctl border border-line bg-pane-2 px-3 py-2">
-              <label className="flex items-center gap-2.5 text-13 text-ink">
+              <div className="flex items-center gap-2.5 text-13 text-ink">
                 <span>{t('splitCalculator.setup.customCount')}</span>
-                <input
-                  type="number"
-                  min={1}
-                  max={16}
-                  disabled={starting}
-                  value={customCount}
-                  onChange={(e) => setCustomCount(Math.max(1, Math.min(16, Number(e.target.value) || 1)))}
-                  className="w-16 rounded-ctl border border-line bg-pane px-2 py-1 text-center text-13 text-ink"
-                />
-              </label>
+                <div className="inline-flex items-center gap-1">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    data-nav
+                    disabled={starting || customCount <= 1}
+                    aria-label="-"
+                    onClick={() => setCustomCount((c) => Math.max(1, c - 1))}
+                  >
+                    −
+                  </Button>
+                  <span className="data min-w-[2.25rem] text-center text-14 font-bold text-ink">{customCount}</span>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    data-nav
+                    disabled={starting || customCount >= 16}
+                    aria-label="+"
+                    onClick={() => setCustomCount((c) => Math.min(16, c + 1))}
+                  >
+                    +
+                  </Button>
+                </div>
+              </div>
               <span className="text-12 text-ink-3">
                 {t('splitCalculator.setup.customHint', {
                   count: customCount,
@@ -295,6 +311,7 @@ export function SplitTestSetupDialog({
                 <button
                   key={s.index}
                   type="button"
+                  data-nav
                   disabled={starting}
                   onClick={() => setScreenIndex(s.index)}
                   className={cn(
@@ -332,6 +349,7 @@ export function SplitTestSetupDialog({
                   <button
                     key={d.id}
                     type="button"
+                    data-nav
                     disabled={starting}
                     onClick={() => toggleDevice(d.id)}
                     className={cn(

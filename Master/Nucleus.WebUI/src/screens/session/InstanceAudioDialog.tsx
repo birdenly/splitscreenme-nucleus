@@ -23,11 +23,13 @@ export function InstanceAudioDialog({ instance, onClose }: InstanceAudioDialogPr
 
   useEffect(() => {
     setOutputsOpen(false);
+    return () => {
+      if (volumeTimer.current !== null) {
+        window.clearTimeout(volumeTimer.current);
+        volumeTimer.current = null;
+      }
+    };
   }, [playerNumber]);
-
-  useEffect(() => () => {
-    if (volumeTimer.current !== null) window.clearTimeout(volumeTimer.current);
-  }, []);
 
   useEffect(() => {
     if (playerNumber <= 0) {
@@ -81,7 +83,13 @@ export function InstanceAudioDialog({ instance, onClose }: InstanceAudioDialogPr
   return (
     <Dialog
       open={Boolean(instance)}
-      onClose={onClose}
+      onClose={() => {
+        if (outputsOpen) {
+          setOutputsOpen(false);
+          return;
+        }
+        onClose();
+      }}
       title={t('session.audio.title')}
       icon={muted ? 'mute' : 'speaker'}
       className="w-[min(460px,92vw)]"

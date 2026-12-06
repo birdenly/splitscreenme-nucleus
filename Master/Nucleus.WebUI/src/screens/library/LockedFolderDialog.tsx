@@ -1,6 +1,6 @@
 // Locked folder inspector & unlocker dialog (LockHunter-style): lists processes holding file handles and offers
 // Kill Process, Retry Delete, or Delete on Reboot.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { bridge } from '@/bridge';
 import { useT } from '@/i18n';
 import { useRun } from '@/lib/bridge-ui';
@@ -34,14 +34,20 @@ export function LockedFolderDialog({
   const [killedPids, setKilledPids] = useState<ReadonlySet<number>>(new Set());
   const [busy, setBusy] = useState(false);
 
+  useEffect(() => {
+    setKilledPids(new Set());
+  }, [state?.path]);
+
   if (!state) return null;
 
   const kill = async (pid: number) => {
     setBusy(true);
     try {
-      await run(() => bridge.library.killLockingProcess({ pid }));
-      setKilledPids((prev) => new Set(prev).add(pid));
-      toast(t('library.lockedFolder.killed', { pid }));
+      const ok = await run(() => bridge.library.killLockingProcess({ pid }));
+      if (ok !== undefined) {
+        setKilledPids((prev) => new Set(prev).add(pid));
+        toast(t('library.lockedFolder.killed', { pid }));
+      }
     } finally {
       setBusy(false);
     }

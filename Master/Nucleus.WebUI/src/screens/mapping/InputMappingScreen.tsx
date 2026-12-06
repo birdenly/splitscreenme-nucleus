@@ -346,7 +346,7 @@ export default function InputMappingScreen() {
               <p className="text-12 text-ink-3">{t('settings.inputMapping.modeHint')}</p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-3">
               <div className="grid gap-1">
                 <label className="flex justify-between text-12 font-[620] text-ink-2">
                   <span>{t('settings.inputMapping.sensitivity')}</span>
@@ -358,6 +358,7 @@ export default function InputMappingScreen() {
                   max={100}
                   value={draft.sensitivity}
                   onChange={(e) => setDraft({ ...draft, sensitivity: Number(e.target.value) })}
+                  data-nav
                   className="accent-ink"
                 />
               </div>
@@ -372,20 +373,22 @@ export default function InputMappingScreen() {
                   max={50}
                   value={draft.acceleration}
                   onChange={(e) => setDraft({ ...draft, acceleration: Number(e.target.value) })}
+                  data-nav
                   className="accent-ink"
                 />
               </div>
-                  <div className="grid gap-1">
-                    <label className="flex justify-between text-12 font-[620] text-ink-2">
-                      <span>{t('settings.inputMapping.deadzone')}</span>
-                      <span className="font-mono text-ink">{draft.deadzone} ({draft.deadzone * 5}%)</span>
-                    </label>
+              <div className="grid gap-1">
+                <label className="flex justify-between text-12 font-[620] text-ink-2">
+                  <span>{t('settings.inputMapping.deadzone')}</span>
+                  <span className="font-mono text-ink">{draft.deadzone} ({draft.deadzone * 5}%)</span>
+                </label>
                 <input
                   type="range"
                   min={0}
                   max={10}
                   value={draft.deadzone}
                   onChange={(e) => setDraft({ ...draft, deadzone: Number(e.target.value) })}
+                  data-nav
                   className="accent-ink"
                 />
               </div>
@@ -452,6 +455,7 @@ export default function InputMappingScreen() {
           <div className="rounded-ctl bg-pane-2 px-4 py-3">
             <button
               type="button"
+              data-nav
               onClick={() => setShowAdvanced((v) => !v)}
               className="flex w-full items-center justify-between text-left text-13 font-[620] text-ink-2 hover:text-ink"
             >
@@ -530,6 +534,7 @@ function BindingGroup({
               <div className="flex items-center gap-1">
                 <button
                   type="button"
+                  data-nav
                   onClick={() => onCapture(spec.key)}
                   className={cn(
                     'min-w-[76px] rounded px-2 py-1 font-mono text-12 font-[650]',
@@ -543,6 +548,7 @@ function BindingGroup({
                 {vk !== 0 && !active && (
                   <button
                     type="button"
+                    data-nav
                     title={t('settings.inputMapping.clearKey')}
                     onClick={() => onClear(spec.key)}
                     className="rounded p-1 text-ink-3 hover:bg-pane-3 hover:text-ink"
