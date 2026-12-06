@@ -64,6 +64,9 @@ namespace Nucleus.Coop.Services.Session
         private bool wasSplitTest;
         private bool stopRequestedByUser;
         private DateTime lastSplitTopMostUtc = DateTime.MinValue;
+        private bool quickMenuOpen;
+        private bool wasMaximizedBeforeQuickMenu;
+        private bool hidWindowsForQuickMenu;
 
         public SessionService(SetupSession setup, IBridgeEvents events, IHostShell shell, NoticeBoard? notices = null, LanSessionService? lanSession = null)
         {
@@ -84,6 +87,16 @@ namespace Nucleus.Coop.Services.Session
                 {
                     events.Emit(new SessionNotice { Text = text, DurationMs = duration });
                 }
+            };
+            Nucleus.Gaming.Coop.InputManagement.Gamepads.GamepadShortcuts.QuickMenuRequested += () =>
+            {
+                setup.Post(() =>
+                {
+                    if (active != null)
+                    {
+                        try { ToggleQuickMenu(); } catch { }
+                    }
+                });
             };
         }
 
@@ -721,6 +734,8 @@ namespace Nucleus.Coop.Services.Session
                 ServiceLog.Error("session: setup reset failed", e);
             }
 
+            quickMenuOpen = false;
+            hidWindowsForQuickMenu = false;
             shell.SetTopMost(false);
             shell.RestoreWindow();
             setup.ProfilesChanged();//the launch may have saved a profile
@@ -767,6 +782,87 @@ namespace Nucleus.Coop.Services.Session
             }
         }
 
+        public SessionSnapshot ToggleQuickMenu()
+        {
+            if (active == null || GenericGameHandler.Instance == null || GenericGameHandler.Instance.HasEnded)
+            {
+                quickMenuOpen = false;
+                return Build();
+            }
+
+            if (!quickMenuOpen)
+            {
+                wasMaximizedBeforeQuickMenu = shell.IsMaximized;
+                quickMenuOpen = true;
+
+                // Maximize Nucleus behind the games first so when the game windows drop, Nucleus is already in place.
+                shell.SetMaximized(true);
+
+                // Drop game windows out of topmost (same as Ctrl+T) so they do not fight Nucleus for focus.
+                hidWindowsForQuickMenu = true;
+                Thread dropThread = new Thread(() =>
+                {
+                    try
+                    {
+                        GlobalWindowMethods.ShowHideWindows();
+                    }
+                    catch (Exception e)
+                    {
+                        ServiceLog.Warn("session: ShowHideWindows failed while opening Quick Menu", e);
+                    }
+
+                    setup.Post(() =>
+                    {
+                        if (quickMenuOpen && active != null)
+                        {
+                            shell.SetTopMost(true);
+                            shell.RestoreWindow();
+                        }
+                    });
+                })
+                {
+                    IsBackground = true,
+                    Name = "Nucleus.QuickMenu.Open",
+                };
+                dropThread.SetApartmentState(ApartmentState.STA);
+                dropThread.Start();
+            }
+            else
+            {
+                quickMenuOpen = false;
+                bool restoreGames = hidWindowsForQuickMenu;
+                hidWindowsForQuickMenu = false;
+
+                shell.SetTopMost(false);
+                shell.SetMaximized(wasMaximizedBeforeQuickMenu);
+
+                if (restoreGames)
+                {
+                    Thread restoreThread = new Thread(() =>
+                    {
+                        try
+                        {
+                            GlobalWindowMethods.ShowHideWindows();
+                            GlobalWindowMethods.ChangeForegroundWindow();
+                        }
+                        catch (Exception e)
+                        {
+                            ServiceLog.Warn("session: restoring game windows failed while closing Quick Menu", e);
+                        }
+                    })
+                    {
+                        IsBackground = true,
+                        Name = "Nucleus.QuickMenu.Close",
+                    };
+                    restoreThread.SetApartmentState(ApartmentState.STA);
+                    restoreThread.Start();
+                }
+            }
+
+            EmitIfChanged(force: true);
+            return Build();
+        }
+
         // ---------------------------------------------------------------- actions
 
         public SessionSnapshot RunAction(SessionActionRequest request)
@@ -783,20 +879,49 @@ namespace Nucleus.Coop.Services.Session
                 throw SetupSession.Conflict("notAvailable", I18n.T("host.session.errors.actionUnavailable", new { action = info.Label }));
             }
 
-            //As HotkeyListener: only the cutscenes mode passes through locked inputs.
-            if (LockInputRuntime.IsLocked && request.Action != SessionAction.CutscenesMode)
+            //As HotkeyListener: cutscenes mode and toggling input lock pass through locked inputs.
+            if (LockInputRuntime.IsLocked && request.Action != SessionAction.CutscenesMode && request.Action != SessionAction.ToggleLockInputs)
             {
                 throw SetupSession.Conflict("inputsLocked", I18n.T("host.session.errors.inputsLocked", new { key = App_Hotkeys.LockInputs }));
             }
 
             Action action = HotkeyFunction(request.Action);
+            // Unlocking inputs keeps Quick Menu open so the user can stop/adjust; locking inputs returns straight to the game.
+            bool keepQuickMenu = request.Action == SessionAction.ToggleLockInputs && LockInputRuntime.IsLocked;
+            bool restoreFromQuickMenu = quickMenuOpen && !keepQuickMenu;
+            bool unhideBeforeAction = false;
+
+            if (restoreFromQuickMenu)
+            {
+                quickMenuOpen = false;
+                unhideBeforeAction = hidWindowsForQuickMenu;
+                hidWindowsForQuickMenu = false;
+                shell.SetTopMost(false);
+                shell.SetMaximized(wasMaximizedBeforeQuickMenu);
+                EmitIfChanged(force: true);
+            }
 
             //The hotkeys run on the hotkey listener's STA thread: these functions wait and touch other windows, keep them off the UI thread.
             Thread thread = new Thread(() =>
             {
                 try
                 {
+                    if (unhideBeforeAction)
+                    {
+                        GlobalWindowMethods.ShowHideWindows();
+                        if (request.Action == SessionAction.ToggleTopmost)
+                        {
+                            // Closing Quick Menu already restored the game windows back on top.
+                            return;
+                        }
+                        Thread.Sleep(150);
+                    }
+
                     action();
+                    if (request.Action == SessionAction.ToggleLockInputs)
+                    {
+                        setup.Post(() => EmitIfChanged(force: true));
+                    }
                 }
                 catch (Exception e)
                 {
@@ -954,6 +1079,31 @@ namespace Nucleus.Coop.Services.Session
                             reminder.Toggle(7);
                         }
                     };
+                case SessionAction.ToggleLockInputs:
+                    return () =>
+                    {
+                        GenericGameHandler? inst = GenericGameHandler.Instance;
+                        if (inst == null) return;
+                        if (!LockInputRuntime.IsLocked)
+                        {
+                            Globals.MainOSD?.Show(1000, I18n.T("engine.osd.inputsLocked"));
+                            LockInputRuntime.Lock(
+                                inst.CurrentGameInfo?.LockInputSuspendsExplorer ?? true,
+                                inst.CurrentGameInfo?.ProtoInput.FreezeExternalInputWhenInputNotLocked ?? true,
+                                inst.CurrentGameInfo?.ProtoInput);
+                            if (inst.CurrentGameInfo?.ToggleUnfocusOnInputsLock == true)
+                            {
+                                GlobalWindowMethods.ChangeForegroundWindow();
+                            }
+                        }
+                        else
+                        {
+                            LockInputRuntime.Unlock(
+                                inst.CurrentGameInfo?.ProtoInput.FreezeExternalInputWhenInputNotLocked ?? true,
+                                inst.CurrentGameInfo?.ProtoInput);
+                            Globals.MainOSD?.Show(1000, I18n.T("engine.osd.inputsUnlocked"));
+                        }
+                    };
                 default:
                     return () => WindowsMerger.Instance?.SwitchChildFocus();
             }
@@ -987,6 +1137,13 @@ namespace Nucleus.Coop.Services.Session
                 Info(SessionAction.SwitchLayout, I18n.T("host.session.actions.switchLayout"), App_Hotkeys.SwitchLayout, ready),
                 Info(SessionAction.ToggleShortcutsReminder, I18n.T("host.session.actions.shortcutsReminder"), App_Hotkeys.ShortcutsReminder, running && instance!.shortcutsReminders.Count > 0),
                 Info(SessionAction.SwitchMergerForeground, I18n.T("host.session.actions.switchMergerForeground"), App_Hotkeys.SwitchMergerForeGroundChild, running && WindowsMerger.Instance != null),
+                new SessionActionInfo
+                {
+                    Action = SessionAction.ToggleLockInputs,
+                    Label = I18n.T("session.controls.lockKey"),
+                    Hotkey = string.IsNullOrEmpty(App_Hotkeys.LockInputs) ? "End" : App_Hotkeys.LockInputs,
+                    Available = ready,
+                },
             };
         }
 
@@ -1010,6 +1167,8 @@ namespace Nucleus.Coop.Services.Session
                 StopHotkey = Hotkey(App_Hotkeys.StopSession),
                 LockInputsKey = string.IsNullOrEmpty(App_Hotkeys.LockInputs) ? "End" : App_Hotkeys.LockInputs,
                 LastSession = lastSession,
+                Telemetry = active != null ? sessionMetrics.GetLatestTelemetry() : null,
+                QuickMenuOpen = active != null && quickMenuOpen,
             };
 
             if (active != null && handler is GenericGameHandler generic)

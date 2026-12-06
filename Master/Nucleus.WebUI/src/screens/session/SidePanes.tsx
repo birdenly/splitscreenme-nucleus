@@ -1,9 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
 import { useBridgeQuery, type SessionActionInfo, type SessionAction } from '@/bridge';
 import { HandlerNotes } from '@/components/HandlerNotes';
 import { useT, type TFunction } from '@/i18n';
-import { setupPath } from '@/lib/library';
 import { cn, Icon, Pane, Spinner, type IconName } from '@/ui';
 import { Keys } from './SessionHeader';
 import type { SessionView } from './model';
@@ -41,15 +39,6 @@ export function NotesPane({ gameId }: { gameId?: string }) {
           <p className="text-ink-2">{isError ? t('session.notes.error') : t('session.notes.empty')}</p>
         )}
       </div>
-      {gameId && (
-        <Link
-          to={setupPath(gameId)}
-          className="mt-3 inline-flex items-center gap-1.5 self-start rounded text-small font-semibold text-ink-2 no-underline hover:text-ink [@media(max-height:760px)]:hidden"
-        >
-          <Icon name="users" className="size-[15px]" />
-          {t('session.links.openLobby')}
-        </Link>
-      )}
     </Pane>
   );
 }
@@ -62,6 +51,7 @@ const ACTION_ICON: Record<SessionAction, IconName> = {
   switchLayout: 'swap',
   toggleShortcutsReminder: 'keyboard',
   switchMergerForeground: 'multi',
+  toggleLockInputs: 'lock',
 };
 
 function unavailableReason(a: SessionActionInfo, view: SessionView, t: TFunction): string | undefined {
@@ -69,7 +59,7 @@ function unavailableReason(a: SessionActionInfo, view: SessionView, t: TFunction
   if (view.ended) return t('session.controls.unavailable.ended');
   if (s.state !== 'running') return t('session.controls.unavailable.notRunning');
   if (!a.available) return t('session.controls.unavailable.notApplicable');
-  if (s.inputsLocked && a.action !== 'cutscenesMode') {
+  if (s.inputsLocked && a.action !== 'cutscenesMode' && a.action !== 'toggleLockInputs') {
     return s.lockInputsKey ? t('session.controls.unavailable.locked', { key: s.lockInputsKey }) : t('session.controls.unavailable.lockedNoKey');
   }
   return undefined;
@@ -86,7 +76,6 @@ export function ActionsPane({ view, commands }: { view: SessionView; commands: S
     setBusy(null);
   };
   const keyOnly = [
-    s.lockInputsKey ? { label: t('session.controls.lockKey'), keys: s.lockInputsKey } : null,
     s.stopHotkey ? { label: t('session.controls.stopKey'), keys: s.stopHotkey } : null,
   ].filter((k): k is { label: string; keys: string } => k !== null);
 
@@ -116,7 +105,14 @@ export function ActionsPane({ view, commands }: { view: SessionView; commands: S
                   'hover:bg-pane-2 disabled:cursor-not-allowed disabled:text-ink-3 disabled:hover:bg-transparent',
                 )}
               >
-                {busy === a.action ? <Spinner /> : <Icon name={ACTION_ICON[a.action] ?? 'bolt'} className="size-4 shrink-0 text-ink-2" />}
+                {busy === a.action ? (
+                  <Spinner />
+                ) : (
+                  <Icon
+                    name={a.action === 'toggleLockInputs' && s.inputsLocked ? 'unlock' : (ACTION_ICON[a.action] ?? 'bolt')}
+                    className="size-4 shrink-0 text-ink-2"
+                  />
+                )}
                 <span className="min-w-0 flex-1">
                   <span className="block truncate">{a.label}</span>
                   {a.action === 'switchLayout' && (

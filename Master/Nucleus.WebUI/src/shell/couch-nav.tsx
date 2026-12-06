@@ -312,6 +312,20 @@ function sendKey(target: Element, key: string): boolean {
 }
 
 const selectValue = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')?.set;
+const inputValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+
+/** Pad left/right on a native <input type="range">: steps by 5% (or step) as a user change React sees. */
+function stepRange(input: HTMLInputElement, delta: 1 | -1): void {
+  const min = Number(input.min || 0);
+  const max = Number(input.max || 100);
+  const baseStep = Number(input.step || 1);
+  const step = max - min >= 50 ? Math.max(baseStep, 5) : baseStep;
+  const cur = Number(input.value || 0);
+  const next = Math.max(min, Math.min(max, cur + delta * step));
+  if (next === cur) return;
+  inputValue?.call(input, String(next));
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+}
 
 /** Pad left/right on a native <select>: picks the previous or next option, as a user change React sees. */
 function stepSelect(select: HTMLSelectElement, delta: 1 | -1): void {
@@ -410,6 +424,10 @@ export function CouchNavProvider({ enabled, children }: { enabled: boolean; chil
       if (a && key && sendKey(a, key)) return;
       if (a instanceof HTMLSelectElement && (dir === 'left' || dir === 'right')) {
         stepSelect(a, dir === 'right' ? 1 : -1);
+        return;
+      }
+      if (a instanceof HTMLInputElement && a.type === 'range' && (dir === 'left' || dir === 'right')) {
+        stepRange(a, dir === 'right' ? 1 : -1);
         return;
       }
       moveFocus(dir, 'pad');

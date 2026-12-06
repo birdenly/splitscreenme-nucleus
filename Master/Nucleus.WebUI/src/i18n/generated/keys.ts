@@ -3408,10 +3408,20 @@ export interface MessageParamsMap {
   'session.preview.windowCount': { count: number };
   /** Game windows */
   'session.preview.windowsTitle': undefined;
+  /** Back to game */
+  'session.quickMenu.backToGame': undefined;
+  /** Quick menu (or hold Start+Select 2s) */
+  'session.quickMenu.toggleHint': undefined;
   /** Unlock to stop */
   'session.stop.blocked': undefined;
   /** Inputs are locked: unlock them with the lock key first. */
   'session.stop.blockedHint': undefined;
+  /** Stop session */
+  'session.stop.confirmAction': undefined;
+  /** Close all running game instances and end this session? */
+  'session.stop.confirmMessage': undefined;
+  /** Stop session */
+  'session.stop.confirmTitle': undefined;
   /** Hold for one second to close every copy of the game. */
   'session.stop.hint': undefined;
   /** Hold to stop */

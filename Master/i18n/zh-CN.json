@@ -1616,7 +1616,10 @@
       "stopping": "停止…",
       "stopped": "已停止",
       "hint": "按住一秒钟即可关闭游戏的每个副本。",
-      "blockedHint": "输入被锁定：首先用锁定键解锁。"
+      "blockedHint": "输入被锁定：首先用锁定键解锁。",
+      "confirmTitle": "停止会话",
+      "confirmMessage": "关闭所有正在运行的游戏实例并结束此会话？",
+      "confirmAction": "停止会话"
     },
     "preview": {
       "screenCount_other": "{count} 屏幕",
@@ -1738,6 +1741,10 @@
       "outputLabel": "音频输出设备",
       "pendingHint": "游戏尚未打开音频流。一旦打开，您的更改将自动应用。",
       "reset": "重置"
+    },
+    "quickMenu": {
+      "backToGame": "返回游戏",
+      "toggleHint": "快捷菜单（或长按 Start+Select 2秒）"
     }
   },
   "settings": {

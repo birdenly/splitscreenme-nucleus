@@ -1616,7 +1616,10 @@
       "stopping": "Đang dừng…",
       "stopped": "Đã dừng",
       "hint": "Giữ một giây để đóng mọi bản sao của trò chơi.",
-      "blockedHint": "Đầu vào bị khóa: trước tiên hãy mở khóa chúng bằng phím khóa."
+      "blockedHint": "Đầu vào bị khóa: trước tiên hãy mở khóa chúng bằng phím khóa.",
+      "confirmTitle": "Dừng phiên",
+      "confirmMessage": "Đóng tất cả các phiên bản trò chơi đang chạy và kết thúc phiên này?",
+      "confirmAction": "Dừng phiên"
     },
     "preview": {
       "screenCount_other": "{count} màn hình",
@@ -1738,6 +1741,10 @@
       "outputLabel": "Thiết bị đầu ra âm thanh",
       "pendingHint": "Trò chơi chưa mở luồng âm thanh. Các thay đổi của bạn sẽ tự động được áp dụng ngay khi có luồng âm thanh.",
       "reset": "Đặt lại"
+    },
+    "quickMenu": {
+      "backToGame": "Quay lại trò chơi",
+      "toggleHint": "Menu nhanh (hoặc giữ Start+Select 2 giây)"
     }
   },
   "settings": {

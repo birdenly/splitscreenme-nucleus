@@ -1,4 +1,4 @@
-﻿using Nucleus.Coop.Forms;
+using Nucleus.Coop.Forms;
 using Nucleus.Gaming.App.Settings;
 using Nucleus.Gaming.Tools.GlobalWindowMethods;
 using Nucleus.Gaming.Windows;
@@ -29,6 +29,16 @@ namespace Nucleus.Gaming.Coop.InputManagement.Gamepads
         private static int SwitchLayout;
         private static int LockInputs;
         private static int ReleaseCursor;
+
+        private const int StartAndBackMask = 16 | 32; // Start (0x0010) + Back/Select (0x0020)
+        private const double QuickMenuHoldMs = 2000.0;
+        private static readonly DateTime[] quickMenuHoldStart = new DateTime[4];
+        private static readonly bool[] quickMenuHoldFired = new bool[4];
+
+        /// <summary>Raised when Start+Select is held for 3s or Ctrl+B is pressed during a session.</summary>
+        public static event Action QuickMenuRequested;
+
+        public static void RaiseQuickMenuRequested() => QuickMenuRequested?.Invoke();
         private static int Pressed;
         private static int RightTriggerValue;
         private static int LeftTriggerValue;
@@ -64,6 +74,26 @@ namespace Nucleus.Gaming.Coop.InputManagement.Gamepads
                     }
 
                     State currentState = (State)GamepadState.GetControllerState(i);
+                    int heldButtons = GamepadState.GetPressedButtons(i);
+
+                    // Hold Start + Select (Back) continuously for 3 seconds to toggle Nucleus Quick Menu.
+                    if ((heldButtons & StartAndBackMask) == StartAndBackMask)
+                    {
+                        if (quickMenuHoldStart[i] == DateTime.MinValue)
+                        {
+                            quickMenuHoldStart[i] = DateTime.UtcNow;
+                        }
+                        else if (!quickMenuHoldFired[i] && (DateTime.UtcNow - quickMenuHoldStart[i]).TotalMilliseconds >= QuickMenuHoldMs)
+                        {
+                            quickMenuHoldFired[i] = true;
+                            RaiseQuickMenuRequested();
+                        }
+                    }
+                    else
+                    {
+                        quickMenuHoldStart[i] = DateTime.MinValue;
+                        quickMenuHoldFired[i] = false;
+                    }
 
                     if (previousState.PacketNumber != currentState.PacketNumber)
                     {

@@ -1682,7 +1682,10 @@
       "stopping": "Wird beendet…",
       "stopped": "Beendet",
       "hint": "Eine Sekunde lang halten, um alle Spielkopien zu schließen.",
-      "blockedHint": "Die Eingaben sind gesperrt: Entsperre sie zuerst mit der Sperrtaste."
+      "blockedHint": "Die Eingaben sind gesperrt: Entsperre sie zuerst mit der Sperrtaste.",
+      "confirmTitle": "Sitzung beenden",
+      "confirmMessage": "Alle laufenden Spielinstanzen schließen und diese Sitzung beenden?",
+      "confirmAction": "Sitzung beenden"
     },
     "preview": {
       "screenCount_one": "{count} Bildschirm",
@@ -1809,6 +1812,10 @@
       "outputLabel": "Audioausgabegerät",
       "pendingHint": "Das Spiel hat noch keinen Audiostream geöffnet. Deine Änderungen werden automatisch angewendet, sobald dies geschieht.",
       "reset": "Zurücksetzen"
+    },
+    "quickMenu": {
+      "backToGame": "Zurück zum Spiel",
+      "toggleHint": "Schnellmenü (oder Start+Select 2s halten)"
     }
   },
   "settings": {

@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { bridge, type InstanceAudioState, type SessionInstance } from '@/bridge';
 import { useT } from '@/i18n';
 import { useRun } from '@/lib/bridge-ui';
-import { Button, Dialog, Icon, MiniSelect, PlayerTag, Spinner, Switch, cn } from '@/ui';
+import { Button, Dialog, Icon, PlayerTag, Spinner, cn } from '@/ui';
 import { nicknameOf } from './model';
 
 interface InstanceAudioDialogProps {
@@ -16,18 +16,28 @@ export function InstanceAudioDialog({ instance, onClose }: InstanceAudioDialogPr
   const [state, setState] = useState<InstanceAudioState | null>(null);
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [outputsOpen, setOutputsOpen] = useState(false);
+  const volumeTimer = useRef<number | null>(null);
 
   const playerNumber = instance?.playerNumber ?? 0;
 
   useEffect(() => {
-    if (!instance) {
+    setOutputsOpen(false);
+  }, [playerNumber]);
+
+  useEffect(() => () => {
+    if (volumeTimer.current !== null) window.clearTimeout(volumeTimer.current);
+  }, []);
+
+  useEffect(() => {
+    if (playerNumber <= 0) {
       setState(null);
       return;
     }
 
     let cancelled = false;
     setLoading(true);
-    void run(() => bridge.session.getInstanceAudio({ playerNumber: instance.playerNumber }))
+    void run(() => bridge.session.getInstanceAudio({ playerNumber }))
       .then((res) => {
         if (!cancelled && res) setState(res);
       })
@@ -38,7 +48,7 @@ export function InstanceAudioDialog({ instance, onClose }: InstanceAudioDialogPr
     return () => {
       cancelled = true;
     };
-  }, [instance, run]);
+  }, [playerNumber, run]);
 
   const apply = async (patch: { muted?: boolean; volume?: number; outputDeviceId?: string }) => {
     if (!instance) return;
@@ -66,6 +76,7 @@ export function InstanceAudioDialog({ instance, onClose }: InstanceAudioDialogPr
     state?.outputs && state.outputs.length > 0
       ? state.outputs
       : [{ value: 'Default', label: t('common.default') }];
+  const activeOutputLabel = outputs.find((o) => o.value === outputDeviceId)?.label ?? t('common.default');
 
   return (
     <Dialog
@@ -97,18 +108,35 @@ export function InstanceAudioDialog({ instance, onClose }: InstanceAudioDialogPr
             </div>
           ) : (
             <>
-              <label className="flex cursor-pointer items-center justify-between gap-4 rounded-ctl border border-line bg-pane-2 px-3.5 py-3">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={muted}
+                disabled={busy}
+                data-nav
+                data-autofocus
+                onClick={() => void apply({ muted: !muted })}
+                className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-ctl border border-line bg-pane-2 px-3.5 py-3 text-left transition-colors hover:bg-pane-3 disabled:cursor-not-allowed disabled:opacity-60"
+              >
                 <span className="flex items-center gap-2.5">
                   <Icon name={muted ? 'mute' : 'speaker'} className={cn('size-4', muted ? 'text-warn' : 'text-ink')} />
                   <b className="text-14 font-[650] text-ink">{t('session.audio.muteLabel')}</b>
                 </span>
-                <Switch
-                  checked={muted}
-                  disabled={busy}
-                  onChange={(next) => void apply({ muted: next })}
-                  aria-label={t('session.audio.muteLabel')}
-                />
-              </label>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors',
+                    muted ? 'border-ink bg-ink' : 'border-line bg-pane-3',
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'inline-block size-4 rounded-full transition-transform',
+                      muted ? 'translate-x-5 bg-on-light' : 'translate-x-1 bg-ink-2',
+                    )}
+                  />
+                </span>
+              </button>
 
               <div className="grid gap-2 rounded-ctl border border-line bg-pane-2 px-3.5 py-3">
                 <div className="flex items-baseline justify-between gap-2">
@@ -124,34 +152,74 @@ export function InstanceAudioDialog({ instance, onClose }: InstanceAudioDialogPr
                   max={100}
                   step={1}
                   value={volume}
+                  data-nav
                   onChange={(e) => {
                     const nextVol = Number(e.target.value);
                     setState((prev) => (prev ? { ...prev, volume: nextVol } : prev));
+                    if (volumeTimer.current !== null) window.clearTimeout(volumeTimer.current);
+                    volumeTimer.current = window.setTimeout(() => {
+                      volumeTimer.current = null;
+                      void apply({ volume: nextVol });
+                    }, 120);
                   }}
-                  onMouseUp={(e) => void apply({ volume: Number(e.currentTarget.value) })}
-                  onKeyUp={(e) => void apply({ volume: Number(e.currentTarget.value) })}
-                  onTouchEnd={(e) => void apply({ volume: Number(e.currentTarget.value) })}
+                  onMouseUp={(e) => {
+                    if (volumeTimer.current !== null) {
+                      window.clearTimeout(volumeTimer.current);
+                      volumeTimer.current = null;
+                    }
+                    void apply({ volume: Number(e.currentTarget.value) });
+                  }}
+                  onTouchEnd={(e) => {
+                    if (volumeTimer.current !== null) {
+                      window.clearTimeout(volumeTimer.current);
+                      volumeTimer.current = null;
+                    }
+                    void apply({ volume: Number(e.currentTarget.value) });
+                  }}
                   className="w-full accent-ink"
                 />
               </div>
 
               <div className="grid gap-2 rounded-ctl border border-line bg-pane-2 px-3.5 py-3">
-                <label htmlFor="instance-audio-output" className="text-14 font-[650] text-ink">
-                  {t('session.audio.outputLabel')}
-                </label>
-                <MiniSelect
-                  id="instance-audio-output"
-                  value={outputDeviceId}
+                <span className="text-14 font-[650] text-ink">{t('session.audio.outputLabel')}</span>
+                <button
+                  type="button"
                   disabled={busy}
-                  onChange={(e) => void apply({ outputDeviceId: e.target.value })}
-                  aria-label={t('session.audio.outputLabel')}
+                  data-nav
+                  aria-expanded={outputsOpen}
+                  onClick={() => setOutputsOpen((v) => !v)}
+                  className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-ctl border border-line bg-pane-3 px-3 py-2 text-left text-13 text-ink transition-colors hover:border-ink/40 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {outputs.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label}
-                    </option>
-                  ))}
-                </MiniSelect>
+                  <span className="truncate">{activeOutputLabel}</span>
+                  <Icon name="chev-r" className={cn('size-4 shrink-0 text-ink-3 transition-transform duration-150', outputsOpen && 'rotate-90')} />
+                </button>
+                {outputsOpen && (
+                  <ul className="m-0 grid max-h-44 list-none gap-1 overflow-y-auto p-0 pt-1">
+                    {outputs.map((o) => {
+                      const selected = o.value === outputDeviceId;
+                      return (
+                        <li key={o.value}>
+                          <button
+                            type="button"
+                            disabled={busy}
+                            data-nav
+                            onClick={() => {
+                              setOutputsOpen(false);
+                              if (!selected) void apply({ outputDeviceId: o.value });
+                            }}
+                            className={cn(
+                              'flex w-full cursor-pointer items-center justify-between gap-2 rounded-ctl border-0 px-3 py-2 text-left text-13 transition-colors',
+                              selected ? 'bg-ink font-semibold text-on-light' : 'bg-pane text-ink hover:bg-pane-3',
+                            )}
+                          >
+                            <span className="truncate">{o.label}</span>
+                            {selected && <Icon name="check" className="size-4 shrink-0" />}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
               </div>
 
               {state && !state.hasAudioSession && (

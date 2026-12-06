@@ -1,4 +1,4 @@
-﻿namespace Nucleus.Gaming.App.Settings
+namespace Nucleus.Gaming.App.Settings
 {
     public static class App_GamePadShortcuts
     {

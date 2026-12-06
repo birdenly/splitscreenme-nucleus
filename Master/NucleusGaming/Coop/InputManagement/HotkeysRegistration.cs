@@ -1,4 +1,4 @@
-﻿using Nucleus.Gaming.Windows.Interop;
+using Nucleus.Gaming.Windows.Interop;
 using System.Windows.Forms;
 using System;
 using Nucleus.Gaming.App.Settings;
@@ -25,6 +25,7 @@ namespace Nucleus.Gaming.Coop.InputManagement
         public const int Custom_Hotkey_1 = 10;
         public const int Custom_Hotkey_2 = 11;
         public const int Custom_Hotkey_3 = 12;
+        public const int QuickMenu_HotkeyID = 13;
 
         //Pass through input locked state       
         private static bool[] _chkPassThrough = new bool[] { false, false, false };
@@ -78,6 +79,7 @@ namespace Nucleus.Gaming.Coop.InputManagement
                 User32Interop.RegisterHotKey(_formHandle, Switch_HotkeyID, GetMod(App_Hotkeys.SwitchLayout[0]), GetKey(App_Hotkeys.SwitchLayout[1]));
                 User32Interop.RegisterHotKey(_formHandle, Reminder_HotkeyID, GetMod(App_Hotkeys.ShortcutsReminder[0]), GetKey(App_Hotkeys.ShortcutsReminder[1]));
                 User32Interop.RegisterHotKey(_formHandle, MergerFocusSwitch_HotkeyID, GetMod(App_Hotkeys.SwitchMergerForeGroundChild[0]), GetKey(App_Hotkeys.SwitchMergerForeGroundChild[1]));
+                User32Interop.RegisterHotKey(_formHandle, QuickMenu_HotkeyID, 2, (int)Keys.B); // Ctrl+B: toggle Nucleus Quick Menu
             }
             catch (Exception ex)
             {
@@ -97,6 +99,7 @@ namespace Nucleus.Gaming.Coop.InputManagement
                 User32Interop.UnregisterHotKey(formHandle, Cutscenes_HotkeyID);
                 User32Interop.UnregisterHotKey(formHandle, Switch_HotkeyID);
                 User32Interop.UnregisterHotKey(formHandle, Reminder_HotkeyID);
+                User32Interop.UnregisterHotKey(formHandle, QuickMenu_HotkeyID);
                 User32Interop.UnregisterHotKey(formHandle, MergerFocusSwitch_HotkeyID);
 
             }

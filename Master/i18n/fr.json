@@ -1748,7 +1748,10 @@
       "stopping": "Arrêt…",
       "stopped": "Arrêtée",
       "hint": "Maintenez une seconde pour fermer toutes les copies du jeu.",
-      "blockedHint": "Les entrées sont verrouillées : déverrouillez-les d’abord avec la touche de verrouillage."
+      "blockedHint": "Les entrées sont verrouillées : déverrouillez-les d’abord avec la touche de verrouillage.",
+      "confirmTitle": "Arrêter la session",
+      "confirmMessage": "Fermer toutes les instances du jeu et terminer cette session ?",
+      "confirmAction": "Arrêter la session"
     },
     "preview": {
       "screenCount_one": "{count} écran",
@@ -1880,6 +1883,10 @@
       "outputLabel": "Périphérique de sortie audio",
       "pendingHint": "Le jeu n'a pas encore ouvert de flux audio. Vos modifications seront appliquées automatiquement dès qu'il le fera.",
       "reset": "Réinitialiser"
+    },
+    "quickMenu": {
+      "backToGame": "Retour au jeu",
+      "toggleHint": "Menu rapide (ou maintenir Start+Select 2s)"
     }
   },
   "settings": {

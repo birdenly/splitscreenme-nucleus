@@ -1682,7 +1682,10 @@
       "stopping": "Durduruluyor...",
       "stopped": "Durduruldu",
       "hint": "Oyunun her kopyasını kapatmak için bir saniye basılı tutun.",
-      "blockedHint": "Girişler kilitlidir: önce kilit anahtarıyla bunların kilidini açın."
+      "blockedHint": "Girişler kilitlidir: önce kilit anahtarıyla bunların kilidini açın.",
+      "confirmTitle": "Oturumu durdur",
+      "confirmMessage": "Çalışan tüm oyun örnekleri kapatılıp oturum sonlandırılsın mı?",
+      "confirmAction": "Oturumu durdur"
     },
     "preview": {
       "screenCount_one": "{count} ekranı",
@@ -1809,6 +1812,10 @@
       "outputLabel": "Ses çıkış cihazı",
       "pendingHint": "Oyun henüz bir ses akışı açmadı. Açtığı anda değişiklikleriniz otomatik olarak uygulanacaktır.",
       "reset": "Sıfırla"
+    },
+    "quickMenu": {
+      "backToGame": "Oyuna dön",
+      "toggleHint": "Hızlı menü (veya Start+Select 2sn basılı tutun)"
     }
   },
   "settings": {
