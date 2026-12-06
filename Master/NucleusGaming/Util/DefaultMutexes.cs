@@ -25,11 +25,9 @@ namespace Nucleus.Gaming.Util
             "valveplatform",
             "singleinstance",
             "singleton",
-            "instance",
             "alreadyrunning",
             "isrunning",
-            "running_mutex",
-            "mutex"
+            "running_mutex"
         };
 
         private static readonly string[] ProtectedPrefixes =

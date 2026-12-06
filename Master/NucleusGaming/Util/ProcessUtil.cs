@@ -299,21 +299,27 @@ namespace Nucleus
                 List<Win32API.SYSTEM_HANDLE_INFORMATION> handles = Win32Processes.GetHandles(process, mutexType);
                 foreach (Win32API.SYSTEM_HANDLE_INFORMATION handle in handles)
                 {
-                    Process owner = Process.GetProcessById(handle.ProcessID);
-                    string strObjectName = Win32Processes.getObjectName(handle, owner);
-
-                    if (DefaultMutexes.MatchesAny(strObjectName, patterns, process.Id))
+                    using (Process owner = Process.GetProcessById(handle.ProcessID))
                     {
-                        Log(string.Format("Killing default-matched mutex located at '{0}'", strObjectName));
-                        IntPtr ipHandle = IntPtr.Zero;
-                        if (!Win32API.DuplicateHandle(owner.Handle, handle.Handle, Win32API.GetCurrentProcess(), out ipHandle, 0, false, Win32API.DUPLICATE_CLOSE_SOURCE))
+                        string strObjectName = Win32Processes.getObjectName(handle, owner);
+
+                        if (DefaultMutexes.MatchesAny(strObjectName, patterns, process.Id))
                         {
-                            Log(string.Format("DuplicateHandle() failed, error = {0}", Marshal.GetLastWin32Error()));
-                        }
-                        else
-                        {
-                            Log("Mutex was killed successfully");
-                            killed++;
+                            Log(string.Format("Killing default-matched mutex located at '{0}'", strObjectName));
+                            IntPtr ipHandle = IntPtr.Zero;
+                            if (!Win32API.DuplicateHandle(owner.Handle, handle.Handle, Win32API.GetCurrentProcess(), out ipHandle, 0, false, Win32API.DUPLICATE_CLOSE_SOURCE))
+                            {
+                                Log(string.Format("DuplicateHandle() failed, error = {0}", Marshal.GetLastWin32Error()));
+                            }
+                            else
+                            {
+                                if (ipHandle != IntPtr.Zero)
+                                {
+                                    Win32API.CloseHandle(ipHandle);
+                                }
+                                Log("Mutex was killed successfully");
+                                killed++;
+                            }
                         }
                     }
                 }
