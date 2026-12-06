@@ -27,8 +27,9 @@ import { useSessionLog } from './useSessionLog';
 export default function SessionScreen() {
   const { data: session, isPending } = useSessionSnapshot();
   const live = isSessionLive(session?.state);
-  // While copies run, gamepads play the game — unless the user opened the Nucleus Quick Menu (Start+Select 3s / Ctrl+B).
-  useSuspendCouchNav(live && !session?.quickMenuOpen);
+  const splitTestOpen = Boolean(session?.splitTest && session.splitTest.phase !== 'idle');
+  // While copies run, gamepads play the game — unless Quick Menu or SplitCalculator live dialog is open.
+  useSuspendCouchNav(live && !session?.quickMenuOpen && !splitTestOpen);
   useNotices();
 
   // The last live snapshot, kept when the session ends so the screen keeps the windows under the summary.

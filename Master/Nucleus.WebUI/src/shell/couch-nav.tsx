@@ -350,7 +350,7 @@ function openMenu(): HTMLElement | null {
 }
 
 function railRoots(): string[] {
-  return [...document.querySelectorAll<HTMLAnchorElement>('[data-rail-link]')].map((a) => a.hash.replace(/^#/, '') || a.pathname);
+  return [...document.querySelectorAll<HTMLAnchorElement>('a[data-rail-link]')].map((a) => (a.hash ?? '').replace(/^#/, '') || a.pathname);
 }
 
 export function CouchNavProvider({ enabled, children }: { enabled: boolean; children: ReactNode }) {
@@ -411,7 +411,8 @@ export function CouchNavProvider({ enabled, children }: { enabled: boolean; chil
     };
 
     const stepRail = (delta: number) => {
-      const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-rail-link]')];
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-rail-link]')];
+      if (links.length === 0) return;
       const cur = links.findIndex((l) => l.getAttribute('aria-current') === 'page');
       const next = links[(cur + delta + links.length) % links.length];
       next?.click();
@@ -456,7 +457,11 @@ export function CouchNavProvider({ enabled, children }: { enabled: boolean; chil
           canGoBack: window.history.length > 1,
         });
         if (step === 'close-menu') sendKey(menu!, 'Escape');
-        else if (step === 'close-dialog') dialog!.close();
+        else if (step === 'close-dialog') {
+          const ev = new Event('cancel', { cancelable: true });
+          dialog!.dispatchEvent(ev);
+          if (!ev.defaultPrevented) dialog!.close();
+        }
         else if (step === 'history') void navigate(-1);
       } else if (!dialog) {
         if (action === 'LB') stepRail(-1);

@@ -32,13 +32,24 @@ namespace Nucleus.Gaming.Coop.InputManagement.Gamepads
 
         private const int StartAndBackMask = 16 | 32; // Start (0x0010) + Back/Select (0x0020)
         private const double QuickMenuHoldMs = 2000.0;
-        private static readonly DateTime[] quickMenuHoldStart = new DateTime[4];
-        private static readonly bool[] quickMenuHoldFired = new bool[4];
+        private static DateTime[] quickMenuHoldStart = new DateTime[4];
+        private static bool[] quickMenuHoldFired = new bool[4];
 
-        /// <summary>Raised when Start+Select is held for 3s or Ctrl+B is pressed during a session.</summary>
+        /// <summary>Raised when Start+Select is held for 2s or Ctrl+B is pressed during a session.</summary>
         public static event Action QuickMenuRequested;
 
-        public static void RaiseQuickMenuRequested() => QuickMenuRequested?.Invoke();
+        public static void RaiseQuickMenuRequested()
+        {
+            try
+            {
+                QuickMenuRequested?.Invoke();
+            }
+            catch
+            {
+                // Never let a subscriber exception kill the shortcut polling thread.
+            }
+        }
+
         private static int Pressed;
         private static int RightTriggerValue;
         private static int LeftTriggerValue;
@@ -47,7 +58,7 @@ namespace Nucleus.Gaming.Coop.InputManagement.Gamepads
         private static int LT = 10000;
 
         public static Thread GamepadShortcutsThread;
-        private static State previousState;
+        private static State[] previousStates = new State[4];
 
         /// <summary>
         /// Controller shortcuts handling thread.
@@ -58,25 +69,39 @@ namespace Nucleus.Gaming.Coop.InputManagement.Gamepads
             {
                 while (GenericGameHandler.Instance == null)
                 {
+                    Array.Clear(quickMenuHoldStart, 0, quickMenuHoldStart.Length);
+                    Array.Clear(quickMenuHoldFired, 0, quickMenuHoldFired.Length);
                     Thread.Sleep(5000);
                 }
 
                 while (GenericGameHandler.Instance.HasEnded)
                 {
+                    Array.Clear(quickMenuHoldStart, 0, quickMenuHoldStart.Length);
+                    Array.Clear(quickMenuHoldFired, 0, quickMenuHoldFired.Length);
                     Thread.Sleep(5000);
                 }
 
-                for (int i = 0; i < GamepadState.Controllers.Length; i++)
+                int controllerCount = GamepadState.Controllers.Length;
+                if (previousStates.Length < controllerCount)
+                {
+                    previousStates = new State[controllerCount];
+                    quickMenuHoldStart = new DateTime[controllerCount];
+                    quickMenuHoldFired = new bool[controllerCount];
+                }
+
+                for (int i = 0; i < controllerCount; i++)
                 {
                     if (!GamepadState.Controllers[i].IsConnected)
                     {
+                        quickMenuHoldStart[i] = DateTime.MinValue;
+                        quickMenuHoldFired[i] = false;
                         continue;
                     }
 
                     State currentState = (State)GamepadState.GetControllerState(i);
                     int heldButtons = GamepadState.GetPressedButtons(i);
 
-                    // Hold Start + Select (Back) continuously for 3 seconds to toggle Nucleus Quick Menu.
+                    // Hold Start + Select (Back) continuously for 2 seconds to toggle Nucleus Quick Menu.
                     if ((heldButtons & StartAndBackMask) == StartAndBackMask)
                     {
                         if (quickMenuHoldStart[i] == DateTime.MinValue)
@@ -95,7 +120,7 @@ namespace Nucleus.Gaming.Coop.InputManagement.Gamepads
                         quickMenuHoldFired[i] = false;
                     }
 
-                    if (previousState.PacketNumber != currentState.PacketNumber)
+                    if (previousStates[i].PacketNumber != currentState.PacketNumber)
                     {
                         int button = GamepadState.GetPressedButtons(i);
                         int rt = GamepadState.GetRightTriggerValue(i) > 0 ? button + RT : RT;///return RT + button or RT
@@ -177,7 +202,7 @@ namespace Nucleus.Gaming.Coop.InputManagement.Gamepads
                             Thread.Sleep(500);
                         }
 
-                        previousState = currentState;
+                        previousStates[i] = currentState;
                         Pressed = button;
                     }
 

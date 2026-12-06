@@ -441,14 +441,27 @@ namespace Nucleus.Gaming.Coop.InputManagement
                 return null;
             }
 
-            HandlerTranslationSnapshot defaults = DefaultSnapshots.GetValue(gen, g => HandlerTranslationSnapshot.Capture(g));
-            defaults.Restore(gen);
-
             GameInputMapping mapping = Load(gen.GUID);
             if (mapping == null)
             {
+                // Only restore defaults if we previously applied a custom JSON override on this handler object;
+                // otherwise leave Game.ProtoInput untouched so dynamic changes made inside Game.Play() are preserved.
+                if (DefaultSnapshots.TryGetValue(gen, out HandlerTranslationSnapshot existing) && existing.HasAppliedOverride)
+                {
+                    existing.Restore(gen);
+                    existing.HasAppliedOverride = false;
+                }
+
                 return null;
             }
+
+            HandlerTranslationSnapshot defaults = DefaultSnapshots.GetValue(gen, g => HandlerTranslationSnapshot.Capture(g));
+            if (defaults.HasAppliedOverride)
+            {
+                defaults.Restore(gen);
+            }
+
+            defaults.HasAppliedOverride = true;
 
             ProtoInputOptions p = gen.ProtoInput;
             switch (mapping.Mode)
@@ -695,6 +708,8 @@ namespace Nucleus.Gaming.Coop.InputManagement
                     DefaultBindings = GameInputMapping.FromHandlerDefaults(gen),
                 };
             }
+
+            public bool HasAppliedOverride;
 
             public void Restore(GenericGameInfo gen)
             {

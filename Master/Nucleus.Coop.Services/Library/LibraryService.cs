@@ -61,12 +61,12 @@ public sealed class LibraryService : ILibraryService
     /// <inheritdoc />
     public int UnlockFolder(UnlockFolderRequest request)
     {
-        if (string.IsNullOrWhiteSpace(request?.Path))
+        if (string.IsNullOrWhiteSpace(request?.Path) || !LockedFolderUnlocker.IsAllowedManagedFolder(request!.Path))
         {
-            throw new BridgeException(BridgeErrorKind.InvalidParams, "path is required.");
+            throw new BridgeException(BridgeErrorKind.InvalidParams, "Path must be a managed Nucleus content or save folder.");
         }
 
-        return LockedFolderUnlocker.UnlockFolder(request!.Path);
+        return LockedFolderUnlocker.UnlockFolder(request.Path);
     }
 
     /// <inheritdoc />
@@ -630,19 +630,26 @@ public sealed class LibraryService : ILibraryService
 
     public void KillLockingProcess(KillLockingProcessRequest request)
     {
-        if (request.Pid <= 0)
+        if (request == null || request.Pid <= 4)
         {
             throw new BridgeException(BridgeErrorKind.InvalidParams, "Invalid PID.");
         }
 
-        LockedFolderUnlocker.KillProcess(request.Pid);
+        try
+        {
+            LockedFolderUnlocker.KillProcess(request.Pid);
+        }
+        catch (InvalidOperationException ex)
+        {
+            throw new BridgeException(BridgeErrorKind.InvalidParams, ex.Message);
+        }
     }
 
     public int ScheduleDeleteOnReboot(ScheduleDeleteRequest request)
     {
-        if (string.IsNullOrWhiteSpace(request.Path))
+        if (string.IsNullOrWhiteSpace(request?.Path) || !LockedFolderUnlocker.IsAllowedManagedFolder(request!.Path))
         {
-            throw new BridgeException(BridgeErrorKind.InvalidParams, "Path is required.");
+            throw new BridgeException(BridgeErrorKind.InvalidParams, "Path must be a managed Nucleus content or save folder.");
         }
 
         return LockedFolderUnlocker.ScheduleDeleteOnReboot(request.Path);

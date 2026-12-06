@@ -106,7 +106,7 @@ export function FirstRunSetupChecksDialog() {
                               aria-label={t('initialChecks.learnMore')}
                               aria-expanded={infoOpen}
                               onClick={() => setExpandedInfo((prev) => ({ ...prev, [item.id]: !prev[item.id] }))}
-                              className="inline-flex size-4 items-center justify-center rounded-full border border-line text-11 font-bold text-ink-3 hover:border-line-hi hover:text-ink"
+                              className="inline-flex size-4 items-center justify-center rounded-full border border-line text-11 font-bold text-ink-3 hover:border-line-strong hover:text-ink"
                               title={item.infoText}
                             >
                               i

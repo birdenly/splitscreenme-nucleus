@@ -55,7 +55,6 @@ function RailLogsButton() {
     <button
       type="button"
       data-nav
-      data-rail-link
       onClick={() => void openLogs()}
       className="relative flex cursor-pointer flex-col items-center gap-[5px] rounded-[10px] border-0 bg-transparent px-2 pt-2.5 pb-[9px] text-center text-11 leading-tight font-[650] whitespace-nowrap text-ink-3 hover:bg-pane-2 hover:text-ink"
     >

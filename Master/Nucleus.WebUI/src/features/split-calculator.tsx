@@ -188,8 +188,8 @@ export function SplitTestSetupDialog({
               className={cn(
                 'grid cursor-pointer gap-1 rounded-ctl border px-3 py-2 text-left transition',
                 selected === 'dualVertical' || selected === 'dualHorizontal'
-                  ? 'border-accent bg-accent/15 text-ink'
-                  : 'border-line bg-pane-2 text-ink-2 hover:border-line-hi hover:text-ink',
+                  ? 'border-ink bg-pane-3 text-ink'
+                  : 'border-line bg-pane-2 text-ink-2 hover:border-line-strong hover:text-ink',
                 starting && 'pointer-events-none opacity-60',
               )}
             >
@@ -213,7 +213,7 @@ export function SplitTestSetupDialog({
                       className={cn(
                         'flex-1 rounded px-1.5 py-0.5 text-11 font-medium transition',
                         activeOrient && (selected === 'dualVertical' || selected === 'dualHorizontal')
-                          ? 'bg-accent text-ink-inv'
+                          ? 'bg-ink text-on-light'
                           : activeOrient
                             ? 'bg-pane-3 text-ink'
                             : 'bg-pane text-ink-3 hover:text-ink',
@@ -234,8 +234,8 @@ export function SplitTestSetupDialog({
                 className={cn(
                   'grid gap-0.5 rounded-ctl border px-3 py-2 text-left transition',
                   selected === opt.layout
-                    ? 'border-accent bg-accent/15 text-ink'
-                    : 'border-line bg-pane-2 text-ink-2 hover:border-line-hi hover:text-ink',
+                    ? 'border-ink bg-pane-3 text-ink'
+                    : 'border-line bg-pane-2 text-ink-2 hover:border-line-strong hover:text-ink',
                 )}
               >
                 <span className="text-14 font-bold">{opt.label}</span>
@@ -251,8 +251,8 @@ export function SplitTestSetupDialog({
               className={cn(
                 'grid gap-0.5 rounded-ctl border px-3 py-2 text-left transition',
                 selected === 'custom'
-                  ? 'border-accent bg-accent/15 text-ink'
-                  : 'border-line bg-pane-2 text-ink-2 hover:border-line-hi hover:text-ink',
+                  ? 'border-ink bg-pane-3 text-ink'
+                  : 'border-line bg-pane-2 text-ink-2 hover:border-line-strong hover:text-ink',
               )}
             >
               <span className="text-14 font-bold">{t('splitCalculator.setup.custom')}</span>
@@ -300,8 +300,8 @@ export function SplitTestSetupDialog({
                   className={cn(
                     'flex items-center gap-1.5 rounded-ctl border px-3 py-1.5 text-12 transition',
                     activeScreenIndex === s.index
-                      ? 'border-accent bg-accent/15 text-ink'
-                      : 'border-line bg-pane-2 text-ink-2 hover:border-line-hi hover:text-ink',
+                      ? 'border-ink bg-pane-3 text-ink'
+                      : 'border-line bg-pane-2 text-ink-2 hover:border-line-strong hover:text-ink',
                   )}
                 >
                   <Icon name="monitor" className="size-3.5" />
@@ -337,8 +337,8 @@ export function SplitTestSetupDialog({
                     className={cn(
                       'flex items-center gap-1.5 rounded-ctl border px-3 py-1.5 text-12 transition',
                       picked
-                        ? 'border-accent bg-accent/15 text-ink'
-                        : 'border-line bg-pane-2 text-ink-2 hover:border-line-hi hover:text-ink',
+                        ? 'border-ink bg-pane-3 text-ink'
+                        : 'border-line bg-pane-2 text-ink-2 hover:border-line-strong hover:text-ink',
                       active && 'border-ok ring-2 ring-ok/60 bg-ok/15 text-ink',
                     )}
                   >
@@ -485,7 +485,7 @@ export function SplitTestLiveDialog({
         )}
 
         {isFinished && splitTest.summary && (
-          <div className="grid gap-2 rounded-ctl border border-accent/35 bg-accent/10 p-3.5">
+          <div className="grid gap-2 rounded-ctl border border-line-strong bg-pane-3 p-3.5">
             <div className="text-14 font-bold text-ink">
               {t('splitCalculator.summary.safeResult', {
                 safe: splitTest.summary.safeInstances,

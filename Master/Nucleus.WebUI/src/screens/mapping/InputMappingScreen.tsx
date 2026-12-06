@@ -158,7 +158,9 @@ export default function InputMappingScreen() {
     {
       base: [
         { button: 'A', label: t('common.select') },
-        { button: 'B', label: t('settings.inputMapping.backToSetup'), action: goBack },
+        capturing
+          ? { button: 'B', label: t('common.cancel'), action: () => setCapturing(null) }
+          : { button: 'B', label: t('settings.inputMapping.backToSetup'), action: goBack },
       ],
     },
   );
@@ -356,7 +358,7 @@ export default function InputMappingScreen() {
                   max={100}
                   value={draft.sensitivity}
                   onChange={(e) => setDraft({ ...draft, sensitivity: Number(e.target.value) })}
-                  className="accent-accent"
+                  className="accent-ink"
                 />
               </div>
               <div className="grid gap-1">
@@ -370,7 +372,7 @@ export default function InputMappingScreen() {
                   max={50}
                   value={draft.acceleration}
                   onChange={(e) => setDraft({ ...draft, acceleration: Number(e.target.value) })}
-                  className="accent-accent"
+                  className="accent-ink"
                 />
               </div>
                   <div className="grid gap-1">
@@ -384,7 +386,7 @@ export default function InputMappingScreen() {
                   max={10}
                   value={draft.deadzone}
                   onChange={(e) => setDraft({ ...draft, deadzone: Number(e.target.value) })}
-                  className="accent-accent"
+                  className="accent-ink"
                 />
               </div>
             </div>
@@ -415,8 +417,8 @@ export default function InputMappingScreen() {
               )}
             </div>
 
-            <div className="flex items-start gap-2.5 rounded-ctl border border-line bg-pane-1 px-3.5 py-2.5 text-12 text-ink-2">
-              <Icon name="info" className="mt-0.5 size-4 shrink-0 text-accent" />
+            <div className="flex items-start gap-2.5 rounded-ctl border border-line bg-pane px-3.5 py-2.5 text-12 text-ink-2">
+              <Icon name="info" className="mt-0.5 size-4 shrink-0 text-ink" />
               <span>{t('settings.inputMapping.fixedControlsInfo')}</span>
             </div>
 
@@ -521,7 +523,7 @@ function BindingGroup({
               key={spec.key}
               className={cn(
                 'flex items-center justify-between gap-2 rounded-ctl border px-3 py-2',
-                active ? 'border-accent bg-accent/10' : 'border-line bg-pane-1',
+                active ? 'border-ink bg-pane-3' : 'border-line bg-pane',
               )}
             >
               <span className="truncate text-12 font-[600] text-ink-2">{spec.label}</span>
@@ -532,7 +534,7 @@ function BindingGroup({
                   className={cn(
                     'min-w-[76px] rounded px-2 py-1 font-mono text-12 font-[650]',
                     active
-                      ? 'bg-accent text-ink-invert'
+                      ? 'bg-ink text-on-light'
                       : 'bg-pane-3 text-ink hover:bg-pane-2',
                   )}
                 >

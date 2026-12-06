@@ -78,26 +78,7 @@ namespace Nucleus.Gaming
 
                     try
                     {
-                        string[] instances = Directory.GetDirectories(path, "*", SearchOption.AllDirectories);
-
-                        foreach (string instance in instances)
-                        {
-                            if (Directory.Exists(instance))
-                            {
-                                string[] subs = Directory.GetFileSystemEntries(instance, "*", SearchOption.AllDirectories);
-
-                                foreach (string locked in subs)
-                                {
-                                    File.SetAttributes(locked, FileAttributes.Normal);
-                                }
-
-                                if (!sendToRecycleBin)//one recycle bin entry for the whole folder, below
-                                {
-                                    Directory.Delete(instance, true);
-                                    LogManager.Log("Game content cleaned.");
-                                }
-                            }
-                        }
+                        ClearReadOnlyAndDeleteSafe(path, deleteChildren: !sendToRecycleBin);
 
                         if (Directory.Exists(path))
                         {
@@ -148,30 +129,68 @@ namespace Nucleus.Gaming
 
                     try
                     {
-                        string[] instances = Directory.GetDirectories(path, "*", SearchOption.AllDirectories);
-
-                        foreach (string instance in instances)
+                        ClearReadOnlyAndDeleteSafe(path, deleteChildren: true);
+                        if (Directory.Exists(path))
                         {
-                            if (Directory.Exists(instance))
-                            {
-                                string[] subs = Directory.GetFileSystemEntries(instance, "*", SearchOption.AllDirectories);
-
-                                foreach (string locked in subs)
-                                {
-                                    File.SetAttributes(locked, FileAttributes.Normal);
-                                }
-
-                                Directory.Delete(instance, true);
-                                LogManager.Log("Game content cleaned.");
-                            }
+                            Directory.Delete(path, false);
                         }
-
-                        Directory.Delete(path, true);
                     }
                     catch
                     {
                         LogManager.Log("Game content cleanup failed. One or more files can't be unlocked by Nucleus.");
                     }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Walks <paramref name="dir"/> without ever recursing into directory symlinks/junctions (ReparsePoint),
+        /// preventing cleanup from touching or deleting files inside the user's original game installation.
+        /// </summary>
+        private static void ClearReadOnlyAndDeleteSafe(string dir, bool deleteChildren)
+        {
+            if (!Directory.Exists(dir))
+            {
+                return;
+            }
+
+            foreach (string file in Directory.GetFiles(dir))
+            {
+                FileAttributes attrs = File.GetAttributes(file);
+                if ((attrs & FileAttributes.ReparsePoint) == 0 && (attrs & FileAttributes.ReadOnly) != 0)
+                {
+                    File.SetAttributes(file, FileAttributes.Normal);
+                }
+
+                if (deleteChildren)
+                {
+                    File.Delete(file);
+                }
+            }
+
+            foreach (string subDir in Directory.GetDirectories(dir))
+            {
+                FileAttributes attrs = File.GetAttributes(subDir);
+                if ((attrs & FileAttributes.ReparsePoint) != 0)
+                {
+                    // Directory symlink/junction: remove the link itself without recursing into its target.
+                    if (deleteChildren)
+                    {
+                        Directory.Delete(subDir, false);
+                    }
+                    continue;
+                }
+
+                if ((attrs & FileAttributes.ReadOnly) != 0)
+                {
+                    File.SetAttributes(subDir, FileAttributes.Normal);
+                }
+
+                ClearReadOnlyAndDeleteSafe(subDir, deleteChildren);
+
+                if (deleteChildren && Directory.Exists(subDir))
+                {
+                    Directory.Delete(subDir, false);
                 }
             }
         }

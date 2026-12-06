@@ -425,7 +425,7 @@ internal static class LockedFolderUnlocker
                 }
 
                 int pid = (int)entry.UniqueProcessId.ToInt64();
-                if (pid <= 4 || pid == selfPid)
+                if (pid <= 4 || pid == selfPid || IsProtectedSystemProcess(pid))
                 {
                     continue;
                 }
@@ -517,8 +517,92 @@ internal static class LockedFolderUnlocker
         return closedCount;
     }
 
+    private static readonly HashSet<string> ProtectedSystemProcesses = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    {
+        "System", "Idle", "Registry", "smss", "csrss", "wininit", "winlogon",
+        "services", "lsass", "svchost", "dwm", "fontdrvhost", "Memory Compression",
+    };
+
+    private static bool IsProtectedSystemProcess(int pid)
+    {
+        if (pid <= 4 || pid == Process.GetCurrentProcess().Id)
+        {
+            return true;
+        }
+
+        try
+        {
+            using Process p = Process.GetProcessById(pid);
+            return ProtectedSystemProcesses.Contains(p.ProcessName);
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    public static bool IsAllowedManagedFolder(string? folderPath)
+    {
+        if (string.IsNullOrWhiteSpace(folderPath))
+        {
+            return false;
+        }
+
+        try
+        {
+            string full = Path.GetFullPath(folderPath).TrimEnd('\\', '/');
+            string contentRoot = Path.GetFullPath(Nucleus.Gaming.GameManager.Instance.GetAppContentPath()).TrimEnd('\\', '/');
+            string savesRoot = Path.GetFullPath(Nucleus.Gaming.Globals.NucleusSavesRoot).TrimEnd('\\', '/');
+
+            if (full.StartsWith(contentRoot + "\\", StringComparison.OrdinalIgnoreCase) ||
+                full.StartsWith(savesRoot + "\\", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            // Also allow declared main-PC save/config folders for library games.
+            string userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            string myDocuments = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            foreach (var entry in Nucleus.Gaming.GameManager.Instance.User?.Games ?? Enumerable.Empty<Nucleus.Gaming.Coop.UserGameInfo>())
+            {
+                var g = entry?.Game;
+                if (g == null) continue;
+                var resolved = GameMenuActions.ResolveSavePaths(g.UserProfileConfigPath, g.UserProfileSavePath, g.DocumentsConfigPath, g.DocumentsSavePath);
+                string?[] candidates =
+                {
+                    !string.IsNullOrWhiteSpace(resolved.UserSave) ? Path.Combine(userProfile, resolved.UserSave!.TrimStart('\\', '/')) : null,
+                    !string.IsNullOrWhiteSpace(resolved.UserConfig) ? Path.Combine(userProfile, resolved.UserConfig!.TrimStart('\\', '/')) : null,
+                    !string.IsNullOrWhiteSpace(resolved.DocumentsSave) ? Path.Combine(myDocuments, resolved.DocumentsSave!.TrimStart('\\', '/')) : null,
+                    !string.IsNullOrWhiteSpace(resolved.DocumentsConfig) ? Path.Combine(myDocuments, resolved.DocumentsConfig!.TrimStart('\\', '/')) : null,
+                };
+                foreach (string? c in candidates)
+                {
+                    if (!string.IsNullOrWhiteSpace(c))
+                    {
+                        string cf = Path.GetFullPath(c).TrimEnd('\\', '/');
+                        if (string.Equals(full, cf, StringComparison.OrdinalIgnoreCase))
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        catch
+        {
+            return false;
+        }
+
+        return false;
+    }
+
     public static void KillProcess(int pid)
     {
+        if (IsProtectedSystemProcess(pid))
+        {
+            throw new InvalidOperationException($"Refusing to terminate protected or self process (PID {pid}).");
+        }
+
         using Process proc = Process.GetProcessById(pid);
         proc.Kill();
         proc.WaitForExit(3000);

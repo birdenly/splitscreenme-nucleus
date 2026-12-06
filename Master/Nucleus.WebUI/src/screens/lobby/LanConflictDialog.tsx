@@ -136,7 +136,7 @@ export function LanConflictDialog({
       <div className="grid gap-4">
         <p className="text-14 leading-[1.5] text-ink-2">{t('lanSession.conflicts.description')}</p>
 
-        <div className="rounded-pane-2 bg-pane-2 px-4 py-3 text-13">
+        <div className="rounded-ctl bg-pane-2 px-4 py-3 text-13">
           <div className="font-semibold text-ink">
             {joiningSession.machineName} · {joiningSession.ipAddress}
           </div>
@@ -220,7 +220,7 @@ export function LanConflictDialog({
           </p>
         )}
 
-        <div className="grid gap-1.5 rounded-pane-2 bg-pane-2 px-4 py-3">
+        <div className="grid gap-1.5 rounded-ctl bg-pane-2 px-4 py-3">
           <label className="flex items-center justify-between gap-3 text-13 font-[580] text-ink">
             <span>{t('setup.launch.saveProfile')}</span>
             <Switch

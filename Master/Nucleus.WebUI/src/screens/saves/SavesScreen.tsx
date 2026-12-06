@@ -200,7 +200,7 @@ export default function SavesScreen() {
                       data-nav
                       onClick={() => setSelectedGameId(game.gameId)}
                       className={cn(
-                        'grid w-full grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-3 rounded-pane-2 border-0 px-3 py-2.5 text-left transition-colors',
+                        'grid w-full grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-3 rounded-ctl border-0 px-3 py-2.5 text-left transition-colors',
                         active ? 'bg-ink text-on-light' : 'bg-pane-2 text-ink hover:bg-pane-3',
                       )}
                     >
@@ -401,7 +401,7 @@ function SlotRow({
 }) {
   const { t } = useI18n();
   return (
-    <li className="grid gap-3 rounded-pane-2 border border-line bg-pane-2 px-4 py-3.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+    <li className="grid gap-3 rounded-ctl border border-line bg-pane-2 px-4 py-3.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
       <div className="grid min-w-0 gap-1">
         <div className="flex flex-wrap items-center gap-2">
           <b className="text-15 font-bold text-ink">{owner}</b>
