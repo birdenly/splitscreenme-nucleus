@@ -1713,7 +1713,8 @@
         "notApplicable": "Không áp dụng cho phiên này.",
         "locked": "Đầu vào bị khóa: nhấn {key} trước.",
         "lockedNoKey": "Đầu vào bị khóa: nhấn phím khóa trước."
-      }
+      },
+      "switchLayoutWarning": "Có thể không hoạt động đúng trong mọi trò chơi"
     },
     "capacity": {
       "title": "Máy tính tách",
@@ -1725,6 +1726,16 @@
     "commands": {
       "locked": "Đầu vào bị khóa trong cửa sổ trò chơi. Nhấn {key} để mở khóa chúng trước.",
       "lockedNoKey": "Đầu vào bị khóa trong cửa sổ trò chơi. Bấm phím khóa để mở khóa trước."
+    },
+    "audio": {
+      "title": "Âm thanh phiên bản",
+      "openHint": "Điều khiển âm thanh cho phiên bản này",
+      "muted": "Đã tắt tiếng",
+      "muteLabel": "Tắt tiếng phiên bản",
+      "volumeLabel": "Âm lượng",
+      "outputLabel": "Thiết bị đầu ra âm thanh",
+      "pendingHint": "Trò chơi chưa mở luồng âm thanh. Các thay đổi của bạn sẽ tự động được áp dụng ngay khi có luồng âm thanh.",
+      "reset": "Đặt lại"
     }
   },
   "settings": {
@@ -2607,7 +2618,8 @@
         "inputsLocked": "Trước tiên hãy mở khóa đầu vào (nhấn {key}).",
         "stopLocked": "Phiên không thể dừng: đầu vào bị khóa.",
         "launchFailed": "Việc phóng không thành công.",
-        "actionUnavailable": "{action} hiện không có sẵn."
+        "actionUnavailable": "{action} hiện không có sẵn.",
+        "unknownPlayer": "Người chơi {player} không chạy trong phiên này."
       },
       "restart": {
         "noSession": "Không có phiên nào đang chạy: không có bản sao để khởi động lại.",

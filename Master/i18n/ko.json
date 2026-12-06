@@ -1713,7 +1713,8 @@
         "notApplicable": "이번 세션에는 적용되지 않습니다.",
         "locked": "입력이 잠겨 있습니다. 먼저 {key}을 누르세요.",
         "lockedNoKey": "입력이 잠겨 있습니다. 먼저 잠금 키를 누르십시오."
-      }
+      },
+      "switchLayoutWarning": "일부 게임에서는 정상적으로 작동하지 않을 수 있습니다"
     },
     "capacity": {
       "title": "분할계산기",
@@ -1725,6 +1726,16 @@
     "commands": {
       "locked": "입력은 게임 창에 잠겨 있습니다. 먼저 잠금을 해제하려면 {key}을 누르세요.",
       "lockedNoKey": "입력은 게임 창에 잠겨 있습니다. 먼저 잠금 키를 눌러 잠금을 해제하세요."
+    },
+    "audio": {
+      "title": "인스턴스 오디오",
+      "openHint": "이 인스턴스의 오디오 제어",
+      "muted": "음소거",
+      "muteLabel": "인스턴스 음소거",
+      "volumeLabel": "볼륨",
+      "outputLabel": "오디오 출력 장치",
+      "pendingHint": "게임이 아직 오디오 스트림을 열지 않았습니다. 스트림이 열리면 변경 사항이 자동으로 적용됩니다.",
+      "reset": "재설정"
     }
   },
   "settings": {
@@ -2607,7 +2618,8 @@
         "inputsLocked": "먼저 입력을 잠금 해제하십시오({key} 누르기).",
         "stopLocked": "세션을 중지할 수 없습니다. 입력이 잠겨 있습니다.",
         "launchFailed": "발사에 실패했습니다.",
-        "actionUnavailable": "{action}은(는) 현재 사용할 수 없습니다."
+        "actionUnavailable": "{action}은(는) 현재 사용할 수 없습니다.",
+        "unknownPlayer": "플레이어 {player}이(가) 이 세션에서 실행 중이 아닙니다."
       },
       "restart": {
         "noSession": "실행 중인 세션이 없습니다. 다시 시작할 복사본이 없습니다.",

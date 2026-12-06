@@ -1855,7 +1855,8 @@
         "notApplicable": "Ne s’applique pas à cette session.",
         "locked": "Les entrées sont verrouillées : appuyez d’abord sur {key}.",
         "lockedNoKey": "Les entrées sont verrouillées : appuyez d’abord sur la touche de verrouillage."
-      }
+      },
+      "switchLayoutWarning": "Peut ne pas fonctionner correctement dans tous les jeux"
     },
     "capacity": {
       "title": "Calculatrice fractionnée",
@@ -1867,6 +1868,16 @@
     "commands": {
       "locked": "Les entrées sont verrouillées sur les fenêtres du jeu. Appuyez d’abord sur {key} pour les déverrouiller.",
       "lockedNoKey": "Les entrées sont verrouillées sur les fenêtres du jeu. Appuyez d’abord sur la touche de verrouillage pour les déverrouiller."
+    },
+    "audio": {
+      "title": "Audio de l'instance",
+      "openHint": "Contrôles audio de cette instance",
+      "muted": "Muet",
+      "muteLabel": "Couper le son de l'instance",
+      "volumeLabel": "Volume",
+      "outputLabel": "Périphérique de sortie audio",
+      "pendingHint": "Le jeu n'a pas encore ouvert de flux audio. Vos modifications seront appliquées automatiquement dès qu'il le fera.",
+      "reset": "Réinitialiser"
     }
   },
   "settings": {
@@ -2771,7 +2782,8 @@
         "inputsLocked": "Déverrouillez d’abord les entrées (appuyez sur {key}).",
         "stopLocked": "La session n’a pas pu s’arrêter : les entrées sont verrouillées.",
         "launchFailed": "Le lancement a échoué.",
-        "actionUnavailable": "{action} n’est pas disponible pour le moment."
+        "actionUnavailable": "{action} n’est pas disponible pour le moment.",
+        "unknownPlayer": "Le joueur {player} n'est pas en cours d'exécution dans cette session."
       },
       "restart": {
         "noSession": "Aucune session n’est en cours : il n’y a pas de copie à redémarrer.",

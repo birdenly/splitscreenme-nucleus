@@ -1713,7 +1713,8 @@
         "notApplicable": "不適用於本次會議。",
         "locked": "輸入被鎖定：先按 {key}。",
         "lockedNoKey": "輸入被鎖定：先按鎖定鍵。"
-      }
+      },
+      "switchLayoutWarning": "可能無法在所有遊戲中正常運作"
     },
     "capacity": {
       "title": "分割計算器",
@@ -1725,6 +1726,16 @@
     "commands": {
       "locked": "輸入被鎖定到遊戲視窗。先按 {key} 解鎖它們。",
       "lockedNoKey": "輸入被鎖定到遊戲視窗。首先按鎖定鍵解鎖。"
+    },
+    "audio": {
+      "title": "實例音訊",
+      "openHint": "此實例的音訊控制",
+      "muted": "已靜音",
+      "muteLabel": "靜音此實例",
+      "volumeLabel": "音量",
+      "outputLabel": "音訊輸出裝置",
+      "pendingHint": "遊戲尚未開啟音訊串流。一旦開啟，您的變更將自動套用。",
+      "reset": "重設"
     }
   },
   "settings": {
@@ -2607,7 +2618,8 @@
         "inputsLocked": "先解鎖輸入（按 {key}）。",
         "stopLocked": "會話無法停止：輸入被鎖定。",
         "launchFailed": "發射失敗。",
-        "actionUnavailable": "{action} 現在不可用。"
+        "actionUnavailable": "{action} 現在不可用。",
+        "unknownPlayer": "玩家 {player} 未在此工作階段中執行。"
       },
       "restart": {
         "noSession": "沒有會話正在執行：沒有要重新啟動的副本。",

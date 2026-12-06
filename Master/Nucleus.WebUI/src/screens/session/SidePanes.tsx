@@ -107,7 +107,7 @@ export function ActionsPane({ view, commands }: { view: SessionView; commands: S
               <button
                 type="button"
                 disabled={Boolean(reason) || busy !== null}
-                title={reason ?? a.label}
+                title={reason ?? (a.action === 'switchLayout' ? `${a.label} - ${t('session.controls.switchLayoutWarning')}` : a.label)}
                 aria-describedby={reason ? `act-${a.action}-why` : undefined}
                 onClick={() => void run(a.action)}
                 data-nav
@@ -117,7 +117,12 @@ export function ActionsPane({ view, commands }: { view: SessionView; commands: S
                 )}
               >
                 {busy === a.action ? <Spinner /> : <Icon name={ACTION_ICON[a.action] ?? 'bolt'} className="size-4 shrink-0 text-ink-2" />}
-                <span className="min-w-0 flex-1 truncate">{a.label}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate">{a.label}</span>
+                  {a.action === 'switchLayout' && (
+                    <span className="block truncate text-11 text-warn/85">{t('session.controls.switchLayoutWarning')}</span>
+                  )}
+                </span>
                 {a.hotkey && <Keys combo={a.hotkey} />}
                 {reason && (
                   <span id={`act-${a.action}-why`} className="sr-only">

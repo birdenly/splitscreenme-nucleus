@@ -1784,7 +1784,8 @@
         "notApplicable": "Bu oturum için geçerli değildir.",
         "locked": "Girişler kilitlidir: önce {key} tuşuna basın.",
         "lockedNoKey": "Girişler kilitlidir: önce kilitleme tuşuna basın."
-      }
+      },
+      "switchLayoutWarning": "Tüm oyunlarda düzgün çalışmayabilir"
     },
     "capacity": {
       "title": "Bölünmüş Hesap Makinesi",
@@ -1796,6 +1797,16 @@
     "commands": {
       "locked": "Girişler oyun pencerelerine kilitlendi. Önce bunların kilidini açmak için {key} tuşuna basın.",
       "lockedNoKey": "Girişler oyun pencerelerine kilitlendi. Önce bunların kilidini açmak için kilit tuşuna basın."
+    },
+    "audio": {
+      "title": "Örnek sesi",
+      "openHint": "Bu örnek için ses kontrolleri",
+      "muted": "Sessiz",
+      "muteLabel": "Örneği sessize al",
+      "volumeLabel": "Ses düzeyi",
+      "outputLabel": "Ses çıkış cihazı",
+      "pendingHint": "Oyun henüz bir ses akışı açmadı. Açtığı anda değişiklikleriniz otomatik olarak uygulanacaktır.",
+      "reset": "Sıfırla"
     }
   },
   "settings": {
@@ -2689,7 +2700,8 @@
         "inputsLocked": "Önce girişlerin kilidini açın ({key} tuşuna basın).",
         "stopLocked": "Oturum durdurulamadı: girişler kilitlendi.",
         "launchFailed": "Başlatma başarısız oldu.",
-        "actionUnavailable": "{action} şu anda kullanılamıyor."
+        "actionUnavailable": "{action} şu anda kullanılamıyor.",
+        "unknownPlayer": "Oyuncu {player} bu oturumda çalışmıyor."
       },
       "restart": {
         "noSession": "Hiçbir oturum çalışmıyor: yeniden başlatılacak kopya yok.",

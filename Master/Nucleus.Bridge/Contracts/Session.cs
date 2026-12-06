@@ -40,6 +40,60 @@ namespace Nucleus.Bridge.Contracts
 
         /// <summary>Finishes the SplitCalculator test, computes the summary, and stops launching more instances.</summary>
         SessionSnapshot FinishSplitTest();
+
+        /// <summary>Returns the current audio state (mute, volume, output device, and available outputs) for a running instance.</summary>
+        InstanceAudioState GetInstanceAudio(InstanceAudioRequest request);
+
+        /// <summary>Updates mute, volume (0-100), and/or output device for a running instance by its PID.</summary>
+        InstanceAudioState SetInstanceAudio(SetInstanceAudioRequest request);
+    }
+
+    /// <summary>Parameters of <see cref="ISessionService.GetInstanceAudio"/>.</summary>
+    public sealed class InstanceAudioRequest
+    {
+        /// <summary>Player number of the copy, 1-based.</summary>
+        public int PlayerNumber { get; set; }
+    }
+
+    /// <summary>Parameters of <see cref="ISessionService.SetInstanceAudio"/>.</summary>
+    public sealed class SetInstanceAudioRequest
+    {
+        /// <summary>Player number of the copy, 1-based.</summary>
+        public int PlayerNumber { get; set; }
+
+        /// <summary>Optional mute state override.</summary>
+        public bool? Muted { get; set; }
+
+        /// <summary>Optional volume override (0 to 100).</summary>
+        public int? Volume { get; set; }
+
+        /// <summary>Optional audio output device id ("Default" or an active Windows render endpoint id).</summary>
+        public string? OutputDeviceId { get; set; }
+    }
+
+    /// <summary>Live audio state and available output devices for a running instance.</summary>
+    public sealed class InstanceAudioState
+    {
+        /// <summary>Player number of the copy, 1-based.</summary>
+        public int PlayerNumber { get; set; }
+
+        /// <summary>Process id of the running instance.</summary>
+        public int ProcessId { get; set; }
+
+        /// <summary>Whether the instance is currently muted.</summary>
+        public bool Muted { get; set; }
+
+        /// <summary>Current volume percentage (0 to 100).</summary>
+        public int Volume { get; set; } = 100;
+
+        /// <summary>Selected audio output device id ("Default" or endpoint id).</summary>
+        public string OutputDeviceId { get; set; } = "Default";
+
+        /// <summary>True when at least one active Windows audio session was found for this process.</summary>
+        public bool HasAudioSession { get; set; }
+
+        /// <summary>Available active audio output devices ("Default" followed by Windows render endpoints).</summary>
+        public List<SettingChoice> Outputs { get; set; } = new List<SettingChoice>();
     }
 
     /// <summary>Parameters of <see cref="ISessionService.StartSplitTest"/>.</summary>
@@ -329,6 +383,15 @@ namespace Nucleus.Bridge.Contracts
         /// stays closed until a restart is asked for (<see cref="ISessionService.RestartInstance"/>).
         /// </summary>
         public bool RestartFailed { get; set; }
+
+        /// <summary>Whether this instance is currently muted via per-instance audio control.</summary>
+        public bool AudioMuted { get; set; }
+
+        /// <summary>Current volume percentage (0 to 100) for this instance.</summary>
+        public int AudioVolume { get; set; } = 100;
+
+        /// <summary>Selected audio output device id ("Default" or Windows endpoint id) for this instance.</summary>
+        public string AudioOutputId { get; set; } = "Default";
     }
 
     /// <summary>Everything the session screen shows.</summary>
