@@ -149,7 +149,8 @@
       "inProgress_one": "{label}, {count} in progress",
       "inProgress_other": "{label}, {count} in progress",
       "inputMapping": "Mapping",
-      "steamBridge": "Steam Bridge"
+      "steamBridge": "Steam Bridge",
+      "saves": "Saves"
     },
     "palette": {
       "label": "Search",
@@ -1391,7 +1392,8 @@
       "blockedError": "Resolve LAN nickname/Steam ID conflicts before launching.",
       "banner": "{count} LAN conflict(s) with {host}",
       "resolve": "Resolve"
-    }
+    },
+    "firewallNotice": "Firewall check: even when the Nucleus LAN lobby detects other PCs on your network, Windows Firewall or your antivirus can still block the game itself. Make sure the game executable is allowed through the firewall on every PC."
   },
   "profiles": {
     "defaultTitle": "Profile {number}",
@@ -3116,5 +3118,50 @@
     "warningTitle": "Disable Steam Overlay and Steam Input",
     "warningBody": "Before launching, please disable Steam Overlay and Steam Input in Steam settings so they do not interfere with Nucleus Co-op.",
     "warningConfirm": "Got it"
+  },
+  "saves": {
+    "title": "Saves",
+    "intro": "Browse, open, transfer, or delete per-player and main PC save folders for your library games.",
+    "refresh": "Refresh",
+    "transferWarningTitle": "Note about transferring saves between players",
+    "transferWarningBody": "Transferring saves between players (or from your main PC profile) does not work in every game. Many games bind save files to a specific Steam ID, profile ID, or account encryption. If a transferred save is not recognized or fails to load, look for a save editor tool for that game.",
+    "gamesTitle": "Games",
+    "searchPlaceholder": "Filter games...",
+    "emptyGames": "No games with save paths found in your library.",
+    "selectGamePrompt": "Select a game on the left to inspect its save folders.",
+    "slotCount": "{count} save folder(s)",
+    "noSlotsForGame": "No existing save folders found yet for this game. Launch it once to generate player save folders.",
+    "mainPc": "Main Save",
+    "fileStats": "{count} files ({size})",
+    "openFolder": "Open",
+    "transfer": "Transfer",
+    "delete": "Delete",
+    "deleteTitle": "Delete save folder",
+    "deleteConfirmRecycle": "Move {player}'s folder for {game} to the Recycle Bin?\n\n{path}\n\nSaves and configs can sometimes share the same folder. Please double-check its contents before deleting.",
+    "deleteConfirmPermanent": "Permanently delete {player}'s folder for {game}? This cannot be undone.\n\n{path}\n\nSaves and configs can sometimes share the same folder. Please double-check its contents before deleting.",
+    "deletedToast": "Deleted {player}'s save folder.",
+    "transferTitle": "Transfer save",
+    "transferSource": "Copy from",
+    "transferTarget": "Copy to",
+    "backupDestinationLabel": "Back up destination save first",
+    "backupDestinationHint": "If the target already has a save, keep a backup copy before overwriting.",
+    "transferConfirm": "Transfer save",
+    "transferSuccess": "Save transferred to {target}.",
+    "kind": {
+      "userProfile": "User profile",
+      "documents": "Documents",
+      "goldberg": "Goldberg SteamEmu",
+      "gse": "GSE Saves",
+      "userConfig": "User profile (config / save)",
+      "documentsConfig": "Documents (config / save)"
+    },
+    "errors": {
+      "sameFolder": "Source and destination save folders are the same.",
+      "transferFailed": "Could not transfer the save folder: {error}"
+    },
+    "section": {
+      "saves": "Save Paths",
+      "configs": "Config Paths"
+    }
   }
 }

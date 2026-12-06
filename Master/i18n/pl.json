@@ -155,7 +155,8 @@
       "inProgress_many": "{label}, {count} w toku",
       "inProgress_other": "{label}, {count} w toku",
       "inputMapping": "Mapowanie",
-      "steamBridge": "Steam Bridge"
+      "steamBridge": "Steam Bridge",
+      "saves": "Zapisy"
     },
     "palette": {
       "label": "Szukaj",
@@ -1512,7 +1513,8 @@
       "blockedError": "Rozwiąż konflikty dotyczące pseudonimu LAN/identyfikatora Steam przed uruchomieniem.",
       "banner": "{count} Konflikt(y) sieci LAN z {host}",
       "resolve": "Rozwiąż"
-    }
+    },
+    "firewallNotice": "Sprawdź zaporę sieciową: nawet jeśli lobby LAN Nucleus wykrywa inne komputery w sieci, Zapora systemu Windows lub antywirus mogą nadal blokować samą grę. Upewnij się, że plik wykonywalny gry jest dozwolony w zaporze na każdym komputerze."
   },
   "profiles": {
     "defaultTitle": "Profil {number}",
@@ -3290,5 +3292,50 @@
     "warningTitle": "Wyłącz Steam Overlay i Steam Input",
     "warningBody": "Przed uruchomieniem wyłącz Steam Overlay oraz Steam Input w ustawieniach Steam, aby nie zakłócały działania Nucleus Co-op.",
     "warningConfirm": "Rozumiem"
+  },
+  "saves": {
+    "title": "Zapisy",
+    "intro": "Przeglądaj, otwieraj, przenoś lub usuwaj foldery zapisów graczy i głównego profilu PC.",
+    "refresh": "Odśwież",
+    "transferWarningTitle": "Uwaga dotycząca przenoszenia zapisów między graczami",
+    "transferWarningBody": "Przenoszenie zapisów między graczami (lub z głównego profilu PC) nie działa w każdej grze. Wiele gier wiąże zapisy z konkretnym Steam ID, ID profilu lub szyfrowaniem konta. Jeśli przeniesiony zapis nie jest wykrywany, poszukaj edytora zapisów dla danej gry.",
+    "gamesTitle": "Gry",
+    "searchPlaceholder": "Filtruj gry...",
+    "emptyGames": "Nie znaleziono gier ze ścieżkami zapisów w bibliotece.",
+    "selectGamePrompt": "Wybierz grę po lewej, aby zobaczyć jej foldery zapisów.",
+    "slotCount": "{count} folder(y)",
+    "noSlotsForGame": "Nie znaleziono jeszcze folderów zapisów dla tej gry. Uruchom ją raz, aby je utworzyć.",
+    "mainPc": "Główny Zapis",
+    "fileStats": "{count} plików ({size})",
+    "openFolder": "Otwórz",
+    "transfer": "Przenieś",
+    "delete": "Usuń",
+    "deleteTitle": "Usuń folder zapisu",
+    "deleteConfirmRecycle": "Przenieść folder gracza {player} dla {game} do Kosza?\n\n{path}\n\nZapisy i konfiguracje czasami dzielą ten sam folder. Sprawdź jego zawartość przed usunięciem.",
+    "deleteConfirmPermanent": "Trwale usunąć folder gracza {player} dla {game}? Tej operacji nie można cofnąć.\n\n{path}\n\nZapisy i konfiguracje czasami dzielą ten sam folder. Sprawdź jego zawartość przed usunięciem.",
+    "deletedToast": "Usunięto folder zapisu gracza {player}.",
+    "transferTitle": "Przenieś zapis",
+    "transferSource": "Kopiuj z",
+    "transferTarget": "Kopiuj do",
+    "backupDestinationLabel": "Utwórz kopię zapasową celu",
+    "backupDestinationHint": "Jeśli cel ma już zapis, zachowaj kopię zapasową przed nadpisaniem.",
+    "transferConfirm": "Przenieś zapis",
+    "transferSuccess": "Zapis przeniesiony do {target}.",
+    "kind": {
+      "userProfile": "Profil użytkownika",
+      "documents": "Dokumenty",
+      "goldberg": "Goldberg SteamEmu",
+      "gse": "GSE Saves",
+      "userConfig": "Profil użytkownika (config / zapis)",
+      "documentsConfig": "Dokumenty (config / zapis)"
+    },
+    "errors": {
+      "sameFolder": "Folder źródłowy i docelowy są takie same.",
+      "transferFailed": "Nie udało się przenieść folderu zapisu: {error}"
+    },
+    "section": {
+      "saves": "Ścieżki Zapisów",
+      "configs": "Ścieżki Konfiguracji"
+    }
   }
 }

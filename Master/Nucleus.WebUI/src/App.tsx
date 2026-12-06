@@ -19,6 +19,7 @@ const DownloadsScreen = lazy(() => import('@/screens/downloads/DownloadsScreen')
 const SettingsScreen = lazy(() => import('@/screens/settings/SettingsScreen'));
 const SupportersScreen = lazy(() => import('@/screens/settings/SupportersScreen'));
 const LanSessionScreen = lazy(() => import('@/screens/lan/LanSessionScreen'));
+const SavesScreen = lazy(() => import('@/screens/saves/SavesScreen'));
 const SteamBridgeScreen = lazy(() => import('@/screens/steam-bridge/SteamBridgeScreen'));
 const InputMappingScreen = lazy(() => import('@/screens/mapping/InputMappingScreen'));
 
@@ -47,6 +48,7 @@ const router = createHashRouter([
       { path: 'games/:handlerId', element: <HandlerScreen /> },
       { path: 'downloads', element: <DownloadsScreen /> },
       { path: 'lan-session', element: <LanSessionScreen /> },
+      { path: 'saves', element: <SavesScreen /> },
       { path: 'steam-bridge', element: <SteamBridgeScreen /> },
       { path: 'settings', element: <SettingsScreen /> },
       { path: 'settings/supporters', element: <SupportersScreen /> },

@@ -146,7 +146,8 @@
       "settings": "การตั้งค่า",
       "inProgress_other": "{label}, {count} กำลังดำเนินการ",
       "inputMapping": "การแมปปุ่ม",
-      "steamBridge": "Steam Bridge"
+      "steamBridge": "Steam Bridge",
+      "saves": "เซฟเกม"
     },
     "palette": {
       "label": "ค้นหา",
@@ -1335,7 +1336,8 @@
       "blockedError": "แก้ไขข้อขัดแย้งชื่อเล่น LAN/รหัส Steam ก่อนเปิดตัว",
       "banner": "{count} LAN ขัดแย้งกับ {host}",
       "resolve": "แก้ไข"
-    }
+    },
+    "firewallNotice": "ตรวจสอบไฟร์วอลล์: แม้ว่าล็อบบี้ LAN ของ Nucleus จะพบเครื่องอื่นในเครือข่ายแล้ว แต่ Windows Firewall หรือแอนตี้ไวรัสอาจยังบล็อกตัวเกมอยู่ ตรวจสอบให้แน่ใจว่าได้อนุญาตไฟล์เกมผ่านไฟร์วอลล์บนทุกเครื่องแล้ว"
   },
   "profiles": {
     "defaultTitle": "โปรไฟล์ {number}",
@@ -3032,5 +3034,50 @@
     "warningTitle": "ปิดใช้งาน Steam Overlay และ Steam Input",
     "warningBody": "ก่อนเริ่มเกม โปรดปิดใช้งาน Steam Overlay และ Steam Input ในการตั้งค่า Steam เพื่อไม่ให้รบกวนการทำงานของ Nucleus Co-op",
     "warningConfirm": "เข้าใจแล้ว"
+  },
+  "saves": {
+    "title": "เซฟเกม",
+    "intro": "ดู เปิด โอนย้าย หรือลบโฟลเดอร์เซฟของแต่ละผู้เล่นและโปรไฟล์หลักของพีซีสำหรับเกมในคลังของคุณ",
+    "refresh": "รีเฟรช",
+    "transferWarningTitle": "หมายเหตุเกี่ยวกับการโอนย้ายเซฟระหว่างผู้เล่น",
+    "transferWarningBody": "การโอนย้ายเซฟระหว่างผู้เล่น (หรือจากโปรไฟล์หลักของพีซี) ไม่สามารถใช้ได้กับทุกเกม หลายเกมผูกไฟล์เซฟไว้กับ Steam ID, โปรไฟล์ ID หรือการเข้ารหัสของบัญชี หากเซฟที่โอนย้ายไม่แสดงหรือโหลดไม่ได้ ให้ลองหาเครื่องมือแก้ไขเซฟ (save editor) ของเกมนั้น",
+    "gamesTitle": "เกม",
+    "searchPlaceholder": "กรองเกม...",
+    "emptyGames": "ไม่พบเกมที่มีเส้นทางเซฟในคลังของคุณ",
+    "selectGamePrompt": "เลือกเกมทางซ้ายเพื่อดูโฟลเดอร์เซฟ",
+    "slotCount": "{count} โฟลเดอร์",
+    "noSlotsForGame": "ยังไม่พบโฟลเดอร์เซฟสำหรับเกมนี้ ลองเปิดเกมหนึ่งครั้งเพื่อสร้างโฟลเดอร์",
+    "mainPc": "เซฟหลัก",
+    "fileStats": "{count} ไฟล์ ({size})",
+    "openFolder": "เปิด",
+    "transfer": "โอนย้าย",
+    "delete": "ลบ",
+    "deleteTitle": "ลบโฟลเดอร์เซฟ",
+    "deleteConfirmRecycle": "ย้ายโฟลเดอร์ของ {player} สำหรับ {game} ไปที่ถังขยะหรือไม่?\n\n{path}\n\nไฟล์เซฟและการตั้งค่าอาจใช้โฟลเดอร์เดียวกันในบางเกม โปรดตรวจสอบไฟล์ข้างในก่อนลบ",
+    "deleteConfirmPermanent": "ลบโฟลเดอร์ของ {player} สำหรับ {game} อย่างถาวรหรือไม่? ไม่สามารถย้อนกลับได้\n\n{path}\n\nไฟล์เซฟและการตั้งค่าอาจใช้โฟลเดอร์เดียวกันในบางเกม โปรดตรวจสอบไฟล์ข้างในก่อนลบ",
+    "deletedToast": "ลบโฟลเดอร์เซฟของ {player} แล้ว",
+    "transferTitle": "โอนย้ายเซฟ",
+    "transferSource": "คัดลอกจาก",
+    "transferTarget": "คัดลอกไปยัง",
+    "backupDestinationLabel": "สำรองเซฟปลายทางก่อน",
+    "backupDestinationHint": "หากปลายทางมีเซฟอยู่แล้ว ให้เก็บสำเนาสำรองไว้ก่อนเขียนทับ",
+    "transferConfirm": "โอนย้ายเซฟ",
+    "transferSuccess": "โอนย้ายเซฟไปยัง {target} แล้ว",
+    "kind": {
+      "userProfile": "โปรไฟล์ผู้ใช้",
+      "documents": "เอกสาร",
+      "goldberg": "Goldberg SteamEmu",
+      "gse": "GSE Saves",
+      "userConfig": "โปรไฟล์ผู้ใช้ (ตั้งค่า / เซฟ)",
+      "documentsConfig": "เอกสาร (ตั้งค่า / เซฟ)"
+    },
+    "errors": {
+      "sameFolder": "โฟลเดอร์ต้นทางและปลายทางเหมือนกัน",
+      "transferFailed": "ไม่สามารถโอนย้ายโฟลเดอร์เซฟได้: {error}"
+    },
+    "section": {
+      "saves": "เส้นทางเซฟ",
+      "configs": "เส้นทางตั้งค่า"
+    }
   }
 }

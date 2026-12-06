@@ -146,7 +146,8 @@
       "settings": "設定",
       "inProgress_other": "{label}、{count} 正在進行中",
       "inputMapping": "按鍵映射",
-      "steamBridge": "Steam Bridge"
+      "steamBridge": "Steam Bridge",
+      "saves": "存檔"
     },
     "palette": {
       "label": "搜尋",
@@ -1335,7 +1336,8 @@
       "blockedError": "在啟動前解決 LAN 暱稱/Steam ID 衝突。",
       "banner": "{count} LAN 與 {host} 衝突",
       "resolve": "解決"
-    }
+    },
+    "firewallNotice": "請檢查防火牆：即使 Nucleus 區域網路大廳已偵測到網路上的其他電腦，Windows 防火牆或防毒軟體仍可能封鎖遊戲本身的連線。請確保每台電腦的防火牆皆已允許遊戲執行檔。"
   },
   "profiles": {
     "defaultTitle": "簡介 {number}",
@@ -3032,5 +3034,50 @@
     "warningTitle": "請停用 Steam 內嵌介面與 Steam 輸入",
     "warningBody": "啟動前請在 Steam 設定中停用 Steam 內嵌介面 (Overlay) 與 Steam 輸入 (Steam Input)，以免干擾 Nucleus Co-op 運作。",
     "warningConfirm": "知道了"
+  },
+  "saves": {
+    "title": "存檔管理",
+    "intro": "瀏覽、開啟、轉移或刪除遊戲庫中各玩家與主電腦設定檔的存檔資料夾。",
+    "refresh": "重新整理",
+    "transferWarningTitle": "關於玩家間轉移存檔的說明",
+    "transferWarningBody": "在玩家之間（或從主電腦設定檔）轉移存檔並非適用於所有遊戲。許多遊戲會將存檔綁定至特定的 Steam ID、設定檔 ID 或帳號加密。如果轉移後的存檔無法辨識或載入失敗，請尋找該遊戲的存檔編輯器。",
+    "gamesTitle": "遊戲",
+    "searchPlaceholder": "篩選遊戲...",
+    "emptyGames": "遊戲庫中找不到包含存檔路徑的遊戲。",
+    "selectGamePrompt": "請從左側選擇一款遊戲以檢視其存檔資料夾。",
+    "slotCount": "{count} 個存檔資料夾",
+    "noSlotsForGame": "尚未找到此遊戲的存檔資料夾。請先啟動一次遊戲以建立資料夾。",
+    "mainPc": "主存檔",
+    "fileStats": "{count} 個檔案 ({size})",
+    "openFolder": "開啟",
+    "transfer": "轉移",
+    "delete": "刪除",
+    "deleteTitle": "刪除存檔資料夾",
+    "deleteConfirmRecycle": "要將 {player} 的 {game} 資料夾移至資源回收筒嗎？\n\n{path}\n\n存檔與設定檔有時會共用同一個資料夾。刪除前請先確認裡面的內容。",
+    "deleteConfirmPermanent": "要永久刪除 {player} 的 {game} 資料夾嗎？此動作無法復原。\n\n{path}\n\n存檔與設定檔有時會共用同一個資料夾。刪除前請先確認裡面的內容。",
+    "deletedToast": "已刪除 {player} 的存檔資料夾。",
+    "transferTitle": "轉移存檔",
+    "transferSource": "複製來源",
+    "transferTarget": "複製到",
+    "backupDestinationLabel": "先備份目標存檔",
+    "backupDestinationHint": "如果目標位置已有存檔，覆寫前會先保留備份。",
+    "transferConfirm": "轉移存檔",
+    "transferSuccess": "已將存檔轉移至 {target}。",
+    "kind": {
+      "userProfile": "使用者設定檔",
+      "documents": "文件",
+      "goldberg": "Goldberg SteamEmu",
+      "gse": "GSE Saves",
+      "userConfig": "使用者設定檔 (設定 / 存檔)",
+      "documentsConfig": "文件 (設定 / 存檔)"
+    },
+    "errors": {
+      "sameFolder": "來源與目標存檔資料夾相同。",
+      "transferFailed": "無法轉移存檔資料夾：{error}"
+    },
+    "section": {
+      "saves": "存檔路徑",
+      "configs": "設定路徑"
+    }
   }
 }

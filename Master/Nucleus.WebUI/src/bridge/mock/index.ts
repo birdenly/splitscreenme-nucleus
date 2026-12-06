@@ -10,6 +10,7 @@ import { createLibraryMock } from './library.ts';
 import { createLanSessionMock } from './lan-session.ts';
 import { createNoticesMock, seedNotices } from './notices.ts';
 import { createProfilesMock } from './profiles.ts';
+import { createSavesMock } from './saves.ts';
 import { createSessionMock, parseInstanceQuit } from './session.ts';
 import { createSettingsMock } from './settings.ts';
 import { createSetupMock } from './setup.ts';
@@ -57,6 +58,7 @@ export function createMockBridgeTransport({ notices = readNoticesFlag(), hub = r
       lanSession: createLanSessionMock(context),
       notices: createNoticesMock(context, state),
       profiles: createProfilesMock(context, state),
+      saves: createSavesMock(state),
       session: createSessionMock(context, state),
       settings: createSettingsMock(context, state),
       setup: createSetupMock(context, state),

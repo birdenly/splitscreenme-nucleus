@@ -181,6 +181,7 @@ export default function LibraryScreen() {
           onLocate={(g) => void runLocate(g)}
           onUpdate={(g) => void runUpdate(g)}
           onFavorite={toggleFavorite}
+          onOptions={(g) => setOptionsFor(g.id)}
         />
       )}
       <HubStrip owned={games} offered={offered} />

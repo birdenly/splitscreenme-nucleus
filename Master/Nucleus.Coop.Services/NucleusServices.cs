@@ -15,6 +15,7 @@ namespace Nucleus.Coop.Services
         public Bridge.Contracts.IProfilesService Profiles { get; internal set; } = null!;
         public Bridge.Contracts.ISessionService Session { get; internal set; } = null!;
         public Bridge.Contracts.ILanSessionService LanSession { get; internal set; } = null!;
+        public Bridge.Contracts.ISavesService Saves { get; internal set; } = null!;
         public Bridge.Contracts.ISteamBridgeService SteamBridge { get; internal set; } = null!;
     }
 
@@ -60,6 +61,7 @@ namespace Nucleus.Coop.Services
             bridge.RegisterDeferred(Select<Bridge.Contracts.IProfilesService>(services, s => s.Profiles));
             bridge.RegisterDeferred(Select<Bridge.Contracts.ISessionService>(services, s => s.Session));
             bridge.RegisterDeferred(Select<Bridge.Contracts.ILanSessionService>(services, s => s.LanSession));
+            bridge.RegisterDeferred(Select<Bridge.Contracts.ISavesService>(services, s => s.Saves));
             bridge.RegisterDeferred(Select<Bridge.Contracts.ISteamBridgeService>(services, s => s.SteamBridge));
         }
 
@@ -88,6 +90,7 @@ namespace Nucleus.Coop.Services
                 Profiles = new Profiles.ProfilesService(setupSession),
                 Session = new Session.SessionService(setupSession, bridge.Events, shell, notices, lanSession),
                 LanSession = lanSession,
+                Saves = new Saves.SavesService(),
                 SteamBridge = new SteamBridge.SteamBridgeService(),
             };
         }

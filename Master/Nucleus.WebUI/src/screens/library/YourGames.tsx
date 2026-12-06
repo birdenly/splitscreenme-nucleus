@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import { Link } from 'react-router';
 import type { GameSummary, LibraryPreferences, LibrarySort } from '@/bridge';
 import { useI18n, useT, type TFunction } from '@/i18n';
@@ -20,10 +20,11 @@ export interface YourGamesProps {
   onLocate: (g: GameSummary) => void;
   onUpdate: (g: GameSummary) => void;
   onFavorite: (g: GameSummary) => void;
+  onOptions: (g: GameSummary) => void;
 }
 
 /** Every game of the library, sorted and filtered as the user saved it. */
-export function YourGames({ games, prefs, onPrefs, attentionOnly, onAttentionOnly, onAddGame, onSearchGames, adding, onLocate, onUpdate, onFavorite }: YourGamesProps) {
+export function YourGames({ games, prefs, onPrefs, attentionOnly, onAttentionOnly, onAddGame, onSearchGames, adding, onLocate, onUpdate, onFavorite, onOptions }: YourGamesProps) {
   const t = useT();
   const attention = games.filter(needsAttention).length;
   const favorites = games.filter((g) => g.favorite).length;
@@ -92,7 +93,7 @@ export function YourGames({ games, prefs, onPrefs, attentionOnly, onAttentionOnl
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(146px,1fr))] gap-x-4 gap-y-[22px] p-0">
           {visible.map((g) => (
             <li key={g.id}>
-              <GameCard game={g} onLocate={onLocate} onUpdate={onUpdate} onFavorite={onFavorite} />
+              <GameCard game={g} onLocate={onLocate} onUpdate={onUpdate} onFavorite={onFavorite} onOptions={onOptions} />
             </li>
           ))}
         </ul>
@@ -158,6 +159,28 @@ function FavoriteButton({ game: g, onFavorite }: { game: GameSummary; onFavorite
   );
 }
 
+function OptionsButton({ game: g, onOptions }: { game: GameSummary; onOptions: (g: GameSummary) => void }) {
+  const t = useT();
+  return (
+    <button
+      type="button"
+      aria-label={t('library.featured.gameOptions')}
+      title={t('library.featured.gameOptions')}
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        onOptions(g);
+      }}
+      className={cn(
+        'pointer-events-auto absolute top-2 right-11 grid size-8 place-items-center rounded-full border-0 bg-[rgba(7,8,10,0.72)] text-ink backdrop-blur-sm',
+        'opacity-0 transition-opacity duration-(--dur-1) group-hover/card:opacity-100 group-focus-within/card:opacity-100 hover:bg-[rgba(7,8,10,0.9)] focus-visible:opacity-100',
+      )}
+    >
+      <Icon name="sliders" className="size-[16px]" />
+    </button>
+  );
+}
+
 /** What a screen reader says of a card: "Hades, favourite, handler update available". */
 function cardLabel(t: TFunction, g: GameSummary, flag: 'update' | 'new' | undefined): string {
   const game = g.name;
@@ -171,19 +194,26 @@ function GameCard({
   onLocate,
   onUpdate,
   onFavorite,
+  onOptions,
 }: {
   game: GameSummary;
   onLocate: (g: GameSummary) => void;
   onUpdate: (g: GameSummary) => void;
   onFavorite: (g: GameSummary) => void;
+  onOptions: (g: GameSummary) => void;
 }) {
   const { t, format } = useI18n();
   const status = gameStatus(g);
   const updating = useActiveDownload({ gameId: g.id });
 
+  const handleContextMenu = (e: MouseEvent) => {
+    e.preventDefault();
+    onOptions(g);
+  };
+
   if (status === 'missing') {
     return (
-      <div className="group/card relative">
+      <div className="group/card relative" onContextMenu={handleContextMenu}>
         <button
           type="button"
           onClick={() => onLocate(g)}
@@ -207,6 +237,7 @@ function GameCard({
           <div className="data mt-0.5 text-13 text-warn">{t('library.card.executableMissing')}</div>
         </button>
         <CoverOverlay>
+          <OptionsButton game={g} onOptions={onOptions} />
           <FavoriteButton game={g} onFavorite={onFavorite} />
         </CoverOverlay>
       </div>
@@ -216,7 +247,7 @@ function GameCard({
   const update = status === 'update';
   const progress = format.percent(updating ? downloadProgress(updating) : 0);
   return (
-    <div className="group/card relative">
+    <div className="group/card relative" onContextMenu={handleContextMenu}>
       <Link
         to={setupPath(g.id)}
         data-nav
@@ -249,6 +280,7 @@ function GameCard({
         </div>
       </Link>
       <CoverOverlay>
+        <OptionsButton game={g} onOptions={onOptions} />
         <FavoriteButton game={g} onFavorite={onFavorite} />
         {update && !updating && (
           <button
