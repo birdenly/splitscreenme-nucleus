@@ -79,6 +79,10 @@ export default function LanSessionScreen() {
         <div className="grid gap-2">
           <h1 className="type-h1">{t('lanSession.title')}</h1>
           <p className="max-w-[72ch] whitespace-pre-line text-ink-2">{t('lanSession.intro')}</p>
+          <p className="mt-1 flex max-w-[72ch] items-start gap-2 rounded-ctl border border-warn/30 bg-warn/8 px-3.5 py-2.5 text-13 leading-[1.45] text-ink-2">
+            <Icon name="warning" className="mt-0.5 size-4 shrink-0 text-warn" />
+            <span>{t('lanSession.firewallNotice')}</span>
+          </p>
         </div>
         <Button className="ml-auto" variant="ghost" onClick={() => void discover()} disabled={loading} data-nav>
           {loading ? <Spinner /> : <Icon name="refresh" />}

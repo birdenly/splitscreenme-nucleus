@@ -149,7 +149,8 @@
       "inProgress_one": "{label}, {count} प्रगति पर है",
       "inProgress_other": "{label}, {count} प्रगति पर है",
       "inputMapping": "मैपिंग",
-      "steamBridge": "Steam Bridge"
+      "steamBridge": "Steam Bridge",
+      "saves": "सेव्स"
     },
     "palette": {
       "label": "खोजें",
@@ -1394,7 +1395,8 @@
       "blockedError": "लॉन्चिंग से पहले LAN उपनाम/स्टीम आईडी विवादों का समाधान करें।",
       "banner": "{count} LAN संघर्ष {host} के साथ",
       "resolve": "समाधान करें"
-    }
+    },
+    "firewallNotice": "फ़ायरवॉल जांचें: भले ही Nucleus LAN लॉबी नेटवर्क पर अन्य पीसी को पहचान ले, Windows Firewall या एंटीवायरस गेम को ब्लॉक कर सकता है। सुनिश्चित करें कि सभी पीसी पर गेम की एक्ज़ीक्यूटेबल फ़ाइल को फ़ायरवॉल में अनुमति है।"
   },
   "profiles": {
     "defaultTitle": "प्रोफ़ाइल {number}",
@@ -3118,5 +3120,50 @@
     "warningTitle": "Steam Overlay और Steam Input बंद करें",
     "warningBody": "लॉन्च करने से पहले कृपया Steam सेटिंग्स में Steam Overlay और Steam Input बंद कर दें ताकि वे Nucleus Co-op में हस्तक्षेप न करें।",
     "warningConfirm": "ठीक है"
+  },
+  "saves": {
+    "title": "सेव्स",
+    "intro": "अपनी लाइब्रेरी के गेम के लिए प्रत्येक खिलाड़ी और मुख्य पीसी के सेव फ़ोल्डर देखें, खोलें, ट्रांसफ़र करें या हटाएं।",
+    "refresh": "रीफ़्रेश",
+    "transferWarningTitle": "खिलाड़ियों के बीच सेव ट्रांसफ़र के बारे में सूचना",
+    "transferWarningBody": "खिलाड़ियों के बीच (या मुख्य पीसी प्रोफ़ाइल से) सेव ट्रांसफ़र करना हर गेम में काम नहीं करता। कई गेम सेव फ़ाइलों को किसी विशिष्ट Steam ID, प्रोफ़ाइल ID या अकाउंट एन्क्रिप्शन से जोड़ते हैं। यदि ट्रांसफ़र किया गया सेव लोड नहीं होता है, तो उस गेम के लिए सेव एडिटर टूल खोजें।",
+    "gamesTitle": "गेम्स",
+    "searchPlaceholder": "गेम फ़िल्टर करें...",
+    "emptyGames": "आपकी लाइब्रेरी में सेव पथ वाला कोई गेम नहीं मिला।",
+    "selectGamePrompt": "इसके सेव फ़ोल्डर देखने के लिए बाईं ओर से कोई गेम चुनें।",
+    "slotCount": "{count} सेव फ़ोल्डर",
+    "noSlotsForGame": "इस गेम के लिए अभी कोई सेव फ़ोल्डर नहीं मिला। इसे एक बार चलाएं।",
+    "mainPc": "मुख्य सेव",
+    "fileStats": "{count} फ़ाइलें ({size})",
+    "openFolder": "खोलें",
+    "transfer": "ट्रांसफ़र",
+    "delete": "हटाएं",
+    "deleteTitle": "सेव फ़ोल्डर हटाएं",
+    "deleteConfirmRecycle": "{game} के लिए {player} का फ़ोल्डर रीसायकल बिन में भेजें?\n\n{path}\n\nसेव और कॉन्फ़िगरेशन कभी-कभी एक ही फ़ोल्डर साझा कर सकते हैं। हटाने से पहले इसकी सामग्री जांच लें।",
+    "deleteConfirmPermanent": "{game} के लिए {player} का फ़ोल्डर स्थायी रूप से हटाएं? इसे वापस नहीं लाया जा सकता।\n\n{path}\n\nसेव और कॉन्फ़िगरेशन कभी-कभी एक ही फ़ोल्डर साझा कर सकते हैं। हटाने से पहले इसकी सामग्री जांच लें।",
+    "deletedToast": "{player} का सेव फ़ोल्डर हटा दिया गया।",
+    "transferTitle": "सेव ट्रांसफ़र करें",
+    "transferSource": "यहाँ से कॉपी करें",
+    "transferTarget": "यहाँ कॉपी करें",
+    "backupDestinationLabel": "पहले लक्ष्य सेव का बैकअप लें",
+    "backupDestinationHint": "यदि लक्ष्य में पहले से सेव है, तो ओवरराइट करने से पहले बैकअप कॉपी रखें।",
+    "transferConfirm": "ट्रांसफ़र करें",
+    "transferSuccess": "सेव {target} में ट्रांसफ़र हो गया।",
+    "kind": {
+      "userProfile": "यूज़र प्रोफ़ाइल",
+      "documents": "दस्तावेज़",
+      "goldberg": "Goldberg SteamEmu",
+      "gse": "GSE Saves",
+      "userConfig": "यूज़र प्रोफ़ाइल (कॉन्फ़िग / सेव)",
+      "documentsConfig": "दस्तावेज़ (कॉन्फ़िग / सेव)"
+    },
+    "errors": {
+      "sameFolder": "स्रोत और लक्ष्य फ़ोल्डर एक ही हैं।",
+      "transferFailed": "सेव फ़ोल्डर ट्रांसफ़र नहीं हो सका: {error}"
+    },
+    "section": {
+      "saves": "सेव पथ",
+      "configs": "कॉन्फ़िग पथ"
+    }
   }
 }

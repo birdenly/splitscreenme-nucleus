@@ -236,12 +236,8 @@ public static class GameMenuBuilder
 
         groups.Add(files);
 
-        // Game files of each player (dynamic submenus, legacy order).
+        // Backup files of each player (save and config folders live in the dedicated Saves screen).
         var paths = new List<GameMenuItem>();
-        AddFolderSubmenus(paths, c.UserConfigFolders, Ids.OpenUserConfig, T("host.library.gameMenu.openUserConfig.label"), Ids.DeleteUserConfig, T("host.library.gameMenu.deleteUserConfig.label"));
-        AddFolderSubmenus(paths, c.UserSaveFolders, Ids.OpenUserSave, T("host.library.gameMenu.openUserSave.label"), Ids.DeleteUserSave, T("host.library.gameMenu.deleteUserSave.label"));
-        AddFolderSubmenus(paths, c.DocumentsConfigFolders, Ids.OpenDocumentsConfig, T("host.library.gameMenu.openDocumentsConfig.label"), Ids.DeleteDocumentsConfig, T("host.library.gameMenu.deleteDocumentsConfig.label"));
-        AddFolderSubmenus(paths, c.DocumentsSaveFolders, Ids.OpenDocumentsSave, T("host.library.gameMenu.openDocumentsSave.label"), Ids.DeleteDocumentsSave, T("host.library.gameMenu.deleteDocumentsSave.label"));
         if (c.BackupNicknames.Count > 0)
         {
             var open = Submenu(Ids.OpenBackup, T("host.library.gameMenu.openBackup.label"), T("host.library.gameMenu.openBackup.description"));

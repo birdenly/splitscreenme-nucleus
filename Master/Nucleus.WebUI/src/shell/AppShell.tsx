@@ -67,7 +67,7 @@ function ShellBody() {
           <TitleBar onOpenPalette={() => setPalette(true)} />
           <Rail />
           <OfflineBanner known={hub} />
-          <main id="stage" tabIndex={-1} className="relative min-h-0 min-w-0 overflow-auto rounded-pane outline-none [grid-area:stage]">
+          <main id="stage" tabIndex={-1} className="relative min-h-0 min-w-0 overflow-auto rounded-pane outline-none [grid-area:stage] [scrollbar-gutter:stable]">
             <Suspense fallback={<StageLoading />}>
               <Outlet />
             </Suspense>

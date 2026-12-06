@@ -161,7 +161,8 @@
       "inProgress_many": "{label}، {count} قيد التقدم",
       "inProgress_other": "{label}، {count} قيد التقدم",
       "inputMapping": "تعيين الأزرار",
-      "steamBridge": "Steam Bridge"
+      "steamBridge": "Steam Bridge",
+      "saves": "ملفات الحفظ"
     },
     "palette": {
       "label": "بحث",
@@ -1630,7 +1631,8 @@
       "blockedError": "قم بحل تعارضات لقب LAN/معرف Steam قبل التشغيل.",
       "banner": "{count} تعارض (تعارضات) LAN مع {host}",
       "resolve": "حل"
-    }
+    },
+    "firewallNotice": "تحقق من جدار الحماية: حتى عندما يكتشف لوبي Nucleus LAN الأجهزة الأخرى على الشبكة، قد يظل جدار حماية Windows أو برنامج مكافحة الفيروسات يمنع اتصال اللعبة نفسها. تأكد من السماح لملف اللعبة التنفيذي عبر جدار الحماية على كل جهاز."
   },
   "profiles": {
     "defaultTitle": "الملف الشخصي {number}",
@@ -3462,5 +3464,50 @@
     "warningTitle": "قم بتعطيل Steam Overlay و Steam Input",
     "warningBody": "قبل التشغيل، يرجى تعطيل Steam Overlay و Steam Input في اعدادات Steam حتى لا تتعارض مع Nucleus Co-op.",
     "warningConfirm": "حسنا"
+  },
+  "saves": {
+    "title": "ملفات الحفظ",
+    "intro": "استعرض وافتح وانقل أو احذف مجلدات الحفظ لكل لاعب وللملف الشخصي الرئيسي للجهاز.",
+    "refresh": "تحديث",
+    "transferWarningTitle": "ملاحظة حول نقل ملفات الحفظ بين اللاعبين",
+    "transferWarningBody": "لا يعمل نقل ملفات الحفظ بين اللاعبين (أو من الملف الشخصي الرئيسي) في جميع الألعاب. تربط العديد من الألعاب ملفات الحفظ بمعرف Steam ID أو معرف الملف الشخصي أو تشفير الحساب. إذا لم يتم التعرف على الحفظ المنقول، ابحث عن محرر حفظ مخصص لتلك اللعبة.",
+    "gamesTitle": "الألعاب",
+    "searchPlaceholder": "تصفية الألعاب...",
+    "emptyGames": "لم يتم العثور على ألعاب بمسارات حفظ في مكتبتك.",
+    "selectGamePrompt": "اختر لعبة من القائمة لعرض مجلدات الحفظ الخاصة بها.",
+    "slotCount": "{count} مجلدات",
+    "noSlotsForGame": "لم يتم العثور على مجلدات حفظ لهذه اللعبة بعد. شغّلها مرة واحدة لإنشائها.",
+    "mainPc": "الحفظ الرئيسي",
+    "fileStats": "{count} ملفات ({size})",
+    "openFolder": "فتح",
+    "transfer": "نقل",
+    "delete": "حذف",
+    "deleteTitle": "حذف مجلد الحفظ",
+    "deleteConfirmRecycle": "نقل مجلد {player} للعبة {game} إلى سلة المحذوفات؟\n\n{path}\n\nقد تتشارك ملفات الحفظ والإعدادات أحيانًا نفس المجلد. يرجى التحقق من محتوياته قبل الحذف.",
+    "deleteConfirmPermanent": "حذف مجلد {player} للعبة {game} نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.\n\n{path}\n\nقد تتشارك ملفات الحفظ والإعدادات أحيانًا نفس المجلد. يرجى التحقق من محتوياته قبل الحذف.",
+    "deletedToast": "تم حذف مجلد حفظ {player}.",
+    "transferTitle": "نقل الحفظ",
+    "transferSource": "نسخ من",
+    "transferTarget": "نسخ إلى",
+    "backupDestinationLabel": "نسخ احتياطي للوجهة أولًا",
+    "backupDestinationHint": "إذا كانت الوجهة تحتوي على حفظ بالفعل، فاحتفظ بنسخة احتياطية قبل الاستبدال.",
+    "transferConfirm": "نقل الحفظ",
+    "transferSuccess": "تم نقل الحفظ إلى {target}.",
+    "kind": {
+      "userProfile": "ملف المستخدم",
+      "documents": "المستندات",
+      "goldberg": "Goldberg SteamEmu",
+      "gse": "GSE Saves",
+      "userConfig": "ملف المستخدم (إعدادات / حفظ)",
+      "documentsConfig": "المستندات (إعدادات / حفظ)"
+    },
+    "errors": {
+      "sameFolder": "مجلدا المصدر والوجهة متطابقان.",
+      "transferFailed": "تعذر نقل مجلد الحفظ: {error}"
+    },
+    "section": {
+      "saves": "مسارات الحفظ",
+      "configs": "مسارات الإعدادات"
+    }
   }
 }

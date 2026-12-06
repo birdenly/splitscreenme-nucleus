@@ -146,7 +146,8 @@
       "settings": "設定",
       "inProgress_other": "{label}、{count} が進行中です",
       "inputMapping": "マッピング",
-      "steamBridge": "Steam Bridge"
+      "steamBridge": "Steam Bridge",
+      "saves": "セーブ"
     },
     "palette": {
       "label": "検索",
@@ -1335,7 +1336,8 @@
       "blockedError": "起動する前に、LAN ニックネーム/Steam ID の競合を解決してください。",
       "banner": "{count} LAN と {host} の競合",
       "resolve": "解決する"
-    }
+    },
+    "firewallNotice": "ファイアウォールを確認してください: NucleusのLANロビーがネットワーク上の他のPCを検出しても、Windowsファイアウォールやウイルス対策ソフトがゲーム本体の通信をブロックする場合があります。すべてのPCでゲームの実行ファイルを許可してください。"
   },
   "profiles": {
     "defaultTitle": "プロフィール {number}",
@@ -3032,5 +3034,50 @@
     "warningTitle": "SteamオーバーレイとSteam入力を無効にしてください",
     "warningBody": "起動する前に、Nucleus Co-opの動作に干渉しないようSteam設定でSteamオーバーレイとSteam入力を無効にしてください。",
     "warningConfirm": "了解"
+  },
+  "saves": {
+    "title": "セーブデータ",
+    "intro": "ライブラリ内のゲームのプレイヤー別およびメインPCのセーブフォルダを確認・開く・転送・削除できます。",
+    "refresh": "更新",
+    "transferWarningTitle": "プレイヤー間のセーブデータ転送に関する注意",
+    "transferWarningBody": "プレイヤー間（またはメインPCプロフィールから）のセーブ転送はすべてのゲームで機能するわけではありません。多くのゲームではセーブが特定のSteam ID、プロフィールID、またはアカウント暗号化に紐付いています。転送したセーブが認識されない場合は、そのゲーム用のセーブエディターを探してください。",
+    "gamesTitle": "ゲーム",
+    "searchPlaceholder": "ゲームを絞り込む...",
+    "emptyGames": "セーブパスを持つゲームがライブラリに見つかりません。",
+    "selectGamePrompt": "左側からゲームを選択してセーブフォルダを確認します。",
+    "slotCount": "{count} 個のフォルダ",
+    "noSlotsForGame": "このゲームのセーブフォルダはまだ見つかりません。一度起動して作成してください。",
+    "mainPc": "メインセーブ",
+    "fileStats": "{count} ファイル ({size})",
+    "openFolder": "開く",
+    "transfer": "転送",
+    "delete": "削除",
+    "deleteTitle": "セーブフォルダを削除",
+    "deleteConfirmRecycle": "{game} の {player} のフォルダをごみ箱に移動しますか？\n\n{path}\n\nセーブと設定が同じフォルダを共有している場合があります。削除前に中身を確認してください。",
+    "deleteConfirmPermanent": "{game} の {player} のフォルダを完全に削除しますか？元に戻せません。\n\n{path}\n\nセーブと設定が同じフォルダを共有している場合があります。削除前に中身を確認してください。",
+    "deletedToast": "{player} のセーブフォルダを削除しました。",
+    "transferTitle": "セーブを転送",
+    "transferSource": "コピー元",
+    "transferTarget": "コピー先",
+    "backupDestinationLabel": "先にコピー先をバックアップ",
+    "backupDestinationHint": "コピー先に既存のセーブがある場合、上書き前にバックアップを作成します。",
+    "transferConfirm": "転送する",
+    "transferSuccess": "セーブを {target} に転送しました。",
+    "kind": {
+      "userProfile": "ユーザープロフィール",
+      "documents": "ドキュメント",
+      "goldberg": "Goldberg SteamEmu",
+      "gse": "GSE Saves",
+      "userConfig": "ユーザープロフィール (設定 / セーブ)",
+      "documentsConfig": "ドキュメント (設定 / セーブ)"
+    },
+    "errors": {
+      "sameFolder": "コピー元とコピー先が同じフォルダです。",
+      "transferFailed": "セーブフォルダを転送できませんでした: {error}"
+    },
+    "section": {
+      "saves": "セーブパス",
+      "configs": "設定パス"
+    }
   }
 }

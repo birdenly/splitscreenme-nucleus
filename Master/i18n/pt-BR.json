@@ -149,7 +149,8 @@
       "inProgress_other": "{label}, {count} em andamento",
       "inProgress_many": "{label}, {count} em andamento",
       "inputMapping": "Mapeamento",
-      "steamBridge": "Steam Bridge"
+      "steamBridge": "Steam Bridge",
+      "saves": "Saves"
     },
     "palette": {
       "label": "Pesquisar",
@@ -1443,7 +1444,8 @@
       "blockedError": "Resolva os conflitos de apelido/Steam ID na LAN antes de iniciar.",
       "banner": "{count} conflito(s) LAN com {host}",
       "resolve": "Resolver"
-    }
+    },
+    "firewallNotice": "Verifique o firewall: mesmo quando o lobby LAN do Nucleus encontra os outros PCs na rede, o Firewall do Windows ou o antivírus ainda pode bloquear a conexão entre os jogos. Certifique-se de liberar o executável do jogo no firewall em todos os PCs."
   },
   "profiles": {
     "defaultTitle": "Perfil {number}",
@@ -3192,5 +3194,50 @@
     "warningTitle": "Desative o Steam Overlay e o Steam Input",
     "warningBody": "Antes de iniciar, desative o Steam Overlay e o Steam Input nas configurações da Steam para que não interfiram com o Nucleus Co-op.",
     "warningConfirm": "Entendi"
+  },
+  "saves": {
+    "title": "Saves",
+    "intro": "Visualize, abra, transfira ou apague pastas de save por jogador e do perfil principal do PC para seus jogos.",
+    "refresh": "Atualizar",
+    "transferWarningTitle": "Aviso sobre transferência de saves entre jogadores",
+    "transferWarningBody": "A transferência de saves entre jogadores (ou do perfil principal do PC) não funciona em todos os jogos. Muitos jogos vinculam o save a um Steam ID, ID de perfil ou criptografia específica da conta. Se o save transferido não aparecer ou der erro ao carregar, procure um editor de save para aquele jogo.",
+    "gamesTitle": "Jogos",
+    "searchPlaceholder": "Filtrar jogos...",
+    "emptyGames": "Nenhum jogo com caminhos de save encontrado na sua biblioteca.",
+    "selectGamePrompt": "Selecione um jogo à esquerda para ver suas pastas de save.",
+    "slotCount": "{count} pasta(s) de save",
+    "noSlotsForGame": "Nenhuma pasta de save encontrada ainda para este jogo. Inicie o jogo uma vez para criar as pastas dos jogadores.",
+    "mainPc": "Save Principal",
+    "fileStats": "{count} arquivos ({size})",
+    "openFolder": "Abrir",
+    "transfer": "Transferir",
+    "delete": "Apagar",
+    "deleteTitle": "Apagar pasta de save",
+    "deleteConfirmRecycle": "Mover a pasta de {player} para {game} para a Lixeira?\n\n{path}\n\nSaves e configurações às vezes ficam na mesma pasta. Confira os arquivos antes de apagar.",
+    "deleteConfirmPermanent": "Apagar permanentemente a pasta de {player} para {game}? Isso não pode ser desfeito.\n\n{path}\n\nSaves e configurações às vezes ficam na mesma pasta. Confira os arquivos antes de apagar.",
+    "deletedToast": "Pasta de save de {player} apagada.",
+    "transferTitle": "Transferir save",
+    "transferSource": "Copiar de",
+    "transferTarget": "Copiar para",
+    "backupDestinationLabel": "Fazer backup do destino antes",
+    "backupDestinationHint": "Se o destino já tiver um save, guarda uma cópia de segurança antes de sobrescrever.",
+    "transferConfirm": "Transferir save",
+    "transferSuccess": "Save transferido para {target}.",
+    "kind": {
+      "userProfile": "Perfil de usuário",
+      "documents": "Documentos",
+      "goldberg": "Goldberg SteamEmu",
+      "gse": "GSE Saves",
+      "userConfig": "Perfil de usuário (config / save)",
+      "documentsConfig": "Documentos (config / save)"
+    },
+    "errors": {
+      "sameFolder": "As pastas de origem e destino são iguais.",
+      "transferFailed": "Não foi possível transferir a pasta de save: {error}"
+    },
+    "section": {
+      "saves": "Caminhos de Save",
+      "configs": "Caminhos de Config"
+    }
   }
 }

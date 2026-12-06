@@ -2014,6 +2014,8 @@ export interface MessageParamsMap {
   'lanSession.errors.check': undefined;
   /** LAN discovery failed. Check that both PCs are on the same network. */
   'lanSession.errors.discovery': undefined;
+  /** Firewall check: even when the Nucleus LAN lobby detects other PCs on your network, Windows Firewall or your... */
+  'lanSession.firewallNotice': undefined;
   /** Discover active Nucleus sessions on your local network. On the host PC, open the game setup and turn on Nuc... */
   'lanSession.intro': undefined;
   /** Refresh */
@@ -3082,6 +3084,80 @@ export interface MessageParamsMap {
   'profiles.toasts.loadedUnnamed': undefined;
   /** Profile unloaded. Place players freely. */
   'profiles.toasts.unloaded': undefined;
+  /** If the target already has a save, keep a backup copy before overwriting. */
+  'saves.backupDestinationHint': undefined;
+  /** Back up destination save first */
+  'saves.backupDestinationLabel': undefined;
+  /** Delete */
+  'saves.delete': undefined;
+  /** Permanently delete {player}'s folder for {game}? This cannot be undone. {path} Saves and configs can someti... */
+  'saves.deleteConfirmPermanent': { game: ParamValue; path: ParamValue; player: ParamValue };
+  /** Move {player}'s folder for {game} to the Recycle Bin? {path} Saves and configs can sometimes share the same... */
+  'saves.deleteConfirmRecycle': { game: ParamValue; path: ParamValue; player: ParamValue };
+  /** Delete save folder */
+  'saves.deleteTitle': undefined;
+  /** Deleted {player}'s save folder. */
+  'saves.deletedToast': { player: ParamValue };
+  /** No games with save paths found in your library. */
+  'saves.emptyGames': undefined;
+  /** Source and destination save folders are the same. */
+  'saves.errors.sameFolder': undefined;
+  /** Could not transfer the save folder: {error} */
+  'saves.errors.transferFailed': { error: ParamValue };
+  /** {count} files ({size}) */
+  'saves.fileStats': { count: ParamValue; size: ParamValue };
+  /** Games */
+  'saves.gamesTitle': undefined;
+  /** Browse, open, transfer, or delete per-player and main PC save folders for your library games. */
+  'saves.intro': undefined;
+  /** Documents */
+  'saves.kind.documents': undefined;
+  /** Documents (config / save) */
+  'saves.kind.documentsConfig': undefined;
+  /** Goldberg SteamEmu */
+  'saves.kind.goldberg': undefined;
+  /** GSE Saves */
+  'saves.kind.gse': undefined;
+  /** User profile (config / save) */
+  'saves.kind.userConfig': undefined;
+  /** User profile */
+  'saves.kind.userProfile': undefined;
+  /** Main Save */
+  'saves.mainPc': undefined;
+  /** No existing save folders found yet for this game. Launch it once to generate player save folders. */
+  'saves.noSlotsForGame': undefined;
+  /** Open */
+  'saves.openFolder': undefined;
+  /** Refresh */
+  'saves.refresh': undefined;
+  /** Filter games... */
+  'saves.searchPlaceholder': undefined;
+  /** Config Paths */
+  'saves.section.configs': undefined;
+  /** Save Paths */
+  'saves.section.saves': undefined;
+  /** Select a game on the left to inspect its save folders. */
+  'saves.selectGamePrompt': undefined;
+  /** {count} save folder(s) */
+  'saves.slotCount': { count: ParamValue };
+  /** Saves */
+  'saves.title': undefined;
+  /** Transfer */
+  'saves.transfer': undefined;
+  /** Transfer save */
+  'saves.transferConfirm': undefined;
+  /** Copy from */
+  'saves.transferSource': undefined;
+  /** Save transferred to {target}. */
+  'saves.transferSuccess': { target: ParamValue };
+  /** Copy to */
+  'saves.transferTarget': undefined;
+  /** Transfer save */
+  'saves.transferTitle': undefined;
+  /** Transferring saves between players (or from your main PC profile) does not work in every game. Many games b... */
+  'saves.transferWarningBody': undefined;
+  /** Note about transferring saves between players */
+  'saves.transferWarningTitle': undefined;
   /** Mute instance */
   'session.audio.muteLabel': undefined;
   /** Muted */
@@ -3944,6 +4020,8 @@ export interface MessageParamsMap {
   'shell.rail.library': undefined;
   /** Logs */
   'shell.rail.logs': undefined;
+  /** Saves */
+  'shell.rail.saves': undefined;
   /** Settings */
   'shell.rail.settings': undefined;
   /** Steam Bridge */

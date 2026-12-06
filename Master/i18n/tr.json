@@ -149,7 +149,8 @@
       "inProgress_one": "{label}, {count} devam ediyor",
       "inProgress_other": "{label}, {count} devam ediyor",
       "inputMapping": "Tuş Atama",
-      "steamBridge": "Steam Bridge"
+      "steamBridge": "Steam Bridge",
+      "saves": "Kayıtlar"
     },
     "palette": {
       "label": "Ara",
@@ -1394,7 +1395,8 @@
       "blockedError": "Başlatmadan önce LAN takma adı/Steam ID çakışmalarını çözün.",
       "banner": "{count} LAN çakışmaları {host} ile",
       "resolve": "Çöz"
-    }
+    },
+    "firewallNotice": "Güvenlik duvarını kontrol edin: Nucleus LAN lobisi ağdaki diğer bilgisayarları görse bile Windows Güvenlik Duvarı veya antivirüs yazılımı oyunun kendisini engelleyebilir. Her bilgisayarda oyunun çalıştırılabilir dosyasına izin verildiğinden emin olun."
   },
   "profiles": {
     "defaultTitle": "Profil {number}",
@@ -3118,5 +3120,50 @@
     "warningTitle": "Steam Arayüzü ve Steam Girdisini Devre Dışı Bırakın",
     "warningBody": "Başlatmadan önce Nucleus Co-op ile çakışmaması için Steam ayarlarından Steam Arayüzü (Overlay) ve Steam Girdisi (Steam Input) seçeneklerini devre dışı bırakın.",
     "warningConfirm": "Anladım"
+  },
+  "saves": {
+    "title": "Kayıtlar",
+    "intro": "Kütüphanenizdeki oyunlar için oyuncu bazlı ve ana PC kayıt klasörlerini görüntüleyin, açın, aktarın veya silin.",
+    "refresh": "Yenile",
+    "transferWarningTitle": "Oyuncular arasında kayıt aktarımı hakkında not",
+    "transferWarningBody": "Oyuncular arasında (veya ana PC profilinden) kayıt aktarımı her oyunda çalışmaz. Birçok oyun kayıt dosyalarını belirli bir Steam ID, profil kimliği veya hesap şifrelemesine bağlar. Aktarılan kayıt tanınmazsa veya yüklenmezse, o oyun için bir kayıt düzenleyici araç arayın.",
+    "gamesTitle": "Oyunlar",
+    "searchPlaceholder": "Oyunları filtrele...",
+    "emptyGames": "Kütüphanenizde kayıt yolu tanımlı oyun bulunamadı.",
+    "selectGamePrompt": "Kayıt klasörlerini görmek için soldan bir oyun seçin.",
+    "slotCount": "{count} klasör",
+    "noSlotsForGame": "Bu oyun için henüz kayıt klasörü bulunamadı. Oluşturmak için oyunu bir kez başlatın.",
+    "mainPc": "Ana Kayıt",
+    "fileStats": "{count} dosya ({size})",
+    "openFolder": "Aç",
+    "transfer": "Aktar",
+    "delete": "Sil",
+    "deleteTitle": "Kayıt klasörünü sil",
+    "deleteConfirmRecycle": "{game} için {player} klasörü Geri Dönüşüm Kutusu'na taşınsın mı?\n\n{path}\n\nKayıtlar ve yapılandırmalar bazen aynı klasörü paylaşabilir. Silmeden önce içeriğini kontrol edin.",
+    "deleteConfirmPermanent": "{game} için {player} klasörü kalıcı olarak silinsin mi? Bu işlem geri alınamaz.\n\n{path}\n\nKayıtlar ve yapılandırmalar bazen aynı klasörü paylaşabilir. Silmeden önce içeriğini kontrol edin.",
+    "deletedToast": "{player} kayıt klasörü silindi.",
+    "transferTitle": "Kaydı aktar",
+    "transferSource": "Kaynak",
+    "transferTarget": "Hedef",
+    "backupDestinationLabel": "Önce hedef kaydı yedekle",
+    "backupDestinationHint": "Hedefte zaten kayıt varsa, üzerine yazmadan önce bir yedek kopya saklar.",
+    "transferConfirm": "Aktar",
+    "transferSuccess": "Kayıt {target} hedefine aktarıldı.",
+    "kind": {
+      "userProfile": "Kullanıcı profili",
+      "documents": "Belgeler",
+      "goldberg": "Goldberg SteamEmu",
+      "gse": "GSE Saves",
+      "userConfig": "Kullanıcı profili (yapılandırma / kayıt)",
+      "documentsConfig": "Belgeler (yapılandırma / kayıt)"
+    },
+    "errors": {
+      "sameFolder": "Kaynak ve hedef klasörler aynı.",
+      "transferFailed": "Kayıt klasörü aktarılamadı: {error}"
+    },
+    "section": {
+      "saves": "Kayıt Yolları",
+      "configs": "Yapılandırma Yolları"
+    }
   }
 }

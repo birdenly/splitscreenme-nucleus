@@ -152,7 +152,8 @@
       "inProgress_many": "{label}, {count} en curso",
       "inProgress_other": "{label}, {count} en curso",
       "inputMapping": "Mapeo",
-      "steamBridge": "Steam Bridge"
+      "steamBridge": "Steam Bridge",
+      "saves": "Partidas"
     },
     "palette": {
       "label": "Buscar",
@@ -1453,7 +1454,8 @@
       "blockedError": "Resuelva los conflictos de apodo de LAN/ID de Steam antes del inicio.",
       "banner": "{count} Conflicto(s) de LAN con {host}",
       "resolve": "resolver"
-    }
+    },
+    "firewallNotice": "Comprueba el firewall: aunque el lobby LAN de Nucleus detecte los otros PCs en la red, el Firewall de Windows o tu antivirus aún puede bloquear el juego. Asegúrate de permitir el ejecutable del juego en el firewall de cada PC."
   },
   "profiles": {
     "defaultTitle": "Perfil {number}",
@@ -3204,5 +3206,50 @@
     "warningTitle": "Desactiva Steam Overlay y Steam Input",
     "warningBody": "Antes de iniciar, desactiva Steam Overlay y Steam Input en los ajustes de Steam para que no interfieran con Nucleus Co-op.",
     "warningConfirm": "Entendido"
+  },
+  "saves": {
+    "title": "Partidas guardadas",
+    "intro": "Explora, abre, transfiere o elimina carpetas de guardado por jugador y del perfil principal del PC.",
+    "refresh": "Actualizar",
+    "transferWarningTitle": "Aviso sobre la transferencia de partidas entre jugadores",
+    "transferWarningBody": "Transferir partidas entre jugadores (o desde el perfil principal del PC) no funciona en todos los juegos. Muchos juegos vinculan los archivos de guardado a un Steam ID, ID de perfil o cifrado de cuenta. Si la partida transferida no aparece o falla al cargar, busca un editor de partidas para ese juego.",
+    "gamesTitle": "Juegos",
+    "searchPlaceholder": "Filtrar juegos...",
+    "emptyGames": "No se encontraron juegos con rutas de guardado en tu biblioteca.",
+    "selectGamePrompt": "Selecciona un juego a la izquierda para ver sus carpetas de guardado.",
+    "slotCount": "{count} carpeta(s)",
+    "noSlotsForGame": "Aún no se encontraron carpetas de guardado para este juego. Inícialo una vez para crearlas.",
+    "mainPc": "Partida Principal",
+    "fileStats": "{count} archivos ({size})",
+    "openFolder": "Abrir",
+    "transfer": "Transferir",
+    "delete": "Eliminar",
+    "deleteTitle": "Eliminar carpeta de guardado",
+    "deleteConfirmRecycle": "¿Mover la carpeta de {player} para {game} a la Papelera?\n\n{path}\n\nLas partidas guardadas y la configuración a veces comparten la misma carpeta. Revisa su contenido antes de eliminar.",
+    "deleteConfirmPermanent": "¿Eliminar permanentemente la carpeta de {player} para {game}? Esta acción no se puede deshacer.\n\n{path}\n\nLas partidas guardadas y la configuración a veces comparten la misma carpeta. Revisa su contenido antes de eliminar.",
+    "deletedToast": "Carpeta de guardado de {player} eliminada.",
+    "transferTitle": "Transferir partida",
+    "transferSource": "Copiar desde",
+    "transferTarget": "Copiar a",
+    "backupDestinationLabel": "Hacer copia de seguridad del destino",
+    "backupDestinationHint": "Si el destino ya tiene una partida, guarda una copia antes de sobrescribir.",
+    "transferConfirm": "Transferir",
+    "transferSuccess": "Partida transferida a {target}.",
+    "kind": {
+      "userProfile": "Perfil de usuario",
+      "documents": "Documentos",
+      "goldberg": "Goldberg SteamEmu",
+      "gse": "GSE Saves",
+      "userConfig": "Perfil de usuario (config / save)",
+      "documentsConfig": "Documentos (config / save)"
+    },
+    "errors": {
+      "sameFolder": "Las carpetas de origen y destino son iguales.",
+      "transferFailed": "No se pudo transferir la carpeta de guardado: {error}"
+    },
+    "section": {
+      "saves": "Rutas de Guardado",
+      "configs": "Rutas de Config"
+    }
   }
 }

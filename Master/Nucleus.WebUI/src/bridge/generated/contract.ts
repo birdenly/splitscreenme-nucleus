@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = '540968a29968535f';
+export const contractHash = '3fff45a488f235b0';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -1000,6 +1000,22 @@ export interface GameRequest {
   gameId: string;
 }
 
+/** Save metadata and existing save slots for a single library game. */
+export interface GameSavesInfo {
+  /** Library game GUID. */
+  gameId: string;
+  /** Display name of the game. */
+  gameName: string;
+  /** Numeric Steam AppID declared by the handler, if any. */
+  steamAppId?: string;
+  /** Relative save path under the user profile folder, if declared by the handler. */
+  userSavePath?: string;
+  /** Relative save path under the Documents folder, if declared by the handler. */
+  documentsSavePath?: string;
+  /** Existing save folders found for Nucleus players and the main Windows profile. */
+  slots: SaveSlotInfo[];
+}
+
 /** A game in the library, as listed. */
 export interface GameSummary {
   /** Game id (handler GUID). */
@@ -1718,6 +1734,34 @@ export interface SaveInputMappingResult {
   filePath: string;
 }
 
+/** Parameters for operations targeting a single save folder path. */
+export interface SavePathRequest {
+  /** Full path to the save folder. */
+  path: string;
+}
+
+/** One existing save folder belonging to a player or the main Windows profile. */
+export interface SaveSlotInfo {
+  /** Unique identifier of this slot (normalized folder path). */
+  id: string;
+  /** Player nickname, or empty when `SaveSlotInfo.isSystemProfile` is true. */
+  playerName: string;
+  /** True when this folder is in the main Windows user profile rather than NucleusCoop. */
+  isSystemProfile: boolean;
+  /** Save location kind: "userProfile", "documents", "goldberg", or "gse". */
+  kind: string;
+  /** Full path to the save folder on disk. */
+  path: string;
+  /** Number of files inside this save folder. */
+  fileCount: number;
+  /** Total size in bytes of all files inside this save folder. */
+  sizeBytes: number;
+  /** ISO-8601 UTC timestamp of the newest file in this folder, if any. */
+  lastModifiedUtc?: string;
+  /** True when deleting this folder sends it to the Windows Recycle Bin. */
+  recycleBin: boolean;
+}
+
 /** Current NucleusCoop saves/environment folder state. */
 export interface SavesFolderInfo {
   currentPath: string;
@@ -1742,6 +1786,16 @@ export interface SavesMoveProgress {
   phase: string;
   done: number;
   total: number;
+}
+
+/** Full saves overview for the Saves screen. */
+export interface SavesSnapshot {
+  /** Configured root directory where Nucleus stores per-player save folders. */
+  savesRoot: string;
+  /** Known Nucleus player nicknames available as transfer destinations. */
+  knownPlayers: string[];
+  /** Library games that declare save paths or have existing save folders. */
+  games: GameSavesInfo[];
 }
 
 /** Parameters of `library.scanFolderExecutables`. */
@@ -2516,6 +2570,20 @@ export interface SupportersList {
   musicUrl?: string;
 }
 
+/** Parameters for `saves.transferSave`. */
+export interface TransferSaveRequest {
+  /** Library game GUID. */
+  gameId: string;
+  /** Full path of the source save folder to copy from. */
+  sourcePath: string;
+  /** Save location kind ("userProfile", "documents", "goldberg", or "gse"). */
+  kind: string;
+  /** Destination player nickname, or "__system__" for the main Windows profile. */
+  targetPlayer: string;
+  /** When true and the destination already exists, creates a backup before overwriting. */
+  backupDestination: boolean;
+}
+
 /** One invalid field returned by a save operation. */
 export interface ValidationError {
   /**
@@ -2690,6 +2758,16 @@ export interface BridgeMethods {
   'profiles.saveSettings': { params: ProfileSettings; result: ValidationError[] };
   /** Unloads the profile and goes back to a free setup. */
   'profiles.unload': { params: void; result: SetupSnapshot };
+  /** Deletes a save folder (to the Recycle Bin when available) and returns the refreshed snapshot. */
+  'saves.deleteFolderAsync': { params: SavePathRequest; result: SavesSnapshot };
+  /** Returns all library games with their detected save folders and known player profiles. */
+  'saves.list': { params: void; result: SavesSnapshot };
+  /** Opens a save folder in Windows File Explorer. */
+  'saves.openFolder': { params: SavePathRequest; result: void };
+  /**
+   * Copies a save folder to another player profile (or the main PC profile), backing up any existing destination save first.
+   */
+  'saves.transferSave': { params: TransferSaveRequest; result: SavesSnapshot };
   /** Records the current instance metrics and launches the next instance in the SplitCalculator test. */
   'session.continueSplitTest': { params: void; result: SessionSnapshot };
   /** Finishes the SplitCalculator test, computes the summary, and stops launching more instances. */
@@ -3026,6 +3104,21 @@ export interface BridgeHandlers {
     /** Unloads the profile and goes back to a free setup. */
     unload: () => Awaitable<SetupSnapshot>;
   };
+  /**
+   * Dedicated save manager for all library games: inspect per-player and main PC save folders, open in Explorer, delete safely, and transfer/copy saves between players.
+   */
+  saves: {
+    /** Deletes a save folder (to the Recycle Bin when available) and returns the refreshed snapshot. */
+    deleteFolderAsync: (params: SavePathRequest) => Awaitable<SavesSnapshot>;
+    /** Returns all library games with their detected save folders and known player profiles. */
+    list: () => Awaitable<SavesSnapshot>;
+    /** Opens a save folder in Windows File Explorer. */
+    openFolder: (params: SavePathRequest) => Awaitable<void>;
+    /**
+     * Copies a save folder to another player profile (or the main PC profile), backing up any existing destination save first.
+     */
+    transferSave: (params: TransferSaveRequest) => Awaitable<SavesSnapshot>;
+  };
   /** The play session: launch, live state, stop. */
   session: {
     /** Records the current instance metrics and launches the next instance in the SplitCalculator test. */
@@ -3293,6 +3386,12 @@ export const bridgeServices = {
     load: { params: true },
     saveSettings: { params: true },
     unload: { params: false },
+  },
+  saves: {
+    deleteFolderAsync: { params: true },
+    list: { params: false },
+    openFolder: { params: true },
+    transferSave: { params: true },
   },
   session: {
     continueSplitTest: { params: false },

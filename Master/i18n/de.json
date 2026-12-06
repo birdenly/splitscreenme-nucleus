@@ -149,7 +149,8 @@
       "inProgress_one": "{label}, {count} läuft",
       "inProgress_other": "{label}, {count} laufen",
       "inputMapping": "Belegung",
-      "steamBridge": "Steam Bridge"
+      "steamBridge": "Steam Bridge",
+      "saves": "Spielstände"
     },
     "palette": {
       "label": "Suche",
@@ -1394,7 +1395,8 @@
       "blockedError": "Lösen Sie Konflikte zwischen LAN-Spitznamen und Steam-ID vor dem Start.",
       "banner": "{count} LAN-Konflikt(e) mit {host}",
       "resolve": "Lösen"
-    }
+    },
+    "firewallNotice": "Firewall prüfen: Auch wenn die Nucleus-LAN-Lobby andere PCs im Netzwerk findet, kann die Windows-Firewall oder dein Antivirus das Spiel selbst blockieren. Stelle sicher, dass die Spiel-Exe auf allen PCs in der Firewall freigegeben ist."
   },
   "profiles": {
     "defaultTitle": "Profil {number}",
@@ -3118,5 +3120,50 @@
     "warningTitle": "Steam Overlay und Steam Input deaktivieren",
     "warningBody": "Bitte deaktiviere vor dem Start das Steam Overlay und Steam Input in den Steam-Einstellungen, damit sie Nucleus Co-op nicht stören.",
     "warningConfirm": "Verstanden"
+  },
+  "saves": {
+    "title": "Spielstände",
+    "intro": "Durchsuche, öffne, übertrage oder lösche Spielstand-Ordner pro Spieler und vom Haupt-PC-Profil.",
+    "refresh": "Aktualisieren",
+    "transferWarningTitle": "Hinweis zum Übertragen von Spielständen",
+    "transferWarningBody": "Das Übertragen von Spielständen zwischen Spielern (oder vom Haupt-PC-Profil) funktioniert nicht in jedem Spiel. Viele Spiele binden Spielstände an eine bestimmte Steam-ID, Profil-ID oder Kontoverschlüsselung. Falls ein übertragener Spielstand nicht erkannt wird, suche nach einem Save-Editor für das Spiel.",
+    "gamesTitle": "Spiele",
+    "searchPlaceholder": "Spiele filtern...",
+    "emptyGames": "Keine Spiele mit Spielstand-Pfaden in deiner Bibliothek gefunden.",
+    "selectGamePrompt": "Wähle links ein Spiel aus, um seine Spielstand-Ordner anzuzeigen.",
+    "slotCount": "{count} Ordner",
+    "noSlotsForGame": "Noch keine Spielstand-Ordner für dieses Spiel gefunden. Starte es einmal, um sie anzulegen.",
+    "mainPc": "Haupt-Spielstand",
+    "fileStats": "{count} Dateien ({size})",
+    "openFolder": "Öffnen",
+    "transfer": "Übertragen",
+    "delete": "Löschen",
+    "deleteTitle": "Spielstand-Ordner löschen",
+    "deleteConfirmRecycle": "Ordner von {player} für {game} in den Papierkorb verschieben?\n\n{path}\n\nSpielstände und Konfigurationen teilen sich manchmal denselben Ordner. Bitte prüfe den Inhalt vor dem Löschen.",
+    "deleteConfirmPermanent": "Ordner von {player} für {game} dauerhaft löschen? Dies kann nicht rückgängig gemacht werden.\n\n{path}\n\nSpielstände und Konfigurationen teilen sich manchmal denselben Ordner. Bitte prüfe den Inhalt vor dem Löschen.",
+    "deletedToast": "Spielstand-Ordner von {player} gelöscht.",
+    "transferTitle": "Spielstand übertragen",
+    "transferSource": "Kopieren von",
+    "transferTarget": "Kopieren nach",
+    "backupDestinationLabel": "Ziel-Spielstand vorher sichern",
+    "backupDestinationHint": "Falls am Ziel bereits ein Spielstand existiert, wird vor dem Überschreiben eine Sicherung erstellt.",
+    "transferConfirm": "Übertragen",
+    "transferSuccess": "Spielstand nach {target} übertragen.",
+    "kind": {
+      "userProfile": "Benutzerprofil",
+      "documents": "Dokumente",
+      "goldberg": "Goldberg SteamEmu",
+      "gse": "GSE Saves",
+      "userConfig": "Benutzerprofil (Config / Save)",
+      "documentsConfig": "Dokumente (Config / Save)"
+    },
+    "errors": {
+      "sameFolder": "Quell- und Zielordner sind identisch.",
+      "transferFailed": "Spielstand-Ordner konnte nicht übertragen werden: {error}"
+    },
+    "section": {
+      "saves": "Spielstand-Pfade",
+      "configs": "Config-Pfade"
+    }
   }
 }

@@ -146,7 +146,8 @@
       "settings": "Cài đặt",
       "inProgress_other": "{label}, {count} đang tiến hành",
       "inputMapping": "Ánh xạ nút",
-      "steamBridge": "Steam Bridge"
+      "steamBridge": "Steam Bridge",
+      "saves": "Bản lưu"
     },
     "palette": {
       "label": "Tìm kiếm",
@@ -1335,7 +1336,8 @@
       "blockedError": "Giải quyết xung đột biệt hiệu LAN/Steam ID trước khi khởi chạy.",
       "banner": "{count} Xung đột mạng LAN với {host}",
       "resolve": "giải quyết"
-    }
+    },
+    "firewallNotice": "Kiểm tra tường lửa: ngay cả khi phòng LAN của Nucleus tìm thấy các máy khác trong mạng, Windows Firewall hoặc phần mềm diệt virus vẫn có thể chặn bản thân trò chơi. Hãy đảm bảo tệp thực thi của trò chơi được cho phép qua tường lửa trên mọi máy."
   },
   "profiles": {
     "defaultTitle": "Hồ sơ {number}",
@@ -3032,5 +3034,50 @@
     "warningTitle": "Tắt Steam Overlay và Steam Input",
     "warningBody": "Trước khi khởi chạy, vui lòng tắt Steam Overlay và Steam Input trong cài đặt Steam để tránh xung đột với Nucleus Co-op.",
     "warningConfirm": "Đã hiểu"
+  },
+  "saves": {
+    "title": "Bản lưu",
+    "intro": "Xem, mở, chuyển hoặc xóa thư mục lưu theo từng người chơi và hồ sơ chính của máy tính.",
+    "refresh": "Làm mới",
+    "transferWarningTitle": "Lưu ý về việc chuyển bản lưu giữa các người chơi",
+    "transferWarningBody": "Chuyển bản lưu giữa các người chơi (hoặc từ hồ sơ chính của máy tính) không hoạt động với mọi trò chơi. Nhiều trò chơi gắn tệp lưu với Steam ID, ID hồ sơ hoặc mã hóa tài khoản. Nếu bản lưu sau khi chuyển không được nhận diện hoặc không tải được, hãy tìm công cụ chỉnh sửa bản lưu (save editor) cho trò chơi đó.",
+    "gamesTitle": "Trò chơi",
+    "searchPlaceholder": "Lọc trò chơi...",
+    "emptyGames": "Không tìm thấy trò chơi nào có đường dẫn lưu trong thư viện.",
+    "selectGamePrompt": "Chọn một trò chơi bên trái để xem thư mục lưu.",
+    "slotCount": "{count} thư mục",
+    "noSlotsForGame": "Chưa tìm thấy thư mục lưu nào cho trò chơi này. Hãy chạy game một lần để tạo.",
+    "mainPc": "Bản lưu chính",
+    "fileStats": "{count} tệp ({size})",
+    "openFolder": "Mở",
+    "transfer": "Chuyển",
+    "delete": "Xóa",
+    "deleteTitle": "Xóa thư mục lưu",
+    "deleteConfirmRecycle": "Chuyển thư mục của {player} cho {game} vào Thùng rác?\n\n{path}\n\nBản lưu và cấu hình đôi khi dùng chung một thư mục. Hãy kiểm tra kỹ nội dung trước khi xóa.",
+    "deleteConfirmPermanent": "Xóa vĩnh viễn thư mục của {player} cho {game}? Không thể hoàn tác.\n\n{path}\n\nBản lưu và cấu hình đôi khi dùng chung một thư mục. Hãy kiểm tra kỹ nội dung trước khi xóa.",
+    "deletedToast": "Đã xóa thư mục lưu của {player}.",
+    "transferTitle": "Chuyển bản lưu",
+    "transferSource": "Sao chép từ",
+    "transferTarget": "Sao chép đến",
+    "backupDestinationLabel": "Sao lưu đích trước khi ghi đè",
+    "backupDestinationHint": "Nếu đích đã có bản lưu, giữ một bản sao lưu trước khi ghi đè.",
+    "transferConfirm": "Chuyển bản lưu",
+    "transferSuccess": "Đã chuyển bản lưu sang {target}.",
+    "kind": {
+      "userProfile": "Hồ sơ người dùng",
+      "documents": "Tài liệu",
+      "goldberg": "Goldberg SteamEmu",
+      "gse": "GSE Saves",
+      "userConfig": "Hồ sơ người dùng (cấu hình / lưu)",
+      "documentsConfig": "Tài liệu (cấu hình / lưu)"
+    },
+    "errors": {
+      "sameFolder": "Thư mục nguồn và đích giống nhau.",
+      "transferFailed": "Không thể chuyển thư mục lưu: {error}"
+    },
+    "section": {
+      "saves": "Đường dẫn Lưu",
+      "configs": "Đường dẫn Cấu hình"
+    }
   }
 }

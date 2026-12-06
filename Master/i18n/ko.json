@@ -146,7 +146,8 @@
       "settings": "설정",
       "inProgress_other": "{label}, {count} 진행 중",
       "inputMapping": "매핑",
-      "steamBridge": "Steam Bridge"
+      "steamBridge": "Steam Bridge",
+      "saves": "세이브"
     },
     "palette": {
       "label": "검색",
@@ -1335,7 +1336,8 @@
       "blockedError": "실행하기 전에 LAN 닉네임/Steam ID 충돌을 해결하세요.",
       "banner": "{count} {host}과(와) LAN 충돌",
       "resolve": "해결"
-    }
+    },
+    "firewallNotice": "방화벽을 확인하세요: Nucleus LAN 로비가 네트워크의 다른 PC를 감지하더라도 Windows 방화벽이나 백신이 게임 자체의 연결을 차단할 수 있습니다. 모든 PC의 방화벽에서 게임 실행 파일이 허용되어 있는지 확인하세요."
   },
   "profiles": {
     "defaultTitle": "프로필 {number}",
@@ -3032,5 +3034,50 @@
     "warningTitle": "Steam 오버레이 및 Steam 입력 비활성화",
     "warningBody": "실행하기 전에 Nucleus Co-op 동작에 간섭하지 않도록 Steam 설정에서 Steam 오버레이와 Steam 입력을 비활성화하세요.",
     "warningConfirm": "확인"
+  },
+  "saves": {
+    "title": "세이브 관리",
+    "intro": "라이브러리 게임의 플레이어별 및 기본 PC 세이브 폴더를 확인, 열기, 전송 또는 삭제합니다.",
+    "refresh": "새로고침",
+    "transferWarningTitle": "플레이어 간 세이브 전송 안내",
+    "transferWarningBody": "플레이어 간(또는 기본 PC 프로필에서) 세이브 전송은 모든 게임에서 작동하지 않을 수 있습니다. 많은 게임이 세이브 파일을 특정 Steam ID, 프로필 ID 또는 계정 암호화에 연결합니다. 전송된 세이브가 인식되지 않거나 로드되지 않으면 해당 게임용 세이브 에디터 도구를 찾아보세요.",
+    "gamesTitle": "게임",
+    "searchPlaceholder": "게임 필터...",
+    "emptyGames": "라이브러리에서 세이브 경로가 있는 게임을 찾지 못했습니다.",
+    "selectGamePrompt": "왼쪽에서 게임을 선택해 세이브 폴더를 확인하세요.",
+    "slotCount": "{count}개 폴더",
+    "noSlotsForGame": "이 게임의 세이브 폴더가 아직 없습니다. 한 번 실행하여 폴더를 생성하세요.",
+    "mainPc": "메인 세이브",
+    "fileStats": "{count}개 파일 ({size})",
+    "openFolder": "열기",
+    "transfer": "전송",
+    "delete": "삭제",
+    "deleteTitle": "세이브 폴더 삭제",
+    "deleteConfirmRecycle": "{game}의 {player} 폴더를 휴지통으로 이동할까요?\n\n{path}\n\n세이브와 설정이 같은 폴더를 공유하는 경우가 있습니다. 삭제하기 전에 폴더 내용을 확인하세요.",
+    "deleteConfirmPermanent": "{game}의 {player} 폴더를 영구 삭제할까요? 되돌릴 수 없습니다.\n\n{path}\n\n세이브와 설정이 같은 폴더를 공유하는 경우가 있습니다. 삭제하기 전에 폴더 내용을 확인하세요.",
+    "deletedToast": "{player}의 세이브 폴더를 삭제했습니다.",
+    "transferTitle": "세이브 전송",
+    "transferSource": "복사 원본",
+    "transferTarget": "복사 대상",
+    "backupDestinationLabel": "대상 세이브 먼저 백업",
+    "backupDestinationHint": "대상에 기존 세이브가 있으면 덮어쓰기 전에 백업 사본을 저장합니다.",
+    "transferConfirm": "세이브 전송",
+    "transferSuccess": "세이브를 {target}(으)로 전송했습니다.",
+    "kind": {
+      "userProfile": "사용자 프로필",
+      "documents": "문서",
+      "goldberg": "Goldberg SteamEmu",
+      "gse": "GSE Saves",
+      "userConfig": "사용자 프로필 (설정 / 세이브)",
+      "documentsConfig": "문서 (설정 / 세이브)"
+    },
+    "errors": {
+      "sameFolder": "원본과 대상 폴더가 같습니다.",
+      "transferFailed": "세이브 폴더를 전송할 수 없습니다: {error}"
+    },
+    "section": {
+      "saves": "세이브 경로",
+      "configs": "설정 경로"
+    }
   }
 }
