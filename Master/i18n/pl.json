@@ -1814,7 +1814,10 @@
       "stopping": "Zatrzymywanie…",
       "stopped": "Zatrzymany",
       "hint": "Przytrzymaj przez jedną sekundę, aby zamknąć każdą kopię gry.",
-      "blockedHint": "Wejścia są zablokowane: najpierw odblokuj je kluczem blokady."
+      "blockedHint": "Wejścia są zablokowane: najpierw odblokuj je kluczem blokady.",
+      "confirmTitle": "Zakończ sesję",
+      "confirmMessage": "Zamknąć wszystkie uruchomione instancje gry i zakończyć sesję?",
+      "confirmAction": "Zakończ sesję"
     },
     "preview": {
       "screenCount_one": "{count} ekran",
@@ -1951,6 +1954,10 @@
       "outputLabel": "Urządzenie wyjściowe audio",
       "pendingHint": "Gra nie otworzyła jeszcze strumienia audio. Twoje zmiany zostaną zastosowane automatycznie, gdy tylko to nastąpi.",
       "reset": "Resetuj"
+    },
+    "quickMenu": {
+      "backToGame": "Wróć do gry",
+      "toggleHint": "Szybkie menu (lub przytrzymaj Start+Select 2s)"
     }
   },
   "settings": {

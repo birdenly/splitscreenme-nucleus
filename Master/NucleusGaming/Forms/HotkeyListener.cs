@@ -1,4 +1,4 @@
-﻿using Nucleus.Coop.Forms;
+using Nucleus.Coop.Forms;
 using Nucleus.Gaming.App.Settings;
 using Nucleus.Gaming.Coop;
 using Nucleus.Gaming.Coop.InputManagement;
@@ -107,6 +107,15 @@ namespace Nucleus.Gaming.Forms
             }
 
             #region Cutscenes Hotkey is default pass through locked inputs state
+            if (m.Msg == 0x0312 && m.WParam.ToInt32() == HotkeysRegistration.QuickMenu_HotkeyID)
+            {
+                hotkeysCooldown = true;
+                hotkeysCooldownTimer.Interval = 500;
+                hotkeysCooldownTimer.Start();
+                Coop.InputManagement.Gamepads.GamepadShortcuts.RaiseQuickMenuRequested();
+                return;
+            }
+
             if (m.Msg == 0x0312 && m.WParam.ToInt32() == HotkeysRegistration.Cutscenes_HotkeyID)
             {
                 GlobalWindowMethods.ToggleCutScenesMode();

@@ -33,6 +33,21 @@ namespace Nucleus.Coop.Host
 
         public UiPageState PageState => form.PageState;
 
+        public bool IsMaximized => form.IsHandleCreated && HostNative.IsZoomed(form.Handle);
+
+        public void SetMaximized(bool maximized)
+        {
+            Post(() =>
+            {
+                if (HostApplication.IsExiting || form.IsHeadlessHidden || !form.Visible || !form.IsHandleCreated)
+                {
+                    return;
+                }
+
+                form.WindowState = maximized ? FormWindowState.Maximized : FormWindowState.Normal;
+            });
+        }
+
         public void MinimizeWindow()
         {
             Post(() => form.MinimizeWindow());

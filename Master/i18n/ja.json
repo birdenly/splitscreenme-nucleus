@@ -1616,7 +1616,10 @@
       "stopping": "停止中…",
       "stopped": "停止しました",
       "hint": "ゲームのすべてのコピーを閉じるには、1 秒間押し続けます。",
-      "blockedHint": "入力はロックされています。最初にロック キーを使用して入力をロック解除します。"
+      "blockedHint": "入力はロックされています。最初にロック キーを使用して入力をロック解除します。",
+      "confirmTitle": "セッションを終了",
+      "confirmMessage": "実行中のすべてのゲームインスタンスを閉じてセッションを終了しますか？",
+      "confirmAction": "セッションを終了"
     },
     "preview": {
       "screenCount_other": "{count} 画面",
@@ -1738,6 +1741,10 @@
       "outputLabel": "オーディオ出力デバイス",
       "pendingHint": "ゲームはまだオーディオストリームを開いていません。開かれ次第、変更が自動的に適用されます。",
       "reset": "リセット"
+    },
+    "quickMenu": {
+      "backToGame": "ゲームに戻る",
+      "toggleHint": "クイックメニュー (またはStart+Selectを2秒長押し)"
     }
   },
   "settings": {

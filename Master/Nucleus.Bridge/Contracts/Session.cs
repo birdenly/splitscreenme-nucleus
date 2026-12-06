@@ -46,6 +46,22 @@ namespace Nucleus.Bridge.Contracts
 
         /// <summary>Updates mute, volume (0-100), and/or output device for a running instance by its PID.</summary>
         InstanceAudioState SetInstanceAudio(SetInstanceAudioRequest request);
+
+        /// <summary>Toggles the Nucleus Quick Menu mode during a running session (drops/restores game windows and brings Nucleus to focus for full gamepad control).</summary>
+        SessionSnapshot ToggleQuickMenu();
+    }
+
+    /// <summary>Lightweight live CPU, RAM, and GPU telemetry sampled during a running session.</summary>
+    public sealed class SessionTelemetry
+    {
+        /// <summary>Total CPU usage percentage (0 to 100).</summary>
+        public int CpuPercent { get; set; }
+
+        /// <summary>Total RAM usage percentage (0 to 100).</summary>
+        public int RamPercent { get; set; }
+
+        /// <summary>Total GPU usage percentage (0 to 100), or null when unavailable.</summary>
+        public int? GpuPercent { get; set; }
     }
 
     /// <summary>Parameters of <see cref="ISessionService.GetInstanceAudio"/>.</summary>
@@ -139,6 +155,8 @@ namespace Nucleus.Bridge.Contracts
         ToggleShortcutsReminder,
         /// <summary>Brings the next window to the front in the merged window.</summary>
         SwitchMergerForeground,
+        /// <summary>Locks or unlocks keyboards and mice to the game windows.</summary>
+        ToggleLockInputs,
     }
 
     /// <summary>An action and how to trigger it.</summary>
@@ -446,6 +464,12 @@ namespace Nucleus.Bridge.Contracts
 
         /// <summary>Summary of the last session that ended (or failed to start), kept until the next one starts.</summary>
         public SessionSummary? LastSession { get; set; }
+
+        /// <summary>Live lightweight CPU, RAM, and GPU telemetry during a running session.</summary>
+        public SessionTelemetry? Telemetry { get; set; }
+
+        /// <summary>True while the Quick Menu (couch/gamepad overlay mode) is active for this session.</summary>
+        public bool QuickMenuOpen { get; set; }
     }
 
     /// <summary>How a finished session went: what the session screen shows once it ends.</summary>

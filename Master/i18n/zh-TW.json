@@ -1616,7 +1616,10 @@
       "stopping": "停止…",
       "stopped": "已停止",
       "hint": "按住一秒钟即可关闭游戏的每个副本。",
-      "blockedHint": "輸入被鎖定：先用鎖定鍵解鎖。"
+      "blockedHint": "輸入被鎖定：先用鎖定鍵解鎖。",
+      "confirmTitle": "停止工作階段",
+      "confirmMessage": "關閉所有正在執行的遊戲實例並結束此工作階段？",
+      "confirmAction": "停止工作階段"
     },
     "preview": {
       "screenCount_other": "{count} 螢幕",
@@ -1738,6 +1741,10 @@
       "outputLabel": "音訊輸出裝置",
       "pendingHint": "遊戲尚未開啟音訊串流。一旦開啟，您的變更將自動套用。",
       "reset": "重設"
+    },
+    "quickMenu": {
+      "backToGame": "返回遊戲",
+      "toggleHint": "快速選單（或長按 Start+Select 2秒）"
     }
   },
   "settings": {

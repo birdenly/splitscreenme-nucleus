@@ -1616,7 +1616,10 @@
       "stopping": "중지 중…",
       "stopped": "중지됨",
       "hint": "게임의 모든 복사본을 닫으려면 1초 동안 누르십시오.",
-      "blockedHint": "입력이 잠겨 있습니다. 먼저 잠금 키를 사용하여 잠금을 해제하세요."
+      "blockedHint": "입력이 잠겨 있습니다. 먼저 잠금 키를 사용하여 잠금을 해제하세요.",
+      "confirmTitle": "세션 중지",
+      "confirmMessage": "실행 중인 모든 게임 인스턴스를 닫고 이 세션을 종료할까요?",
+      "confirmAction": "세션 중지"
     },
     "preview": {
       "screenCount_other": "{count} 화면",
@@ -1738,6 +1741,10 @@
       "outputLabel": "오디오 출력 장치",
       "pendingHint": "게임이 아직 오디오 스트림을 열지 않았습니다. 스트림이 열리면 변경 사항이 자동으로 적용됩니다.",
       "reset": "재설정"
+    },
+    "quickMenu": {
+      "backToGame": "게임으로 돌아가기",
+      "toggleHint": "빠른 메뉴 (또는 Start+Select 2초 길게 누르기)"
     }
   },
   "settings": {

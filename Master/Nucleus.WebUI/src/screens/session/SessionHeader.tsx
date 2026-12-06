@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
+import { bridge } from '@/bridge';
 import { T, useI18n, type TFunction } from '@/i18n';
-import { cn, Icon, Kbd, Pane } from '@/ui';
+import { Button, cn, Icon, Kbd, Pane } from '@/ui';
 import { HoldToStop } from './HoldToStop';
 import { usesKeyboards, type SessionView } from './model';
 import type { SessionCommands } from './useSessionCommands';
@@ -93,11 +94,42 @@ export function SessionHeader({ view, cover, commands }: { view: SessionView; co
               {elapsed}
             </span>
           )}
+          {!ended && s.telemetry && (
+            <span className="data inline-flex items-center gap-2 rounded-tag bg-pane-2 px-2 py-0.5 text-12 text-ink-2">
+              <span className={cn(s.telemetry.cpuPercent >= 95 ? 'text-danger' : s.telemetry.cpuPercent >= 85 ? 'text-warn' : undefined)}>
+                CPU {s.telemetry.cpuPercent}%
+              </span>
+              <span className="text-ink-3">·</span>
+              <span className={cn(s.telemetry.ramPercent >= 95 ? 'text-danger' : s.telemetry.ramPercent >= 85 ? 'text-warn' : undefined)}>
+                RAM {s.telemetry.ramPercent}%
+              </span>
+              {s.telemetry.gpuPercent !== undefined && (
+                <>
+                  <span className="text-ink-3">·</span>
+                  <span className={cn(s.telemetry.gpuPercent >= 95 ? 'text-danger' : s.telemetry.gpuPercent >= 85 ? 'text-warn' : undefined)}>
+                    GPU {s.telemetry.gpuPercent}%
+                  </span>
+                </>
+              )}
+            </span>
+          )}
         </p>
       </div>
 
       <div className="ml-auto grid shrink-0 justify-items-end gap-[7px]">
         <div className="flex items-center gap-2">
+          {!ended && s.quickMenuOpen && (
+            <Button
+              variant="primary"
+              size="md"
+              data-nav
+              data-autofocus
+              onClick={() => void bridge.session.toggleQuickMenu()}
+            >
+              <Icon name="play" />
+              {t('session.quickMenu.backToGame')}
+            </Button>
+          )}
           {!ended && (keyboards || locked) && (
             <span
               className={cn(

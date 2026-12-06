@@ -1738,7 +1738,10 @@
       "stopping": "Parando…",
       "stopped": "Parado",
       "hint": "Segure por um segundo para fechar todas as cópias do jogo.",
-      "blockedHint": "As entradas estão bloqueadas: desbloqueie-as primeiro com a tecla de bloqueio."
+      "blockedHint": "As entradas estão bloqueadas: desbloqueie-as primeiro com a tecla de bloqueio.",
+      "confirmTitle": "Encerrar sessão",
+      "confirmMessage": "Fechar todas as instâncias do jogo e encerrar esta sessão?",
+      "confirmAction": "Encerrar sessão"
     },
     "preview": {
       "screenCount_one": "{count} tela",
@@ -1870,6 +1873,10 @@
       "outputLabel": "Dispositivo de saída de áudio",
       "pendingHint": "O jogo ainda não abriu um fluxo de áudio. Suas alterações serão aplicadas automaticamente assim que ele abrir.",
       "reset": "Redefinir"
+    },
+    "quickMenu": {
+      "backToGame": "Voltar ao jogo",
+      "toggleHint": "Menu rápido (ou segure Start+Select 2s)"
     }
   },
   "settings": {

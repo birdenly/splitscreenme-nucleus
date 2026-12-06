@@ -27,8 +27,8 @@ import { useSessionLog } from './useSessionLog';
 export default function SessionScreen() {
   const { data: session, isPending } = useSessionSnapshot();
   const live = isSessionLive(session?.state);
-  // While copies run, gamepads are playing the game: they must not drive the app.
-  useSuspendCouchNav(live);
+  // While copies run, gamepads play the game — unless the user opened the Nucleus Quick Menu (Start+Select 3s / Ctrl+B).
+  useSuspendCouchNav(live && !session?.quickMenuOpen);
   useNotices();
 
   // The last live snapshot, kept when the session ends so the screen keeps the windows under the summary.
@@ -82,6 +82,8 @@ function SessionView({ view, log }: { view: SessionView; log: ReturnType<typeof 
     : null;
   const backToLibrary = () => navigate('/library');
 
+  const closeQuickMenu = () => void bridge.session.toggleQuickMenu();
+
   const keyHints: Hint[] = view.ended
     ? []
     : [
@@ -89,13 +91,17 @@ function SessionView({ view, log }: { view: SessionView; log: ReturnType<typeof 
           ? [{ key: s.lockInputsKey, label: s.inputsLocked ? t('session.hints.unlockInputs') : t('session.hints.lockInputs') }]
           : []),
         ...(s.stopHotkey ? [{ key: s.stopHotkey.replace(/\+/g, ' '), label: t('session.hints.stop') }] : []),
+        { key: 'Ctrl B', label: t('session.quickMenu.toggleHint') },
       ];
-  // While copies run, the pads play the game and drive nothing here: only the keyboard's keys are hinted.
+  // While copies run, the pads play the game unless Quick Menu is open (then pads drive the whole session screen).
   const back: Hint = view.ended
     ? { button: 'B', label: t('session.hints.backToLibrary'), action: backToLibrary }
-    : { key: 'Esc', label: t('session.hints.backToLibrary') };
+    : s.quickMenuOpen
+      ? { button: 'B', label: t('session.quickMenu.backToGame'), action: closeQuickMenu }
+      : { key: 'Esc', label: t('session.hints.backToLibrary') };
   const crumb = s.gameName ? t('session.chrome.gameSession', { game: s.gameName }) : t('session.chrome.unknownGameSession');
-  const base: Hint[] = [...(view.ended ? [{ button: 'A' as const, label: t('common.select') }] : []), back, ...keyHints];
+  const padActive = view.ended || s.quickMenuOpen;
+  const base: Hint[] = [...(padActive ? [{ button: 'A' as const, label: t('common.select') }] : []), back, ...keyHints];
   useScreenChrome([{ label: t('session.chrome.library'), to: '/library' }, { label: crumb }], {
     base,
     // A closed copy's Restart (reached with the arrows or Tab: while copies run, the pads play and don't drive the app).

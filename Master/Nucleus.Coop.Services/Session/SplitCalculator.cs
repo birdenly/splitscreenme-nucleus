@@ -611,6 +611,9 @@ public sealed class SessionMetricsTracker
     private double totalRam;
     private int totalGpuSamples;
     private double totalGpu;
+    private double lastCpu;
+    private double lastRam;
+    private double? lastGpu;
 
     public void Start()
     {
@@ -649,6 +652,25 @@ public sealed class SessionMetricsTracker
         }
     }
 
+    /// <summary>Returns the most recent CPU/RAM/GPU telemetry snapshot, or null before the first sample.</summary>
+    public SessionTelemetry? GetLatestTelemetry()
+    {
+        lock (sync)
+        {
+            if (!active || totalSamples == 0)
+            {
+                return null;
+            }
+
+            return new SessionTelemetry
+            {
+                CpuPercent = (int)Math.Round(Math.Max(0, Math.Min(100, lastCpu))),
+                RamPercent = (int)Math.Round(Math.Max(0, Math.Min(100, lastRam))),
+                GpuPercent = lastGpu.HasValue ? (int?)Math.Round(Math.Max(0, Math.Min(100, lastGpu.Value))) : null,
+            };
+        }
+    }
+
     internal void RecordSampleForTest(DateTime utc, double cpu, double ram, double? gpu)
     {
         lock (sync)
@@ -661,6 +683,9 @@ public sealed class SessionMetricsTracker
     private void RecordSampleLocked(DateTime now, double cpu, double ram, double? gpu)
     {
         lastSampleUtc = now;
+        lastCpu = cpu;
+        lastRam = ram;
+        lastGpu = gpu;
         totalSamples++;
         totalCpu += cpu;
         totalRam += ram;

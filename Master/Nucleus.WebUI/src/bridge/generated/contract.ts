@@ -11,7 +11,7 @@ export const protocolVersion = 1;
 /**
  * Hash of the contract this file was generated from. `app.hello` returns the host's: the UI refuses to run when they differ.
  */
-export const contractHash = '3fff45a488f235b0';
+export const contractHash = '71d203bf6e501fd7';
 
 /** JSON-RPC error code of each kind of error the host returns. */
 export const bridgeErrorCodes = {
@@ -368,6 +368,7 @@ export type SessionAction =
   | 'switchLayout'
   | 'toggleShortcutsReminder'
   | 'switchMergerForeground'
+  | 'toggleLockInputs'
 ;
 
 /** Every {@link SessionAction}, in declaration order. */
@@ -386,6 +387,8 @@ export const sessionActionValues = [
   'toggleShortcutsReminder',
   /** Brings the next window to the front in the merged window. */
   'switchMergerForeground',
+  /** Locks or unlocks keyboards and mice to the game windows. */
+  'toggleLockInputs',
 ] as const satisfies readonly SessionAction[];
 
 /** Severity of a session log line. */
@@ -1958,6 +1961,10 @@ export interface SessionSnapshot {
   lockInputsKey?: string;
   /** Summary of the last session that ended (or failed to start), kept until the next one starts. */
   lastSession?: SessionSummary;
+  /** Live lightweight CPU, RAM, and GPU telemetry during a running session. */
+  telemetry?: SessionTelemetry;
+  /** True while the Quick Menu (couch/gamepad overlay mode) is active for this session. */
+  quickMenuOpen: boolean;
 }
 
 /** How a finished session went: what the session screen shows once it ends. */
@@ -2002,6 +2009,16 @@ export interface SessionSummaryPlayer {
   screenIndex: number;
   /** Devices the player played with, guests last. */
   devices: SessionSummaryDevice[];
+}
+
+/** Lightweight live CPU, RAM, and GPU telemetry sampled during a running session. */
+export interface SessionTelemetry {
+  /** Total CPU usage percentage (0 to 100). */
+  cpuPercent: number;
+  /** Total RAM usage percentage (0 to 100). */
+  ramPercent: number;
+  /** Total GPU usage percentage (0 to 100), or null when unavailable. */
+  gpuPercent?: number;
 }
 
 /** Turns a flag on or off. */
@@ -2798,6 +2815,10 @@ export interface BridgeMethods {
    * Stops the session and closes every instance. Throws `conflict` while inputs are locked (unlock them first with the hotkey).
    */
   'session.stop': { params: void; result: SessionSnapshot };
+  /**
+   * Toggles the Nucleus Quick Menu mode during a running session (drops/restores game windows and brings Nucleus to focus for full gamepad control).
+   */
+  'session.toggleQuickMenu': { params: void; result: SessionSnapshot };
   /** Adds a game folder. Throws `notFound` when the folder doesn't exist; a folder already saved is kept once. */
   'settings.addGameFolder': { params: GameFolderRequest; result: GameFolders };
   /**
@@ -3151,6 +3172,10 @@ export interface BridgeHandlers {
      * Stops the session and closes every instance. Throws `conflict` while inputs are locked (unlock them first with the hotkey).
      */
     stop: () => Awaitable<SessionSnapshot>;
+    /**
+     * Toggles the Nucleus Quick Menu mode during a running session (drops/restores game windows and brings Nucleus to focus for full gamepad control).
+     */
+    toggleQuickMenu: () => Awaitable<SessionSnapshot>;
   };
   /**
    * App settings, described by a schema so the UI renders them generically: adding a setting only takes C#. Values travel as strings (as stored in Settings.ini); the field type says how to edit and parse them.
@@ -3405,6 +3430,7 @@ export const bridgeServices = {
     setInstanceAudio: { params: true },
     startSplitTest: { params: true },
     stop: { params: false },
+    toggleQuickMenu: { params: false },
   },
   settings: {
     addGameFolder: { params: true },

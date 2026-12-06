@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { useT } from '@/i18n';
-import { buttonClass, cn, Icon } from '@/ui';
+import { buttonClass, cn, Icon, useConfirm } from '@/ui';
 
 const HOLD_MS = 1000;
 
@@ -25,10 +25,12 @@ export function HoldToStop({
   onBlocked?: () => void;
 }) {
   const t = useT();
+  const confirmDialog = useConfirm();
   const [progress, setProgress] = useState(0);
   const [holding, setHolding] = useState(false);
   const start = useRef(0);
   const raf = useRef(0);
+  const pointerUsed = useRef(false);
   const confirm = useRef(onConfirm);
   confirm.current = onConfirm;
 
@@ -85,15 +87,36 @@ export function HoldToStop({
     <>
       <button
         type="button"
+        data-nav
         disabled={stopped || stopping}
         aria-disabled={blocked || undefined}
         aria-describedby="hold-to-stop-hint"
         onPointerDown={(e) => {
+          pointerUsed.current = true;
           if (e.button === 0) begin(e);
         }}
         onPointerUp={end}
         onPointerLeave={end}
         onPointerCancel={end}
+        onClick={() => {
+          if (pointerUsed.current) {
+            pointerUsed.current = false;
+            return;
+          }
+          if (stopped || stopping) return;
+          if (blocked) {
+            onBlocked?.();
+            return;
+          }
+          void confirmDialog({
+            title: t('session.stop.confirmTitle'),
+            message: t('session.stop.confirmMessage'),
+            confirmLabel: t('session.stop.confirmAction'),
+            danger: true,
+          }).then((ok) => {
+            if (ok) confirm.current();
+          });
+        }}
         onKeyDown={(e) => {
           if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) begin(e);
         }}

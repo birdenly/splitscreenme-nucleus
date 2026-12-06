@@ -45,6 +45,7 @@ const ACTIONS: Readonly<Record<SessionAction, { label: string; hotkey: string }>
   switchLayout: { label: 'Switch layout', hotkey: 'hotkeys.switch' },
   toggleShortcutsReminder: { label: 'Show the shortcuts', hotkey: 'hotkeys.shortcutsReminder' },
   switchMergerForeground: { label: 'Next window in the merged window', hotkey: 'hotkeys.switchMergerForeground' },
+  toggleLockInputs: { label: 'Lock or unlock keyboards and mice', hotkey: 'hotkeys.lockKey' },
 };
 
 /** Tilings `switchLayout` goes through on one monitor: the setup's, then columns, then rows. */
@@ -97,6 +98,8 @@ function sessionSnapshot(state: MockState): SessionSnapshot {
     stopHotkey: state.settings['hotkeys.stop'],
     lockInputsKey: state.settings['hotkeys.lockKey'],
     lastSession: session.lastSession,
+    telemetry: session.phase ? { cpuPercent: 34, ramPercent: 52, gpuPercent: 48 } : undefined,
+    quickMenuOpen: false,
   };
   if (session.phase) {
     const { phase, gameId, gameName, startedAt, instances } = session;
@@ -393,6 +396,10 @@ function runAction(context: MockContext, state: MockState, action: SessionAction
     case 'switchMergerForeground':
       log(context, state, 'Next window brought to the front of the merged window');
       break;
+    case 'toggleLockInputs':
+      session.inputsLocked = !session.inputsLocked;
+      log(context, state, session.inputsLocked ? 'Inputs locked' : 'Inputs unlocked');
+      break;
   }
   return publishSession(context, state);
 }
@@ -499,6 +506,7 @@ export function createSessionMock(context: MockContext, state: MockState): Bridg
     restartInstance: ({ playerNumber }) => restartInstance(context, state, playerNumber),
     getInstanceAudio: ({ playerNumber }) => getInstanceAudio(state, playerNumber),
     setInstanceAudio: (request) => setInstanceAudio(context, state, request),
+    toggleQuickMenu: () => sessionSnapshot(state),
     startSplitTest: () => sessionSnapshot(state),
     continueSplitTest: () => sessionSnapshot(state),
     finishSplitTest: () => sessionSnapshot(state),

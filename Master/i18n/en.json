@@ -1679,7 +1679,10 @@
       "stopping": "Stopping…",
       "stopped": "Stopped",
       "hint": "Hold for one second to close every copy of the game.",
-      "blockedHint": "Inputs are locked: unlock them with the lock key first."
+      "blockedHint": "Inputs are locked: unlock them with the lock key first.",
+      "confirmTitle": "Stop session",
+      "confirmMessage": "Close all running game instances and end this session?",
+      "confirmAction": "Stop session"
     },
     "preview": {
       "screenCount_one": "{count} screen",
@@ -1807,6 +1810,10 @@
       "outputLabel": "Audio output device",
       "pendingHint": "The game hasn't opened an audio stream yet. Your changes will be applied automatically as soon as it does.",
       "reset": "Reset"
+    },
+    "quickMenu": {
+      "backToGame": "Back to game",
+      "toggleHint": "Quick menu (or hold Start+Select 2s)"
     }
   },
   "settings": {

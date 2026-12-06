@@ -1,4 +1,4 @@
-﻿using Nucleus.Gaming.App.Settings;
+using Nucleus.Gaming.App.Settings;
 using Nucleus.Gaming.Coop;
 using Nucleus.Gaming.Coop.Generic;
 using Nucleus.Gaming.Coop.InputManagement;
@@ -733,6 +733,8 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                                                               adjust ? ownerBounds.Height - 2 : ownerBounds.Height);
                                 data.HWnd.Size = Win.Size;
                                 data.HWnd.Location = Win.Location;
+                                data.Size = Win.Size;
+                                data.Position = Win.Location;
                                 p.MonitorBounds = Win;
 
                                 continue;
@@ -745,6 +747,8 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                                                               adjust ? screenBounds.Height - 2 : screenBounds.Height);
                                 data.HWnd.Size = Win.Size;
                                 data.HWnd.Location = Win.Location;
+                                data.Size = Win.Size;
+                                data.Position = Win.Location;
                                 p.MonitorBounds = Win;
                                 // break;
                             }
@@ -772,6 +776,8 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                                                                adjust ? (ownerBounds.Height / 2) - 2 : ownerBounds.Height / 2);
                                 data.HWnd.Size = Win.Size;
                                 data.HWnd.Location = Win.Location;
+                                data.Size = Win.Size;
+                                data.Position = Win.Location;
                                 p.MonitorBounds = Win;
 
                                 continue;
@@ -786,6 +792,8 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
 
                                 data.HWnd.Size = Win.Size;
                                 data.HWnd.Location = Win.Location;
+                                data.Size = Win.Size;
+                                data.Position = Win.Location;
                                 p.MonitorBounds = Win;
                             }
 

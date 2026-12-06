@@ -21,6 +21,12 @@ namespace Nucleus.Coop.Services
         /// <summary>Keeps the main window always on top (unless minimized) or restores normal z-order.</summary>
         void SetTopMost(bool topMost);
 
+        /// <summary>Whether the main window is currently maximized.</summary>
+        bool IsMaximized { get; }
+
+        /// <summary>Maximizes or restores the main window to normal size.</summary>
+        void SetMaximized(bool maximized);
+
         /// <summary>Whether the web UI can show messages now. Any thread.</summary>
         UiPageState PageState { get; }
     }
