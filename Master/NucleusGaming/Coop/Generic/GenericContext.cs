@@ -1891,6 +1891,10 @@ namespace Nucleus.Gaming
             if (matches.Count == 0)
             {
                 Log($"PatchFileFindPattern: 0 matches found in '{originalFile}'.");
+                if (!string.Equals(Path.GetFullPath(originalFile), Path.GetFullPath(patchedFile), StringComparison.OrdinalIgnoreCase))
+                {
+                    File.WriteAllBytes(patchedFile, fileContent);
+                }
                 return false;
             }
 
@@ -1947,6 +1951,10 @@ namespace Nucleus.Gaming
             if (matches.Count == 0)
             {
                 Log($"PatchFileFindPattern: 0 matches found in '{originalFile}'.");
+                if (!string.Equals(Path.GetFullPath(originalFile), Path.GetFullPath(patchedFile), StringComparison.OrdinalIgnoreCase))
+                {
+                    File.WriteAllBytes(patchedFile, fileContent);
+                }
                 return false;
             }
 

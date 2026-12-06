@@ -36,12 +36,15 @@ namespace Nucleus.Gaming.Tools.HexEdit
                 string[] tokens = trimmed.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
                 foreach (string token in tokens)
                 {
-                    if (token.Length != 2)
+                    if (token.Length % 2 != 0)
                     {
-                        throw new FormatException($"Invalid hex token '{token}'. Each token must be 2 characters (e.g. '48' or '??').");
+                        throw new FormatException($"Invalid hex token '{token}'. Each token must have an even number of characters (e.g. '48', '488B', or '??').");
                     }
 
-                    ParsePair(token, bytes, wildcards);
+                    for (int i = 0; i < token.Length; i += 2)
+                    {
+                        ParsePair(token.Substring(i, 2), bytes, wildcards);
+                    }
                 }
             }
             else

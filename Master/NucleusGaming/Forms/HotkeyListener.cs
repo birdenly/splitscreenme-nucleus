@@ -98,6 +98,20 @@ namespace Nucleus.Gaming.Forms
             }
         }
 
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            UnregisterHotkeys();
+            try
+            {
+                System.Windows.Threading.Dispatcher.CurrentDispatcher.BeginInvokeShutdown(
+                    System.Windows.Threading.DispatcherPriority.Normal);
+            }
+            catch
+            {
+            }
+            base.OnFormClosed(e);
+        }
+
         protected override void WndProc(ref Message m)
         {
             if (GenericGameHandler.Instance == null || hotkeysCooldown)//should never happen but...

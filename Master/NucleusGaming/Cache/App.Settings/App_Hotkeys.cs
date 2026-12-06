@@ -108,6 +108,20 @@ namespace Nucleus.Gaming.App.Settings
             } 
         }
 
+        private static string[] quickMenu;
+        public static string[] QuickMenu
+        {
+            get => quickMenu;
+            set
+            {
+                quickMenu = value;
+                string raw = (value != null && value.Length >= 2 && !string.IsNullOrWhiteSpace(value[1]))
+                    ? $"{value[0]}+{value[1]}"
+                    : "None";
+                Globals.ini.IniWriteValue("Hotkeys", "QuickMenu", raw);
+            }
+        }
+
         private static string lockInputs;
         public static string LockInputs
         { 
@@ -171,6 +185,23 @@ namespace Nucleus.Gaming.App.Settings
                 _switch = new string[] { Globals.ini.IniReadValue("Hotkeys", "Switch").Split('+')[0], Globals.ini.IniReadValue("Hotkeys", "Switch").Split('+')[1] };
                 shortcutsReminder = new string[] { Globals.ini.IniReadValue("Hotkeys", "ShortcutsReminder").Split('+')[0], Globals.ini.IniReadValue("Hotkeys", "ShortcutsReminder").Split('+')[1] };
                 switchMergerChildForeGround = new string[] { Globals.ini.IniReadValue("Hotkeys", "SwitchMergerChildForeGround").Split('+')[0], Globals.ini.IniReadValue("Hotkeys", "SwitchMergerChildForeGround").Split('+')[1] };
+                string quickMenuRaw = Globals.ini.IniReadValue("Hotkeys", "QuickMenu");
+                if (string.IsNullOrWhiteSpace(quickMenuRaw))
+                {
+                    quickMenu = new string[] { "Ctrl", "B" };
+                }
+                else if (string.Equals(quickMenuRaw.Trim(), "None", StringComparison.OrdinalIgnoreCase) ||
+                         string.Equals(quickMenuRaw.Trim(), "Off", StringComparison.OrdinalIgnoreCase))
+                {
+                    quickMenu = null;
+                }
+                else
+                {
+                    string[] qmParts = quickMenuRaw.Split('+');
+                    quickMenu = qmParts.Length >= 2
+                        ? new string[] { qmParts[0].Trim(), qmParts[1].Trim() }
+                        : new string[] { "Ctrl", "B" };
+                }
                 lockInputs = Globals.ini.IniReadValue("Hotkeys", "LockKey");
                 ParseLockKey();
 

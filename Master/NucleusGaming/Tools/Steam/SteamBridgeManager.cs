@@ -38,9 +38,12 @@ namespace Nucleus.Gaming.Tools.Steam
             public string AppDataProgressPath;
             public string PersistentProgressPath;
             public HashSet<string> KnownEarned = new HashSet<string>(StringComparer.Ordinal);
+            public List<string> CachedLocalProgressFiles = new List<string>();
+            public DateTime NextLocalScanUtc = DateTime.MinValue;
         }
 
         private static readonly object SyncLock = new object();
+        private static readonly object ReadyEventLock = new object();
         private static Process bridgeProcess;
         private static StreamWriter bridgeStdin;
         private static Timer pollTimer;
@@ -380,13 +383,17 @@ namespace Nucleus.Gaming.Tools.Steam
                         return false;
                     }
 
-                    string stdout = proc.StandardOutput.ReadToEnd();
+                    var stdoutTask = proc.StandardOutput.ReadToEndAsync();
+                    var stderrTask = proc.StandardError.ReadToEndAsync();
                     if (!proc.WaitForExit(6000))
                     {
                         try { proc.Kill(); } catch { }
                         error = "Timed out waiting for Steam.";
                         return false;
                     }
+
+                    string stdout = stdoutTask.Wait(1000) ? stdoutTask.Result : string.Empty;
+                    try { stderrTask.Wait(500); } catch { }
 
                     if (proc.ExitCode != 0)
                     {
@@ -857,8 +864,11 @@ namespace Nucleus.Gaming.Tools.Steam
                 SchemaPath = null;
                 watchers.Clear();
                 sentToSteam.Clear();
-                readyEvent?.Dispose();
-                readyEvent = null;
+                lock (ReadyEventLock)
+                {
+                    try { readyEvent?.Dispose(); } catch { }
+                    readyEvent = null;
+                }
                 activeLog = null;
             }
         }
@@ -873,12 +883,18 @@ namespace Nucleus.Gaming.Tools.Steam
             string line = e.Data.Trim();
             if (line == "READY")
             {
-                readyEvent?.Set();
+                lock (ReadyEventLock)
+                {
+                    try { readyEvent?.Set(); } catch (ObjectDisposedException) { }
+                }
             }
             else if (line.StartsWith("ERROR:", StringComparison.Ordinal))
             {
                 startupError = line.Substring("ERROR:".Length).Trim();
-                readyEvent?.Set();
+                lock (ReadyEventLock)
+                {
+                    try { readyEvent?.Set(); } catch (ObjectDisposedException) { }
+                }
             }
             else if (line.StartsWith("SCHEMA_READY ", StringComparison.Ordinal))
             {
@@ -1033,23 +1049,124 @@ namespace Nucleus.Gaming.Tools.Steam
 
             if (!string.IsNullOrEmpty(watch.InstanceDllFolder) && Directory.Exists(watch.InstanceDllFolder))
             {
-                try
+                if (watch.CachedLocalProgressFiles.Count > 0)
                 {
-                    foreach (string file in Directory.EnumerateFiles(watch.InstanceDllFolder, "achievements.json", SearchOption.AllDirectories))
+                    foreach (string cached in watch.CachedLocalProgressFiles)
                     {
-                        string parentName = Path.GetFileName(Path.GetDirectoryName(file));
-                        if (string.Equals(parentName, appId, StringComparison.OrdinalIgnoreCase))
+                        if (File.Exists(cached) && !results.Contains(cached))
                         {
-                            results.Add(file);
+                            results.Add(cached);
                         }
                     }
                 }
-                catch
+
+                DateTime now = DateTime.UtcNow;
+                if (watch.CachedLocalProgressFiles.Count == 0 && now >= watch.NextLocalScanUtc)
                 {
+                    watch.NextLocalScanUtc = now.AddSeconds(15);
+                    List<string> discovered = ScanSteamSubdirsForProgress(watch.InstanceDllFolder, appId);
+                    if (discovered.Count > 0)
+                    {
+                        watch.CachedLocalProgressFiles = discovered;
+                        foreach (string file in discovered)
+                        {
+                            if (!results.Contains(file))
+                            {
+                                results.Add(file);
+                            }
+                        }
+                    }
                 }
             }
 
             return results;
+        }
+
+        private static readonly string[] SteamSubdirKeywords =
+        {
+            "steam", "gse", "goldberg", "sse", "emu", "save", "settings"
+        };
+
+        private static List<string> ScanSteamSubdirsForProgress(string rootDir, string appId)
+        {
+            List<string> found = new List<string>();
+            try
+            {
+                // 1. Check direct <root>/<appId>/achievements.json first
+                string direct = Path.Combine(rootDir, appId, "achievements.json");
+                if (File.Exists(direct))
+                {
+                    found.Add(direct);
+                    return found;
+                }
+
+                // 2. Only walk subdirectories whose name matches Steam/emulator/save keywords (max depth 3)
+                Queue<Tuple<string, int>> queue = new Queue<Tuple<string, int>>();
+                foreach (string sub in Directory.EnumerateDirectories(rootDir))
+                {
+                    string name = Path.GetFileName(sub);
+                    if (string.IsNullOrEmpty(name))
+                    {
+                        continue;
+                    }
+
+                    bool relevant = string.Equals(name, appId, StringComparison.OrdinalIgnoreCase);
+                    if (!relevant)
+                    {
+                        for (int k = 0; k < SteamSubdirKeywords.Length; k++)
+                        {
+                            if (name.IndexOf(SteamSubdirKeywords[k], StringComparison.OrdinalIgnoreCase) >= 0)
+                            {
+                                relevant = true;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (relevant)
+                    {
+                        queue.Enqueue(Tuple.Create(sub, 1));
+                    }
+                }
+
+                while (queue.Count > 0)
+                {
+                    var item = queue.Dequeue();
+                    string dir = item.Item1;
+                    int depth = item.Item2;
+
+                    string candidate = Path.Combine(dir, "achievements.json");
+                    if (File.Exists(candidate) && string.Equals(Path.GetFileName(dir), appId, StringComparison.OrdinalIgnoreCase))
+                    {
+                        found.Add(candidate);
+                    }
+
+                    string nested = Path.Combine(dir, appId, "achievements.json");
+                    if (File.Exists(nested) && !found.Contains(nested))
+                    {
+                        found.Add(nested);
+                    }
+
+                    if (depth < 3)
+                    {
+                        try
+                        {
+                            foreach (string child in Directory.EnumerateDirectories(dir))
+                            {
+                                queue.Enqueue(Tuple.Create(child, depth + 1));
+                            }
+                        }
+                        catch
+                        {
+                        }
+                    }
+                }
+            }
+            catch
+            {
+            }
+
+            return found;
         }
 
         private static JObject TryReadProgressObject(string path)

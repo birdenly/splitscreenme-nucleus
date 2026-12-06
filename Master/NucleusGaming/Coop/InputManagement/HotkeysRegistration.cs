@@ -79,7 +79,10 @@ namespace Nucleus.Gaming.Coop.InputManagement
                 User32Interop.RegisterHotKey(_formHandle, Switch_HotkeyID, GetMod(App_Hotkeys.SwitchLayout[0]), GetKey(App_Hotkeys.SwitchLayout[1]));
                 User32Interop.RegisterHotKey(_formHandle, Reminder_HotkeyID, GetMod(App_Hotkeys.ShortcutsReminder[0]), GetKey(App_Hotkeys.ShortcutsReminder[1]));
                 User32Interop.RegisterHotKey(_formHandle, MergerFocusSwitch_HotkeyID, GetMod(App_Hotkeys.SwitchMergerForeGroundChild[0]), GetKey(App_Hotkeys.SwitchMergerForeGroundChild[1]));
-                User32Interop.RegisterHotKey(_formHandle, QuickMenu_HotkeyID, 2, (int)Keys.B); // Ctrl+B: toggle Nucleus Quick Menu
+                if (App_Hotkeys.QuickMenu != null && App_Hotkeys.QuickMenu.Length >= 2 && !string.IsNullOrWhiteSpace(App_Hotkeys.QuickMenu[1]))
+                {
+                    User32Interop.RegisterHotKey(_formHandle, QuickMenu_HotkeyID, GetMod(App_Hotkeys.QuickMenu[0]), GetKey(App_Hotkeys.QuickMenu[1]));
+                }
             }
             catch (Exception ex)
             {

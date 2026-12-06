@@ -1843,11 +1843,11 @@ namespace Nucleus.Gaming
                             }
 
                             //Fast launch: without mutexes to kill this loop has nothing to wait for.
-                            LaunchWait.Sleep(1000, $"p{i + 1}.mutexLoop", LaunchWait.Tier1, () => gen.KillMutex == null && !gen.DefaultMutexKilling);
+                            LaunchWait.Sleep(1000, $"p{i + 1}.mutexLoop", LaunchWait.Tier1, () => (gen.KillMutex == null || gen.KillMutex.Length == 0) && !gen.DefaultMutexKilling);
 
-                            if (gen.KillMutex != null)
+                            if (gen.KillMutex != null && gen.KillMutex.Length > 0)
                             {
-                                if (gen.KillMutex.Length > 0 && !before.ProcessData.KilledMutexes)
+                                if (!before.ProcessData.KilledMutexes)
                                 {
                                     // check for the existence of the mutexes
                                     // before invoking our StartGame app to kill them
@@ -1875,7 +1875,10 @@ namespace Nucleus.Gaming
                                         break;
                                     }
                                 }
-
+                                else
+                                {
+                                    break;
+                                }
                             }
                             else
                             {
@@ -2961,7 +2964,7 @@ namespace Nucleus.Gaming
                     }
                 }
 
-                if (gen.AltEnterBetweenInstances)
+                if (gen.AltEnterBetweenInstances && gen.ProcessChangesAtEnd)
                 {
                     TrySendAltEnterToInstance(player, proc);
                 }
@@ -3039,6 +3042,11 @@ namespace Nucleus.Gaming
                 }
 
                 LaunchWait.Mark($"p{i + 1}.grabbed");
+
+                if (gen.AltEnterBetweenInstances && !gen.ProcessChangesAtEnd)
+                {
+                    TrySendAltEnterToInstance(player, proc);
+                }
 
                 Log("Setting process data to process " + proc.ProcessName + " (pid " + proc.Id + ")");
                 ProcessData data = new ProcessData(proc);
@@ -4367,10 +4375,26 @@ namespace Nucleus.Gaming
             int height = rect.Bottom - rect.Top;
             Rectangle monitor = System.Windows.Forms.Screen.FromHandle(hwnd).Bounds;
             uint style = User32Interop.GetWindowLong(hwnd, -16); // GWL_STYLE
+            uint exStyle = User32Interop.GetWindowLong(hwnd, -20); // GWL_EXSTYLE
             const uint WS_CAPTION = 0x00C00000;
+            const uint WS_EX_TOPMOST = 0x00000008;
             bool hasCaption = (style & WS_CAPTION) == WS_CAPTION;
+            bool isTopMost = (exStyle & WS_EX_TOPMOST) != 0;
 
-            info = $"{width}x{height} on {monitor.Width}x{monitor.Height}, caption={hasCaption}";
+            int quns = 0;
+            bool isD3dExclusive = SHQueryUserNotificationState(out quns) == 0 && quns == 3; // QUNS_RUNNING_D3D_FULL_SCREEN
+
+            info = $"{width}x{height} on {monitor.Width}x{monitor.Height}, caption={hasCaption}, topmost={isTopMost}, d3dExclusive={isD3dExclusive}";
+
+            if (hasCaption)
+            {
+                return false;
+            }
+
+            if (isD3dExclusive)
+            {
+                return true;
+            }
 
             bool coversMonitor =
                 rect.Left <= monitor.Left &&
@@ -4378,10 +4402,12 @@ namespace Nucleus.Gaming
                 rect.Right >= monitor.Right &&
                 rect.Bottom >= monitor.Bottom;
 
-            bool matchesMonitorSize = width >= monitor.Width && height >= monitor.Height;
-
-            return coversMonitor || (matchesMonitorSize && !hasCaption);
+            // Avoid sending Alt+Enter to borderless-windowed games (which would toggle them INTO exclusive fullscreen).
+            return coversMonitor && isTopMost;
         }
+
+        [DllImport("shell32.dll")]
+        private static extern int SHQueryUserNotificationState(out int pquns);
 
         [StructLayout(LayoutKind.Sequential)]
         private struct AltEnterRect
